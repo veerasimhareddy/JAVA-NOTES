@@ -207,6 +207,32 @@ nav.toc a:focus-visible {
   outline: none;
 }
 
+nav.toc a.is-active {
+  color: #fff;
+  background: linear-gradient(
+    90deg,
+    rgba(248, 152, 32, 0.22) 0%,
+    rgba(108, 182, 255, 0.1) 100%
+  );
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+nav.toc a.is-active:hover,
+nav.toc a.is-active:focus-visible {
+  color: #fff;
+  background: linear-gradient(
+    90deg,
+    rgba(248, 152, 32, 0.28) 0%,
+    rgba(108, 182, 255, 0.14) 100%
+  );
+}
+
+nav.toc a.is-active .num {
+  color: #0f1419;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px rgba(248, 152, 32, 0.35);
+}
+
 nav.toc .num {
   flex-shrink: 0;
   width: 1.75rem;
