@@ -65,6 +65,38 @@ body {
   font-size: 1.125rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.page-header__title {
+  display: inline-block;
+  color: var(--text);
+  text-decoration: none;
+  background: linear-gradient(
+    120deg,
+    var(--text) 0%,
+    var(--text) 55%,
+    var(--accent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
+}
+
+.page-header__title:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.page-header__title:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+  border-radius: 4px;
+  -webkit-text-fill-color: var(--text);
+  background: none;
 }
 
 .page-header .badge {
@@ -263,11 +295,65 @@ section {
 }
 
 section h2 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.65rem;
   font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.3;
+}
+
+.notes-file-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 1rem;
+  padding: 0.45rem 0.75rem 0.45rem 0.65rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--link);
+  text-decoration: none;
+  background: rgba(108, 182, 255, 0.08);
+  border: 1px solid rgba(108, 182, 255, 0.22);
+  border-radius: 999px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.notes-file-link:hover {
+  color: #fff;
+  background: rgba(108, 182, 255, 0.18);
+  border-color: rgba(108, 182, 255, 0.4);
+  box-shadow: 0 0 20px rgba(108, 182, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.notes-file-link:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.notes-file-link__icon {
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.notes-file-link__external {
+  flex-shrink: 0;
+  margin-left: 0.1rem;
+  opacity: 0.55;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.notes-file-link:hover .notes-file-link__external {
+  opacity: 1;
+  transform: translate(1px, -1px);
 }
 
 section p.lead {
@@ -283,6 +369,49 @@ section p.lead code {
   color: var(--accent);
   background: var(--accent-soft);
   border-radius: 6px;
+}
+
+.notes-defs {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.notes-defs dt {
+  margin: 0 0 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.notes-defs dd {
+  margin: 0 0 1rem;
+  padding: 0 0 0 0.65rem;
+  border-left: 2px solid rgba(248, 152, 32, 0.35);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.notes-defs dd:last-child {
+  margin-bottom: 0;
+}
+
+.notes-defs dd strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.notes-defs dd code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 4px;
 }
 
 .notes-ref {
@@ -347,6 +476,63 @@ section p.lead code {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.95em;
   color: var(--link);
+}
+
+.notes-callout--analogy {
+  margin-bottom: 1.25rem;
+  border-color: rgba(248, 152, 32, 0.2);
+  background: rgba(248, 152, 32, 0.06);
+}
+
+.notes-callout--remember {
+  margin-bottom: 1.25rem;
+  border-color: rgba(63, 185, 80, 0.4);
+  background: rgba(63, 185, 80, 0.08);
+  box-shadow: 0 0 0 1px rgba(63, 185, 80, 0.12);
+}
+
+.notes-remember-punch {
+  margin: 0.85rem 0 0;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  border-left: 3px solid #3fb950;
+}
+
+.notes-remember-punch strong {
+  color: #7ee787;
+}
+
+.notes-defs--compact {
+  margin-bottom: 1rem;
+}
+
+.notes-defs--compact dd:last-child {
+  margin-bottom: 0;
+}
+
+.notes-steps {
+  margin: 0 0 1.25rem;
+  padding-left: 1.35rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.notes-steps li + li {
+  margin-top: 0.5rem;
+}
+
+.notes-steps code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 4px;
 }
 
 .notes-subtitle {

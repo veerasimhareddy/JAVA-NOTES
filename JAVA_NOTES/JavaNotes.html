@@ -16,10 +16,13 @@
     <header class="page-header">
       <h1>
         <a
-          href="https://veerasimhareddy.github.io/JAVA-NOTES/JAVA_NOTES/JavaNotes.html"
+          class="page-header__title"
+          href="https://veerasimhareddy.github.io/JAVA-NOTES/JAVA_NOTES/JavaNotes.html#running-java-programs"
           target="_blank"
+          aria-label="Java Learning Notes Link Of Live Site"
           >Java Learning Notes</a
         >
+        <!-- Live Site Link DO NOT CHANGE THIS LINK-->
       </h1>
       <span class="badge">Basics</span>
     </header>
@@ -72,13 +75,57 @@
               Javac And Java Commands
             </a>
           </li>
-        </ol>
-      </nav>
+          <li>
+            <a href="#jdk-jvm-jre">
+              <span class="num">4</span>
+              JDK, JRE &amp; JVM
+            </a>
+          </li>
+          Java Versions, yeard and Feature inlcude in Each Version. Just the List of Features and if details add them also
+      </ol>
+    </nav>
 
       <main>
         <section id="java-hello-world">
           <h2>1. Java Hello World</h2>
-          <a href="../Hello.java" target="_blank">Hello.java</a>
+          <a
+            class="notes-file-link"
+            href="../Hello.java"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              class="notes-file-link__icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              />
+              <path d="M14 2v6h6M10 13h4M10 17h4M10 9h1" />
+            </svg>
+            Hello.java
+            <svg
+              class="notes-file-link__external"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+              />
+              <path d="M15 3h6v6M10 14 21 3" />
+            </svg>
+          </a>
           <p class="lead">
             Every Java program starts with a class and a
             <code>main</code> method — the entry point the JVM runs.
@@ -124,6 +171,126 @@
 }</code></pre>
             </div>
           </div>
+
+          <h3 class="notes-subtitle">Rules for your first <code>.java</code> file</h3>
+          <p class="notes-hint">
+            Use this list when you create or fix a beginner program like
+            <code>HelloWorld</code>.
+          </p>
+
+          <dl class="notes-defs">
+            <dt>File name ends with <code>.java</code></dt>
+            <dd>
+              <strong>Rule:</strong> Save source as something like
+              <code>HelloWorld.java</code>.<br />
+              <strong>Why:</strong> <code>.java</code> tells you and
+              <code>javac</code> that this is <em>source code</em>. The compiler
+              expects that extension when you run
+              <code>javac HelloWorld.java</code>.
+            </dd>
+
+            <dt>One <code>public</code> class per file (for now)</dt>
+            <dd>
+              <strong>Rule:</strong> Put one top-level
+              <code>public class</code> in each file.<br />
+              <strong>Why:</strong> Keeps programs simple. Advanced projects can
+              have multiple non-public classes in one file, but your first
+              programs should use one public class only.
+            </dd>
+
+            <dt>Class name must match the file name</dt>
+            <dd>
+              <strong>Rule:</strong> <code>public class HelloWorld</code> → file
+              must be <code>HelloWorld.java</code> (same spelling and
+              capitals).<br />
+              <strong>Why:</strong> Java requires this for
+              <code>public</code> top-level classes so the compiler and JVM can
+              find the right class from the file name. Wrong name → compile error.
+            </dd>
+
+            <dt>Program lives inside a <code>class</code></dt>
+            <dd>
+              <strong>Rule:</strong> All methods and fields sit inside a class
+              such as <code>class HelloWorld { ... }</code>.<br />
+              <strong>Why:</strong> Java is object-oriented: code is organized in
+              types (classes). Even a tiny “Hello World” is a class the JVM
+              loads.
+            </dd>
+
+            <dt>Need a <code>main</code> method to run from the terminal</dt>
+            <dd>
+              <strong>Rule:</strong> Include
+              <code>public static void main(String[] args)</code> for console
+              programs you start with <code>java HelloWorld</code>.<br />
+              <strong>Why:</strong> <code>main</code> is the
+              <strong>entry point</strong>. When you run the program, the JVM
+              looks for this method and starts executing there. No
+              <code>main</code> → “Could not find or load main class” (for this
+              style of program).
+            </dd>
+
+            <dt><code>public</code> (on <code>main</code>)</dt>
+            <dd>
+              <strong>Rule:</strong> The <code>main</code> method is usually
+              declared <code>public</code>.<br />
+              <strong>Why:</strong> The JVM (outside your class) must be allowed
+              to call <code>main</code>. <code>public</code> means “accessible
+              from anywhere,” including the JVM launcher.
+            </dd>
+
+            <dt><code>static</code> (on <code>main</code>)</dt>
+            <dd>
+              <strong>Rule:</strong> <code>main</code> must be
+              <code>static</code>.<br />
+              <strong>Why:</strong> The JVM starts your program
+              <em>before</em> it creates any object of your class. A
+              <code>static</code> method belongs to the class itself, so the JVM
+              can run <code>main</code> without doing <code>new HelloWorld()</code>
+              first.
+            </dd>
+
+            <dt><code>void</code> (return type of <code>main</code>)</dt>
+            <dd>
+              <strong>Rule:</strong> <code>main</code> returns <code>void</code>
+              (nothing).<br />
+              <strong>Why:</strong> The JVM does not use a return value from
+              <code>main</code> the way a normal method call might. Your program
+              communicates results via output, files, the UI, etc.—not by
+              returning a number from <code>main</code>. (Other languages use
+              <code>int main</code>; Java uses <code>void</code>.)
+            </dd>
+
+            <dt><code>String[] args</code> — command-line arguments</dt>
+            <dd>
+              <strong>Rule:</strong> The parameter must be
+              <code>String[] args</code> (or <code>String args[]</code> — same
+              thing).<br />
+              <strong>Why:</strong> When you run
+              <code>java HelloWorld Alice Bob</code>, the words after the class
+              name are passed in as strings in the <code>args</code> array.
+              <code>args[0]</code> would be <code>"Alice"</code>,
+              <code>args.length</code> is <code>2</code>. For Hello World you
+              may not use <code>args</code>, but the signature is required so
+              every Java program can accept command-line input the same way.
+            </dd>
+
+            <dt>Statements end with <code>;</code></dt>
+            <dd>
+              <strong>Rule:</strong> End each statement with a semicolon, e.g.
+              <code>System.out.println("Hello, World!");</code><br />
+              <strong>Why:</strong> Java uses <code>;</code> to mark the end of a
+              statement. Missing <code>;</code> → compile error.
+            </dd>
+
+            <dt>Matching braces <code>{ }</code></dt>
+            <dd>
+              <strong>Rule:</strong> Every <code>{</code> must have a matching
+              <code>}</code> for classes, methods, and blocks.<br />
+              <strong>Why:</strong> Braces define where a class, method, or
+              block starts and ends. A mismatch → compile error and hard-to-read
+              code.
+            </dd>
+          </dl>
         </section>
 
         <section id="running-java-programs">
@@ -131,6 +298,29 @@
           <p class="lead">
             Compile source to bytecode, then run it with the Java launcher.
           </p>
+
+          <dl class="notes-defs">
+            <dt>Compile</dt>
+            <dd>
+              To translate Java <strong>source code</strong> (your
+              <code>.java</code> file — text you write) into
+              <strong>bytecode</strong> (a <code>.class</code> file) using the
+              compiler <code>javac</code>. The compiler also checks syntax and
+              types; if anything is wrong, it reports errors and does not
+              produce a valid program to run.
+            </dd>
+
+            <dt>Bytecode</dt>
+            <dd>
+              A compact, <strong>platform-independent</strong> instruction set
+              for the <strong>JVM</strong> (Java Virtual Machine), stored in
+              <code>.class</code> files. It is not native machine code for your
+              CPU. The JVM reads bytecode and executes your program on Windows,
+              Linux, macOS, and other systems that have a Java runtime —
+              “write once, run anywhere.”
+            </dd>
+          </dl>
+
           <div class="code-card">
             <div class="code-card__header">
               <div class="code-card__title">
@@ -163,10 +353,8 @@
               </button>
             </div>
             <div class="code-card__body">
-              <pre class="code-block">
-javac HelloWorld.java
-java HelloWorld</pre
-              >
+              <pre class="code-block">javac HelloWorld.java
+java HelloWorld</pre>
             </div>
           </div>
         </section>
@@ -337,20 +525,337 @@ java HelloWorld</pre
               </button>
             </div>
             <div class="code-card__body">
-              <pre class="code-block">
-# 1) Compile — creates HelloWorld.class
+              <pre class="code-block"># 1) Compile — creates HelloWorld.class
 javac HelloWorld.java
 
 # 2) Run — JVM executes bytecode, calls main()
 java HelloWorld
 
 # Expected output:
-Hello, World!</pre
-              >
+Hello, World!</pre>
             </div>
           </div>
         </section>
-      </main>
+
+        <section id="jdk-jvm-jre">
+          <h2>4. JDK, JRE &amp; JVM</h2>
+          <p class="lead">
+            These names appear in almost every Java tutorial. Think of them as
+            <strong>layers</strong>: JVM runs your program, JRE is the
+            “runtime package” to run apps, JDK is everything you need to
+            <strong>write and run</strong> Java as a developer.
+          </p>
+
+          <article class="notes-callout notes-callout--analogy">
+            <h3 class="notes-subtitle">Simple analogy (for freshers)</h3>
+            <ul class="notes-list notes-list--compact">
+              <li>
+                <strong><code>.java</code> file</strong> — your recipe (source
+                code you write).
+              </li>
+              <li>
+                <strong><code>javac</code> (in JDK)</strong> — head chef checks
+                the recipe and prepares an exact dish blueprint (bytecode in
+                <code>.class</code>).
+              </li>
+              <li>
+                <strong>JVM (inside JRE/JDK)</strong> — the kitchen that
+                actually cooks and serves the dish (runs the program).
+              </li>
+              <li>
+                <strong>JRE</strong> — kitchen + standard ingredients (Java
+                libraries) for <em>running</em> dishes someone else wrote.
+              </li>
+              <li>
+                <strong>JDK</strong> — full chef’s station: kitchen (JRE/JVM)
+                <em>plus</em> tools to write and compile new recipes (
+                <code>javac</code>, <code>jar</code>, debugger, etc.).
+              </li>
+            </ul>
+          </article>
+
+          <h3 class="notes-subtitle">Quick comparison</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Term</th>
+                <th scope="col">Stands for</th>
+                <th scope="col">You use it to…</th>
+                <th scope="col">Hello World example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>JVM</strong></td>
+                <td>Java Virtual Machine</td>
+                <td>Execute <code>.class</code> bytecode</td>
+                <td>
+                  When you run <code>java HelloWorld</code>, the JVM loads
+                  <code>HelloWorld.class</code> and starts <code>main</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>JRE</strong></td>
+                <td>Java Runtime Environment</td>
+                <td>Run Java apps (JVM + core libraries)</td>
+                <td>
+                  Enough for a <em>user</em> who only has a
+                  <code>HelloWorld.jar</code> to run — no compiling.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>JDK</strong></td>
+                <td>Java Development Kit</td>
+                <td>Develop <em>and</em> run Java (JDK ⊃ JRE ⊃ JVM)</td>
+                <td>
+                  You write <code>HelloWorld.java</code>, run
+                  <code>javac</code>, then <code>java</code> — all need JDK.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="notes-hint">
+            Nested idea: <strong>JDK contains JRE contains JVM</strong> (plus
+            extra developer tools in the JDK).
+          </p>
+
+          <p class="notes-flow">
+            <span class="notes-flow__step">JDK</span>
+            <span class="notes-flow__arrow" aria-hidden="true">⊃</span>
+            <span class="notes-flow__step">JRE</span>
+            <span class="notes-flow__arrow" aria-hidden="true">⊃</span>
+            <span class="notes-flow__step">JVM</span>
+          </p>
+
+          <h3 class="notes-subtitle">Each term in detail</h3>
+
+          <dl class="notes-defs">
+            <dt>JVM (Java Virtual Machine)</dt>
+            <dd>
+              <strong>What it is:</strong> A virtual “computer inside your
+              computer” that understands Java <strong>bytecode</strong>.<br />
+              <strong>What it does:</strong> Loads <code>.class</code> files,
+              finds <code>main</code>, runs your code, manages memory, and runs
+              <strong>garbage collection</strong> (cleans up unused objects).<br />
+              <strong>Example:</strong> After <code>javac HelloWorld.java</code>,
+              you type <code>java HelloWorld</code>. You are starting a JVM
+              process. It reads bytecode, not your <code>.java</code> text.<br />
+              <strong>Why it matters:</strong> Same bytecode can run on
+              different OSes (Windows, Linux, Mac) as long as a JVM exists
+              there — platform independence.
+            </dd>
+
+            <dt>JRE (Java Runtime Environment)</dt>
+            <dd>
+              <strong>What it is:</strong> What you need to
+              <strong>run</strong> Java programs: <strong>JVM</strong> + standard
+              Java class libraries (e.g. <code>java.lang</code>,
+              <code>java.util</code>) + supporting files.<br />
+              <strong>What it does <em>not</em> include:</strong> Compiler
+              <code>javac</code> and many development tools — those are in the
+              JDK.<br />
+              <strong>Example:</strong> Your friend only wants to play your
+              finished program. They might only need a JRE (or a modern JDK,
+              which still includes a runtime) — they never run
+              <code>javac</code>.<br />
+              <strong>Note for today:</strong> Many installers ship one
+              <strong>JDK</strong> download; separate “JRE only” installs are
+              less common than years ago, but the <em>idea</em> of “runtime vs
+              development kit” still applies.
+            </dd>
+
+            <dt>JDK (Java Development Kit)</dt>
+            <dd>
+              <strong>What it is:</strong> Full toolkit for
+              <strong>Java developers</strong>: JRE (JVM + libraries)
+              <strong>plus</strong> compiler and tools.<br />
+              <strong>Includes (examples):</strong>
+              <code>javac</code> (compile), <code>java</code> (run),
+              <code>jar</code> (package), <code>javadoc</code> (generate docs),
+              debugger support, and more depending on distribution (Oracle,
+              OpenJDK, Temurin, etc.).<br />
+              <strong>Example:</strong> On your laptop for this course you
+              should install a <strong>JDK</strong> (not “JRE only”), because
+              you compile <code>HelloWorld.java</code> and run it.<br />
+              <strong>Check what you have:</strong>
+              <code>java -version</code> and <code>javac -version</code> should
+              both work if JDK is on your <code>PATH</code>.
+            </dd>
+          </dl>
+
+          <h3 class="notes-subtitle">Freshers: who needs what?</h3>
+          <div class="notes-grid">
+            <article class="notes-callout">
+              <h3>You (learning / coding)</h3>
+              <ul class="notes-list">
+                <li>Install <strong>JDK</strong>.</li>
+                <li>Use <code>javac</code> to compile <code>.java</code>.</li>
+                <li>Use <code>java</code>; JVM runs inside that JDK install.</li>
+              </ul>
+            </article>
+            <article class="notes-callout">
+              <h3>End user (only runs an app)</h3>
+              <ul class="notes-list">
+                <li>
+                  Needs <strong>runtime</strong> (JRE conceptually, or Java
+                  bundled with the app installer).
+                </li>
+                <li>Does not need <code>javac</code> unless they develop.</li>
+              </ul>
+            </article>
+          </div>
+
+          <article class="notes-callout notes-callout--remember">
+            <h3 class="notes-subtitle">New company laptop — what IT usually installs</h3>
+            <ul class="notes-list">
+              <li>
+                <strong>Java developers:</strong> IT installs a
+                <strong>JDK</strong> (OpenJDK / Temurin / Corretto / Oracle JDK —
+                your team picks the version, e.g. 17 or 21).
+              </li>
+              <li>
+                <strong>Not JVM alone:</strong> nobody installs “just JVM” as a
+                separate product. JVM is <em>inside</em> the JDK (and inside any
+                runtime).
+              </li>
+              <li>
+                <strong>Not JRE-only</strong> on a dev machine: if you cannot run
+                <code>javac</code>, you only have a runtime — not enough to
+                compile <code>HelloWorld.java</code>.
+              </li>
+              <li>
+                <strong>Non-developers:</strong> IT may install
+                <strong>nothing</strong> Java-related, unless a specific app
+                needs Java.
+              </li>
+            </ul>
+            <p class="notes-remember-punch">
+              <strong>Future check:</strong> If IT set up your laptop correctly
+              for Java development, <strong>both</strong> commands below must
+              work in the terminal. If <code>java -version</code> works but
+              <code>javac -version</code> fails, ask IT for a full
+              <strong>JDK</strong> or fix your <code>PATH</code>.
+            </p>
+          </article>
+
+          <h3 class="notes-subtitle">Walk-through with Hello World</h3>
+          <ol class="notes-steps">
+            <li>
+              You create <code>HelloWorld.java</code> (source) — any text
+              editor; JDK not running yet.
+            </li>
+            <li>
+              You run <code>javac HelloWorld.java</code> —
+              <strong>JDK’s compiler</strong> builds <code>HelloWorld.class</code>
+              (bytecode).
+            </li>
+            <li>
+              You run <code>java HelloWorld</code> —
+              <strong>JDK’s <code>java</code> launcher</strong> starts the
+              <strong>JVM</strong>, loads the class, calls <code>main</code>.
+            </li>
+            <li>
+              JVM executes bytecode; <code>System.out.println</code> prints
+              <code>Hello, World!</code> to the terminal.
+            </li>
+          </ol>
+
+          <h3 class="notes-subtitle">Related terms (short)</h3>
+          <dl class="notes-defs">
+            <dt>Bytecode</dt>
+            <dd>
+              What the JVM runs (in <code>.class</code> files). Produced by
+              <code>javac</code> from your <code>.java</code> source.
+            </dd>
+            <dt><code>JAVA_HOME</code></dt>
+            <dd>
+              Environment variable pointing to your JDK install folder. Tools
+              (IDEs, Maven) use it to find Java.
+            </dd>
+            <dt><code>PATH</code></dt>
+            <dd>
+              Lets the terminal find <code>java</code> and <code>javac</code>
+              when you type them. If commands are “not found,” fix JDK install
+              or <code>PATH</code>.
+            </dd>
+            <dt>OpenJDK vs vendor JDK</dt>
+            <dd>
+              <strong>OpenJDK</strong> is the open-source reference. Vendors
+              (Eclipse Temurin, Oracle, Amazon Corretto, etc.) ship JDK builds you
+              can download. For learning, any modern <strong>JDK 17+</strong> or
+              <strong>21+</strong> is fine.
+            </dd>
+          </dl>
+
+          <h3 class="notes-subtitle">Check your setup (JDK vs runtime)</h3>
+          <dl class="notes-defs notes-defs--compact">
+            <dt>What you are testing</dt>
+            <dd>
+              <code>java -version</code> → confirms the <strong>launcher + JVM
+              (runtime)</strong> are available.<br />
+              <code>javac -version</code> → confirms the
+              <strong>compiler</strong> is available (only in a
+              <strong>JDK</strong>).
+            </dd>
+            <dt>Pass = ready to learn Java</dt>
+            <dd>
+              <strong>Both commands print a version</strong> and no “command not
+              found” error → your laptop is set up like a developer machine with
+              a JDK.
+            </dd>
+            <dt>Fail = what it usually means</dt>
+            <dd>
+              Only <code>java</code> works → runtime only, or <code>javac</code>
+              not on <code>PATH</code>. Neither works → Java not installed or
+              not on <code>PATH</code>.
+            </dd>
+          </dl>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Terminal</span>
+              </div>
+              <button
+                type="button"
+                class="code-card__copy"
+                aria-label="Copy code"
+              >
+                <svg
+                  class="code-card__copy-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span class="code-card__copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"># 1) Runtime check — JVM is inside your JDK install
+java -version
+
+# 2) Developer check — compiler is ONLY in JDK (not JRE-only)
+javac -version
+
+# BOTH must succeed on a dev laptop.
+# javac OK  = you have JDK (good for HelloWorld.java).
+# javac fail = ask IT for JDK or fix PATH.</pre>
+            </div>
+          </div>
+      </section>
+    </main>
     </div>
     <script src="copy.js" defer></script>
     <script src="toc-search.js" defer></script>
