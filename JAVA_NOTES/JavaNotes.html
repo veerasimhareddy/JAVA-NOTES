@@ -81,8 +81,13 @@
               JDK, JRE &amp; JVM
             </a>
           </li>
-          Java Versions, yeard and Feature inlcude in Each Version. Just the List of Features and if details add them also
-      </ol>
+          <li>
+            <a href="#java-versions">
+              <span class="num">5</span>
+              Java Versions &amp; Features
+            </a>
+          </li>
+        </ol>
     </nav>
 
       <main>
@@ -743,23 +748,36 @@ Hello, World!</pre>
           <ol class="notes-steps">
             <li>
               You create <code>HelloWorld.java</code> (source) — any text
-              editor; JDK not running yet.
+              editor. <strong>No JDK/JRE/JVM running yet</strong> (just a file
+              on disk).
             </li>
             <li>
               You run <code>javac HelloWorld.java</code> —
-              <strong>JDK’s compiler</strong> builds <code>HelloWorld.class</code>
-              (bytecode).
+              <strong>JDK-only tool</strong>: compiler builds
+              <code>HelloWorld.class</code> (bytecode). Still not “running” your
+              app — only building it.
             </li>
             <li>
               You run <code>java HelloWorld</code> —
-              <strong>JDK’s <code>java</code> launcher</strong> starts the
-              <strong>JVM</strong>, loads the class, calls <code>main</code>.
+              <strong>runtime starts here</strong> (<strong>JRE idea</strong>):
+              the <code>java</code> launcher + standard libraries +
+              <strong>JVM</strong> load <code>HelloWorld.class</code> and call
+              <code>main</code>. On a dev machine this runtime lives
+              <em>inside</em> your JDK install.
             </li>
             <li>
-              JVM executes bytecode; <code>System.out.println</code> prints
+              <strong>JVM</strong> (part of that runtime) executes bytecode;
+              <code>System.out.println</code> uses runtime libraries to print
               <code>Hello, World!</code> to the terminal.
             </li>
           </ol>
+          <p class="notes-hint">
+            <strong>Where is JRE in this list?</strong> Not a separate step. JRE
+            means “everything needed to <em>run</em> Java” — steps 3 and 4. JVM is
+            the engine inside that runtime; <code>java</code> is the on-switch.
+            When you installed <strong>JDK</strong>, you already got that runtime
+            bundled (JDK ⊃ JRE ⊃ JVM).
+          </p>
 
           <h3 class="notes-subtitle">Related terms (short)</h3>
           <dl class="notes-defs">
@@ -792,11 +810,13 @@ Hello, World!</pre>
           <dl class="notes-defs notes-defs--compact">
             <dt>What you are testing</dt>
             <dd>
-              <code>java -version</code> → confirms the <strong>launcher + JVM
-              (runtime)</strong> are available.<br />
+              <code>java -version</code> → confirms the
+              <strong>runtime</strong> works (JRE <em>idea</em>: launcher +
+              libraries + <strong>JVM</strong> bundled together). You are not
+              installing JVM alone — you are checking “can I run Java programs?”<br />
               <code>javac -version</code> → confirms the
               <strong>compiler</strong> is available (only in a
-              <strong>JDK</strong>).
+              <strong>JDK</strong>, not a runtime-only install).
             </dd>
             <dt>Pass = ready to learn Java</dt>
             <dd>
@@ -843,19 +863,238 @@ Hello, World!</pre>
               </button>
             </div>
             <div class="code-card__body">
-              <pre class="code-block"># 1) Runtime check — JVM is inside your JDK install
+              <pre class="code-block"># 1) Runtime check (JRE concept) — can you RUN Java?
+#    Uses the java launcher; JVM runs behind the scenes.
 java -version
 
-# 2) Developer check — compiler is ONLY in JDK (not JRE-only)
+# 2) JDK developer check — can you COMPILE .java files?
+#    javac is only in JDK, not in a runtime-only (JRE-only) install.
 javac -version
 
-# BOTH must succeed on a dev laptop.
-# javac OK  = you have JDK (good for HelloWorld.java).
-# javac fail = ask IT for JDK or fix PATH.</pre>
+# Dev laptop: BOTH should work.
+# java only     → runtime present, compiler missing (not full JDK).
+# javac works   → you have JDK (good for HelloWorld.java).</pre>
             </div>
           </div>
-      </section>
-    </main>
+        </section>
+
+        <section id="java-versions">
+          <h2>5. Java Versions &amp; Features</h2>
+          <p class="lead">
+            Java ships a <strong>new feature release every 6 months</strong>.
+            Every few years, Oracle marks a release as
+            <strong>LTS (Long-Term Support)</strong> — that is what companies and
+            IT usually standardize on (today: <strong>17</strong> and
+            <strong>21</strong> are common; <strong>25</strong> is the newest LTS
+            from 2025).
+          </p>
+
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Version</th>
+                <th scope="col">Year</th>
+                <th scope="col">LTS?</th>
+                <th scope="col">Remember for interviews / work</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Java 8</strong></td>
+                <td>2014</td>
+                <td><span class="notes-tag notes-tag--lts">LTS</span></td>
+                <td>Lambdas, Streams API — still seen in legacy code</td>
+              </tr>
+              <tr>
+                <td><strong>Java 11</strong></td>
+                <td>2018</td>
+                <td><span class="notes-tag notes-tag--lts">LTS</span></td>
+                <td>First LTS after 8; HTTP Client; <code>var</code> from 10</td>
+              </tr>
+              <tr>
+                <td><strong>Java 17</strong></td>
+                <td>2021</td>
+                <td><span class="notes-tag notes-tag--lts">LTS</span></td>
+                <td>Records, sealed classes — very common in new projects</td>
+              </tr>
+              <tr>
+                <td><strong>Java 21</strong></td>
+                <td>2023</td>
+                <td><span class="notes-tag notes-tag--lts">LTS</span></td>
+                <td>Virtual threads, pattern matching — modern default</td>
+              </tr>
+              <tr>
+                <td><strong>Java 25</strong></td>
+                <td>2025</td>
+                <td><span class="notes-tag notes-tag--lts">LTS</span></td>
+                <td>Latest LTS line; companies adopt gradually</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="notes-hint">
+            Non-LTS releases (9, 10, 12–16, 18–20, 22–24, …) add features too,
+            but support is short. Learn features as they appear; run projects on
+            an <strong>LTS JDK</strong> unless your team says otherwise.
+          </p>
+
+          <h3 class="notes-subtitle">Features by version (list + short detail)</h3>
+
+          <dl class="notes-defs">
+            <dt>Java 5 <span class="notes-version-meta">2004</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li><strong>Generics</strong> — type-safe collections, e.g. <code>List&lt;String&gt;</code></li>
+                <li><strong>Enhanced for-loop</strong> — <code>for (String s : list)</code></li>
+                <li><strong>Enums</strong> — fixed set of named constants</li>
+                <li><strong>Annotations</strong> — metadata on code (<code>@Override</code>)</li>
+                <li><strong>Autoboxing</strong> — automatic <code>int</code> ↔ <code>Integer</code></li>
+              </ul>
+            </dd>
+
+            <dt>Java 7 <span class="notes-version-meta">2011</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>
+                  <strong>Try-with-resources</strong> — auto-close streams:
+                  <code>try (var in = new FileInputStream(f)) { ... }</code>
+                </li>
+                <li>
+                  <strong>Diamond operator</strong> — <code>List&lt;String&gt; list = new ArrayList&lt;&gt;();</code>
+                </li>
+                <li><strong>NIO.2</strong> — modern file API (<code>Files</code>, <code>Path</code>)</li>
+              </ul>
+            </dd>
+
+            <dt>Java 8 <span class="notes-version-meta">2014 · LTS</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>
+                  <strong>Lambda expressions</strong> — <code>(x) -&gt; x * 2</code>
+                  for functional style
+                </li>
+                <li>
+                  <strong>Stream API</strong> — filter/map/reduce on collections
+                </li>
+                <li><strong>Optional</strong> — explicit “maybe null” values</li>
+                <li>
+                  <strong>java.time</strong> — <code>LocalDate</code>,
+                  <code>Instant</code> (replace old <code>Date</code> in new code)
+                </li>
+                <li><strong>Default methods</strong> — interfaces can have method bodies</li>
+              </ul>
+            </dd>
+
+            <dt>Java 9 <span class="notes-version-meta">2017</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>
+                  <strong>Java Platform Module System (JPMS)</strong> — modular JDK
+                  (<code>module-info.java</code>)
+                </li>
+                <li><strong>JShell</strong> — REPL to try small snippets</li>
+                <li><strong>Private methods in interfaces</strong></li>
+              </ul>
+            </dd>
+
+            <dt>Java 10 <span class="notes-version-meta">2018</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>
+                  <strong>Local variable type inference</strong> —
+                  <code>var name = "Java";</code> (compiler infers type)
+                </li>
+              </ul>
+            </dd>
+
+            <dt>Java 11 <span class="notes-version-meta">2018 · LTS</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li><strong>HTTP Client API</strong> — built-in HTTP/2 client</li>
+                <li>
+                  <strong>String helpers</strong> — <code>isBlank()</code>,
+                  <code>lines()</code>, <code>strip()</code>
+                </li>
+                <li>
+                  <strong>Removed Java EE / CORBA</strong> from JDK — separate
+                  downloads if needed
+                </li>
+                <li><code>var</code> usable in lambda parameters</li>
+              </ul>
+            </dd>
+
+            <dt>Java 14–16 <span class="notes-version-meta">2020–2021</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>
+                  <strong>Records (preview → final in 16)</strong> —
+                  compact data classes: <code>record Point(int x, int y) {}</code>
+                </li>
+                <li>
+                  <strong>Pattern matching for instanceof (16)</strong> —
+                  <code>if (obj instanceof String s)</code>
+                </li>
+                <li><strong>Text blocks (15)</strong> — multi-line strings with <code>"""</code></li>
+              </ul>
+            </dd>
+
+            <dt>Java 17 <span class="notes-version-meta">2021 · LTS</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li><strong>Records</strong> — standard feature (see above)</li>
+                <li>
+                  <strong>Sealed classes</strong> — control who subclasses you:
+                  <code>sealed class Shape permits Circle, Square</code>
+                </li>
+                <li><strong>Pattern matching for instanceof</strong> — standard</li>
+              </ul>
+            </dd>
+
+            <dt>Java 21 <span class="notes-version-meta">2023 · LTS</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>
+                  <strong>Virtual threads</strong> — lightweight threads for high
+                  concurrency (<code>Thread.ofVirtual()</code>)
+                </li>
+                <li>
+                  <strong>Pattern matching for switch</strong> —
+                  <code>switch (x) { case String s -&gt; ... }</code>
+                </li>
+                <li><strong>Record patterns</strong> — destructure records in switch</li>
+                <li><strong>Sequenced collections</strong> — first/last on lists/deques</li>
+              </ul>
+            </dd>
+
+            <dt>Java 22–24 <span class="notes-version-meta">2024–2025</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>More previews and refinements (string templates removed from roadmap)</li>
+                <li>Incremental improvements to pattern matching, foreign API, etc.</li>
+                <li>Use only if your project explicitly targets these versions</li>
+              </ul>
+            </dd>
+
+            <dt>Java 25 <span class="notes-version-meta">2025 · LTS</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>Next long-term support baseline (companies migrate slowly from 17/21)</li>
+                <li>Check Oracle/OpenJDK release notes when your team upgrades</li>
+              </ul>
+            </dd>
+          </dl>
+
+          <article class="notes-callout notes-callout--remember">
+            <h3 class="notes-subtitle">What to install as a fresher</h3>
+            <p class="notes-remember-punch notes-remember-punch--flush">
+              Prefer an <strong>LTS JDK</strong> (e.g. <strong>21</strong> or
+              <strong>17</strong>) to match most workplaces. Your notes and
+              <code>HelloWorld</code> work on any recent JDK; run
+              <code>java -version</code> to see your version number.
+            </p>
+          </article>
+        </section>
+      </main>
     </div>
     <script src="copy.js" defer></script>
     <script src="toc-search.js" defer></script>

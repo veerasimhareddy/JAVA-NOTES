@@ -506,12 +506,42 @@ section p.lead code {
   color: #7ee787;
 }
 
+.notes-remember-punch--flush {
+  margin-top: 0;
+}
+
 .notes-defs--compact {
   margin-bottom: 1rem;
 }
 
 .notes-defs--compact dd:last-child {
   margin-bottom: 0;
+}
+
+.notes-tag {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 4px;
+}
+
+.notes-tag--lts {
+  color: #3fb950;
+  background: rgba(63, 185, 80, 0.15);
+  border: 1px solid rgba(63, 185, 80, 0.35);
+}
+
+.notes-version-meta {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.notes-defs dt .notes-version-meta {
+  margin-left: 0.35rem;
 }
 
 .notes-steps {
