@@ -371,6 +371,114 @@ section p.lead code {
   border-radius: 6px;
 }
 
+.notes-mnemonic {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.15rem;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    rgba(248, 152, 32, 0.1) 0%,
+    rgba(108, 182, 255, 0.08) 50%,
+    rgba(63, 185, 80, 0.08) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.notes-mnemonic__label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.notes-mnemonic__chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.notes-mnemonic__chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.05em;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.notes-mnemonic__full {
+  opacity: 0.75;
+  font-weight: 600;
+}
+
+.notes-mnemonic__chip--jdk {
+  padding: 0.65rem 1.05rem;
+  font-size: 1.5rem;
+  color: #ffb86c;
+  background: rgba(248, 152, 32, 0.2);
+  border-color: rgba(248, 152, 32, 0.45);
+}
+
+.notes-mnemonic__chip--jdk .notes-mnemonic__full {
+  font-size: 1.2rem;
+}
+
+.notes-mnemonic__chip--jre {
+  padding: 0.55rem 0.9rem;
+  font-size: 1.2rem;
+  color: #79c0ff;
+  background: rgba(108, 182, 255, 0.15);
+  border-color: rgba(108, 182, 255, 0.4);
+}
+
+.notes-mnemonic__chip--jre .notes-mnemonic__full {
+  font-size: 0.95rem;
+}
+
+.notes-mnemonic__chip--jvm {
+  padding: 0.45rem 0.75rem;
+  font-size: 1rem;
+  color: #7ee787;
+  background: rgba(63, 185, 80, 0.15);
+  border-color: rgba(63, 185, 80, 0.4);
+}
+
+.notes-mnemonic__chip--jvm .notes-mnemonic__full {
+  font-size: 0.85rem;
+}
+
+.notes-mnemonic__arrow {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.notes-mnemonic__hint {
+  display: block;
+  max-width: 36rem;
+  margin: 0 auto;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.notes-mnemonic__hint code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.9em;
+  color: var(--accent);
+}
+
 .notes-defs {
   margin: 0 0 1.25rem;
   padding: 1rem 1.1rem;

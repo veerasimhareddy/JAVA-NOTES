@@ -544,6 +544,35 @@ Hello, World!</pre>
 
         <section id="jdk-jvm-jre">
           <h2>4. JDK, JRE &amp; JVM</h2>
+
+          <p class="notes-mnemonic" role="note">
+            <span class="notes-mnemonic__label">Remember like this</span>
+            <span class="notes-mnemonic__chain" aria-label="JDK then JRE then JVM, outside to inside">
+              <span class="notes-mnemonic__chip notes-mnemonic__chip--jdk">
+                <span class="notes-mnemonic__abbr">JD</span>
+                <span class="notes-mnemonic__full">K</span>
+              </span>
+              <span class="notes-mnemonic__arrow" aria-hidden="true">→</span>
+              <span class="notes-mnemonic__chip notes-mnemonic__chip--jre">
+                <span class="notes-mnemonic__abbr">JR</span>
+                <span class="notes-mnemonic__full">E</span>
+              </span>
+              <span class="notes-mnemonic__arrow" aria-hidden="true">→</span>
+              <span class="notes-mnemonic__chip notes-mnemonic__chip--jvm">
+                <span class="notes-mnemonic__abbr">JV</span>
+                <span class="notes-mnemonic__full">M</span>
+              </span>
+            </span>
+            <span class="notes-mnemonic__hint">
+              <strong>Bigger → medium → smaller:</strong>
+              <strong>JDK</strong> (largest) wraps
+              <strong>JRE</strong> (middle) wraps <strong>JVM</strong> (smallest
+              core). Shorthand: <strong>JD</strong> → <strong>JR</strong> →
+              <strong>JV</strong> —
+              <code>JDK ⊃ JRE ⊃ JVM</code>.
+            </span>
+          </p>
+
           <p class="lead">
             These names appear in almost every Java tutorial. Think of them as
             <strong>layers</strong>: JVM runs your program, JRE is the
