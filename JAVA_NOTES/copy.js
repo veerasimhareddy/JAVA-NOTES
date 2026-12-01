@@ -9,8 +9,10 @@ function setCopyLabel(button, label) {
 
 document.querySelectorAll(".code-card").forEach((card) => {
   const button = card.querySelector(".code-card__copy");
-  const code = card.querySelector("code");
-  if (!button || !code) return;
+    const code =
+      card.querySelector(".code-block code") ||
+      card.querySelector(".code-block");
+    if (!button || !code) return;
 
   button.addEventListener("click", async () => {
     const text = getPlainCode(code);

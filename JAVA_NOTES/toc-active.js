@@ -1,4 +1,7 @@
-(function () {
+function initTocActive() {
+  if (document.documentElement.dataset.tocActiveReady === "true") return;
+  document.documentElement.dataset.tocActiveReady = "true";
+
   const links = [...document.querySelectorAll("nav.toc .toc__list a[href^='#']")];
   if (!links.length) return;
 
@@ -63,9 +66,16 @@
     const id = window.location.hash.slice(1);
     if (id && sections.some((s) => s.id === id)) {
       setActive(id);
-      return true;
+      return id;
     }
-    return false;
+    return null;
+  }
+
+  function applyHashScroll(id) {
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView();
+    }
   }
 
   links.forEach((link) => {
@@ -79,15 +89,53 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("hashchange", () => {
     scrollLockUntil = Date.now() + 900;
-    if (!activateFromHash()) {
+    const id = activateFromHash();
+    if (!id) {
       syncFromScroll();
     }
   });
 
-  if (!activateFromHash()) {
-    setActive(sections[0].id);
+  function finishHashStartup(id) {
+    setActive(id);
+    scrollLockUntil = Date.now() + 1200;
+    applyHashScroll(id);
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        setActive(id);
+        scrollLockUntil = Date.now() + 600;
+        window.setTimeout(() => {
+          scrollLockUntil = 0;
+          const synced = getActiveFromScroll();
+          if (synced === id || window.location.hash.slice(1) === id) {
+            setActive(id);
+          } else {
+            syncFromScroll();
+          }
+        }, 50);
+      });
+    });
   }
 
-  syncFromScroll();
-  window.addEventListener("load", syncFromScroll);
-})();
+  const hashId = activateFromHash();
+  if (hashId) {
+    finishHashStartup(hashId);
+    window.addEventListener(
+      "load",
+      () => {
+        finishHashStartup(hashId);
+      },
+      { once: true }
+    );
+  } else {
+    setActive(sections[0].id);
+    syncFromScroll();
+    window.addEventListener("load", syncFromScroll, { once: true });
+  }
+}
+
+document.addEventListener("notes-content-loaded", initTocActive);
+
+if (document.querySelector("main section[id]")) {
+  initTocActive();
+}
