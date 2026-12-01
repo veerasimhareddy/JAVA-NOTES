@@ -66,12 +66,19 @@
               Running Java Programs
             </a>
           </li>
+          <li>
+            <a href="#javac-and-java-commands">
+              <span class="num">3</span>
+              Javac And Java Commands
+            </a>
+          </li>
         </ol>
       </nav>
 
       <main>
         <section id="java-hello-world">
           <h2>1. Java Hello World</h2>
+          <a href="../Hello.java" target="_blank">Hello.java</a>
           <p class="lead">
             Every Java program starts with a class and a
             <code>main</code> method — the entry point the JVM runs.
@@ -156,8 +163,190 @@
               </button>
             </div>
             <div class="code-card__body">
-              <pre class="code-block">javac HelloWorld.java
-java HelloWorld</pre>
+              <pre class="code-block">
+javac HelloWorld.java
+java HelloWorld</pre
+              >
+            </div>
+          </div>
+        </section>
+
+        <section id="javac-and-java-commands">
+          <h2>3. Javac And Java Commands</h2>
+          <p class="lead">
+            Java uses two steps: <strong>compile</strong> source into bytecode,
+            then <strong>run</strong> that bytecode in the JVM. You need both
+            commands — one builds the program, the other executes it.
+          </p>
+
+          <div class="notes-ref">
+            <p class="notes-flow">
+              <span class="notes-flow__step">HelloWorld.java</span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step"><code>javac</code></span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step">HelloWorld.class</span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step"><code>java</code></span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step">Program output</span>
+            </p>
+
+            <div class="notes-grid">
+              <article class="notes-callout">
+                <h3><code>javac</code> — compile</h3>
+                <ul class="notes-list">
+                  <li>
+                    <strong>Command:</strong>
+                    <code>javac HelloWorld.java</code>
+                  </li>
+                  <li>
+                    <strong>Input:</strong> your <code>.java</code> source file
+                  </li>
+                  <li>
+                    <strong>Output:</strong> one or more <code>.class</code>
+                    files (bytecode)
+                  </li>
+                  <li>
+                    <strong>Role:</strong> checks syntax and types; stops if
+                    there are errors
+                  </li>
+                  <li>
+                    <strong>Tool:</strong> Java compiler (part of the JDK)
+                  </li>
+                </ul>
+              </article>
+
+              <article class="notes-callout">
+                <h3><code>java</code> — run</h3>
+                <ul class="notes-list">
+                  <li>
+                    <strong>Command:</strong>
+                    <code>java HelloWorld</code> (class name only — no
+                    <code>.class</code>)
+                  </li>
+                  <li>
+                    <strong>Input:</strong> finds <code>HelloWorld.class</code>
+                    on the classpath
+                  </li>
+                  <li>
+                    <strong>Output:</strong> runs <code>main</code> and prints /
+                    does what your program does
+                  </li>
+                  <li>
+                    <strong>Role:</strong> starts the JVM and loads bytecode
+                  </li>
+                  <li>
+                    <strong>Tool:</strong> Java launcher + JVM (JRE or JDK)
+                  </li>
+                </ul>
+              </article>
+            </div>
+
+            <h3 class="notes-subtitle">When to run each</h3>
+            <ul class="notes-list notes-list--compact">
+              <li>
+                After you <strong>change</strong> <code>HelloWorld.java</code> →
+                run <code>javac</code> again, then <code>java</code>.
+              </li>
+              <li>
+                If you only run <code>java</code> without compiling → you may
+                see an old version or “class not found”.
+              </li>
+              <li>
+                If you only run <code>javac</code> → nothing appears on screen;
+                you only created <code>.class</code> files.
+              </li>
+            </ul>
+
+            <h3 class="notes-subtitle">Common errors</h3>
+            <table class="notes-table">
+              <thead>
+                <tr>
+                  <th scope="col">Message (example)</th>
+                  <th scope="col">Likely cause</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>javac: command not found</code></td>
+                  <td>JDK not installed or not on your <code>PATH</code></td>
+                </tr>
+                <tr>
+                  <td><code>error: cannot find symbol</code></td>
+                  <td>
+                    Compile failed — fix code, then run <code>javac</code> again
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code
+                      >Error: Could not find or load main class HelloWorld</code
+                    >
+                  </td>
+                  <td>
+                    No <code>HelloWorld.class</code> — compile first, or wrong
+                    folder / class name
+                  </td>
+                </tr>
+                <tr>
+                  <td>Wrong output after editing code</td>
+                  <td>
+                    Did not re-run <code>javac</code> before <code>java</code>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 class="notes-subtitle">Example terminal session</h3>
+            <p class="notes-hint">
+              Run these in the folder that contains
+              <code>HelloWorld.java</code>.
+            </p>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Terminal</span>
+              </div>
+              <button
+                type="button"
+                class="code-card__copy"
+                aria-label="Copy code"
+              >
+                <svg
+                  class="code-card__copy-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span class="code-card__copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">
+# 1) Compile — creates HelloWorld.class
+javac HelloWorld.java
+
+# 2) Run — JVM executes bytecode, calls main()
+java HelloWorld
+
+# Expected output:
+Hello, World!</pre
+              >
             </div>
           </div>
         </section>

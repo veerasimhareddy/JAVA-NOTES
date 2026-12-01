@@ -285,6 +285,152 @@ section p.lead code {
   border-radius: 6px;
 }
 
+.notes-ref {
+  margin-bottom: 1.25rem;
+}
+
+.notes-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.notes-flow__step code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 4px;
+}
+
+.notes-flow__arrow {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.notes-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .notes-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.notes-callout {
+  padding: 1rem 1.1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.notes-callout h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.notes-callout h3 code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.95em;
+  color: var(--link);
+}
+
+.notes-subtitle {
+  margin: 0 0 0.65rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.notes-hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.notes-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.notes-list li + li {
+  margin-top: 0.45rem;
+}
+
+.notes-list--compact {
+  margin-bottom: 1.25rem;
+}
+
+.notes-list strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.notes-list code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 4px;
+}
+
+.notes-table {
+  width: 100%;
+  margin-bottom: 1.25rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  overflow-x: auto;
+  display: block;
+}
+
+.notes-table thead,
+.notes-table tbody {
+  display: table;
+  width: 100%;
+}
+
+.notes-table th,
+.notes-table td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.notes-table th {
+  color: var(--text);
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.notes-table td {
+  color: var(--text-muted);
+}
+
+.notes-table td code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+  color: #c9d1d9;
+}
+
 .code-card {
   margin-top: 0.25rem;
   border-radius: 12px;
