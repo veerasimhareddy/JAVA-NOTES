@@ -58,6 +58,12 @@
         <p class="toc__empty" id="toc-empty" hidden>No matching topics.</p>
         <ol class="toc__list">
           <li>
+            <a href="#terminology">
+              <span class="num">0</span>
+              Terminology
+            </a>
+          </li>
+          <li>
             <a href="#java-hello-world">
               <span class="num">1</span>
               Java Hello World
@@ -88,18 +94,117 @@
             </a>
           </li>
           <li>
-            Add all design patterns like factory, singleton, observer, decorator, and their implementations in Java with examples.
-            Add example files like Hello.java.
-            Give real life use cases where we use each design pattern.
-            In the main make sub sections like this
-            A.
-            B.
-            like this for all design patterns.
+            <a href="#design-patterns">
+              <span class="num">6</span>
+              Design Patterns
+            </a>
           </li>
         </ol>
     </nav>
 
       <main>
+        <section id="terminology">
+          <h2>0. Terminology</h2>
+          <p class="lead">
+            Short definitions you will hear from day one. Bookmark this section
+            when a word sounds unfamiliar.
+          </p>
+
+          <nav class="pattern-index" aria-label="Terms in this section">
+            <h3 class="pattern-index__heading">Jump to a term</h3>
+            <ol class="pattern-index__list">
+              <li>
+                <a class="pattern-index__link" href="#term-static">
+                  <span class="pattern-letter">1.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">static</span>
+                    <span class="pattern-index__desc"
+                      >Belongs to the class, not each object</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-bean">
+                  <span class="pattern-letter">2.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">bean</span>
+                    <span class="pattern-index__desc"
+                      >Spring-managed object (usually a service)</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-interface">
+                  <span class="pattern-letter">3.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">interface</span>
+                    <span class="pattern-index__desc"
+                      >Contract: what methods a class must provide</span
+                    >
+                  </span>
+                </a>
+              </li>
+            </ol>
+          </nav>
+
+          <dl class="notes-defs">
+            <dt id="term-static">static</dt>
+            <dd>
+              <strong>Meaning:</strong> Belongs to the
+              <strong>class</strong>, not to a single object. There is one shared
+              copy for all instances (or even when no object exists).<br />
+              <strong>Why:</strong> Lets the JVM call
+              <code>main</code> without doing <code>new MyApp()</code> first;
+              lets you share counters, constants, or utility methods on the
+              class.<br />
+              <strong>Examples:</strong>
+              <code>public static void main(...)</code>,
+              <code>Math.max(...)</code>, <code>static final</code> constants.<br />
+              <strong>Rule of thumb:</strong> Non-static methods need an object
+              (<code>this</code>); static methods do not.
+            </dd>
+
+            <dt id="term-bean">bean</dt>
+            <dd>
+              <strong>In Spring (most common at work):</strong> An object that the
+              <strong>Spring container</strong> creates, wires, and usually keeps as a
+              <strong>singleton</strong> — e.g.
+              <code>@Component</code>, <code>@Service</code>,
+              <code>@Repository</code>, or a method annotated with
+              <code>@Bean</code>.<br />
+              <strong>Plain English:</strong> “A Java object the framework manages
+              for you,” not one you always construct with <code>new</code> in
+              <code>main</code>.<br />
+              <strong>Example idea:</strong> <code>UserService</code> injected
+              into <code>UserController</code> instead of
+              <code>new UserService()</code> everywhere.<br />
+              <strong>Not the same as:</strong> JavaBeans spec (getter/setter
+              conventions) — related history, but when people say “bean” in Spring
+              they mean a managed component.
+            </dd>
+
+            <dt id="term-interface">interface</dt>
+            <dd>
+              <strong>Meaning:</strong> A <strong>contract</strong> — lists
+              methods (and can have <code>default</code> / <code>static</code>
+              methods in modern Java) that implementing classes must honor.<br />
+              <strong>Why:</strong> Code depends on <em>what</em> something can do,
+              not <em>which concrete class</em> it is — easier testing and
+              swapping implementations (e.g. fake DB in tests).<br />
+              <strong>Syntax:</strong>
+              <code>class EmailService implements NotificationService { ... }</code
+              ><br />
+              <strong>Rules:</strong> You cannot <code>new</code> an interface; a
+              class can <strong>implement many</strong> interfaces; fields are
+              <code>public static final</code> by default (constants).<br />
+              <strong>JDK examples:</strong> <code>List</code>,
+              <code>Runnable</code>, <code>Comparable</code>.
+            </dd>
+          </dl>
+        </section>
+
         <section id="java-hello-world">
           <h2>1. Java Hello World</h2>
           <a
@@ -1130,6 +1235,434 @@ javac -version
               <code>HelloWorld</code> work on any recent JDK; run
               <code>java -version</code> to see your version number.
             </p>
+          </article>
+        </section>
+
+        <section id="design-patterns">
+          <h2>6. Design Patterns</h2>
+          <p class="lead">
+            Design patterns are reusable answers to common design problems. The
+            classic set for Java is the <strong>23 Gang of Four (GoF)</strong>
+            patterns, plus idioms such as <strong>Dependency Injection</strong>
+            that you see constantly in Spring. Below:
+            <strong>full list sorted by real-world usage</strong>, then deep
+            dives A–D with runnable demos.
+          </p>
+
+          <article class="pattern-usage" id="pattern-usage-list">
+            <h3 class="notes-subtitle">
+              All patterns — sorted by how often you see them in Java (real life)
+            </h3>
+            <p class="notes-hint">
+              Not exam trivia: this is how often they appear in day-to-day backend,
+              Spring, and JDK code. Same pattern can be “heavy” in one company
+              and unused in another — tiers are typical industry bias.
+            </p>
+
+            <div class="pattern-usage-tier pattern-usage-tier--heavy">
+              <h4>Heavily used</h4>
+              <p class="pattern-usage-tier__note">
+                You will meet these repeatedly in jobs, tutorials, and frameworks.
+              </p>
+              <ul class="pattern-usage-list">
+                <li><strong>Singleton</strong> — one shared instance (config, Spring default bean scope).</li>
+                <li><strong>Factory / Factory Method</strong> — hide <code>new</code>; pick implementation from a key (payments, notifications).</li>
+                <li><strong>Abstract Factory</strong> — families of related objects (UI kits, DB + connection + statement factories).</li>
+                <li><strong>Builder</strong> — step-by-step object build (Lombok <code>@Builder</code>, <code>HttpClient</code> builders).</li>
+                <li><strong>Facade</strong> — one simple API over many classes (service layer, “order service” hiding 5 repos).</li>
+                <li><strong>Proxy</strong> — stand-in object (Spring AOP, lazy loading, remote stubs).</li>
+                <li><strong>Adapter</strong> — wrap foreign/legacy API to match your interface.</li>
+                <li><strong>Strategy</strong> — swap algorithms at runtime (tax rules, pricing, compression).</li>
+                <li><strong>Observer</strong> — publish/subscribe (Spring events, listeners, reactive streams idea).</li>
+                <li><strong>Iterator</strong> — walk collections (<code>for (X x : list)</code>, all JDK collections).</li>
+                <li><strong>Decorator</strong> — stack wrappers (<code>InputStream</code> chain, filters, add-ons).</li>
+                <li><strong>Template Method</strong> — framework defines steps, you override hooks (<code>JdbcTemplate</code>, servlet lifecycle).</li>
+                <li><strong>Dependency Injection</strong> — not GoF, but universal in Spring (constructor injection, <code>@Autowired</code>).</li>
+              </ul>
+            </div>
+
+            <div class="pattern-usage-tier pattern-usage-tier--moderate">
+              <h4>Moderately used</h4>
+              <p class="pattern-usage-tier__note">
+                Common in certain domains (workflows, middleware, UI trees), not every CRUD app.
+              </p>
+              <ul class="pattern-usage-list">
+                <li><strong>Composite</strong> — tree structures (menus, folders, org charts, JSON trees).</li>
+                <li><strong>Chain of Responsibility</strong> — pass request along a chain (servlet filters, logging, auth middleware).</li>
+                <li><strong>Command</strong> — encapsulate an action (job queues, undo, transaction steps).</li>
+                <li><strong>State</strong> — object behaves by internal state (order: NEW → PAID → SHIPPED).</li>
+                <li><strong>Prototype</strong> — clone instead of <code>new</code> (Spring <code>@Scope("prototype")</code>).</li>
+                <li><strong>Bridge</strong> — split abstraction from implementation (JDBC: API vs driver).</li>
+                <li><strong>Flyweight</strong> — share immutable data to save memory (pools, cached glyphs, interned strings).</li>
+                <li><strong>Mediator</strong> — central hub instead of many two-way links (event bus, chat room coordinator).</li>
+              </ul>
+            </div>
+
+            <div class="pattern-usage-tier pattern-usage-tier--rare">
+              <h4>Rarely used (in typical business Java)</h4>
+              <p class="pattern-usage-tier__note">
+                Still on the “full list”; important in niches (languages, tools, rich clients).
+              </p>
+              <ul class="pattern-usage-list">
+                <li><strong>Interpreter</strong> — custom mini-language / rules (some rule engines, expression parsers).</li>
+                <li><strong>Memento</strong> — save/restore object state (undo in editors; uncommon in REST APIs).</li>
+                <li><strong>Visitor</strong> — add operations without changing classes (compilers, AST walks; rare in simple services).</li>
+              </ul>
+            </div>
+
+            <h4 class="pattern-usage-checklist__title">Checklist — all 23 GoF names (quick scan)</h4>
+            <p class="notes-hint">
+              Creational (5): Abstract Factory, Builder, Factory Method, Prototype,
+              Singleton · Structural (7): Adapter, Bridge, Composite, Decorator,
+              Facade, Flyweight, Proxy · Behavioral (11): Chain of Responsibility,
+              Command, Interpreter, Iterator, Mediator, Memento, Observer, State,
+              Strategy, Template Method, Visitor.
+            </p>
+          </article>
+
+          <nav class="pattern-index" aria-label="Patterns in this section">
+            <h3 class="pattern-index__heading">
+              Tutorials with code — click to open (A–D)
+            </h3>
+            <ol class="pattern-index__list">
+              <li>
+                <a class="pattern-index__link" href="#pattern-factory">
+                  <span class="pattern-letter">A.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Factory</span>
+                    <span class="pattern-index__desc"
+                      >Create the right object without naming every class</span
+                    >
+                  </span>
+                  <span class="pattern-index__file">FactoryDemo.java</span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#pattern-singleton">
+                  <span class="pattern-letter">B.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Singleton</span>
+                    <span class="pattern-index__desc"
+                      >Only one shared instance in the app</span
+                    >
+                  </span>
+                  <span class="pattern-index__file">SingletonDemo.java</span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#pattern-observer">
+                  <span class="pattern-letter">C.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Observer</span>
+                    <span class="pattern-index__desc"
+                      >Notify many listeners when something changes</span
+                    >
+                  </span>
+                  <span class="pattern-index__file">ObserverDemo.java</span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#pattern-decorator">
+                  <span class="pattern-letter">D.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Decorator</span>
+                    <span class="pattern-index__desc"
+                      >Wrap objects to add behavior in layers</span
+                    >
+                  </span>
+                  <span class="pattern-index__file">DecoratorDemo.java</span>
+                </a>
+              </li>
+            </ol>
+          </nav>
+
+          <p class="notes-hint">
+            Run examples:
+            <code>cd design-patterns</code> →
+            <code>javac SingletonDemo.java</code> →
+            <code>java SingletonDemo</code> (same for other demos).
+          </p>
+
+          <article class="pattern-section" id="pattern-factory">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">A.</span> Factory (Factory Method /
+              Simple Factory)
+            </h3>
+            <p class="lead">
+              <strong>Idea:</strong> Code asks a factory for an object instead of
+              calling <code>new ConcreteClass()</code> everywhere — creation
+              logic lives in one place.
+            </p>
+            <dl class="notes-defs notes-defs--compact pattern-meta">
+              <dt>Why the name “Factory”?</dt>
+              <dd>
+                Like a real factory: you order a product by name; the factory
+                builds the right model. You do not build every variant yourself
+                at every desk.
+              </dd>
+              <dt>What we did without this pattern</dt>
+              <dd>
+                Copy-paste <code>if / else</code> and <code>new Email...</code> /
+                <code>new Sms...</code> in every screen and service. Adding a new
+                channel means editing many files.
+              </dd>
+            </dl>
+            <p class="notes-hint"><strong>Real life:</strong> Payment checkout — user picks “Card / UPI / PayPal”; one factory returns the right payment handler without the UI knowing every class name.</p>
+            <p class="notes-hint">
+              <strong>File layout:</strong> open <code>FactoryDemo.java</code> —
+              top block is <em>WITHOUT FACTORY</em>, comment divider, then
+              <em>WITH FACTORY</em>. <code>main</code> runs both.
+            </p>
+            <a
+              class="notes-file-link"
+              href="../design-patterns/FactoryDemo.java"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="notes-file-link__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M10 13h4M10 17h4M10 9h1" /></svg>
+              FactoryDemo.java
+              <svg class="notes-file-link__external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><path d="M15 3h6v6M10 14 21 3" /></svg>
+            </a>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__lang">Java</span>
+                  <span class="code-card__compare-label">WITHOUT Factory</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code><span class="token-comment">// Every caller repeats if/else and new ConcreteClass()</span>
+<span class="token-keyword">static void</span> <span class="token-method">checkoutWithoutFactory</span>(<span class="token-class">String</span> channel, <span class="token-class">String</span> message) {
+  <span class="token-keyword">if</span> (<span class="token-string">"email"</span>.<span class="token-method">equalsIgnoreCase</span>(channel)) {
+    <span class="token-keyword">new</span> <span class="token-class">EmailNotification</span>().<span class="token-method">send</span>(message);
+  } <span class="token-keyword">else if</span> (<span class="token-string">"sms"</span>.<span class="token-method">equalsIgnoreCase</span>(channel)) {
+    <span class="token-keyword">new</span> <span class="token-class">SmsNotification</span>().<span class="token-method">send</span>(message);
+  }
+}</code></pre>
+              </div>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__lang">Java</span>
+                  <span class="code-card__compare-label">WITH Factory</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code><span class="token-comment">/* ========== WITH FACTORY PATTERN ========== */</span>
+<span class="token-keyword">static</span> Notification <span class="token-method">create</span>(<span class="token-class">String</span> channel) {
+  <span class="token-keyword">return switch</span> (channel.<span class="token-method">toLowerCase</span>()) {
+    <span class="token-keyword">case</span> <span class="token-string">"email"</span> -&gt; <span class="token-keyword">new</span> <span class="token-class">EmailNotification</span>();
+    <span class="token-keyword">case</span> <span class="token-string">"sms"</span> -&gt; <span class="token-keyword">new</span> <span class="token-class">SmsNotification</span>();
+    <span class="token-keyword">default</span> -&gt; <span class="token-keyword">throw new</span> <span class="token-class">IllegalArgumentException</span>();
+  };
+}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="pattern-singleton">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">B.</span> Singleton
+            </h3>
+            <p class="lead">
+              <strong>Idea:</strong> Exactly <strong>one instance</strong> of a
+              class in the application (config, logger, connection pool wrapper).
+            </p>
+            <dl class="notes-defs notes-defs--compact pattern-meta">
+              <dt>Why the name “Singleton”?</dt>
+              <dd>
+                <strong>Single</strong> + suffix <strong>-ton</strong> (one):
+                only <em>one</em> object of that type in the whole program.
+              </dd>
+              <dt>What we did without this pattern</dt>
+              <dd>
+                <code>new AppConfig()</code> in many places — each part of the app
+                had its own settings object; changing theme in one place did not
+                update the others.
+              </dd>
+            </dl>
+            <p class="notes-hint"><strong>Real life:</strong> App-wide settings manager — one object holds theme, locale, API base URL; every screen reads the same instance.</p>
+            <p class="notes-hint">
+              <strong>File layout:</strong> <code>SingletonDemo.java</code> —
+              compare <code>AppConfigWithoutSingleton</code> vs
+              <code>AppConfigSingleton</code> in <code>main</code>.
+            </p>
+            <a class="notes-file-link" href="../design-patterns/SingletonDemo.java" target="_blank" rel="noopener noreferrer">
+              <svg class="notes-file-link__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M10 13h4M10 17h4M10 9h1" /></svg>
+              SingletonDemo.java
+              <svg class="notes-file-link__external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><path d="M15 3h6v6M10 14 21 3" /></svg>
+            </a>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__lang">Java</span>
+                  <span class="code-card__compare-label">WITHOUT Singleton</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code><span class="token-comment">// Anyone can call new — separate copies of settings</span>
+AppConfigWithoutSingleton a = <span class="token-keyword">new</span> <span class="token-class">AppConfigWithoutSingleton</span>();
+AppConfigWithoutSingleton b = <span class="token-keyword">new</span> <span class="token-class">AppConfigWithoutSingleton</span>();
+a.<span class="token-method">setTheme</span>(<span class="token-string">"light"</span>);
+<span class="token-comment">// a == b ? false — b still has its own theme</span></code></pre>
+              </div>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__lang">Java</span>
+                  <span class="code-card__compare-label">WITH Singleton</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code><span class="token-comment">/* ========== WITH SINGLETON PATTERN ========== */</span>
+<span class="token-keyword">static</span> AppConfigSingleton <span class="token-method">getInstance</span>() {
+  <span class="token-keyword">if</span> (instance == <span class="token-keyword">null</span>) {
+    instance = <span class="token-keyword">new</span> <span class="token-class">AppConfigSingleton</span>();
+  }
+  <span class="token-keyword">return</span> instance;
+}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="pattern-observer">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">C.</span> Observer
+            </h3>
+            <p class="lead">
+              <strong>Idea:</strong> One <strong>subject</strong> notifies many
+              <strong>observers</strong> when something changes — decoupled
+              publish/subscribe.
+            </p>
+            <dl class="notes-defs notes-defs--compact pattern-meta">
+              <dt>Why the name “Observer”?</dt>
+              <dd>
+                Objects <strong>observe</strong> (watch) a subject and react when
+                it changes — like subscribers watching a channel.
+              </dd>
+              <dt>What we did without this pattern</dt>
+              <dd>
+                The news agency class held concrete listeners and called
+                <code>mobileApp.update()</code>, <code>tv.update()</code>,
+                … manually. Every new listener changed the agency’s code.
+              </dd>
+            </dl>
+            <p class="notes-hint"><strong>Real life:</strong> YouTube channel — creator uploads video; subscribers (app, email, push) all get notified without the creator calling each service by hand.</p>
+            <p class="notes-hint">
+              <strong>File layout:</strong> <code>ObserverDemo.java</code> —
+              <code>NewsAgencyWithoutObserver</code> then
+              <code>NewsAgency</code> with a subscribe list.
+            </p>
+            <a class="notes-file-link" href="../design-patterns/ObserverDemo.java" target="_blank" rel="noopener noreferrer">
+              <svg class="notes-file-link__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M10 13h4M10 17h4M10 9h1" /></svg>
+              ObserverDemo.java
+              <svg class="notes-file-link__external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><path d="M15 3h6v6M10 14 21 3" /></svg>
+            </a>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__lang">Java</span>
+                  <span class="code-card__compare-label">WITHOUT Observer</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code><span class="token-keyword">void</span> <span class="token-method">publish</span>(<span class="token-class">String</span> headline) {
+  mobileApp.<span class="token-method">update</span>(headline);
+  tvTicker.<span class="token-method">update</span>(headline);
+  <span class="token-comment">// Add email? Change this method again...</span>
+}</code></pre>
+              </div>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__lang">Java</span>
+                  <span class="code-card__compare-label">WITH Observer</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code><span class="token-comment">/* ========== WITH OBSERVER PATTERN ========== */</span>
+<span class="token-keyword">void</span> <span class="token-method">publish</span>(<span class="token-class">String</span> headline) {
+  <span class="token-keyword">for</span> (Observer o : observers) {
+    o.<span class="token-method">update</span>(headline);
+  }
+}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="pattern-decorator">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">D.</span> Decorator
+            </h3>
+            <p class="lead">
+              <strong>Idea:</strong> Wrap an object to add responsibilities
+              dynamically (stack wrappers) instead of exploding subclasses.
+            </p>
+            <dl class="notes-defs notes-defs--compact pattern-meta">
+              <dt>Why the name “Decorator”?</dt>
+              <dd>
+                Each wrapper <strong>decorates</strong> (adds to) the inner
+                object — like add-ons on a base coffee without inventing a new
+                drink class for every mix.
+              </dd>
+              <dt>What we did without this pattern</dt>
+              <dd>
+                One subclass per combo (<code>CoffeeWithMilk</code>,
+                <code>CoffeeWithMilkAndSugar</code>, …) or giant
+                <code>if</code> chains. Adding “whipped cream” means more
+                classes or more branches.
+              </dd>
+            </dl>
+            <p class="notes-hint"><strong>Real life:</strong> Coffee order — base espresso + optional milk + sugar + whipped cream; each add-on wraps the drink, same “order” interface.</p>
+            <p class="notes-hint">
+              <strong>File layout:</strong> <code>DecoratorDemo.java</code> —
+              fixed combo class first, then stackable
+              <code>MilkDecorator</code> / <code>SugarDecorator</code>.
+            </p>
+            <a class="notes-file-link" href="../design-patterns/DecoratorDemo.java" target="_blank" rel="noopener noreferrer">
+              <svg class="notes-file-link__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M10 13h4M10 17h4M10 9h1" /></svg>
+              DecoratorDemo.java
+              <svg class="notes-file-link__external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><path d="M15 3h6v6M10 14 21 3" /></svg>
+            </a>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__lang">Java</span>
+                  <span class="code-card__compare-label">WITHOUT Decorator</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code><span class="token-comment">// One subclass per combination</span>
+<span class="token-keyword">class</span> <span class="token-class">CoffeeWithMilkAndSugar</span> <span class="token-keyword">implements</span> Coffee {
+  <span class="token-keyword">public</span> <span class="token-class">String</span> <span class="token-method">description</span>() { <span class="token-keyword">return</span> <span class="token-string">"Coffee, milk, sugar"</span>; }
+}</code></pre>
+              </div>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__lang">Java</span>
+                  <span class="code-card__compare-label">WITH Decorator</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code><span class="token-comment">/* ========== WITH DECORATOR PATTERN ========== */</span>
+Coffee drink = <span class="token-keyword">new</span> <span class="token-class">SimpleCoffee</span>();
+drink = <span class="token-keyword">new</span> <span class="token-class">MilkDecorator</span>(drink);
+drink = <span class="token-keyword">new</span> <span class="token-class">SugarDecorator</span>(drink);</code></pre>
+              </div>
+            </div>
           </article>
         </section>
       </main>
