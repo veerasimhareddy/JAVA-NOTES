@@ -1155,6 +1155,10 @@ section p.lead code {
 .token-string {
   color: #a5d6ff;
 }
+.token-comment {
+  color: #8b949e;
+  font-style: italic;
+}
 .token-method {
   color: #d2a8ff;
 }
@@ -1537,4 +1541,16 @@ nav.toc .num {
   color: #ffffff;
   background: #e5342d;
   border-radius: 6px;
+}
+
+/* Inline link from body text to a Terminology entry */
+a.term-link {
+  color: var(--link);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+a.term-link:hover,
+a.term-link:focus-visible {
+  text-decoration-style: solid;
 }

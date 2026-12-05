@@ -107,9 +107,21 @@
             </a>
           </li>
           <li>
-            <a href="#java-type-casting">
+            <a href="#java-data-types">
               <span class="num">8</span>
+              Java Data Types
+            </a>
+          </li>
+          <li>
+            <a href="#java-type-casting">
+              <span class="num">9</span>
               Java Type Casting
+            </a>
+          </li>
+          <li>
+            <a href="#java-memory">
+              <span class="num">10</span>
+              Java Memory
             </a>
           </li>
         </ol>
@@ -210,6 +222,39 @@
                     <span class="pattern-index__name">DAO</span>
                     <span class="pattern-index__desc"
                       >Class that handles all database access for one entity</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-maven">
+                  <span class="pattern-letter">9.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Maven</span>
+                    <span class="pattern-index__desc"
+                      >Build tool that manages dependencies and the project build</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-garbage-collector">
+                  <span class="pattern-letter">10.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">garbage collector</span>
+                    <span class="pattern-index__desc"
+                      >JVM part that frees memory of unused objects</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-compile-run-time">
+                  <span class="pattern-letter">11.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">compile time vs run time</span>
+                    <span class="pattern-index__desc"
+                      >Errors caught before running vs errors that happen while running</span
                     >
                   </span>
                 </a>
@@ -360,6 +405,91 @@
               <code>@Repository</code> bean, for example a Spring Data
               <code>JpaRepository</code>.<br />
               <strong>Layers:</strong> Controller → Service → DAO → Database.
+            </dd>
+
+            <dt id="term-maven">Maven</dt>
+            <dd>
+              <strong>Meaning:</strong> A <strong>build and dependency
+              management tool</strong> for Java. You describe the project in one
+              file, <code>pom.xml</code>, and Maven downloads the libraries
+              (<strong>dependencies</strong>) it needs, compiles the code, runs
+              tests and packages a <code>.jar</code>.<br />
+              <strong>Why:</strong> You do not copy jar files by hand. Every
+              developer and the build server get the same versions from the same
+              <code>pom.xml</code>.<br />
+              <strong>Key words:</strong> <code>groupId</code> (organisation),
+              <code>artifactId</code> (library or project name),
+              <code>version</code>. Together they identify one library, for
+              example <code>org.postgresql:postgresql</code>.<br />
+              <strong>Example dependency:</strong>
+              <code>&lt;dependency&gt;&lt;groupId&gt;org.postgresql&lt;/groupId&gt;&lt;artifactId&gt;postgresql&lt;/artifactId&gt;&lt;version&gt;...&lt;/version&gt;&lt;/dependency&gt;</code><br />
+              <strong>Common commands:</strong> <code>mvn compile</code>,
+              <code>mvn test</code>, <code>mvn package</code>,
+              <code>mvn clean install</code>.<br />
+              <strong>Where libraries come from:</strong> Maven Central, saved
+              locally in <code>~/.m2/repository</code>.<br />
+              <strong>Spring Boot link:</strong> Spring Boot projects are
+              usually Maven projects. <code>mvn spring-boot:run</code> starts the
+              app. The main alternative is <strong>Gradle</strong>.
+            </dd>
+
+            <dt id="term-garbage-collector">garbage collector (GC)</dt>
+            <dd>
+              <strong>Meaning:</strong> A part of the <strong>JVM</strong> that
+              automatically finds objects your program can no longer reach and
+              frees their <strong>heap</strong> memory. This process is called
+              <strong>garbage collection</strong>.<br />
+              <strong>Why:</strong> In Java you create objects with
+              <code>new</code> but never free them yourself (there is no
+              <code>delete</code>). The GC prevents the forgotten-free bugs
+              common in C and C++.<br />
+              <strong>Garbage:</strong> An object with no path to it from a
+              running thread's variables or from static fields. For example,
+              after <code>p = null;</code> the old object that
+              <code>p</code> pointed to is garbage if nothing else refers to it.<br />
+              <strong>Runs:</strong> In the background, on a schedule the JVM
+              chooses. <code>System.gc()</code> is only a request and may be
+              ignored. Some phases briefly pause your application
+              (<strong>stop-the-world</strong>).<br />
+              <strong>Common collectors:</strong> G1 (default since Java 9),
+              Parallel, Serial, ZGC, Shenandoah.<br />
+              <strong>Not the same as:</strong> a memory-leak fix. If you keep
+              a reference to an object, the GC will not free it.<br />
+              <strong>Learn more:</strong>
+              <a href="#gc-details">Garbage collection in Java Memory</a>,
+              <a href="#heap-generations">heap generations</a>,
+              <a href="#gc-collectors">collector types</a>, and
+              <a href="#gc-interview">interview questions</a>.
+            </dd>
+
+            <dt id="term-compile-run-time">compile time vs run time</dt>
+            <dd>
+              <strong>Compile time:</strong> The phase when <code>javac</code>
+              turns your <code>.java</code> source into <code>.class</code>
+              bytecode. The compiler checks syntax and types. A mistake here is a
+              <strong>compile-time error</strong> and no <code>.class</code> file
+              is produced.<br />
+              <strong>Run time:</strong> The phase when the <strong>JVM</strong>
+              executes the bytecode (<code>java Hello</code>). A mistake here is
+              a <strong>run-time error</strong> (an exception). The program
+              starts, then fails when it reaches the bad line.<br />
+              <strong>Compile-time example:</strong>
+              <code>int x = "hello";</code> (type mismatch) or a missing
+              semicolon. <code>javac</code> reports it and stops.<br />
+              <strong>Run-time example:</strong>
+              <code>int result = 10 / 0;</code> compiles fine but throws
+              <code>ArithmeticException</code> when it runs. Likewise
+              <code>String s = null; s.length();</code> throws
+              <code>NullPointerException</code>, and
+              <code>arr[5]</code> on a 3-element array throws
+              <code>ArrayIndexOutOfBoundsException</code>.<br />
+              <strong>Rule of thumb:</strong> If the compiler can tell it is wrong
+              by reading the code, it is compile time. If it depends on values
+              that exist only while the program runs, it is run time.<br />
+              <strong>Also used for:</strong> Method overloading is resolved at
+              compile time (<strong>compile-time polymorphism</strong>). Method
+              overriding is resolved at run time
+              (<strong>run-time polymorphism</strong>).
             </dd>
           </dl>
         </section>
@@ -999,7 +1129,8 @@ Hello, World!</pre>
               computer” that understands Java <strong>bytecode</strong>.<br />
               <strong>What it does:</strong> Loads <code>.class</code> files,
               finds <code>main</code>, runs your code, manages memory, and runs
-              <strong>garbage collection</strong> (cleans up unused objects).<br />
+              <a href="#term-garbage-collector"><strong>garbage collection</strong></a>
+              (cleans up unused objects).<br />
               <strong>Example:</strong> After <code>javac HelloWorld.java</code>,
               you type <code>java HelloWorld</code>. You are starting a JVM
               process. It reads bytecode, not your <code>.java</code> text.<br />
@@ -1748,14 +1879,15 @@ a.<span class="token-method">setTheme</span>(<span class="token-string">"light"<
             <p class="notes-hint">
               <strong>Real life:</strong> Opening a database connection is slow.
               Instead of calling <code>DriverManager.getConnection()</code> in
-              every DAO, one <code>PostgresConnection</code> class opens it once
-              and every DAO reuses the same instance. (Production apps usually use
+              every <a class="term-link" href="#term-dao">DAO</a>, one <code>PostgresConnection</code> class opens it once
+              and every <a class="term-link" href="#term-dao">DAO</a> reuses the same instance. (Production apps usually use
               a connection pool such as HikariCP, which is also created once.)
             </p>
             <dl class="notes-defs notes-defs--compact pattern-meta">
               <dt>Needs</dt>
               <dd>
-                The PostgreSQL JDBC driver on the classpath (Maven artifact
+                The PostgreSQL JDBC driver on the classpath (added as a
+                <a class="term-link" href="#term-maven">Maven</a> dependency:
                 <code>org.postgresql:postgresql</code>) and a running Postgres
                 server. Credentials come from environment variables, not from
                 source code.
@@ -2010,7 +2142,9 @@ drink = <span class="token-keyword">new</span> <span class="token-class">SugarDe
             type (<code>int</code>, <code>String</code>, ...) and the compiler
             checks every use. Where you declare a variable decides its
             <strong>kind</strong>, its <strong>lifetime</strong> and its
-            <strong>default value</strong>.
+            <strong>default value</strong>. The types themselves
+            (<code>int</code>, <code>String</code>, primitive vs reference) are
+            covered in <a class="term-link" href="#java-data-types">Java Data Types</a>.
           </p>
 
           <h3 class="notes-subtitle">Quick comparison of variable kinds</h3>
@@ -2102,15 +2236,6 @@ drink = <span class="token-keyword">new</span> <span class="token-class">SugarDe
                   <span class="pattern-index__body">
                     <span class="pattern-index__name">Constants (final)</span>
                     <span class="pattern-index__desc">Assigned once, never changed</span>
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a class="pattern-index__link" href="#var-types">
-                  <span class="pattern-letter">6.</span>
-                  <span class="pattern-index__body">
-                    <span class="pattern-index__name">Primitive vs reference types</span>
-                    <span class="pattern-index__desc">What the variable actually holds</span>
                   </span>
                 </a>
               </li>
@@ -2504,16 +2629,297 @@ public class FinalDemo {
                 <code>final</code> is a modifier for variables, methods and
                 classes. <code>finally</code> is a block that runs after
                 <code>try</code>/<code>catch</code>. <code>finalize()</code> is a
-                deprecated method the garbage collector used to call. Do not use
+                deprecated method the <a href="#term-garbage-collector">garbage collector</a> used to call. Do not use
                 it.
               </dd>
             </dl>
           </article>
 
-          <!-- 6. TYPES -->
-          <article class="pattern-section" id="var-types">
+          <h3 class="notes-subtitle">Naming rules and conventions</h3>
+          <ul class="notes-list">
+            <li>
+              A name may contain letters, digits, <code>_</code> and
+              <code>$</code>, cannot start with a digit, and cannot be a
+              reserved keyword (<code>class</code>, <code>int</code>, ...).
+              Names are <strong>case-sensitive</strong>.
+            </li>
+            <li>
+              Variables and methods use <strong>camelCase</strong>:
+              <code>totalMarks</code>.
+            </li>
+            <li>
+              Constants use <strong>UPPER_SNAKE_CASE</strong>:
+              <code>MAX_RETRIES</code>.
+            </li>
+            <li>Classes use <strong>PascalCase</strong>: <code>StudentService</code>.</li>
+            <li>Pick names that say what the value means, not <code>x</code> or <code>temp</code>.</li>
+          </ul>
+        </section>
+
+        <section id="java-data-types">
+          <h2>8. Java Data Types</h2>
+          <p class="lead">
+            A <strong>data type</strong> tells the compiler what kind of value
+            a variable can hold, how much memory it uses, and which operations
+            are allowed. Java has two groups: <strong>8 primitive types</strong>
+            (the value itself) and <strong>reference types</strong> (an address
+            of an object: <code>String</code>, arrays, classes, interfaces). A
+            <a class="term-link" href="#java-variables">variable</a> is the
+            named place, and the data type is what it can store.
+          </p>
+
+          <h3 class="notes-subtitle">The 8 primitive types</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Type</th>
+                <th scope="col">Size</th>
+                <th scope="col">Range / values</th>
+                <th scope="col">Default (fields)</th>
+                <th scope="col">Used for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>byte</code></td>
+                <td>8 bits</td>
+                <td>-128 to 127</td>
+                <td><code>0</code></td>
+                <td>Raw data, file and network bytes</td>
+              </tr>
+              <tr>
+                <td><code>short</code></td>
+                <td>16 bits</td>
+                <td>-32,768 to 32,767</td>
+                <td><code>0</code></td>
+                <td>Rarely used; small numbers in big arrays</td>
+              </tr>
+              <tr>
+                <td><code>int</code></td>
+                <td>32 bits</td>
+                <td>about -2.1 billion to 2.1 billion</td>
+                <td><code>0</code></td>
+                <td>Default choice for whole numbers</td>
+              </tr>
+              <tr>
+                <td><code>long</code></td>
+                <td>64 bits</td>
+                <td>about -9.2 &times; 10<sup>18</sup> to 9.2 &times; 10<sup>18</sup></td>
+                <td><code>0L</code></td>
+                <td>Ids, timestamps, large counts</td>
+              </tr>
+              <tr>
+                <td><code>float</code></td>
+                <td>32 bits</td>
+                <td>About 7 decimal digits of precision</td>
+                <td><code>0.0f</code></td>
+                <td>Graphics, big arrays of decimals</td>
+              </tr>
+              <tr>
+                <td><code>double</code></td>
+                <td>64 bits</td>
+                <td>About 15 decimal digits of precision</td>
+                <td><code>0.0d</code></td>
+                <td>Default choice for decimals</td>
+              </tr>
+              <tr>
+                <td><code>char</code></td>
+                <td>16 bits</td>
+                <td>0 to 65,535 (one UTF-16 code unit)</td>
+                <td><code>'\u0000'</code></td>
+                <td>A single character</td>
+              </tr>
+              <tr>
+                <td><code>boolean</code></td>
+                <td>JVM dependent</td>
+                <td><code>true</code> or <code>false</code></td>
+                <td><code>false</code></td>
+                <td>Conditions and flags</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <nav class="pattern-index" aria-label="Data type topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li>
+                <a class="pattern-index__link" href="#type-primitives">
+                  <span class="pattern-letter">1.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Primitive types in practice</span>
+                    <span class="pattern-index__desc">Literals, overflow, precision, char</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#type-primitive-reference">
+                  <span class="pattern-letter">2.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Primitive vs reference types</span>
+                    <span class="pattern-index__desc">What the variable actually holds</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#type-var">
+                  <span class="pattern-letter">3.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">The <code>var</code> keyword</span>
+                    <span class="pattern-index__desc">Local variable type inference (Java 10+)</span>
+                  </span>
+                </a>
+              </li>
+            </ol>
+          </nav>
+
+          <!-- 1. PRIMITIVES -->
+          <article class="pattern-section" id="type-primitives">
             <h3 class="pattern-section__title">
-              <span class="pattern-letter">6.</span> Primitive vs reference types
+              <span class="pattern-letter">1.</span> Primitive types in practice
+            </h3>
+            <dl class="notes-defs">
+              <dt>Literals</dt>
+              <dd>
+                A whole-number literal is an <code>int</code>; add
+                <code>L</code> for <code>long</code> (<code>10L</code>). A
+                decimal literal is a <code>double</code>; add <code>f</code> for
+                <code>float</code> (<code>1.5f</code>). Prefixes:
+                <code>0x</code> hex, <code>0b</code> binary, <code>0</code>
+                octal. An underscore improves readability:
+                <code>1_000_000</code>.
+              </dd>
+              <dt>Overflow</dt>
+              <dd>
+                Integer types wrap around silently when they go past their
+                range. <code>Integer.MAX_VALUE + 1</code> becomes
+                <code>Integer.MIN_VALUE</code>.
+              </dd>
+              <dt>Precision</dt>
+              <dd>
+                <code>float</code> and <code>double</code> store binary
+                fractions, so many decimals (like <code>0.1</code>) are only
+                approximate. Do not use them for money.
+              </dd>
+              <dt>char is a number</dt>
+              <dd>
+                A <code>char</code> holds a character code, so
+                <code>'A'</code> is <code>65</code> and <code>c++</code> moves
+                to the next character.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class PrimitivesDemo {
+    public static void main(String[] args) {
+        // Literals
+        int hex = 0xFF;                 // 255
+        int bin = 0b1010;               // 10
+        int million = 1_000_000;
+        long big = 10_000_000_000L;     // needs L, too large for int
+        float f = 1.1f;
+        double d = 1.1;
+
+        // Overflow wraps around
+        byte b = 127;
+        b++;
+        System.out.println(b);                          // -128
+        int max = Integer.MAX_VALUE;
+        System.out.println(max);                        // 2147483647
+        System.out.println(max + 1);                    // -2147483648
+        System.out.println(Math.abs(Integer.MIN_VALUE)); // -2147483648 (no positive twin)
+
+        // Decimal precision
+        System.out.println(0.1 + 0.2);                  // 0.30000000000000004
+        System.out.println(f == d);                     // false (1.1f is not exactly 1.1)
+        System.out.println(Double.MAX_VALUE);           // 1.7976931348623157E308
+
+        // Division by zero
+        // System.out.println(10 / 0);                  // ArithmeticException (int)
+        System.out.println(10.0 / 0);                   // Infinity (double)
+        System.out.println(0.0 / 0);                    // NaN
+
+        // char is a 16-bit number
+        char c = 'A';
+        c++;
+        System.out.println(c);                          // B
+        System.out.println((int) 'A');                  // 65
+        char unicode = '\u0041';                        // 'A'
+
+        boolean ok = 5 &gt; 3;
+        System.out.println(ok);                         // true
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. How many primitive types does Java have? Name them.</dt>
+              <dd>
+                Eight: <code>byte</code>, <code>short</code>, <code>int</code>,
+                <code>long</code>, <code>float</code>, <code>double</code>,
+                <code>char</code>, <code>boolean</code>.
+              </dd>
+              <dt>Q. Is <code>String</code> a primitive type?</dt>
+              <dd>
+                No. <code>String</code> is a class (a reference type) and is
+                <strong>immutable</strong>. Java gives it literal syntax
+                (<code>"text"</code>) and the <code>+</code> operator as special
+                support.
+              </dd>
+              <dt>Q. What are the default types of <code>10</code> and <code>10.5</code>?</dt>
+              <dd>
+                <code>10</code> is an <code>int</code> and <code>10.5</code> is
+                a <code>double</code>. That is why
+                <code>long x = 10000000000;</code> and
+                <code>float f = 10.5;</code> do not compile.
+              </dd>
+              <dt>Q. Why is <code>Math.abs(Integer.MIN_VALUE)</code> negative?</dt>
+              <dd>
+                The int range is -2,147,483,648 to 2,147,483,647. There is no
+                positive <code>2,147,483,648</code>, so the result overflows
+                back to the same negative value.
+              </dd>
+              <dt>Q. <code>float</code> or <code>double</code>? What about money?</dt>
+              <dd>
+                Use <code>double</code> by default, since it has more precision.
+                Neither type is exact for decimals. For money use
+                <code>BigDecimal</code> or whole cents in a <code>long</code>.
+              </dd>
+              <dt>Q. Why is <code>char</code> 2 bytes in Java?</dt>
+              <dd>
+                Java uses UTF-16, so a <code>char</code> is one 16-bit code
+                unit. Characters outside that range (such as many emoji) take
+                two <code>char</code> values.
+              </dd>
+              <dt>Q. What is the size of <code>boolean</code>?</dt>
+              <dd>
+                The language does not fix it. The JVM usually uses 1 byte for a
+                single <code>boolean</code>, and about 1 byte per element in a
+                <code>boolean[]</code>.
+              </dd>
+              <dt>Q. What are wrapper classes?</dt>
+              <dd>
+                Object versions of the primitives: <code>Integer</code>,
+                <code>Long</code>, <code>Double</code>, <code>Character</code>,
+                <code>Boolean</code>, and so on. They are needed for
+                collections (<code>List&lt;Integer&gt;</code>) and can hold
+                <code>null</code>. See <em>Wrappers and Strings</em> in
+                <a class="term-link" href="#cast-wrapper-string">Java Type Casting</a>.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 2. PRIMITIVE VS REFERENCE -->
+          <article class="pattern-section" id="type-primitive-reference">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">2.</span> Primitive vs reference types
             </h3>
             <dl class="notes-defs">
               <dt>What it is</dt>
@@ -2534,6 +2940,22 @@ public class FinalDemo {
                 <code>List&lt;Integer&gt;</code>.
               </dd>
             </dl>
+
+            <table class="notes-table">
+              <thead>
+                <tr>
+                  <th scope="col">Point</th>
+                  <th scope="col">Primitive</th>
+                  <th scope="col">Non-primitive (reference)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Defined by</td><td>Predefined and built into the language</td><td>Created by the programmer (except <code>String</code>, which Java provides)</td></tr>
+                <tr><td>Methods</td><td>Cannot call methods</td><td>Can call methods to perform operations</td></tr>
+                <tr><td>Naming convention</td><td>Starts with a lowercase letter (<code>int</code>)</td><td>Usually starts with an uppercase letter (<code>String</code>)</td></tr>
+                <tr><td><code>null</code></td><td>Always holds a value</td><td>Can be <code>null</code></td></tr>
+              </tbody>
+            </table>
 
             <table class="notes-table">
               <thead>
@@ -2637,29 +3059,93 @@ public class FinalDemo {
             </dl>
           </article>
 
-          <h3 class="notes-subtitle">Naming rules and conventions</h3>
-          <ul class="notes-list">
-            <li>
-              A name may contain letters, digits, <code>_</code> and
-              <code>$</code>, cannot start with a digit, and cannot be a
-              reserved keyword (<code>class</code>, <code>int</code>, ...).
-              Names are <strong>case-sensitive</strong>.
-            </li>
-            <li>
-              Variables and methods use <strong>camelCase</strong>:
-              <code>totalMarks</code>.
-            </li>
-            <li>
-              Constants use <strong>UPPER_SNAKE_CASE</strong>:
-              <code>MAX_RETRIES</code>.
-            </li>
-            <li>Classes use <strong>PascalCase</strong>: <code>StudentService</code>.</li>
-            <li>Pick names that say what the value means, not <code>x</code> or <code>temp</code>.</li>
-          </ul>
+          <!-- 3. VAR KEYWORD -->
+          <article class="pattern-section" id="type-var">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">3.</span> The <code>var</code> keyword
+            </h3>
+            <dl class="notes-defs">
+              <dt>What it is</dt>
+              <dd>
+                Since Java 10, <code>var</code> lets the compiler work out the
+                type of a <strong>local</strong> variable from the value you
+                assign to it. You do not write the type yourself. The type is
+                still fixed at compile time, so Java remains statically typed.
+              </dd>
+              <dt>Where it works</dt>
+              <dd>
+                Local variables with an initializer, <code>for</code> and
+                enhanced <code>for</code> loop variables, try-with-resources
+                variables, and lambda parameters (Java 11+).
+              </dd>
+              <dt>Where it does not work</dt>
+              <dd>
+                Fields, method parameters, return types, variables without an
+                initializer, and variables initialized with <code>null</code> or
+                an array initializer such as <code>{1, 2}</code>.
+              </dd>
+              <dt>Use cases</dt>
+              <dd>
+                Shorten long generic types, such as
+                <code>var map = new HashMap&lt;String, List&lt;Integer&gt;&gt;();</code>.
+                Avoid it when the type is not obvious from the right-hand side,
+                for example <code>var data = getData();</code>.
+              </dd>
+            </dl>
+
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>import java.util.*;
+
+public class VarDemo {
+    public static void main(String[] args) {
+        var count = 10;                 // int
+        var price = 9.99;               // double
+        var name = "Java";              // String
+        var list = new ArrayList&lt;String&gt;();  // ArrayList&lt;String&gt;
+
+        for (var item : list) { }       // allowed in loops
+
+        count = 20;                     // OK, still an int
+        // count = "text";              // compile error: type is fixed
+
+        // var x;                       // error: no initializer
+        // var y = null;                // error: cannot infer type
+        // var z = {1, 2};              // error: array initializer
+    }
+
+    // var field = 5;                   // error: not allowed for fields
+    // void run(var p) { }              // error: not allowed for parameters
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Is <code>var</code> a keyword? Does it make Java dynamically typed?</dt>
+              <dd>
+                <code>var</code> is a reserved type name, not a regular keyword,
+                so you can still use it as a variable or method name (but not as
+                a class name). Java stays statically typed because the compiler
+                fixes the type at compile time and it cannot change later.
+              </dd>
+              <dt>Q. Can <code>var</code> be used with <code>null</code>?</dt>
+              <dd>
+                No. <code>var x = null;</code> fails because the compiler has no
+                type to infer.
+              </dd>
+            </dl>
+          </article>
         </section>
 
         <section id="java-type-casting">
-          <h2>8. Java Type Casting</h2>
+          <h2>9. Java Type Casting</h2>
           <p class="lead">
             <strong>Type casting</strong> converts a value from one type to
             another. Java does it in two situations: between
@@ -3311,6 +3797,735 @@ public class ObjectCastDemo {
               Implicit casting is done by the compiler when no data or type
               safety can be lost. Explicit casting is written by you with
               <code>(type)</code> and tells the compiler you accept the risk.
+            </dd>
+          </dl>
+        </section>
+
+        <section id="java-memory">
+          <h2>10. Java Memory</h2>
+          <p class="lead">
+            Every value your program uses lives somewhere in memory. Java
+            splits that memory into areas with different rules, and the JVM
+            cleans up objects for you with a
+            <a href="#term-garbage-collector">garbage collector</a>. Knowing which
+            variable lives where explains most bugs, crashes and slowdowns you
+            will meet.
+          </p>
+
+          <h3 class="notes-subtitle">Why memory matters</h3>
+          <ul class="notes-list notes-list--compact">
+            <li>
+              <strong>Correctness:</strong> knowing that object variables hold
+              <em>references</em> explains why changing an object inside a
+              method changes it for the caller, and why <code>==</code> on two
+              <code>String</code> objects can be <code>false</code>.
+            </li>
+            <li>
+              <strong>Crashes:</strong> <code>StackOverflowError</code> and
+              <code>OutOfMemoryError</code> are memory problems. You cannot fix
+              them without knowing which area ran out.
+            </li>
+            <li>
+              <strong>Performance:</strong> creating millions of short-lived
+              objects, or holding on to objects you no longer need, makes
+              garbage collection run more often and pause your application.
+            </li>
+            <li>
+              <strong>Cost:</strong> in production, heap size decides how big
+              a server or container you pay for. A memory leak means restarts
+              and incidents.
+            </li>
+            <li>
+              <strong>Concurrency:</strong> each thread has its own stack, but
+              all threads share the heap. Shared objects are where race
+              conditions come from.
+            </li>
+            <li>
+              <strong>Interviews:</strong> stack vs heap, garbage collection,
+              <code>String</code> pool and <code>OutOfMemoryError</code> are
+              asked at almost every level, from fresher to senior.
+            </li>
+          </ul>
+
+          <h3 class="notes-subtitle">Big picture: JVM runtime data areas</h3>
+          <p class="notes-hint">
+            When you run <code>java HelloWorld</code>, the JVM asks the
+            operating system for memory and divides it as follows.
+          </p>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Area</th>
+                <th scope="col">Shared by threads?</th>
+                <th scope="col">What it stores</th>
+                <th scope="col">Typical error when full</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Heap</td>
+                <td>Yes</td>
+                <td>All objects and arrays (including instance fields)</td>
+                <td><code>OutOfMemoryError: Java heap space</code></td>
+              </tr>
+              <tr>
+                <td>Stack (one per thread)</td>
+                <td>No</td>
+                <td>Method frames: local variables, parameters, partial results</td>
+                <td><code>StackOverflowError</code></td>
+              </tr>
+              <tr>
+                <td>Metaspace</td>
+                <td>Yes</td>
+                <td>Class metadata: class names, methods, field info, bytecode, constant pool</td>
+                <td><code>OutOfMemoryError: Metaspace</code></td>
+              </tr>
+              <tr>
+                <td>PC register (one per thread)</td>
+                <td>No</td>
+                <td>Address of the bytecode instruction the thread runs next</td>
+                <td>None in practice</td>
+              </tr>
+              <tr>
+                <td>Native method stack (one per thread)</td>
+                <td>No</td>
+                <td>Frames for native (C/C++) methods called through JNI</td>
+                <td><code>StackOverflowError</code> / <code>OutOfMemoryError</code></td>
+              </tr>
+              <tr>
+                <td>Code cache</td>
+                <td>Yes</td>
+                <td>Machine code produced by the JIT compiler</td>
+                <td>JIT stops compiling; warning in logs</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="notes-hint">
+            Since Java 8, <strong>Metaspace</strong> replaced PermGen. It lives
+            in native memory (outside the heap) and grows by default, so it is
+            limited only by the machine unless you set
+            <code>-XX:MaxMetaspaceSize</code>.
+          </p>
+
+          <h3 class="notes-subtitle">Stack memory</h3>
+          <dl class="notes-defs">
+            <dt>What it is</dt>
+            <dd>
+              Each thread gets its own stack when it starts. Every time a method
+              is called, the JVM pushes a <strong>frame</strong> onto that
+              stack. When the method returns, the frame is popped and its
+              memory is released at once. No
+              <a href="#term-garbage-collector">garbage collector</a> is involved.
+            </dd>
+            <dt>What a frame holds</dt>
+            <dd>
+              <strong>Local variables</strong> (primitives and references),
+              the method's <strong>parameters</strong>, an
+              <strong>operand stack</strong> for intermediate calculations, and
+              a link back to the caller.
+            </dd>
+            <dt>Key facts</dt>
+            <dd>
+              Fast (simple push/pop). Last in, first out. A frame is private to
+              its thread, so local variables are thread-safe. Size per thread
+              is set with <code>-Xss</code> (for example
+              <code>-Xss512k</code>). The default is usually 1 MB on 64-bit
+              Linux.
+            </dd>
+            <dt>StackOverflowError</dt>
+            <dd>
+              Thrown when the stack has no room for another frame. The usual
+              cause is recursion with no base case, or recursion that is too
+              deep.
+            </dd>
+          </dl>
+
+          <h3 class="notes-subtitle">Heap memory</h3>
+          <dl class="notes-defs">
+            <dt>What it is</dt>
+            <dd>
+              One region shared by the whole JVM. Every object created with
+              <code>new</code> (and every array) is allocated here. The
+              <a href="#term-garbage-collector">garbage collector</a>
+              reclaims objects that nothing can reach any more.
+            </dd>
+            <dt>Instance variables</dt>
+            <dd>
+              Fields of an object live inside that object on the heap, even
+              when the field is a primitive such as <code>int age</code>.
+            </dd>
+            <dt>Size flags</dt>
+            <dd>
+              <code>-Xms</code> sets the initial heap size and
+              <code>-Xmx</code> sets the maximum. Production systems often set
+              both to the same value to avoid resizing pauses.
+            </dd>
+            <dt>Static variables</dt>
+            <dd>
+              The variable itself belongs to the class and is stored with the
+              class data. Any object it points to lives on the heap. Since
+              Java 8 the static field storage is part of the
+              <code>Class</code> object, which is on the heap.
+            </dd>
+          </dl>
+
+          <h3 class="notes-subtitle">Stack vs heap</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Point</th>
+                <th scope="col">Stack</th>
+                <th scope="col">Heap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Stores</td>
+                <td>Local primitives, references, call frames</td>
+                <td>Objects and arrays</td>
+              </tr>
+              <tr>
+                <td>Scope</td>
+                <td>One per thread</td>
+                <td>Shared by all threads</td>
+              </tr>
+              <tr>
+                <td>Cleanup</td>
+                <td>Automatic when the method returns</td>
+                <td><a href="#term-garbage-collector">Garbage collector</a></td>
+              </tr>
+              <tr>
+                <td>Speed</td>
+                <td>Faster</td>
+                <td>Slower (allocation and GC cost)</td>
+              </tr>
+              <tr>
+                <td>Size</td>
+                <td>Small (<code>-Xss</code>)</td>
+                <td>Large (<code>-Xms</code>, <code>-Xmx</code>)</td>
+              </tr>
+              <tr>
+                <td>Thread safety</td>
+                <td>Safe (private)</td>
+                <td>Not safe unless you synchronize</td>
+              </tr>
+              <tr>
+                <td>Error</td>
+                <td><code>StackOverflowError</code></td>
+                <td><code>OutOfMemoryError</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="notes-subtitle">Worked example: where does each thing live?</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"><code><span class="token-keyword">public class</span> <span class="token-class">MemoryDemo</span> {
+  <span class="token-keyword">static int</span> counter = <span class="token-string">0</span>;          <span class="token-comment">// static: class data; value is 0</span>
+
+  <span class="token-keyword">static class</span> <span class="token-class">Person</span> {
+    <span class="token-class">String</span> name;                  <span class="token-comment">// instance field: inside the Person object (heap)</span>
+    <span class="token-keyword">int</span> age;                      <span class="token-comment">// instance field: also inside the object (heap)</span>
+    Person(<span class="token-class">String</span> name, <span class="token-keyword">int</span> age) { <span class="token-keyword">this</span>.name = name; <span class="token-keyword">this</span>.age = age; }
+  }
+
+  <span class="token-keyword">static void</span> <span class="token-method">birthday</span>(<span class="token-class">Person</span> p) {   <span class="token-comment">// p: reference on the stack, copied from caller</span>
+    p.age++;                        <span class="token-comment">// follows reference, changes the heap object</span>
+    p = <span class="token-keyword">new</span> Person(<span class="token-string">"Other"</span>, <span class="token-string">1</span>);   <span class="token-comment">// only changes the local copy of the reference</span>
+  }
+
+  <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-class">String</span>[] args) {
+    <span class="token-keyword">int</span> x = <span class="token-string">10</span>;                    <span class="token-comment">// x: primitive on the main() stack frame</span>
+    <span class="token-class">Person</span> a = <span class="token-keyword">new</span> Person(<span class="token-string">"Asha"</span>, <span class="token-string">20</span>); <span class="token-comment">// a: reference on stack; Person object on heap</span>
+    <span class="token-class">Person</span> b = a;                 <span class="token-comment">// b: second reference to the SAME object</span>
+    <span class="token-method">birthday</span>(a);
+    <span class="token-class">System</span>.out.println(a.age);   <span class="token-comment">// 21</span>
+    <span class="token-class">System</span>.out.println(a == b);   <span class="token-comment">// true (same object)</span>
+    <span class="token-class">System</span>.out.println(a.name);   <span class="token-comment">// Asha (a still points to the original)</span>
+  }
+}</code></pre>
+            </div>
+          </div>
+          <ul class="notes-list notes-list--compact">
+            <li>
+              <code>x</code>, <code>a</code>, <code>b</code> and the parameter
+              <code>p</code> are on the <strong>stack</strong>.
+            </li>
+            <li>
+              The <code>Person</code> object (with its <code>name</code> and
+              <code>age</code> fields) and the <code>"Asha"</code> literal
+              string are on the <strong>heap</strong>.
+            </li>
+            <li>
+              <code>a</code> and <code>b</code> hold the same address, so
+              they point to one object. The object is reachable as long as
+              either one is in scope.
+            </li>
+            <li>
+              When <code>birthday</code> returns, its frame is popped. The
+              <code>new Person("Other", 1)</code> object has no reference left
+              and becomes eligible for
+              <a href="#term-garbage-collector">garbage collection</a>.
+            </li>
+          </ul>
+
+          <article class="notes-callout notes-callout--remember">
+            <h3 class="notes-subtitle">Java is always pass-by-value</h3>
+            <p>
+              For objects, the value that is copied is the
+              <strong>reference</strong>. The method can change the object the
+              reference points to, but it cannot make the caller's variable
+              point somewhere else. That is why <code>p.age++</code> is seen by
+              the caller and <code>p = new Person(...)</code> is not.
+            </p>
+          </article>
+
+          <h3 class="notes-subtitle" id="heap-generations">Heap structure: generations</h3>
+          <p class="notes-hint">
+            Most objects die young (a temporary string, a loop variable's
+            wrapper object). Collectors take advantage of this by splitting
+            the heap by object age.
+          </p>
+          <p class="notes-flow">
+            <span class="notes-flow__step">new object</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Eden</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Survivor S0 / S1</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Old (Tenured)</span>
+          </p>
+          <dl class="notes-defs">
+            <dt>Young generation</dt>
+            <dd>
+              Made of <strong>Eden</strong> and two <strong>Survivor</strong>
+              spaces (S0 and S1). New objects start in Eden. When Eden fills, a
+              <strong>minor GC</strong> copies live objects to a survivor space
+              and discards the rest. Each survivor of a minor GC gets its
+              <em>age</em> increased by one.
+            </dd>
+            <dt>Old generation (Tenured)</dt>
+            <dd>
+              Objects that survive enough minor GCs (the tenuring threshold) are
+              <strong>promoted</strong> here. Very large objects may be
+              allocated here directly. Collecting this area is slower, so it
+              happens less often.
+            </dd>
+            <dt>Minor, major and full GC</dt>
+            <dd>
+              <strong>Minor GC</strong> cleans the young generation (fast,
+              frequent). <strong>Major GC</strong> cleans the old generation.
+              <strong>Full GC</strong> cleans the whole heap, usually including
+              Metaspace, and is the most costly. Terminology varies by
+              collector, so check the GC log of the one you use.
+            </dd>
+          </dl>
+          <p class="notes-hint">
+            Newer collectors such as G1, ZGC and Shenandoah divide the heap
+            into many regions instead of fixed young and old blocks, but the
+            idea of "young objects die fast" still drives their design.
+          </p>
+
+          <h3 class="notes-subtitle">String pool</h3>
+          <dl class="notes-defs">
+            <dt>What it is</dt>
+            <dd>
+              A cache of unique <code>String</code> objects inside the heap
+              (moved from PermGen to the heap in Java 7). String literals
+              are placed in the pool and reused.
+            </dd>
+            <dt>Why it works</dt>
+            <dd>
+              <code>String</code> is immutable, so sharing one object between
+              many variables is safe. This saves memory and allows string
+              hash codes to be cached.
+            </dd>
+          </dl>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"><code><span class="token-class">String</span> s1 = <span class="token-string">"java"</span>;              <span class="token-comment">// pool</span>
+<span class="token-class">String</span> s2 = <span class="token-string">"java"</span>;              <span class="token-comment">// same pooled object</span>
+<span class="token-class">String</span> s3 = <span class="token-keyword">new</span> <span class="token-class">String</span>(<span class="token-string">"java"</span>);  <span class="token-comment">// new heap object (outside the pool)</span>
+<span class="token-class">String</span> s4 = s3.<span class="token-method">intern</span>();        <span class="token-comment">// returns the pooled "java"</span>
+
+<span class="token-class">System</span>.out.println(s1 == s2);       <span class="token-comment">// true  (same object)</span>
+<span class="token-class">System</span>.out.println(s1 == s3);       <span class="token-comment">// false (different objects)</span>
+<span class="token-class">System</span>.out.println(s1.<span class="token-method">equals</span>(s3));  <span class="token-comment">// true  (same characters)</span>
+<span class="token-class">System</span>.out.println(s1 == s4);       <span class="token-comment">// true</span></code></pre>
+            </div>
+          </div>
+          <p class="notes-hint">
+            Rule: compare strings with <code>equals()</code>, never
+            <code>==</code>.
+          </p>
+
+          <h3 class="notes-subtitle" id="gc-details">Garbage collection (GC)</h3>
+          <p class="notes-hint">
+            Short definition: <a href="#term-garbage-collector">garbage collector</a>
+            in Terminology.
+          </p>
+          <dl class="notes-defs">
+            <dt>What it does</dt>
+            <dd>
+              Finds objects that the program can no longer reach and frees
+              their memory. You never call <code>delete</code> in Java.
+            </dd>
+            <dt>Reachability and GC roots</dt>
+            <dd>
+              An object is alive if you can get to it from a <strong>GC
+              root</strong> by following references. Roots include local
+              variables and parameters on thread stacks, static fields, active
+              threads, and JNI references. Everything not reachable is garbage.
+              This also means two objects pointing at each other are still
+              collected if nothing else points to them (no reference-count
+              problem).
+            </dd>
+            <dt>Basic steps</dt>
+            <dd>
+              <strong>Mark</strong> the reachable objects, <strong>sweep</strong>
+              or <strong>copy</strong> to reclaim the rest, and optionally
+              <strong>compact</strong> to remove fragmentation.
+            </dd>
+            <dt>Stop-the-world pause</dt>
+            <dd>
+              Some GC phases pause all application threads. Modern collectors
+              try to keep these pauses short by working concurrently.
+            </dd>
+            <dt>Can you force GC?</dt>
+            <dd>
+              <code>System.gc()</code> is only a hint. The JVM may ignore it, and
+              calling it in production code is a bad practice.
+            </dd>
+          </dl>
+
+          <h3 class="notes-subtitle" id="gc-collectors">Common garbage collectors</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Collector</th>
+                <th scope="col">Flag</th>
+                <th scope="col">Good for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Serial</td>
+                <td><code>-XX:+UseSerialGC</code></td>
+                <td>Small apps, single CPU, tiny containers</td>
+              </tr>
+              <tr>
+                <td>Parallel</td>
+                <td><code>-XX:+UseParallelGC</code></td>
+                <td>Throughput (batch jobs); was the default up to Java 8</td>
+              </tr>
+              <tr>
+                <td>G1</td>
+                <td><code>-XX:+UseG1GC</code></td>
+                <td>General purpose, balanced pauses; <strong>default since Java 9</strong></td>
+              </tr>
+              <tr>
+                <td>ZGC</td>
+                <td><code>-XX:+UseZGC</code></td>
+                <td>Very low pauses on large heaps</td>
+              </tr>
+              <tr>
+                <td>Shenandoah</td>
+                <td><code>-XX:+UseShenandoahGC</code></td>
+                <td>Low pauses; available in some OpenJDK builds</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="notes-subtitle">Reference types</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Type</th>
+                <th scope="col">Collected when</th>
+                <th scope="col">Typical use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Strong (normal)</td>
+                <td>No strong reference remains</td>
+                <td>Everyday code: <code>Person p = new Person();</code></td>
+              </tr>
+              <tr>
+                <td><code>SoftReference</code></td>
+                <td>JVM is low on memory</td>
+                <td>Memory-sensitive caches</td>
+              </tr>
+              <tr>
+                <td><code>WeakReference</code></td>
+                <td>Next GC once no strong reference remains</td>
+                <td><code>WeakHashMap</code>, canonical mappings</td>
+              </tr>
+              <tr>
+                <td><code>PhantomReference</code></td>
+                <td>After finalization, object is being reclaimed</td>
+                <td>Cleanup actions (replaces <code>finalize()</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="notes-subtitle">Memory leaks in Java</h3>
+          <p class="notes-hint">
+            GC cannot free an object that is still reachable, even if your
+            program will never use it again. That is a leak in Java.
+          </p>
+          <ul class="notes-list notes-list--compact">
+            <li>
+              <strong>Static collections</strong> that keep growing (a static
+              <code>List</code> or <code>Map</code> used as a cache with no
+              eviction).
+            </li>
+            <li>
+              <strong>Listeners and callbacks</strong> that are registered and
+              never removed.
+            </li>
+            <li>
+              <strong>Unclosed resources</strong> (connections, streams,
+              statements). Use try-with-resources.
+            </li>
+            <li>
+              <strong><code>ThreadLocal</code></strong> values in thread pools
+              that are never <code>remove()</code>d.
+            </li>
+            <li>
+              <strong>Bad <code>equals</code>/<code>hashCode</code></strong> in
+              keys of a <code>HashMap</code> so entries keep piling up.
+            </li>
+            <li>
+              <strong>Inner classes</strong> that hold an implicit reference to
+              the outer object.
+            </li>
+          </ul>
+
+          <h3 class="notes-subtitle">Memory errors</h3>
+          <dl class="notes-defs">
+            <dt><code>StackOverflowError</code></dt>
+            <dd>
+              Stack full. Fix the recursion base case, convert deep recursion
+              to a loop, or (rarely) increase <code>-Xss</code>.
+            </dd>
+            <dt><code>OutOfMemoryError: Java heap space</code></dt>
+            <dd>
+              Heap full after GC. Either a leak, a data set too large for the
+              heap, or <code>-Xmx</code> too small.
+            </dd>
+            <dt><code>OutOfMemoryError: GC overhead limit exceeded</code></dt>
+            <dd>
+              The JVM spends almost all its time in GC and recovers very
+              little. It usually points to a leak or an undersized heap.
+            </dd>
+            <dt><code>OutOfMemoryError: Metaspace</code></dt>
+            <dd>
+              Too many classes loaded, often from classloader leaks or runtime
+              class generation in frameworks.
+            </dd>
+            <dt><code>OutOfMemoryError: unable to create native thread</code></dt>
+            <dd>
+              The OS refused another thread. Too many threads, or not enough
+              native memory.
+            </dd>
+          </dl>
+
+          <h3 class="notes-subtitle">Tuning flags and tools</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Terminal</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"># Set heap, stack and GC; log GC activity (Java 9+)
+java -Xms512m -Xmx1g -Xss512k -XX:+UseG1GC -Xlog:gc MemoryDemo
+
+# Write a heap dump automatically when the heap is full
+java -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=./dump.hprof MemoryDemo
+
+# Inspect a running JVM
+jps                          # list Java process ids
+jcmd &lt;pid&gt; GC.heap_info      # heap summary
+jstat -gc &lt;pid&gt; 1000         # GC stats every second
+jmap -dump:live,format=b,file=heap.hprof &lt;pid&gt;   # heap dump</pre>
+            </div>
+          </div>
+          <p class="notes-hint">
+            Open heap dumps in <strong>Eclipse MAT</strong>, VisualVM or
+            JDK Mission Control to see which objects take the most memory and
+            what keeps them alive.
+          </p>
+
+          <h3 class="notes-subtitle">Good habits</h3>
+          <ul class="notes-list notes-list--compact">
+            <li>Keep variable scope small so objects become unreachable sooner.</li>
+            <li>Use <code>StringBuilder</code> instead of <code>+</code> in loops.</li>
+            <li>Prefer primitives over wrapper types in hot code to avoid boxing.</li>
+            <li>Set a bound or eviction policy on any cache.</li>
+            <li>Close resources with try-with-resources.</li>
+            <li>Do not rely on <code>finalize()</code> (deprecated for removal); use try-with-resources or <code>Cleaner</code>.</li>
+            <li>Measure with a profiler or GC logs before tuning.</li>
+          </ul>
+
+          <h3 class="notes-subtitle" id="gc-interview">Interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. What is the difference between stack and heap memory?</dt>
+            <dd>
+              The stack is per thread and holds method frames with local
+              variables and references. It is released automatically when a
+              method returns. The heap is shared, holds all objects, and is
+              cleaned by the garbage collector. See the comparison table above.
+            </dd>
+            <dt>Q. Where are local variables, instance variables and static variables stored?</dt>
+            <dd>
+              Local variables are on the thread's stack (an object reference
+              is on the stack, the object is on the heap). Instance variables
+              are inside the object on the heap. Static variables belong to the
+              class and are stored with its class data, with referenced
+              objects on the heap.
+            </dd>
+            <dt>Q. Are objects ever stored on the stack?</dt>
+            <dd>
+              Conceptually no. The JIT can apply <strong>escape analysis</strong>
+              and avoid allocating an object on the heap if it never escapes the
+              method (scalar replacement), but this is an optimization you do
+              not control.
+            </dd>
+            <dt>Q. What is garbage collection and how does the JVM decide an object is garbage?</dt>
+            <dd>
+              GC reclaims heap memory used by objects that are unreachable from
+              any GC root (stack variables, static fields, active threads).
+              Reachability is used, not reference counting, so circular
+              references are collected.
+            </dd>
+            <dt>Q. Explain the generations of the heap.</dt>
+            <dd>
+              Young (Eden + two survivors), Old (Tenured). New objects go to
+              Eden. Survivors are copied between survivor spaces and age. After
+              the tenuring threshold they are promoted to Old. Metaspace holds
+              class metadata and is outside the heap.
+            </dd>
+            <dt>Q. What is the difference between minor GC and full GC?</dt>
+            <dd>
+              Minor GC cleans only the young generation and is quick. Full GC
+              cleans the whole heap and Metaspace and causes a longer pause.
+              Frequent full GCs signal a memory problem.
+            </dd>
+            <dt>Q. What is a memory leak in Java if there is a garbage collector?</dt>
+            <dd>
+              Objects that are no longer needed but still reachable (for
+              example in a static map), so GC cannot free them. Heap use
+              grows until <code>OutOfMemoryError</code>.
+            </dd>
+            <dt>Q. When do you get StackOverflowError vs OutOfMemoryError?</dt>
+            <dd>
+              <code>StackOverflowError</code> happens when the thread's call
+              stack is exhausted, typically from infinite or very deep
+              recursion. <code>OutOfMemoryError</code> happens when the JVM
+              cannot allocate memory in an area (heap, Metaspace, native).
+            </dd>
+            <dt>Q. Can <code>OutOfMemoryError</code> be caught?</dt>
+            <dd>
+              Technically yes because it is an <code>Error</code>, but you
+              should not rely on recovering. Log, fail fast, and fix the cause.
+              Use <code>-XX:+HeapDumpOnOutOfMemoryError</code> to capture data.
+            </dd>
+            <dt>Q. What is the difference between <code>==</code> and <code>equals()</code> for strings? What does <code>new String("a")</code> create?</dt>
+            <dd>
+              <code>==</code> compares references. <code>equals()</code>
+              compares characters. <code>new String("a")</code> always creates
+              a new heap object, in addition to the pooled literal
+              <code>"a"</code> if it was not already there.
+            </dd>
+            <dt>Q. Why is <code>String</code> immutable?</dt>
+            <dd>
+              It makes the string pool safe, lets the hash code be cached,
+              makes strings thread-safe, and protects security-sensitive uses
+              such as class names, file paths and URLs from being changed
+              after validation.
+            </dd>
+            <dt>Q. Is Java pass-by-value or pass-by-reference?</dt>
+            <dd>
+              Always pass-by-value. For objects the value is a copy of the
+              reference, so the method can modify the object but cannot
+              re-point the caller's variable.
+            </dd>
+            <dt>Q. Can you force garbage collection?</dt>
+            <dd>
+              No. <code>System.gc()</code> and <code>Runtime.gc()</code> only
+              suggest it to the JVM.
+            </dd>
+            <dt>Q. What is the difference between <code>final</code>, <code>finally</code> and <code>finalize()</code>?</dt>
+            <dd>
+              <code>final</code> is a modifier (constant, no override, no
+              subclass). <code>finally</code> is a block that runs after
+              try/catch. <code>finalize()</code> is a deprecated method the GC
+              may call before reclaiming an object. Do not use it.
+            </dd>
+            <dt>Q. What are strong, soft, weak and phantom references?</dt>
+            <dd>
+              Strong references prevent collection. Soft ones are cleared when
+              memory is low. Weak ones are cleared at the next GC if no strong
+              reference exists. Phantom ones are used to schedule cleanup after
+              an object is finalized.
+            </dd>
+            <dt>Q. What replaced PermGen and why?</dt>
+            <dd>
+              Metaspace (Java 8). PermGen had a fixed size that often caused
+              <code>OutOfMemoryError: PermGen space</code>. Metaspace uses
+              native memory and grows on demand.
+            </dd>
+            <dt>Q. Which garbage collector is the default?</dt>
+            <dd>
+              G1 since Java 9 (Parallel in Java 8). The JVM may pick Serial on
+              very small machines (fewer than 2 CPUs or under about 1792 MB
+              memory).
+            </dd>
+            <dt>Q. How do you analyze a memory problem in production?</dt>
+            <dd>
+              Enable GC logs and <code>HeapDumpOnOutOfMemoryError</code>. Watch
+              heap use with <code>jstat</code> or <code>jcmd</code>. Take heap
+              dumps and open them in Eclipse MAT or VisualVM to find the
+              objects (and their GC-root paths) that retain the most memory.
+            </dd>
+            <dt>Q. How does memory relate to thread safety?</dt>
+            <dd>
+              Locals are on each thread's private stack and are safe. Shared
+              heap objects can be changed by many threads, so you need
+              synchronization, <code>volatile</code>, atomics or immutable
+              objects. The Java Memory Model defines when one thread's writes
+              become visible to another (happens-before rules).
+            </dd>
+            <dt>Q. What does the JVM do when <code>-Xmx</code> is too small or too large?</dt>
+            <dd>
+              Too small: frequent GC and <code>OutOfMemoryError</code>. Too
+              large: longer pauses with some collectors, and the OS may kill the
+              process if the container limit is lower than the heap plus native
+              memory (Metaspace, thread stacks, direct buffers).
             </dd>
           </dl>
         </section>
