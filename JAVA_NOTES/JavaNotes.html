@@ -84,7 +84,7 @@
           <li>
             <a href="#jdk-jvm-jre">
               <span class="num">4</span>
-              JDK, JRE &amp; JVM
+              SDK, JDK, JRE &amp; JVM
             </a>
           </li>
           <li>
@@ -97,6 +97,19 @@
             <a href="#design-patterns">
               <span class="num">6</span>
               Design Patterns
+            </a>
+          </li>
+
+          <li>
+            <a href="#java-variables">
+              <span class="num">7</span>
+              Java Variables
+            </a>
+          </li>
+          <li>
+            <a href="#java-type-casting">
+              <span class="num">8</span>
+              Java Type Casting
             </a>
           </li>
         </ol>
@@ -142,6 +155,61 @@
                     <span class="pattern-index__name">interface</span>
                     <span class="pattern-index__desc"
                       >Contract: what methods a class must provide</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-compiler">
+                  <span class="pattern-letter">4.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">compiler</span>
+                    <span class="pattern-index__desc"
+                      >Translates the whole source file before it runs</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-interpreter">
+                  <span class="pattern-letter">5.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">interpreter</span>
+                    <span class="pattern-index__desc"
+                      >Reads and runs code line by line while it executes</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-ddl">
+                  <span class="pattern-letter">6.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">DDL</span>
+                    <span class="pattern-index__desc"
+                      >SQL that defines or changes table structure</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-dml">
+                  <span class="pattern-letter">7.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">DML</span>
+                    <span class="pattern-index__desc"
+                      >SQL that reads or changes the data in tables</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-dao">
+                  <span class="pattern-letter">8.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">DAO</span>
+                    <span class="pattern-index__desc"
+                      >Class that handles all database access for one entity</span
                     >
                   </span>
                 </a>
@@ -201,6 +269,97 @@
               <code>public static final</code> by default (constants).<br />
               <strong>JDK examples:</strong> <code>List</code>,
               <code>Runnable</code>, <code>Comparable</code>.
+            </dd>
+
+            <dt id="term-compiler">compiler</dt>
+            <dd>
+              <strong>Meaning:</strong> A program that translates your whole
+              source code into another form <strong>before</strong> the program
+              runs. It also checks syntax and types, so many mistakes show up
+              at this stage.<br />
+              <strong>In Java:</strong> <code>javac</code> compiles
+              <code>HelloWorld.java</code> into <code>HelloWorld.class</code>
+              (bytecode), not into machine code for your CPU.<br />
+              <strong>Example:</strong> <code>javac HelloWorld.java</code>. A
+              missing semicolon is reported here, and the program never starts.<br />
+              <strong>Why:</strong> Errors are caught early, and the bytecode
+              output runs on any OS that has a JVM.
+            </dd>
+
+            <dt id="term-interpreter">interpreter</dt>
+            <dd>
+              <strong>Meaning:</strong> A program that reads instructions and
+              <strong>executes them while the program runs</strong>, step by step,
+              without first producing a separate full translation.<br />
+              <strong>In Java:</strong> The <strong>JVM</strong> interprets
+              bytecode. For frequently used code it also uses the
+              <strong>JIT compiler</strong> (Just-In-Time), which converts hot
+              bytecode into native machine code to run faster.<br />
+              <strong>Example:</strong> <code>java HelloWorld</code> starts the
+              JVM, which reads <code>HelloWorld.class</code> and runs
+              <code>main</code>.<br />
+              <strong>Compiler vs interpreter:</strong> A compiler translates
+              <em>first</em>, then you run the result. An interpreter translates
+              <em>while</em> running. Java uses <strong>both</strong>:
+              <code>javac</code> compiles to bytecode, then the JVM interprets
+              (and JIT-compiles) it.
+            </dd>
+
+            <dt id="term-ddl">DDL (Data Definition Language)</dt>
+            <dd>
+              <strong>Meaning:</strong> The SQL commands that define or change
+              the <strong>structure</strong> of a database: tables, columns,
+              indexes, and constraints. They do not work on individual rows.<br />
+              <strong>Main commands:</strong> <code>CREATE</code>,
+              <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>.<br />
+              <strong>Example:</strong>
+              <code>CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(50));</code><br />
+              <strong>Spring Boot link:</strong> With JPA/Hibernate, the setting
+              <code>spring.jpa.hibernate.ddl-auto</code> controls whether
+              Hibernate creates or updates tables for you at startup.<br />
+              <strong>Note:</strong> In many databases (MySQL, Oracle), DDL
+              commits automatically and cannot be rolled back.
+            </dd>
+
+            <dt id="term-dml">DML (Data Manipulation Language)</dt>
+            <dd>
+              <strong>Meaning:</strong> The SQL commands that add, read, change,
+              or delete the <strong>data (rows)</strong> inside tables. The
+              table structure stays the same.<br />
+              <strong>Main commands:</strong> <code>INSERT</code>,
+              <code>UPDATE</code>, <code>DELETE</code>. <code>SELECT</code> is
+              also listed under DML in most tutorials, though some sources
+              group it separately as DQL (Data Query Language).<br />
+              <strong>Example:</strong>
+              <code>INSERT INTO users (id, name) VALUES (1, 'Asha');</code><br />
+              <strong>Spring Boot link:</strong> Repository methods such as
+              <code>save()</code>, <code>delete()</code> and
+              <code>findAll()</code> run DML for you.<br />
+              <strong>DDL vs DML:</strong> DDL changes the <em>container</em>
+              (the table); DML changes the <em>contents</em> (the rows). DML
+              can be rolled back inside a transaction.
+            </dd>
+
+            <dt id="term-dao">DAO (Data Access Object)</dt>
+            <dd>
+              <strong>Meaning:</strong> A class (or interface plus
+              implementation) that holds <strong>all the database code</strong>
+              for one entity, such as <code>User</code>. The rest of the
+              application calls the DAO and never writes SQL itself.<br />
+              <strong>Why:</strong> Keeps persistence logic in one place, so you
+              can change the database or test with a fake DAO without touching
+              business code.<br />
+              <strong>Typical methods:</strong> <code>findById()</code>,
+              <code>findAll()</code>, <code>save()</code>,
+              <code>update()</code>, <code>delete()</code>.<br />
+              <strong>Example:</strong>
+              <code>interface UserDao { User findById(int id); }</code> with
+              <code>class UserDaoJdbc implements UserDao { ... }</code> running
+              the SQL through JDBC.<br />
+              <strong>Spring Boot link:</strong> The same role is played by a
+              <code>@Repository</code> bean, for example a Spring Data
+              <code>JpaRepository</code>.<br />
+              <strong>Layers:</strong> Controller → Service → DAO → Database.
             </dd>
           </dl>
         </section>
@@ -657,7 +816,7 @@ Hello, World!</pre>
         </section>
 
         <section id="jdk-jvm-jre">
-          <h2>4. JDK, JRE &amp; JVM</h2>
+          <h2>4. SDK, JDK, JRE &amp; JVM</h2>
 
           <p class="notes-mnemonic" role="note">
             <span class="notes-mnemonic__label">Remember like this</span>
@@ -686,6 +845,34 @@ Hello, World!</pre>
               <code>JDK ⊃ JRE ⊃ JVM</code>.
             </span>
           </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting videos</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://youtube.com/shorts/HUIOrIu1Wdg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Video 1: JDK, JRE &amp; JVM explained (YouTube Short)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://youtube.com/shorts/ZsqIrrLA7Qc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Video 2: Supporting example (YouTube Short)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
 
           <p class="lead">
             These names appear in almost every Java tutorial. Think of them as
@@ -760,6 +947,19 @@ Hello, World!</pre>
                   <code>javac</code>, then <code>java</code> — all need JDK.
                 </td>
               </tr>
+              <tr>
+                <td><strong>SDK</strong></td>
+                <td>Software Development Kit</td>
+                <td>
+                  Build software for any platform or language (general term;
+                  the <strong>JDK is Java’s SDK</strong>)
+                </td>
+                <td>
+                  Android SDK, .NET SDK and JDK are all SDKs. For Java you
+                  install the <strong>JDK</strong>, so “Java SDK” and “JDK” mean
+                  the same thing.
+                </td>
+              </tr>
             </tbody>
           </table>
 
@@ -779,6 +979,20 @@ Hello, World!</pre>
           <h3 class="notes-subtitle">Each term in detail</h3>
 
           <dl class="notes-defs">
+            <dt>SDK (Software Development Kit)</dt>
+            <dd>
+              <strong>What it is:</strong> A <em>general</em> term for a
+              package of tools a developer needs to build software for a
+              specific language or platform: compiler, libraries, debugger,
+              documentation, sample code.<br />
+              <strong>Difference from JDK:</strong> SDK is the generic idea;
+              <strong>JDK is the SDK for Java</strong>. Other examples: Android
+              SDK, .NET SDK. Older docs sometimes say “Java SDK” (J2SDK) for
+              what is now called the JDK.<br />
+              <strong>Example:</strong> “Install the Java SDK” in a tutorial
+              means “install the JDK”.
+            </dd>
+
             <dt>JVM (Java Virtual Machine)</dt>
             <dd>
               <strong>What it is:</strong> A virtual “computer inside your
@@ -1529,6 +1743,128 @@ a.<span class="token-method">setTheme</span>(<span class="token-string">"light"<
 }</code></pre>
               </div>
             </div>
+
+            <h4 class="notes-subtitle">Example: PostgreSQL connection with Singleton</h4>
+            <p class="notes-hint">
+              <strong>Real life:</strong> Opening a database connection is slow.
+              Instead of calling <code>DriverManager.getConnection()</code> in
+              every DAO, one <code>PostgresConnection</code> class opens it once
+              and every DAO reuses the same instance. (Production apps usually use
+              a connection pool such as HikariCP, which is also created once.)
+            </p>
+            <dl class="notes-defs notes-defs--compact pattern-meta">
+              <dt>Needs</dt>
+              <dd>
+                The PostgreSQL JDBC driver on the classpath (Maven artifact
+                <code>org.postgresql:postgresql</code>) and a running Postgres
+                server. Credentials come from environment variables, not from
+                source code.
+              </dd>
+              <dt>How it stays single</dt>
+              <dd>
+                <code>private</code> constructor (no <code>new</code> from
+                outside), a <code>private static</code> field for the one
+                instance, and a <code>synchronized getInstance()</code> so two
+                threads cannot create two objects.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                  <span class="code-card__compare-label">PostgresConnection (Singleton)</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class PostgresConnection {
+
+    // The one and only instance
+    private static PostgresConnection instance;
+
+    private final Connection connection;
+
+    // private: nobody else can call new PostgresConnection()
+    private PostgresConnection() {
+        String url  = System.getenv().getOrDefault(
+                "DB_URL", "jdbc:postgresql://localhost:5432/mydb");
+        String user = System.getenv("DB_USER");
+        String pass = System.getenv("DB_PASSWORD");
+        try {
+            this.connection = DriverManager.getConnection(url, user, pass);
+            System.out.println("Postgres connection opened");
+        } catch (SQLException e) {
+            throw new IllegalStateException("Cannot connect to PostgreSQL", e);
+        }
+    }
+
+    // synchronized: safe when several threads call it at once
+    public static synchronized PostgresConnection getInstance() {
+        if (instance == null) {
+            instance = new PostgresConnection();   // created only on first call
+        }
+        return instance;
+    }
+
+    public Connection getConnection() {
+        return connection;
+    }
+}</code></pre>
+              </div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                  <span class="code-card__compare-label">Using it from two DAOs</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+public class PostgresSingletonDemo {
+    public static void main(String[] args) throws Exception {
+        // Both calls return the SAME object; the connection opens once
+        PostgresConnection db1 = PostgresConnection.getInstance();
+        PostgresConnection db2 = PostgresConnection.getInstance();
+        System.out.println(db1 == db2);          // true
+
+        Connection con = db1.getConnection();
+        try (Statement st = con.createStatement();
+             ResultSet rs = st.executeQuery("SELECT version()")) {
+            if (rs.next()) {
+                System.out.println(rs.getString(1));
+            }
+        }
+    }
+}</code></pre>
+              </div>
+            </div>
+            <p class="notes-hint">
+              <strong>Run it:</strong> set
+              <code>DB_USER</code> and <code>DB_PASSWORD</code> (and
+              <code>DB_URL</code> if not the default), then run with the driver
+              jar on the classpath, for example
+              <code>java -cp .:postgresql.jar PostgresSingletonDemo</code>.
+              Output: <code>Postgres connection opened</code>, then
+              <code>true</code>, then the server version.
+            </p>
+            <p class="notes-hint">
+              <strong>Caveat:</strong> A single shared <code>Connection</code>
+              is not thread-safe for concurrent queries and can time out. Use it
+              to learn the pattern. For real services, make a pooled
+              <code>DataSource</code> (HikariCP) the singleton, or let Spring
+              Boot manage it as a bean.
+            </p>
           </article>
 
           <article class="pattern-section" id="pattern-observer">
@@ -1664,6 +2000,1319 @@ drink = <span class="token-keyword">new</span> <span class="token-class">SugarDe
               </div>
             </div>
           </article>
+        </section>
+
+        <section id="java-variables">
+          <h2>7. Java Variables</h2>
+          <p class="lead">
+            A <strong>variable</strong> is a named place in memory that holds a
+            value. Java is <strong>statically typed</strong>: you declare the
+            type (<code>int</code>, <code>String</code>, ...) and the compiler
+            checks every use. Where you declare a variable decides its
+            <strong>kind</strong>, its <strong>lifetime</strong> and its
+            <strong>default value</strong>.
+          </p>
+
+          <h3 class="notes-subtitle">Quick comparison of variable kinds</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Kind</th>
+                <th scope="col">Declared</th>
+                <th scope="col">Lives as long as</th>
+                <th scope="col">Default value?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Local</strong></td>
+                <td>Inside a method, constructor or block</td>
+                <td>The block runs</td>
+                <td>No. You must assign before use.</td>
+              </tr>
+              <tr>
+                <td><strong>Instance</strong></td>
+                <td>Inside a class, outside methods, no <code>static</code></td>
+                <td>The object exists</td>
+                <td>Yes (<code>0</code>, <code>false</code>, <code>null</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Static (class)</strong></td>
+                <td>Inside a class with <code>static</code></td>
+                <td>The class is loaded</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td><strong>Parameter</strong></td>
+                <td>In the method signature</td>
+                <td>The method call</td>
+                <td>No. The caller supplies the value.</td>
+              </tr>
+              <tr>
+                <td><strong>Constant (<code>final</code>)</strong></td>
+                <td>Any kind, with <code>final</code></td>
+                <td>Same as its kind</td>
+                <td>Must be assigned exactly once</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <nav class="pattern-index" aria-label="Variable topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li>
+                <a class="pattern-index__link" href="#var-local">
+                  <span class="pattern-letter">1.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Local variables</span>
+                    <span class="pattern-index__desc">Inside a method or block</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#var-instance">
+                  <span class="pattern-letter">2.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Instance variables</span>
+                    <span class="pattern-index__desc">One copy per object</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#var-static">
+                  <span class="pattern-letter">3.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Static variables</span>
+                    <span class="pattern-index__desc">One copy shared by the class</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#var-parameter">
+                  <span class="pattern-letter">4.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Parameters</span>
+                    <span class="pattern-index__desc">Values passed into a method</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#var-final">
+                  <span class="pattern-letter">5.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Constants (final)</span>
+                    <span class="pattern-index__desc">Assigned once, never changed</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#var-types">
+                  <span class="pattern-letter">6.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Primitive vs reference types</span>
+                    <span class="pattern-index__desc">What the variable actually holds</span>
+                  </span>
+                </a>
+              </li>
+            </ol>
+          </nav>
+
+          <!-- 1. LOCAL -->
+          <article class="pattern-section" id="var-local">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">1.</span> Local variables
+            </h3>
+            <dl class="notes-defs">
+              <dt>What it is</dt>
+              <dd>
+                A variable declared <strong>inside a method, constructor or
+                block</strong> (<code>if</code>, <code>for</code>, ...). It is
+                visible only in that block and disappears when the block ends.
+                It lives on the <strong>stack</strong>. It has <strong>no default
+                value</strong>, and the compiler rejects reading it before you
+                assign it. It cannot use <code>public</code>,
+                <code>private</code> or <code>static</code>.
+              </dd>
+              <dt>Use cases</dt>
+              <dd>
+                Loop counters, temporary results, intermediate calculations,
+                holding a value returned by another method.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class LocalDemo {
+    public static void main(String[] args) {
+        int sum = 0;                     // local: must be initialized
+        for (int i = 1; i &lt;= 3; i++) {   // i exists only inside the loop
+            sum += i;
+        }
+        // System.out.println(i);        // compile error: i is out of scope
+
+        int total;
+        // System.out.println(total);    // compile error: might not have been initialized
+        total = sum * 2;
+        System.out.println(total);       // 12
+
+        var message = "Hello";           // Java 10+: type inferred as String
+        System.out.println(message);
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Why does a local variable have no default value?</dt>
+              <dd>
+                Local variables live on the stack and are not zeroed by the JVM.
+                The compiler forces you to assign them first (definite
+                assignment), which prevents bugs from reading garbage values.
+              </dd>
+              <dt>Q. What does <code>var</code> do? Is Java now dynamically typed?</dt>
+              <dd>
+                <code>var</code> (Java 10+) lets the compiler infer the type of a
+                <strong>local</strong> variable from its initializer. The type is
+                still fixed at compile time, so Java stays statically typed. You
+                cannot use <code>var</code> for fields or parameters, or without
+                an initializer.
+              </dd>
+              <dt>Q. Can two local variables in nested blocks have the same name?</dt>
+              <dd>
+                No. A local variable cannot shadow another local variable that is
+                still in scope. Sibling blocks can reuse a name, because the
+                first one is already out of scope.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 2. INSTANCE -->
+          <article class="pattern-section" id="var-instance">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">2.</span> Instance variables
+            </h3>
+            <dl class="notes-defs">
+              <dt>What it is</dt>
+              <dd>
+                A variable declared in a class, outside any method, <strong>without
+                <code>static</code></strong>. Every object gets its <strong>own
+                copy</strong>. It is stored on the <strong>heap</strong> with the
+                object, gets a default value (<code>0</code>,
+                <code>false</code>, <code>null</code>) and lives as long as the
+                object does. Also called a <strong>field</strong> or
+                <strong>attribute</strong>.
+              </dd>
+              <dt>Use cases</dt>
+              <dd>
+                Data that describes one object: a student's name, an account
+                balance, an order's status. In Spring Boot, entity fields and
+                injected dependencies in a <code>@Service</code> are instance
+                variables.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>class Student {
+    private String name;   // instance variable, default null
+    private int marks;     // instance variable, default 0
+
+    Student(String name, int marks) {
+        this.name = name;  // 'this' separates the field from the parameter
+        this.marks = marks;
+    }
+
+    int getMarks() { return marks; }
+}
+
+public class InstanceDemo {
+    public static void main(String[] args) {
+        Student a = new Student("Asha", 90);
+        Student b = new Student("Ravi", 75);
+        System.out.println(a.getMarks()); // 90, a has its own copy
+        System.out.println(b.getMarks()); // 75, b has its own copy
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What are the default values of instance variables?</dt>
+              <dd>
+                <code>0</code> for <code>byte</code>, <code>short</code>,
+                <code>int</code>, <code>long</code>; <code>0.0</code> for
+                <code>float</code> and <code>double</code>;
+                <code>'\u0000'</code> for <code>char</code>; <code>false</code>
+                for <code>boolean</code>; <code>null</code> for every reference
+                type.
+              </dd>
+              <dt>Q. What is the <code>this</code> keyword used for here?</dt>
+              <dd>
+                <code>this</code> refers to the current object. It separates an
+                instance variable from a parameter or local variable with the
+                same name, as in <code>this.name = name</code>.
+              </dd>
+              <dt>Q. Why should instance variables usually be <code>private</code>?</dt>
+              <dd>
+                Encapsulation. Other classes go through getters and setters, so
+                you can validate values and change the internals later without
+                breaking callers.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 3. STATIC -->
+          <article class="pattern-section" id="var-static">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">3.</span> Static variables
+            </h3>
+            <dl class="notes-defs">
+              <dt>What it is</dt>
+              <dd>
+                A field declared with <code>static</code>. There is <strong>one
+                copy per class</strong>, shared by all objects. It is created
+                when the class is loaded, gets a default value, and is reached
+                through the class name (<code>Counter.total</code>).
+              </dd>
+              <dt>Use cases</dt>
+              <dd>
+                Counters of created objects, shared configuration, caches,
+                constants (<code>static final</code>), and loggers
+                (<code>private static final Logger log = ...</code>).
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>class Counter {
+    static int total = 0;      // one copy shared by every Counter
+    int id;                    // one copy per object
+
+    Counter() {
+        total++;
+        id = total;
+    }
+}
+
+public class StaticDemo {
+    public static void main(String[] args) {
+        Counter c1 = new Counter();
+        Counter c2 = new Counter();
+        System.out.println(c1.id);          // 1
+        System.out.println(c2.id);          // 2
+        System.out.println(Counter.total);  // 2, access via the class name
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Instance variable vs static variable?</dt>
+              <dd>
+                An instance variable has one copy per object and needs an object
+                to reach it. A static variable has one copy per class, shared by
+                all objects, and is reached through the class name.
+              </dd>
+              <dt>Q. Can a static method use an instance variable?</dt>
+              <dd>
+                Not directly. A static method has no <code>this</code>, so it
+                needs an object reference (<code>obj.field</code>). The reverse
+                is allowed: instance methods can use static variables.
+              </dd>
+              <dt>Q. Are static variables thread-safe?</dt>
+              <dd>
+                No. They are shared by all threads, so changing one from several
+                threads needs synchronization, <code>volatile</code>, or an
+                atomic class such as <code>AtomicInteger</code>. Mutable static
+                state also makes tests harder, so avoid it in Spring beans.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 4. PARAMETER -->
+          <article class="pattern-section" id="var-parameter">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">4.</span> Parameters
+            </h3>
+            <dl class="notes-defs">
+              <dt>What it is</dt>
+              <dd>
+                A variable listed in a method or constructor signature. It acts
+                like a local variable that the <strong>caller initializes</strong>
+                with an argument. Java is always <strong>pass-by-value</strong>:
+                the method receives a <em>copy</em> of the value. For objects, the
+                copied value is the <strong>reference</strong>.
+              </dd>
+              <dt>Use cases</dt>
+              <dd>
+                Passing input into methods, such as a user id into
+                <code>findById(id)</code>, or a request body into a controller
+                method in Spring Boot.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class ParamDemo {
+    static void addBonus(int marks) {
+        marks = marks + 5;               // changes only the copy
+    }
+
+    static void addExclaim(StringBuilder sb) {
+        sb.append("!");                  // changes the shared object
+    }
+
+    static void replace(StringBuilder sb) {
+        sb = new StringBuilder("new");   // changes only the local reference
+    }
+
+    public static void main(String[] args) {
+        int m = 80;
+        addBonus(m);
+        System.out.println(m);           // 80, unchanged
+
+        StringBuilder text = new StringBuilder("Hi");
+        addExclaim(text);
+        System.out.println(text);        // Hi!
+
+        replace(text);
+        System.out.println(text);        // Hi!, still the original object
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Is Java pass-by-value or pass-by-reference?</dt>
+              <dd>
+                Always pass-by-value. For primitives, the value is copied. For
+                objects, the <em>reference</em> is copied, so the method can
+                change the object's contents but cannot make the caller's
+                variable point to a different object.
+              </dd>
+              <dt>Q. What is a varargs parameter?</dt>
+              <dd>
+                <code>int... nums</code> accepts zero or more arguments and
+                arrives as an array. It must be the last parameter, and a method
+                can have only one.
+              </dd>
+              <dt>Q. Parameter vs argument?</dt>
+              <dd>
+                A parameter is the variable in the method declaration. An
+                argument is the actual value passed in the call.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 5. FINAL -->
+          <article class="pattern-section" id="var-final">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">5.</span> Constants (<code>final</code>)
+            </h3>
+            <dl class="notes-defs">
+              <dt>What it is</dt>
+              <dd>
+                A variable marked <code>final</code> can be assigned
+                <strong>only once</strong>. A constant is usually
+                <code>public static final</code> with an
+                <code>UPPER_SNAKE_CASE</code> name. For a reference type,
+                <code>final</code> locks the <strong>reference</strong>, not the
+                object's contents.
+              </dd>
+              <dt>Use cases</dt>
+              <dd>
+                Fixed values such as tax rates and limits, immutable fields set
+                in a constructor, and values captured by lambdas (which must be
+                final or effectively final). Spring beans often use
+                <code>private final</code> fields for constructor injection.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>import java.util.ArrayList;
+import java.util.List;
+
+public class FinalDemo {
+    public static final double TAX_RATE = 0.18;   // constant
+
+    private final String id;                      // set once in the constructor
+
+    FinalDemo(String id) {
+        this.id = id;
+    }
+
+    public static void main(String[] args) {
+        // TAX_RATE = 0.20;                        // compile error
+
+        final List&lt;String&gt; names = new ArrayList&lt;&gt;();
+        names.add("Asha");                         // allowed: object contents change
+        // names = new ArrayList&lt;&gt;();             // compile error: reference is final
+
+        System.out.println(names + " " + TAX_RATE);
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. If a variable is <code>final</code>, is the object immutable?</dt>
+              <dd>
+                No. <code>final</code> only stops reassignment. A
+                <code>final List</code> can still have items added. An immutable
+                object needs final fields and no way to change its state, like
+                <code>String</code>.
+              </dd>
+              <dt>Q. What is a blank final variable?</dt>
+              <dd>
+                A <code>final</code> field with no initializer at its
+                declaration. You must assign it exactly once in every
+                constructor (or initializer block).
+              </dd>
+              <dt>Q. final vs finally vs finalize?</dt>
+              <dd>
+                <code>final</code> is a modifier for variables, methods and
+                classes. <code>finally</code> is a block that runs after
+                <code>try</code>/<code>catch</code>. <code>finalize()</code> is a
+                deprecated method the garbage collector used to call. Do not use
+                it.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 6. TYPES -->
+          <article class="pattern-section" id="var-types">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">6.</span> Primitive vs reference types
+            </h3>
+            <dl class="notes-defs">
+              <dt>What it is</dt>
+              <dd>
+                Every variable has a type. A <strong>primitive</strong> variable
+                holds the value itself. A <strong>reference</strong> variable
+                holds the address of an object on the heap, or
+                <code>null</code>. Java has 8 primitives; everything else
+                (<code>String</code>, arrays, your classes) is a reference type.
+              </dd>
+              <dt>Use cases</dt>
+              <dd>
+                Use primitives for numbers and flags (fast, never
+                <code>null</code>). Use references for objects, collections, and
+                values that can be absent. Use wrapper types
+                (<code>Integer</code>, <code>Long</code>) where generics or
+                <code>null</code> are needed, for example
+                <code>List&lt;Integer&gt;</code>.
+              </dd>
+            </dl>
+
+            <table class="notes-table">
+              <thead>
+                <tr>
+                  <th scope="col">Type</th>
+                  <th scope="col">Size</th>
+                  <th scope="col">Default</th>
+                  <th scope="col">Typical use</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>byte</code></td><td>8-bit</td><td><code>0</code></td><td>Raw data, file and network bytes</td></tr>
+                <tr><td><code>short</code></td><td>16-bit</td><td><code>0</code></td><td>Rarely used</td></tr>
+                <tr><td><code>int</code></td><td>32-bit</td><td><code>0</code></td><td>Default for whole numbers</td></tr>
+                <tr><td><code>long</code></td><td>64-bit</td><td><code>0L</code></td><td>IDs, timestamps, large counts</td></tr>
+                <tr><td><code>float</code></td><td>32-bit</td><td><code>0.0f</code></td><td>Approximate decimals, low precision</td></tr>
+                <tr><td><code>double</code></td><td>64-bit</td><td><code>0.0</code></td><td>Default for decimals (not for money)</td></tr>
+                <tr><td><code>char</code></td><td>16-bit</td><td><code>'\u0000'</code></td><td>One UTF-16 character</td></tr>
+                <tr><td><code>boolean</code></td><td>JVM-dependent</td><td><code>false</code></td><td>Flags and conditions</td></tr>
+              </tbody>
+            </table>
+
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class TypesDemo {
+    public static void main(String[] args) {
+        // Primitives: the variable holds the value
+        int a = 10;
+        int b = a;          // copies the value
+        b = 20;
+        System.out.println(a);  // 10
+
+        // References: the variable holds an address
+        int[] x = {1, 2};
+        int[] y = x;        // copies the address, same array
+        y[0] = 99;
+        System.out.println(x[0]); // 99
+
+        // == compares references; equals() compares content
+        String s1 = new String("hi");
+        String s2 = new String("hi");
+        System.out.println(s1 == s2);       // false
+        System.out.println(s1.equals(s2));  // true
+
+        Integer boxed = 5;  // autoboxing: int to Integer
+        int plain = boxed;  // unboxing: Integer to int
+
+        String missing = null;
+        // missing.length();   // NullPointerException at run time
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Primitive vs reference type?</dt>
+              <dd>
+                A primitive holds the value directly, cannot be
+                <code>null</code> and has no methods. A reference holds an
+                address of an object, can be <code>null</code> and gives access
+                to methods.
+              </dd>
+              <dt>Q. What is the difference between <code>==</code> and <code>equals()</code>?</dt>
+              <dd>
+                For primitives, <code>==</code> compares values. For objects,
+                <code>==</code> compares whether both variables point to the
+                same object. <code>equals()</code> compares content, if the class
+                overrides it (as <code>String</code> does).
+              </dd>
+              <dt>Q. What are autoboxing and unboxing? What can go wrong?</dt>
+              <dd>
+                The compiler converts between primitives and wrapper classes
+                automatically (<code>int</code> and <code>Integer</code>).
+                Unboxing a <code>null</code> wrapper throws a
+                <code>NullPointerException</code>. Comparing two
+                <code>Integer</code> objects with <code>==</code> is only
+                reliable for small cached values (-128 to 127).
+              </dd>
+              <dt>Q. Why not use <code>double</code> for money?</dt>
+              <dd>
+                Binary floating point cannot represent values like
+                <code>0.1</code> exactly, so errors build up. Use
+                <code>BigDecimal</code> or store whole cents in a
+                <code>long</code>.
+              </dd>
+              <dt>Q. Where are variables stored in memory?</dt>
+              <dd>
+                Local variables and parameters (and the references themselves)
+                live on the thread's <strong>stack</strong>. Objects and their
+                instance variables live on the <strong>heap</strong>. Static
+                variables are kept with the class data in the JVM's metadata
+                area.
+              </dd>
+            </dl>
+          </article>
+
+          <h3 class="notes-subtitle">Naming rules and conventions</h3>
+          <ul class="notes-list">
+            <li>
+              A name may contain letters, digits, <code>_</code> and
+              <code>$</code>, cannot start with a digit, and cannot be a
+              reserved keyword (<code>class</code>, <code>int</code>, ...).
+              Names are <strong>case-sensitive</strong>.
+            </li>
+            <li>
+              Variables and methods use <strong>camelCase</strong>:
+              <code>totalMarks</code>.
+            </li>
+            <li>
+              Constants use <strong>UPPER_SNAKE_CASE</strong>:
+              <code>MAX_RETRIES</code>.
+            </li>
+            <li>Classes use <strong>PascalCase</strong>: <code>StudentService</code>.</li>
+            <li>Pick names that say what the value means, not <code>x</code> or <code>temp</code>.</li>
+          </ul>
+        </section>
+
+        <section id="java-type-casting">
+          <h2>8. Java Type Casting</h2>
+          <p class="lead">
+            <strong>Type casting</strong> converts a value from one type to
+            another. Java does it in two situations: between
+            <strong>primitive types</strong> (<code>int</code> to
+            <code>double</code>, ...) and between <strong>reference
+            types</strong> in an inheritance hierarchy (<code>Animal</code> to
+            <code>Dog</code>). Casting never changes the object itself. It
+            only changes how the compiler (and the value) is treated.
+          </p>
+
+          <h3 class="notes-subtitle">Quick comparison</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Kind</th>
+                <th scope="col">Direction</th>
+                <th scope="col">Cast syntax needed?</th>
+                <th scope="col">Risk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Widening</strong> (primitive)</td>
+                <td>Small type to larger type (<code>int</code> to <code>long</code>)</td>
+                <td>No, automatic</td>
+                <td>Safe. Only <code>int</code>/<code>long</code> to float types may lose precision.</td>
+              </tr>
+              <tr>
+                <td><strong>Narrowing</strong> (primitive)</td>
+                <td>Large type to smaller type (<code>double</code> to <code>int</code>)</td>
+                <td>Yes, explicit <code>(int)</code></td>
+                <td>Data loss: truncation or overflow</td>
+              </tr>
+              <tr>
+                <td><strong>Upcasting</strong> (reference)</td>
+                <td>Child to parent (<code>Dog</code> to <code>Animal</code>)</td>
+                <td>No, automatic</td>
+                <td>Safe. Child-only methods are hidden.</td>
+              </tr>
+              <tr>
+                <td><strong>Downcasting</strong> (reference)</td>
+                <td>Parent to child (<code>Animal</code> to <code>Dog</code>)</td>
+                <td>Yes, explicit <code>(Dog)</code></td>
+                <td><code>ClassCastException</code> at run time</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <nav class="pattern-index" aria-label="Type casting topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li>
+                <a class="pattern-index__link" href="#cast-widening">
+                  <span class="pattern-letter">1.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Widening (implicit)</span>
+                    <span class="pattern-index__desc">Small type to larger type, automatic</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#cast-narrowing">
+                  <span class="pattern-letter">2.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Narrowing (explicit)</span>
+                    <span class="pattern-index__desc">Large type to smaller type, can lose data</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#cast-expressions">
+                  <span class="pattern-letter">3.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Casting in expressions</span>
+                    <span class="pattern-index__desc">Promotion rules, integer division, compound assignment</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#cast-objects">
+                  <span class="pattern-letter">4.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Object casting</span>
+                    <span class="pattern-index__desc">Upcasting, downcasting and instanceof</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#cast-wrapper-string">
+                  <span class="pattern-letter">5.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Wrappers and Strings</span>
+                    <span class="pattern-index__desc">Boxing, parsing, and why (int) "42" fails</span>
+                  </span>
+                </a>
+              </li>
+            </ol>
+          </nav>
+
+          <!-- 1. WIDENING -->
+          <article class="pattern-section" id="cast-widening">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">1.</span> Widening (implicit) casting
+            </h3>
+            <dl class="notes-defs">
+              <dt>What it is</dt>
+              <dd>
+                Java converts a smaller type to a larger one on its own, because
+                every value of the small type fits in the larger type. The order
+                is <code>byte</code> &rarr; <code>short</code> &rarr;
+                <code>int</code> &rarr; <code>long</code> &rarr;
+                <code>float</code> &rarr; <code>double</code>.
+                <code>char</code> also widens to <code>int</code> and above.
+              </dd>
+              <dt>Watch out</dt>
+              <dd>
+                <code>int</code> to <code>float</code> and <code>long</code> to
+                <code>float</code>/<code>double</code> are allowed, but the
+                result can lose low-order digits because a float has fewer
+                significant bits.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class WideningDemo {
+    public static void main(String[] args) {
+        byte  b = 10;
+        short s = b;          // byte  -> short
+        int   i = s;          // short -> int
+        long  l = i;          // int   -> long
+        float f = l;          // long  -> float
+        double d = f;         // float -> double
+        System.out.println(d);            // 10.0
+
+        char c = 'A';
+        int code = c;                      // char -> int
+        System.out.println(code);          // 65
+
+        // Precision can be lost going to float
+        int n = 123456789;
+        float fl = n;
+        System.out.println((int) fl);      // 123456792, not 123456789
+
+        // Literal types matter
+        float f2 = 10;        // OK: int literal widens to float
+        // float f3 = 3.14;   // compile error: 3.14 is a double
+        float f4 = 3.14f;     // OK
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Which conversions does Java do automatically?</dt>
+              <dd>
+                Widening primitive conversions (small to large), upcasting of
+                references, and boxing/unboxing. Everything that can lose data
+                or fail at run time needs an explicit cast.
+              </dd>
+              <dt>Q. Can widening lose data?</dt>
+              <dd>
+                Yes, in one case: <code>int</code> or <code>long</code> to
+                <code>float</code>, and <code>long</code> to
+                <code>double</code>. The value stays close but the exact
+                low digits can change.
+              </dd>
+              <dt>Q. Why does <code>float f = 3.14;</code> not compile?</dt>
+              <dd>
+                A decimal literal is a <code>double</code> by default.
+                Going from <code>double</code> to <code>float</code> is
+                narrowing, so you need <code>3.14f</code> or
+                <code>(float) 3.14</code>.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 2. NARROWING -->
+          <article class="pattern-section" id="cast-narrowing">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">2.</span> Narrowing (explicit) casting
+            </h3>
+            <dl class="notes-defs">
+              <dt>What it is</dt>
+              <dd>
+                You convert a larger type to a smaller one by writing the target
+                type in parentheses: <code>(int) value</code>. The compiler
+                forces this because the value may not fit.
+              </dd>
+              <dt>What happens to the value</dt>
+              <dd>
+                <strong>Floating point to integer:</strong> the fraction is cut
+                off (truncated toward zero, not rounded). Values too large for
+                the target saturate to its maximum or minimum.<br />
+                <strong>Integer to a smaller integer:</strong> only the lowest
+                bits are kept, so the value can wrap around (overflow) and even
+                change sign.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class NarrowingDemo {
+    public static void main(String[] args) {
+        double pi = 3.99;
+        int t = (int) pi;
+        System.out.println(t);                 // 3 (truncated, not rounded)
+        System.out.println((int) -3.99);       // -3 (toward zero)
+        System.out.println((int) Math.round(3.99)); // 4 (round first, then cast)
+
+        int big = 130;
+        byte b = (byte) big;
+        System.out.println(b);                 // -126 (overflow: 130 - 256)
+
+        long huge = 3_000_000_000L;
+        int x = (int) huge;
+        System.out.println(x);                 // -1294967296 (upper bits dropped)
+
+        System.out.println((int) 1e20);        // 2147483647 (Integer.MAX_VALUE)
+        System.out.println((int) Double.NaN);  // 0
+
+        char c = (char) 66;
+        System.out.println(c);                 // B
+        char next = (char) ('A' + 1);
+        System.out.println(next);              // B
+
+        // Safe narrowing: check the range first
+        long value = 500L;
+        int safe = Math.toIntExact(value);     // throws ArithmeticException if it does not fit
+        System.out.println(safe);
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What does <code>(int) 3.99</code> return? Is it rounded?</dt>
+              <dd>
+                It returns <code>3</code>. A cast truncates toward zero. Use
+                <code>Math.round()</code> if you want rounding.
+              </dd>
+              <dt>Q. What is the result of <code>(byte) 130</code>?</dt>
+              <dd>
+                <code>-126</code>. A byte holds -128 to 127, so only the low 8
+                bits of 130 are kept, which read as a negative number.
+              </dd>
+              <dt>Q. How do you narrow a <code>long</code> to an <code>int</code> safely?</dt>
+              <dd>
+                Use <code>Math.toIntExact(value)</code>. It throws an
+                <code>ArithmeticException</code> instead of silently wrapping.
+              </dd>
+              <dt>Q. What does casting <code>NaN</code> or a huge double to <code>int</code> give?</dt>
+              <dd>
+                <code>NaN</code> becomes <code>0</code>. A value above the
+                range becomes <code>Integer.MAX_VALUE</code>, and one below
+                becomes <code>Integer.MIN_VALUE</code>.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 3. EXPRESSIONS -->
+          <article class="pattern-section" id="cast-expressions">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">3.</span> Casting in expressions
+            </h3>
+            <dl class="notes-defs">
+              <dt>Numeric promotion rules</dt>
+              <dd>
+                In an arithmetic expression, <code>byte</code>,
+                <code>short</code> and <code>char</code> are first promoted to
+                <code>int</code>. If any operand is <code>long</code>,
+                <code>float</code> or <code>double</code>, the whole expression
+                moves to the largest of those types. So
+                <code>byte + byte</code> is an <code>int</code>.
+              </dd>
+              <dt>Compound assignment</dt>
+              <dd>
+                <code>x += y</code> includes a hidden cast to the type of
+                <code>x</code>. That is why <code>b += 5</code> compiles for a
+                <code>byte</code> while <code>b = b + 5</code> does not.
+              </dd>
+              <dt>Integer division</dt>
+              <dd>
+                <code>int / int</code> gives an <code>int</code>. Cast one
+                operand <em>before</em> dividing to get a decimal result.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class ExpressionCastDemo {
+    public static void main(String[] args) {
+        byte a = 10, b = 20;
+        // byte c = a + b;           // compile error: a + b is an int
+        int  c = a + b;              // OK
+        byte d = (byte) (a + b);     // OK with an explicit cast
+
+        byte s = 10;
+        s += 5;                      // OK: hidden cast back to byte
+        // s = s + 5;                // compile error
+
+        System.out.println(5 / 2);               // 2
+        System.out.println((double) 5 / 2);      // 2.5  (cast applies to 5 first)
+        System.out.println((double) (5 / 2));    // 2.0  (integer division already happened)
+        System.out.println(5 / 2.0);             // 2.5
+
+        System.out.println('a' + 1);             // 98   (char + int = int)
+        System.out.println((char) ('a' + 1));    // b
+
+        int x = 7;
+        x += 3.9;                    // hidden cast: x = (int) (x + 3.9)
+        System.out.println(x);       // 10
+
+        long total = 1_000_000 * 1_000_000;        // overflow: int * int
+        long right = 1_000_000L * 1_000_000;       // long * int -> long
+        System.out.println(total);   // -727379968
+        System.out.println(right);   // 1000000000000
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Why does <code>byte c = a + b;</code> not compile?</dt>
+              <dd>
+                Both bytes are promoted to <code>int</code> before adding, so
+                the result is an <code>int</code>. Assigning it to a byte needs
+                a cast. (If both sides are compile-time constants that fit in a
+                byte, the compiler allows it.)
+              </dd>
+              <dt>Q. Difference between <code>(double) 5 / 2</code> and <code>(double) (5 / 2)</code>?</dt>
+              <dd>
+                The first casts <code>5</code> to a double, so the division is
+                done in double and gives <code>2.5</code>. The second divides
+                the ints first (<code>2</code>), then converts, giving
+                <code>2.0</code>.
+              </dd>
+              <dt>Q. What is the difference between <code>s += 5</code> and <code>s = s + 5</code> for a <code>byte</code>?</dt>
+              <dd>
+                The compound form adds an implicit cast to the type of the left
+                side. The long form does not, so it fails to compile.
+              </dd>
+              <dt>Q. Why is <code>long x = 1_000_000 * 1_000_000;</code> wrong?</dt>
+              <dd>
+                The multiplication happens in <code>int</code> and overflows
+                before it is widened to <code>long</code>. Make one operand a
+                <code>long</code> (<code>1_000_000L</code>).
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 4. OBJECTS -->
+          <article class="pattern-section" id="cast-objects">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">4.</span> Object (reference) casting
+            </h3>
+            <dl class="notes-defs">
+              <dt>Upcasting</dt>
+              <dd>
+                Treating a child object as its parent type:
+                <code>Animal a = new Dog();</code>. It is automatic and always
+                safe. Through <code>a</code> you can call only methods declared
+                in <code>Animal</code>, but an overridden method still runs the
+                <code>Dog</code> version (runtime polymorphism).
+              </dd>
+              <dt>Downcasting</dt>
+              <dd>
+                Treating a parent reference as a child type:
+                <code>Dog d = (Dog) a;</code>. It needs an explicit cast. The
+                compiler allows it when the types are related, but the JVM
+                checks the real object at run time and throws
+                <code>ClassCastException</code> if it is not a
+                <code>Dog</code>.
+              </dd>
+              <dt>instanceof</dt>
+              <dd>
+                Tests the real type before a downcast. Since Java 16 you can
+                combine the test and the cast: <code>if (a instanceof Dog d)</code>.
+              </dd>
+              <dt>Unrelated types</dt>
+              <dd>
+                Casting between classes with no inheritance link (for example
+                <code>String</code> to <code>Integer</code>) is a
+                <strong>compile error</strong>, not a run-time one.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>class Animal {
+    void eat()   { System.out.println("Animal eats"); }
+    void sound() { System.out.println("Some sound"); }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() { System.out.println("Woof"); }
+    void fetch() { System.out.println("Dog fetches"); }
+}
+
+class Cat extends Animal {
+    @Override
+    void sound() { System.out.println("Meow"); }
+}
+
+public class ObjectCastDemo {
+    public static void main(String[] args) {
+        // Upcasting: automatic and safe
+        Animal a = new Dog();
+        a.eat();                 // Animal eats
+        a.sound();               // Woof  (Dog's override runs)
+        // a.fetch();            // compile error: Animal has no fetch()
+
+        // Downcasting: explicit, checked at run time
+        Dog d = (Dog) a;         // OK: the object really is a Dog
+        d.fetch();               // Dog fetches
+
+        // Wrong downcast: compiles, fails at run time
+        Animal cat = new Cat();
+        try {
+            Dog wrong = (Dog) cat;
+        } catch (ClassCastException e) {
+            System.out.println("Cannot cast Cat to Dog");
+        }
+
+        // Safe downcast with instanceof
+        if (cat instanceof Dog) {
+            ((Dog) cat).fetch();
+        } else {
+            System.out.println("Not a Dog");
+        }
+
+        // Pattern matching (Java 16+)
+        Animal pet = new Dog();
+        if (pet instanceof Dog dog) {
+            dog.fetch();         // no manual cast needed
+        }
+
+        // Unrelated classes: compile error
+        // Integer n = (Integer) "text";
+
+        // Object holds anything, so casts back are common
+        Object o = "hello";
+        String str = (String) o;
+        System.out.println(str.length());   // 5
+        // Integer num = (Integer) o;       // ClassCastException at run time
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between upcasting and downcasting?</dt>
+              <dd>
+                Upcasting goes from child to parent. It is implicit and safe.
+                Downcasting goes from parent to child. It needs an explicit
+                cast and can throw <code>ClassCastException</code>.
+              </dd>
+              <dt>Q. When is <code>ClassCastException</code> thrown?</dt>
+              <dd>
+                When you downcast a reference to a type that the real object is
+                not an instance of. It is an unchecked exception thrown at run
+                time. Use <code>instanceof</code> to avoid it.
+              </dd>
+              <dt>Q. Does casting change the object?</dt>
+              <dd>
+                No. The object keeps its real class. Only the reference type
+                changes, which decides what the compiler lets you call.
+              </dd>
+              <dt>Q. After <code>Animal a = new Dog(); a.sound();</code>, which method runs?</dt>
+              <dd>
+                <code>Dog.sound()</code>. Overridden methods are chosen by the
+                real object at run time. Fields and static methods are chosen by
+                the reference type.
+              </dd>
+              <dt>Q. Why is casting <code>String</code> to <code>Integer</code> a compile error but <code>(Dog) animal</code> is not?</dt>
+              <dd>
+                The compiler rejects a cast when the two classes cannot be in
+                the same hierarchy. <code>Dog</code> and <code>Animal</code>
+                are related, so the check is postponed to run time.
+              </dd>
+              <dt>Q. Why avoid casts on generics and what is an unchecked cast?</dt>
+              <dd>
+                Generic type arguments are erased at run time, so
+                <code>(List&lt;String&gt;) obj</code> cannot be verified. The
+                compiler gives an <em>unchecked</em> warning, and a wrong type
+                shows up later as a <code>ClassCastException</code> far from
+                the cast. Prefer proper generic types over casting.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 5. WRAPPERS AND STRINGS -->
+          <article class="pattern-section" id="cast-wrapper-string">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">5.</span> Wrappers and Strings
+            </h3>
+            <dl class="notes-defs">
+              <dt>Boxing and unboxing</dt>
+              <dd>
+                The compiler converts between a primitive and its wrapper
+                class (<code>int</code> and <code>Integer</code>)
+                automatically. A wrapper does <strong>not</strong> cast to a
+                different wrapper: <code>(Long) integerObject</code> is a
+                compile error.
+              </dd>
+              <dt>Strings are not cast</dt>
+              <dd>
+                A <code>String</code> is not a number, so <code>(int) "42"</code>
+                does not compile. Use a <strong>conversion method</strong>
+                instead: <code>Integer.parseInt()</code>,
+                <code>Double.parseDouble()</code>, <code>String.valueOf()</code>.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class WrapperStringDemo {
+    public static void main(String[] args) {
+        // Boxing and unboxing
+        Integer boxed = 5;           // int -> Integer
+        int plain = boxed;           // Integer -> int
+        double dd = boxed;           // unbox, then widen: Integer -> int -> double
+        // Long l = 5;               // compile error: int cannot box to Long
+        Long l = 5L;                 // OK
+        // Long l2 = (Long) boxed;   // compile error: Integer is not a Long
+        Long l3 = boxed.longValue(); // OK: convert explicitly
+
+        // String to number: parse, never cast
+        // int bad = (int) "42";     // compile error
+        int n = Integer.parseInt("42");
+        double x = Double.parseDouble("3.5");
+        boolean flag = Boolean.parseBoolean("true");
+
+        try {
+            Integer.parseInt("abc");
+        } catch (NumberFormatException e) {
+            System.out.println("Not a number");
+        }
+
+        // Number to String
+        String s1 = String.valueOf(42);
+        String s2 = Integer.toString(42);
+        String s3 = "" + 42;
+
+        // char and String
+        char c = "Java".charAt(0);   // 'J'
+        String fromChar = String.valueOf(c);
+        int digit = '7' - '0';       // 7 (character to its numeric value)
+        System.out.println(digit);
+
+        // Unboxing null fails
+        Integer missing = null;
+        // int boom = missing;       // NullPointerException at run time
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. How do you convert a <code>String</code> to an <code>int</code>?</dt>
+              <dd>
+                <code>Integer.parseInt(str)</code> returns an <code>int</code>.
+                <code>Integer.valueOf(str)</code> returns an <code>Integer</code>.
+                Both throw <code>NumberFormatException</code> for bad input.
+              </dd>
+              <dt>Q. Why can <code>Integer</code> be assigned to <code>double</code> but not to <code>Long</code>?</dt>
+              <dd>
+                Unboxing to <code>int</code> followed by widening to
+                <code>double</code> is allowed. An <code>Integer</code> is not
+                a <code>Long</code>, and Java does not do box-then-widen or
+                wrapper-to-wrapper conversion.
+              </dd>
+              <dt>Q. What is the difference between <code>(int) x</code> and <code>Integer.valueOf(x)</code>?</dt>
+              <dd>
+                <code>(int) x</code> is a primitive cast that gives an
+                <code>int</code>. <code>Integer.valueOf(...)</code> produces
+                an <code>Integer</code> object (small values come from a
+                cache) or parses a String.
+              </dd>
+              <dt>Q. How do you get the number from a digit character like <code>'7'</code>?</dt>
+              <dd>
+                Subtract <code>'0'</code> (<code>'7' - '0'</code> is
+                <code>7</code>) or use <code>Character.getNumericValue('7')</code>.
+                A plain <code>(int) '7'</code> gives the code <code>55</code>.
+              </dd>
+            </dl>
+          </article>
+
+          <h3 class="notes-subtitle">Common interview questions (quick round)</h3>
+          <dl class="notes-defs">
+            <dt>Q. What is type casting and what are its types?</dt>
+            <dd>
+              Converting a value from one type to another. Primitives: widening
+              (implicit) and narrowing (explicit). References: upcasting
+              (implicit) and downcasting (explicit).
+            </dd>
+            <dt>Q. Can you cast <code>boolean</code> to <code>int</code>?</dt>
+            <dd>
+              No. <code>boolean</code> cannot be cast to or from any other
+              primitive. Use <code>flag ? 1 : 0</code>.
+            </dd>
+            <dt>Q. What is the result of <code>byte b = (byte) 128;</code>?</dt>
+            <dd><code>-128</code>, because 128 overflows the byte range.</dd>
+            <dt>Q. What is the result of <code>char c = 'a'; c++;</code>? And <code>c + 1</code>?</dt>
+            <dd>
+              <code>c++</code> keeps it a <code>char</code> and gives
+              <code>'b'</code>. <code>c + 1</code> is an <code>int</code>
+              (<code>98</code>) unless you cast it back to <code>char</code>.
+            </dd>
+            <dt>Q. Is <code>0.1 + 0.2 == 0.3</code> true? How does casting help?</dt>
+            <dd>
+              No. Binary doubles cannot store these values exactly. Casting
+              does not fix it. Compare with a small tolerance or use
+              <code>BigDecimal</code>.
+            </dd>
+            <dt>Q. What is the difference between implicit and explicit casting?</dt>
+            <dd>
+              Implicit casting is done by the compiler when no data or type
+              safety can be lost. Explicit casting is written by you with
+              <code>(type)</code> and tells the compiler you accept the risk.
+            </dd>
+          </dl>
         </section>
       </main>
     </div>

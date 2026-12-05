@@ -3,11 +3,11 @@
   --surface: #1a2332;
   --surface-elevated: #243044;
   --border: rgba(255, 255, 255, 0.08);
-  --text: #e8edf4;
-  --text-muted: #9aa8b8;
-  --accent: #f89820;
-  --accent-soft: rgba(248, 152, 32, 0.15);
-  --link: #6cb6ff;
+  --text: #f5f7fb;
+  --text-muted: #c5d0de;
+  --accent: #ffb347;
+  --accent-soft: rgba(255, 179, 71, 0.16);
+  --link: #8cc8ff;
   --code-bg: #0d1117;
   --radius: 12px;
   --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
@@ -1217,4 +1217,324 @@ section p.lead code {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ==========================================================================
+   Readability overrides: larger type, higher contrast
+   ========================================================================== */
+
+body {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.75;
+}
+
+/* Headings */
+section h2 {
+  font-size: clamp(1.6rem, 1.4rem + 0.7vw, 2rem);
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.notes-subtitle {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.notes-callout h3,
+.notes-callout h3.notes-subtitle {
+  margin-top: 0;
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+/* Body text */
+section p.lead {
+  font-size: 1.125rem;
+  color: var(--text);
+}
+
+.notes-hint {
+  font-size: 1.0625rem;
+}
+
+.notes-list,
+.notes-steps {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.notes-list li + li,
+.notes-steps li + li {
+  margin-top: 0.6rem;
+}
+
+.notes-list strong,
+.notes-steps strong {
+  color: #ffffff;
+}
+
+/* Definitions */
+.notes-defs {
+  padding: 1.25rem 1.35rem;
+}
+
+.notes-defs dt {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
+.notes-defs dd {
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  border-left-width: 3px;
+  border-left-color: rgba(255, 179, 71, 0.55);
+}
+
+.notes-defs dd strong {
+  color: #ffffff;
+}
+
+/* Inline code */
+.notes-defs dd code,
+.notes-list code,
+.notes-steps code,
+.notes-flow__step code,
+section p.lead code,
+.notes-mnemonic__hint code {
+  font-size: 0.92em;
+  padding: 0.12em 0.4em;
+  color: #ffc875;
+  background: rgba(255, 179, 71, 0.16);
+}
+
+/* Table */
+.notes-table {
+  font-size: 1.0625rem;
+}
+
+.notes-table th,
+.notes-table td {
+  padding: 0.85rem 1rem;
+  line-height: 1.6;
+}
+
+.notes-table th {
+  color: #ffffff;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom: 2px solid rgba(255, 179, 71, 0.5);
+}
+
+.notes-table td {
+  color: var(--text-muted);
+}
+
+.notes-table td:first-child,
+.notes-table td strong {
+  color: #ffffff;
+}
+
+.notes-table td code {
+  font-size: 0.92em;
+  color: #ffc875;
+}
+
+.notes-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Callouts */
+.notes-callout {
+  padding: 1.25rem 1.35rem;
+}
+
+.notes-callout--analogy {
+  border-color: rgba(255, 179, 71, 0.4);
+  background: rgba(255, 179, 71, 0.08);
+}
+
+.notes-callout--remember {
+  border-color: rgba(63, 185, 80, 0.55);
+}
+
+.notes-remember-punch {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+/* Mnemonic chips and hint */
+.notes-mnemonic__label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.notes-mnemonic__hint {
+  max-width: 44rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.notes-mnemonic__hint strong {
+  color: #ffffff;
+}
+
+.notes-mnemonic__chip--jdk {
+  font-size: 1.85rem;
+}
+
+.notes-mnemonic__chip--jre {
+  font-size: 1.5rem;
+}
+
+.notes-mnemonic__chip--jvm {
+  font-size: 1.25rem;
+}
+
+.notes-mnemonic__arrow {
+  font-size: 1.4rem;
+}
+
+/* Flow strip */
+.notes-flow {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* Code */
+.code-block {
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.0625rem);
+  line-height: 1.7;
+  color: #e6edf3;
+}
+
+.code-card__lang {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.code-card__copy {
+  font-size: 0.875rem;
+}
+
+/* Sidebar */
+nav.toc h2 {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+nav.toc a {
+  font-size: 1.0625rem;
+  padding: 0.75rem 0.9rem;
+}
+
+nav.toc .num {
+  font-size: 0.9rem;
+  width: 2rem;
+  height: 2rem;
+}
+
+.toc-search__input {
+  font-size: 1rem;
+}
+
+/* Page header */
+.page-header h1 {
+  font-size: 1.35rem;
+}
+
+.page-header .badge {
+  font-size: 0.8125rem;
+}
+
+/* Design-pattern sections */
+.pattern-usage-tier h4 {
+  font-size: 1.15rem;
+}
+
+.pattern-usage-tier__note,
+.pattern-index__desc {
+  font-size: 1rem;
+}
+
+.pattern-usage-list {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.pattern-index__name {
+  font-size: 1.0625rem;
+}
+
+.pattern-index__file {
+  font-size: 0.8125rem;
+}
+
+.pattern-section__title {
+  font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+  color: #ffffff;
+}
+
+/* Supporting video links */
+.notes-videos {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem 1.1rem;
+  background: rgba(255, 85, 85, 0.07);
+  border: 1px solid rgba(255, 85, 85, 0.35);
+  border-radius: 10px;
+}
+
+.notes-videos .notes-subtitle {
+  margin: 0 0 0.75rem;
+}
+
+.notes-videos__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.notes-videos__link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.notes-videos__link:hover,
+.notes-videos__link:focus-visible {
+  background: rgba(255, 85, 85, 0.16);
+  border-color: rgba(255, 120, 120, 0.6);
+  outline: none;
+}
+
+.notes-videos__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  font-size: 0.8rem;
+  color: #ffffff;
+  background: #e5342d;
+  border-radius: 6px;
 }
