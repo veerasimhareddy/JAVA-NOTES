@@ -197,6 +197,13 @@
               Java Labeled Statements
             </a>
           </li>
+
+          <li>
+            <a href="#java-packages">
+              <span class="num">23</span>
+              Java Packages
+            </a>
+          </li>
         </ol>
     </nav>
 
@@ -9613,6 +9620,440 @@ for (...) {           // the labeled statement
             <dd>
               They are fine in small amounts. If the logic gets hard to follow,
               extract the loops into a method and use <code>return</code>.
+            </dd>
+          </dl>
+        </section>
+
+        <section id="java-packages">
+          <h2>23. Java Packages</h2>
+          <p class="lead">
+            A <strong>package</strong> is a named group of related classes,
+            interfaces and sub-packages. Think of it as a folder for your
+            code. Java's own library is split into packages (such as
+            <code>java.util</code>), and you put your own classes in packages
+            too.
+          </p>
+
+          <h3 class="notes-subtitle">Why packages are used</h3>
+          <ul class="notes-list notes-list--compact">
+            <li>
+              <strong>Organization:</strong> related classes stay together
+              (<code>java.io</code> for files, <code>java.net</code> for
+              networking).
+            </li>
+            <li>
+              <strong>No name clashes:</strong> two classes can both be called
+              <code>Date</code> if they live in different packages
+              (<code>java.util.Date</code> and <code>java.sql.Date</code>).
+            </li>
+            <li>
+              <strong>Access control:</strong> members with no modifier
+              (package-private) are visible only inside the same package.
+            </li>
+            <li>
+              <strong>Reuse:</strong> you import a class instead of copying it.
+            </li>
+          </ul>
+
+          <h3 class="notes-subtitle">Commonly used built-in packages</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col">Classes</th>
+                <th scope="col">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>java.lang</code></td>
+                <td>
+                  <code>String</code>, <code>Object</code>, <code>Math</code>,
+                  <code>Integer</code>, <code>System</code>,
+                  <code>Thread</code>
+                </td>
+                <td>Core Java functionality (imported automatically)</td>
+              </tr>
+              <tr>
+                <td><code>java.util</code></td>
+                <td>
+                  <code>Arrays</code>, <code>Collections</code>,
+                  <code>List</code>, <code>ArrayList</code>,
+                  <code>HashMap</code>, <code>HashSet</code>,
+                  <code>Scanner</code>
+                </td>
+                <td>Collections and utilities</td>
+              </tr>
+              <tr>
+                <td><code>java.io</code></td>
+                <td>
+                  <code>File</code>, <code>FileReader</code>,
+                  <code>FileWriter</code>, <code>BufferedReader</code>
+                </td>
+                <td>File handling</td>
+              </tr>
+              <tr>
+                <td><code>java.nio</code></td>
+                <td><code>ByteBuffer</code>, <code>CharBuffer</code></td>
+                <td>Non-blocking I/O and buffers</td>
+              </tr>
+              <tr>
+                <td><code>java.time</code></td>
+                <td>
+                  <code>LocalDate</code>, <code>LocalTime</code>,
+                  <code>LocalDateTime</code>, <code>Period</code>
+                </td>
+                <td>Date and time</td>
+              </tr>
+              <tr>
+                <td><code>java.net</code></td>
+                <td>
+                  <code>URL</code>, <code>URI</code>, <code>Socket</code>,
+                  <code>ServerSocket</code>
+                </td>
+                <td>Networking</td>
+              </tr>
+              <tr>
+                <td><code>java.math</code></td>
+                <td><code>BigDecimal</code>, <code>BigInteger</code></td>
+                <td>Mathematical operations with exact or very large numbers</td>
+              </tr>
+              <tr>
+                <td><code>java.sql</code></td>
+                <td>
+                  <code>Connection</code>, <code>DriverManager</code>,
+                  <code>ResultSet</code>
+                </td>
+                <td>Database connectivity (JDBC)</td>
+              </tr>
+              <tr>
+                <td><code>java.util.concurrent</code></td>
+                <td>
+                  <code>ExecutorService</code>,
+                  <code>CompletableFuture</code>,
+                  <code>CountDownLatch</code>
+                </td>
+                <td>Multithreading</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="notes-subtitle">Types of packages</h3>
+          <div class="notes-grid">
+            <article class="notes-callout">
+              <h3>Built-in packages</h3>
+              <ul class="notes-list">
+                <li>Come with the JDK (<code>java.*</code>, <code>javax.*</code>)</li>
+                <li>Available without downloading anything</li>
+              </ul>
+            </article>
+            <article class="notes-callout">
+              <h3>User-defined packages</h3>
+              <ul class="notes-list">
+                <li>Created by you with the <code>package</code> keyword</li>
+                <li>Named like <code>com.company.project.module</code></li>
+              </ul>
+            </article>
+          </div>
+
+          <h3 class="notes-subtitle">Using packages: import</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Form</th>
+                <th scope="col">Example</th>
+                <th scope="col">Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Single-type import</td>
+                <td><code>import java.util.List;</code></td>
+                <td>Imports one class. Preferred, since it is clear.</td>
+              </tr>
+              <tr>
+                <td>On-demand (wildcard) import</td>
+                <td><code>import java.util.*;</code></td>
+                <td>
+                  Imports every class directly in <code>java.util</code>, but
+                  not its sub-packages (<code>java.util.concurrent</code>).
+                </td>
+              </tr>
+              <tr>
+                <td>Static import</td>
+                <td><code>import static java.lang.Math.*;</code></td>
+                <td>
+                  Lets you write <code>sqrt(9)</code> instead of
+                  <code>Math.sqrt(9)</code>.
+                </td>
+              </tr>
+              <tr>
+                <td>Fully qualified name</td>
+                <td><code>java.util.List&lt;String&gt; x;</code></td>
+                <td>No import needed. Used to resolve name clashes.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="notes-subtitle">Example 1: using built-in packages</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PackageDemo {
+    public static void main(String[] args) {
+        // java.util
+        List&lt;String&gt; names = new ArrayList&lt;&gt;();
+        names.add("Asha");
+
+        // java.time
+        LocalDate day = LocalDate.of(2026, 12, 6);
+
+        // java.math: exact decimal arithmetic
+        BigDecimal total = new BigDecimal("0.1").add(new BigDecimal("0.2"));
+
+        // java.lang (String, Math, System): no import needed
+        System.out.println(names + " " + day + " " + total);
+        System.out.println(Math.max(3, 7));
+    }
+}
+
+// Output:
+// [Asha] 2026-12-06 0.3
+// 7</pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Example 2: create your own package</h3>
+          <p class="notes-hint">
+            The <code>package</code> line must be the first statement in the
+            file, and the folder path must match the package name.
+          </p>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">// File: src/com/example/util/Greeter.java
+package com.example.util;
+
+public class Greeter {
+    public static String greet(String name) {
+        return "Hello, " + name;
+    }
+}
+
+// File: src/com/example/app/Main.java
+package com.example.app;
+
+import com.example.util.Greeter;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(Greeter.greet("Asha"));
+    }
+}</pre>
+            </div>
+          </div>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Terminal</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"># -d out: put the .class files in out/, creating the package folders
+javac -d out src/com/example/util/Greeter.java src/com/example/app/Main.java
+
+# Run with the fully qualified class name; -cp says where the classes are
+java -cp out com.example.app.Main
+
+# Expected output:
+Hello, Asha</pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Example 3: two classes with the same name</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">import java.util.Date;      // this import wins for the name Date
+
+public class NameClash {
+    public static void main(String[] args) {
+        Date utilDate = new Date();                          // java.util.Date
+        java.sql.Date sqlDate = new java.sql.Date(0L);       // fully qualified
+
+        System.out.println(utilDate.getClass().getName());   // java.util.Date
+        System.out.println(sqlDate.getClass().getName());    // java.sql.Date
+    }
+}</pre>
+            </div>
+          </div>
+          <p class="notes-hint">
+            If you import both <code>java.util.*</code> and
+            <code>java.sql.*</code> and use <code>Date</code>, the compiler
+            reports "reference to Date is ambiguous".
+          </p>
+
+          <h3 class="notes-subtitle">Rules and conventions</h3>
+          <ul class="notes-list notes-list--compact">
+            <li>
+              Package names are <strong>lower case</strong>. Companies use their
+              reversed domain: <code>com.google.gson</code>,
+              <code>org.apache.commons</code>.
+            </li>
+            <li>
+              The package name matches the <strong>folder structure</strong>:
+              <code>com.example.util</code> lives in
+              <code>com/example/util/</code>.
+            </li>
+            <li>
+              There can be only one <code>package</code> statement per file. It
+              comes first, before imports.
+            </li>
+            <li>
+              A file without a <code>package</code> line is in the
+              <strong>default (unnamed) package</strong>. That is fine for small
+              practice programs like <code>HelloWorld</code>, but classes in it
+              cannot be imported from named packages.
+            </li>
+            <li>
+              <code>java.lang</code> is imported automatically. Everything else
+              needs an <code>import</code>.
+            </li>
+            <li>
+              Importing a package does <strong>not</strong> import its
+              sub-packages. <code>java.util.*</code> does not give you
+              <code>java.util.concurrent.*</code>.
+            </li>
+            <li>
+              <code>import</code> only saves typing. It does not copy code, and
+              unused imports do not slow your program.
+            </li>
+            <li>
+              Do not start your own package names with <code>java.</code>. The
+              JVM blocks it for security.
+            </li>
+          </ul>
+
+          <h3 class="notes-subtitle">Access by modifier</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Modifier</th>
+                <th scope="col">Same class</th>
+                <th scope="col">Same package</th>
+                <th scope="col">Subclass in other package</th>
+                <th scope="col">Everywhere</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>private</code></td>
+                <td>Yes</td><td>No</td><td>No</td><td>No</td>
+              </tr>
+              <tr>
+                <td>(default)</td>
+                <td>Yes</td><td>Yes</td><td>No</td><td>No</td>
+              </tr>
+              <tr>
+                <td><code>protected</code></td>
+                <td>Yes</td><td>Yes</td><td>Yes</td><td>No</td>
+              </tr>
+              <tr>
+                <td><code>public</code></td>
+                <td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="notes-subtitle" id="pkg-interview">Interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. What is a package in Java and why is it used?</dt>
+            <dd>
+              A namespace that groups related classes and interfaces. It
+              organizes code, avoids name conflicts and controls access.
+            </dd>
+
+            <dt>Q. Which package is imported by default?</dt>
+            <dd>
+              <code>java.lang</code>. That is why you can use
+              <code>String</code>, <code>System</code> and <code>Math</code>
+              without an import.
+            </dd>
+
+            <dt>Q. Does <code>import java.util.*;</code> import sub-packages?</dt>
+            <dd>
+              No. It imports only the types directly in <code>java.util</code>.
+              For <code>java.util.concurrent</code> you need a separate import.
+            </dd>
+
+            <dt>Q. Single-type import vs wildcard import?</dt>
+            <dd>
+              A single-type import names one class and makes the code clearer.
+              A wildcard imports all classes in the package, which is shorter
+              but can cause ambiguity. There is no run-time cost for either.
+            </dd>
+
+            <dt>Q. How do you use two classes with the same name?</dt>
+            <dd>
+              Import one and use the fully qualified name for the other, for
+              example <code>java.sql.Date</code>.
+            </dd>
+
+            <dt>Q. What is the default package?</dt>
+            <dd>
+              The unnamed package used when a file has no <code>package</code>
+              statement. Avoid it in real projects.
+            </dd>
+
+            <dt>Q. What is a static import?</dt>
+            <dd>
+              <code>import static</code> brings static members into scope, so
+              you can write <code>PI</code> instead of <code>Math.PI</code>. Use
+              it sparingly because it hides where a name comes from.
+            </dd>
+
+            <dt>Q. What does package-private (default) access mean?</dt>
+            <dd>
+              A member with no modifier is visible only to classes in the same
+              package.
+            </dd>
+
+            <dt>Q. Where does the package statement go?</dt>
+            <dd>
+              It must be the first statement in the file (comments aside),
+              before any <code>import</code>.
+            </dd>
+
+            <dt>Q. How do you compile and run a class in a package?</dt>
+            <dd>
+              Compile with <code>javac -d out ...</code> so the folders are
+              created. Run from the root with the full name:
+              <code>java -cp out com.example.app.Main</code>.
             </dd>
           </dl>
         </section>
