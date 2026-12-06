@@ -241,23 +241,18 @@
               Java I/O Streams
             </a>
           </li>
-          // Add this section : Java Data Structures (
-Java Data Structures
-Java Collections
-Java List
-Java ArrayList
-Java LinkedList
-Java List Sorting
-Java Set
-Java HashSet
-Java TreeSet
-Java LinkedHashSet
-Java Map
-Java HashMap
-Java TreeMap
-Java LinkedHashMap
-Java Iterator
-Java Algorithms) include all real time examples and add all interview Questions
+          <li>
+            <a href="#java-data-structures">
+              <span class="num">30</span>
+              Java Data Structures
+            </a>
+          </li>
+          <li>
+            <a href="#java-advanced">
+              <span class="num">31</span>
+              Java Advanced
+            </a>
+          </li>
         </ol>
     </nav>
 
@@ -16256,6 +16251,1395 @@ public class CopyBinaryFile {
           <div class="notes-callout notes-callout--remember">
             <h3>Java I/O Streams: quick mental model</h3>
             <p class="notes-remember-punch"><strong>Use byte streams for binary data, character streams for text, buffers for efficient transfer, and try-with-resources for cleanup.</strong></p>
+          </div>
+        </section>
+
+        <section id="java-data-structures">
+          <h2>30. Java Data Structures</h2>
+          <p class="lead">
+            Java data structures organize data so an application can store,
+            find, update and process values efficiently. The Java Collections
+            Framework provides interfaces such as <code>List</code>,
+            <code>Set</code> and <code>Map</code>, together with implementations
+            such as <code>ArrayList</code>, <code>HashSet</code> and
+            <code>HashMap</code>. Choose a structure from the operations your
+            application performs most often, not from habit.
+          </p>
+          <div class="notes-callout notes-callout--analogy">
+            <h3>Real-life example: an online shop</h3>
+            <p>
+              A shopping cart needs an ordered, duplicate-friendly list of
+              products. A coupon service needs a set of coupon codes so the same
+              code is not accepted twice. A product catalogue needs a map from
+              product ID to product details. A price leaderboard needs sorted
+              keys or values. The right structure makes the common operation
+              simple and gives it predictable performance.
+            </p>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java Data Structures topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#ds-collections"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Collections</span><span class="pattern-index__desc">Framework interfaces, generics and choosing a type</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-list"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Java List</span><span class="pattern-index__desc">Ordered, index-based values that may contain duplicates</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-arraylist"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Java ArrayList</span><span class="pattern-index__desc">The usual resizable-array implementation</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-linkedlist"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Java LinkedList</span><span class="pattern-index__desc">A linked sequence and deque implementation</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-list-sorting"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Java List Sorting</span><span class="pattern-index__desc">Natural order, comparators and stable sorting</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-set"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Set</span><span class="pattern-index__desc">The contract for unique elements</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-hashset"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Java HashSet</span><span class="pattern-index__desc">Fast average membership tests without ordering</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-treeset"><span class="pattern-letter">8.</span><span class="pattern-index__body"><span class="pattern-index__name">Java TreeSet</span><span class="pattern-index__desc">Unique elements kept in sorted order</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-linkedhashset"><span class="pattern-letter">9.</span><span class="pattern-index__body"><span class="pattern-index__name">Java LinkedHashSet</span><span class="pattern-index__desc">Uniqueness with predictable insertion order</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-map"><span class="pattern-letter">10.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Map</span><span class="pattern-index__desc">Key-to-value association and lookup</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-hashmap"><span class="pattern-letter">11.</span><span class="pattern-index__body"><span class="pattern-index__name">Java HashMap</span><span class="pattern-index__desc">General-purpose hash-based lookup</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-treemap"><span class="pattern-letter">12.</span><span class="pattern-index__body"><span class="pattern-index__name">Java TreeMap</span><span class="pattern-index__desc">Sorted keys and range queries</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-linkedhashmap"><span class="pattern-letter">13.</span><span class="pattern-index__body"><span class="pattern-index__name">Java LinkedHashMap</span><span class="pattern-index__desc">Predictable order and a simple LRU cache</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-iterator"><span class="pattern-letter">14.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Iterator</span><span class="pattern-index__desc">Safe sequential traversal and removal</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-algorithms"><span class="pattern-letter">15.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Algorithms</span><span class="pattern-index__desc">Searching, sorting, frequency counting and complexity</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="ds-collections">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Java Collections</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: warehouse records</h3>
+              <p>
+                A warehouse uses different records for different jobs: a
+                shipment sequence preserves order, a bin-code register prevents
+                duplicates, and a product-ID directory finds one product fast.
+                The Collections Framework gives Java these reusable structures
+                instead of requiring every team to build them from scratch.
+              </p>
+            </div>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Type</th><th scope="col">Stores</th><th scope="col">Duplicates</th><th scope="col">Typical implementation</th></tr></thead>
+              <tbody>
+                <tr><td><code>List&lt;E&gt;</code></td><td>Ordered sequence, indexable</td><td>Allowed</td><td><code>ArrayList</code></td></tr>
+                <tr><td><code>Set&lt;E&gt;</code></td><td>Unique elements</td><td>Rejected</td><td><code>HashSet</code></td></tr>
+                <tr><td><code>Queue&lt;E&gt;</code>/<code>Deque&lt;E&gt;</code></td><td>Waiting or double-ended sequence</td><td>Usually allowed</td><td><code>ArrayDeque</code></td></tr>
+                <tr><td><code>Map&lt;K,V&gt;</code></td><td>Keys associated with values</td><td>Keys unique</td><td><code>HashMap</code></td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt>Interface versus implementation</dt>
+              <dd>Declare the variable with the narrow interface that describes what callers need, such as <code>List&lt;Order&gt; orders = new ArrayList&lt;&gt;();</code>. The implementation can then change without changing callers.</dd>
+              <dt>Generics</dt>
+              <dd>Generics provide compile-time type safety. Prefer <code>List&lt;String&gt;</code> over a raw <code>List</code>; raw types allow accidental values and move errors to runtime.</dd>
+              <dt>Mutable versus unmodifiable</dt>
+              <dd><code>Collections.unmodifiableList(list)</code> creates a read-only view of a backing list. Factory methods such as <code>List.of</code> create an unmodifiable list. Neither makes mutable element objects immutable.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+public class CollectionChoice {
+    public static void main(String[] args) {
+        List&lt;String&gt; steps = new ArrayList&lt;&gt;();
+        steps.add("paid");
+        steps.add("packed");
+
+        Set&lt;String&gt; permissions = new HashSet&lt;&gt;();
+        permissions.add("READ");
+        permissions.add("READ");             // still one value
+
+        Map&lt;String, Integer&gt; stock = new HashMap&lt;&gt;();
+        stock.put("SKU-10", 42);
+
+        System.out.println(steps + " " + permissions + " " + stock);
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Collections interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between <code>Collection</code> and <code>Collections</code>?</dt>
+              <dd><code>Collection</code> is the root interface for groups of values. <code>Collections</code> is a utility class with static methods such as <code>sort</code>, <code>binarySearch</code> and <code>unmodifiableList</code>.</dd>
+              <dt>Q. Why program to an interface?</dt>
+              <dd>The caller depends on operations, not storage details. You can replace an <code>ArrayList</code> with another <code>List</code> implementation without changing the method's contract.</dd>
+              <dt>Q. Are Java collections thread-safe?</dt>
+              <dd>Most general-purpose implementations are not synchronized. Use external synchronization, concurrent collections such as <code>ConcurrentHashMap</code>, or an immutable snapshot when the access pattern requires it.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="ds-list">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Java List</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: a music playlist</h3>
+              <p>
+                A playlist keeps songs in a deliberate order, may contain the
+                same song more than once, and lets a user jump to a position.
+                That is the <code>List</code> contract: ordered elements,
+                duplicates allowed, zero-based indexes and positional methods.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Core operations</dt>
+              <dd>Use <code>add</code>, <code>get</code>, <code>set</code>, <code>remove</code>, <code>contains</code> and <code>size</code>. <code>get</code> and <code>set</code> use zero-based indexes, so an invalid index throws <code>IndexOutOfBoundsException</code>.</dd>
+              <dt>Equality</dt>
+              <dd>List equality is ordered and element-based. Two lists are equal when they contain equal elements in the same order. An <code>ArrayList</code> and a <code>LinkedList</code> can therefore be equal.</dd>
+              <dt>View versus copy</dt>
+              <dd><code>subList(from, to)</code> is a view backed by the original list. Changes can affect the parent list. Create <code>new ArrayList&lt;&gt;(subList)</code> when an independent copy is required.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.ArrayList;
+import java.util.List;
+
+public class PlaylistDemo {
+    public static void main(String[] args) {
+        List&lt;String&gt; playlist = new ArrayList&lt;&gt;();
+        playlist.add("Intro");
+        playlist.add("Checkout tutorial");
+        playlist.add(1, "Advertisement");   // insert at position 1
+        playlist.set(1, "Sponsor message");  // replace, do not shift size
+
+        String current = playlist.get(0);
+        List&lt;String&gt; firstTwo = new ArrayList&lt;&gt;(playlist.subList(0, 2));
+        playlist.remove("Intro");
+        System.out.println(current + " | " + firstTwo + " | " + playlist);
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">List interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Can a <code>List</code> contain duplicates and <code>null</code>?</dt>
+              <dd>Yes, the interface permits both. A particular implementation may impose extra rules, so check its documentation before relying on a special case.</dd>
+              <dt>Q. What is the difference between <code>set</code> and <code>add</code>?</dt>
+              <dd><code>set(index, value)</code> replaces an existing element and keeps the size. <code>add(index, value)</code> inserts an element and shifts later elements to the right.</dd>
+              <dt>Q. Why is <code>subList</code> dangerous to retain?</dt>
+              <dd>It is a backed view, not an independent list. Structural changes to the parent or view can invalidate the other view and may cause <code>ConcurrentModificationException</code>. Copy it when its lifetime should be independent.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="ds-arraylist">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Java ArrayList</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: a growing order batch</h3>
+              <p>
+                An order service receives items one after another and frequently
+                reads an item by position for display. <code>ArrayList</code>
+                keeps elements in an internal array, grows when needed and gives
+                fast indexed reads. Adding at the end is normally cheap; adding
+                in the middle moves later elements.
+              </p>
+            </div>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Operation</th><th scope="col">Typical cost</th><th scope="col">Reason</th></tr></thead>
+              <tbody>
+                <tr><td><code>get(index)</code></td><td>O(1)</td><td>Direct array indexing</td></tr>
+                <tr><td><code>add(value)</code></td><td>Amortized O(1)</td><td>Occasional resize copies the backing array</td></tr>
+                <tr><td><code>add(index, value)</code></td><td>O(n)</td><td>Later elements shift right</td></tr>
+                <tr><td><code>remove(index)</code></td><td>O(n)</td><td>Later elements shift left</td></tr>
+                <tr><td><code>contains(value)</code></td><td>O(n)</td><td>Linear scan</td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt>Capacity and size</dt>
+              <dd><strong>Size</strong> is the number of elements. <strong>Capacity</strong> is space currently available before another resize. Capacity is an implementation detail; use <code>ensureCapacity</code> only as an informed optimization when the expected size is known.</dd>
+              <dt>Memory and primitives</dt>
+              <dd><code>ArrayList&lt;Integer&gt;</code> stores references to boxed <code>Integer</code> objects, not primitive <code>int</code> values. Use an <code>int[]</code> or a specialized primitive collection when memory and boxing overhead matter.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.ArrayList;
+import java.util.List;
+
+public class OrderBatch {
+    public static void main(String[] args) {
+        List&lt;String&gt; orders = new ArrayList&lt;&gt;(1_000);
+        orders.ensureCapacity(10_000); // optional: expected batch size is known
+
+        for (int i = 1; i &lt;= 10_000; i++) {
+            orders.add("ORD-" + i);
+        }
+        System.out.println("First: " + orders.get(0));
+        System.out.println("Last: " + orders.get(orders.size() - 1));
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">ArrayList interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. How does <code>ArrayList</code> grow?</dt>
+              <dd>When its backing array is full, it allocates a larger array and copies the references. The exact growth factor is an implementation detail, so depend on amortized performance rather than a particular percentage.</dd>
+              <dt>Q. Is <code>ArrayList</code> synchronized?</dt>
+              <dd>No. Wrap it with <code>Collections.synchronizedList</code> for basic synchronized access, or use a concurrent design. Iterating a synchronized wrapper still requires synchronizing on the wrapper.</dd>
+              <dt>Q. Why can removing while using a for-each loop fail?</dt>
+              <dd>The for-each loop uses an iterator. A direct structural removal changes the list outside that iterator. Use <code>Iterator.remove</code>, <code>removeIf</code>, or collect the values to remove after the loop.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="ds-linkedlist">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Java LinkedList</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: a train of tasks</h3>
+              <p>
+                A train connects each carriage to its neighbors. Inserting a
+                carriage when you already have the connection is cheap, but
+                finding carriage 500 requires walking through the train.
+                <code>LinkedList</code> has the same trade-off and also implements
+                <code>Deque</code> for operations at both ends.
+              </p>
+            </div>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Need</th><th scope="col">Preferred choice</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><td>Random access by index</td><td><code>ArrayList</code></td><td>Direct indexing is fast</td></tr>
+                <tr><td>Queue or stack at both ends</td><td><code>ArrayDeque</code></td><td>Lower overhead and clear deque semantics</td></tr>
+                <tr><td>Frequent iterator-based insertion/removal in the middle</td><td><code>LinkedList</code> may fit</td><td>Links can be changed after the position is found</td></tr>
+              </tbody>
+            </table>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.Deque;
+import java.util.LinkedList;
+
+public class SupportQueue {
+    public static void main(String[] args) {
+        Deque&lt;String&gt; tickets = new LinkedList&lt;&gt;();
+        tickets.offerLast("T-100");
+        tickets.offerLast("T-101");
+        tickets.offerFirst("VIP-1");
+
+        String next = tickets.pollFirst();
+        tickets.offerLast(next + "-follow-up");
+        System.out.println(next + " | remaining: " + tickets);
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">LinkedList interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Is <code>LinkedList</code> always faster for insertion?</dt>
+              <dd>No. Finding the insertion position by index is O(n), and node allocation adds overhead. It can help when a cursor or iterator already identifies the position, but <code>ArrayList</code> is often faster in real applications because of cache locality.</dd>
+              <dt>Q. Why prefer <code>Deque</code> or <code>Queue</code> as the variable type?</dt>
+              <dd>It communicates the operations the code needs and lets the implementation change. For a normal queue, <code>ArrayDeque</code> is usually a better default than <code>LinkedList</code>.</dd>
+              <dt>Q. Can a <code>LinkedList</code> contain <code>null</code>?</dt>
+              <dd>Yes. It permits null elements. A null value is therefore not a reliable signal that a queue operation failed; use methods such as <code>poll</code> versus <code>remove</code> deliberately.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="ds-list-sorting">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Java List Sorting</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: an order dashboard</h3>
+              <p>
+                A dashboard may sort orders by delivery date, then by customer
+                name, while a finance report sorts them by total descending.
+                Keep the domain's natural order simple and use a
+                <code>Comparator</code> for each screen-specific order.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Natural order</dt>
+              <dd>A class implements <code>Comparable&lt;T&gt;</code> when it has one obvious default ordering. Its <code>compareTo</code> should be consistent, transitive and return a negative value, zero or a positive value, not necessarily -1, 0 or 1.</dd>
+              <dt>Custom order</dt>
+              <dd>Use <code>Comparator.comparing</code>, <code>thenComparing</code> and <code>reversed</code> when the ordering belongs to a caller. Handle nulls explicitly with <code>Comparator.nullsLast</code> or reject them at the boundary.</dd>
+              <dt>Stable sorting</dt>
+              <dd>Java's object sorting is stable: elements that compare equal keep their earlier relative order. This makes multi-step sorting predictable, although one comparator with <code>thenComparing</code> is clearer.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.Comparator;
+import java.util.List;
+
+record Order(String id, String customer, double total) {}
+
+public class SortOrders {
+    public static void main(String[] args) {
+        List&lt;Order&gt; orders = new java.util.ArrayList&lt;&gt;(List.of(
+            new Order("O-2", "Zara", 80.0),
+            new Order("O-1", "Asha", 120.0),
+            new Order("O-3", "Asha", 120.0)));
+
+        orders.sort(Comparator.comparingDouble(Order::total).reversed()
+                .thenComparing(Order::customer)
+                .thenComparing(Order::id));
+        orders.forEach(System.out::println);
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">List sorting interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between <code>Comparable</code> and <code>Comparator</code>?</dt>
+              <dd><code>Comparable</code> defines a type's natural order inside the type. <code>Comparator</code> defines an external or alternative order and lets the same type be sorted in several ways.</dd>
+              <dt>Q. What happens when <code>compareTo</code> returns zero?</dt>
+              <dd>The values are equal for ordering purposes. A sorted set or map may treat them as duplicates even if <code>equals</code> says they differ, so natural ordering should be consistent with equality when possible.</dd>
+              <dt>Q. What is the time complexity of list sorting?</dt>
+              <dd>Comparison sorting is generally O(n log n). The exact algorithm and temporary memory are implementation details. Sorting in place changes the list, so copy it first if the original order matters.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="ds-set">
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Java Set</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: registered email addresses</h3>
+              <p>
+                A registration system must not treat the same email address as
+                two distinct accounts. A <code>Set</code> models membership rather
+                than position: adding an existing value does not create a
+                second copy, and the interface does not promise a general order.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Uniqueness</dt>
+              <dd>Set implementations use <code>equals</code> and usually <code>hashCode</code> or ordering to decide whether an element is already present. Mutable fields used in equality must not change while the object is stored.</dd>
+              <dt>Set operations</dt>
+              <dd>Use <code>add</code>, <code>remove</code>, <code>contains</code>, <code>addAll</code>, <code>retainAll</code> and <code>removeAll</code>. These support union, intersection and difference without manually scanning nested loops.</dd>
+              <dt>Choosing an implementation</dt>
+              <dd>Use <code>HashSet</code> for fast average membership, <code>LinkedHashSet</code> for insertion order, and <code>TreeSet</code> for sorted values and range operations.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.HashSet;
+import java.util.Set;
+
+public class PermissionSet {
+    public static void main(String[] args) {
+        Set&lt;String&gt; employeePermissions = new HashSet&lt;&gt;();
+        employeePermissions.add("READ");
+        employeePermissions.add("WRITE");
+        employeePermissions.add("READ");
+
+        Set&lt;String&gt; required = Set.of("READ", "AUDIT");
+        Set&lt;String&gt; missing = new HashSet&lt;&gt;(required);
+        missing.removeAll(employeePermissions); // set difference
+        System.out.println(employeePermissions + " missing " + missing);
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Set interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. How does a <code>Set</code> detect duplicates?</dt>
+              <dd>Hash-based sets use <code>hashCode</code> to find a bucket and <code>equals</code> to confirm a match. Sorted sets use comparison. A class must obey the equality and hash-code contract for predictable results.</dd>
+              <dt>Q. Does a <code>Set</code> preserve insertion order?</dt>
+              <dd>The <code>Set</code> interface makes no such promise. Use <code>LinkedHashSet</code> when insertion order matters, or <code>TreeSet</code> when sorted order matters.</dd>
+              <dt>Q. Why should set elements be effectively immutable?</dt>
+              <dd>If a field used by <code>equals</code>, <code>hashCode</code> or ordering changes after insertion, the set may no longer find or remove the object in the correct bucket or tree position.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="ds-hashset">
+            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Java HashSet</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: duplicate event protection</h3>
+              <p>
+                A payment webhook may be delivered more than once. Before
+                processing an event, the service checks an ID set. A
+                <code>HashSet</code> gives expected constant-time membership and
+                does not waste work preserving an order the payment logic does
+                not need.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Performance</dt>
+              <dd><code>add</code>, <code>remove</code> and <code>contains</code> are O(1) on average with a good hash distribution. Poor hashes or adversarial input can cause collisions, so do not confuse average complexity with a guarantee.</dd>
+              <dt>Order and null</dt>
+              <dd>Iteration order is unspecified and can change after resizing. <code>HashSet</code> permits one <code>null</code> element, but null often complicates domain rules, so accept it only when it has a clear meaning.</dd>
+              <dt>Initial capacity</dt>
+              <dd>For a known large size, choose an appropriate initial capacity to reduce rehashing. Avoid tuning based on assumptions about the private bucket implementation.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.HashSet;
+import java.util.Set;
+
+public class ProcessedEvents {
+    public static void main(String[] args) {
+        Set&lt;String&gt; processed = new HashSet&lt;&gt;();
+        String[] incoming = {"evt-1", "evt-2", "evt-1"};
+
+        for (String eventId : incoming) {
+            if (processed.add(eventId)) {
+                System.out.println("Process " + eventId);
+            } else {
+                System.out.println("Ignore duplicate " + eventId);
+            }
+        }
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">HashSet interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. How does <code>HashSet</code> work internally?</dt>
+              <dd>It is backed by a hash table, implemented with a <code>HashMap</code> in the JDK. The set stores each element as a map key and uses a private marker value for the map value.</dd>
+              <dt>Q. Can <code>HashSet</code> store duplicate objects with the same fields?</dt>
+              <dd>If the objects are equal according to <code>equals</code>, only one is stored. If <code>equals</code> or <code>hashCode</code> is implemented incorrectly, duplicates or failed lookups can appear.</dd>
+              <dt>Q. Is <code>HashSet</code> thread-safe?</dt>
+              <dd>No. Concurrent access that includes mutation needs synchronization or a concurrent design. A synchronized wrapper protects individual operations, not an entire multi-step check-then-act workflow.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="ds-treeset">
+            <h3 class="pattern-section__title"><span class="pattern-letter">8.</span> Java TreeSet</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: price range search</h3>
+              <p>
+                A marketplace needs the next available price, all prices below
+                a limit, or the prices in a range. A <code>TreeSet</code> keeps
+                unique values sorted and supports navigation such as
+                <code>floor</code>, <code>ceiling</code>, <code>headSet</code> and
+                <code>subSet</code>.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Ordering defines uniqueness</dt>
+              <dd>Tree-based sets use natural ordering or a comparator. If comparison returns zero, the values are considered duplicates even if their <code>equals</code> methods return false.</dd>
+              <dt>Performance</dt>
+              <dd>Basic lookup, insertion and removal are O(log n). In return, iteration is sorted and range queries are available.</dd>
+              <dt>Comparable elements</dt>
+              <dd>Every element must be mutually comparable under the chosen ordering. Mixing incompatible types or using a comparator that cannot compare values causes a runtime exception.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.NavigableSet;
+import java.util.TreeSet;
+
+public class PriceAlerts {
+    public static void main(String[] args) {
+        NavigableSet&lt;Integer&gt; prices = new TreeSet&lt;&gt;();
+        prices.add(799);
+        prices.add(999);
+        prices.add(1299);
+        prices.add(1599);
+
+        System.out.println(prices.ceiling(1000));       // 1299
+        System.out.println(prices.floor(1000));         // 999
+        System.out.println(prices.subSet(800, true, 1600, false));
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">TreeSet interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between <code>HashSet</code> and <code>TreeSet</code>?</dt>
+              <dd><code>HashSet</code> offers faster average basic operations and no order guarantee. <code>TreeSet</code> keeps sorted order, supports range navigation and usually costs O(log n) per basic operation.</dd>
+              <dt>Q. Why can a <code>TreeSet</code> lose values that are not equal?</dt>
+              <dd>The comparator or <code>compareTo</code> returned zero, which means the set treats the values as the same position. A sorted collection's ordering should normally be consistent with <code>equals</code>.</dd>
+              <dt>Q. What is the difference between <code>pollFirst</code> and <code>remove</code>?</dt>
+              <dd><code>pollFirst</code> returns and removes the first element, or <code>null</code> if empty. <code>remove</code> removes a specified value and returns whether it was present.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="ds-linkedhashset">
+            <h3 class="pattern-section__title"><span class="pattern-letter">9.</span> Java LinkedHashSet</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: recent search terms</h3>
+              <p>
+                A search box should remove duplicate terms while showing the
+                first-seen terms in a stable order. <code>LinkedHashSet</code>
+                adds a linked order to hash-set membership without sorting the
+                values alphabetically.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Order guarantee</dt>
+              <dd>Iteration follows insertion order. Re-adding an existing value does not move it to the end. This is different from sorted order and different from an unspecified hash-table order.</dd>
+              <dt>Trade-off</dt>
+              <dd>It uses more memory than <code>HashSet</code> because it maintains links between entries. Choose it when reproducible output or first-seen order is part of the behavior.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.LinkedHashSet;
+import java.util.Set;
+
+public class RecentSearches {
+    public static void main(String[] args) {
+        Set&lt;String&gt; searches = new LinkedHashSet&lt;&gt;();
+        searches.add("java list");
+        searches.add("hash map");
+        searches.add("java list");
+        searches.add("tree set");
+
+        System.out.println(searches); // first-seen order, no duplicates
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">LinkedHashSet interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. How is <code>LinkedHashSet</code> different from <code>HashSet</code>?</dt>
+              <dd>Both use hash-based membership and normally offer O(1) average basic operations. <code>LinkedHashSet</code> additionally maintains insertion order and uses extra links and memory.</dd>
+              <dt>Q. Does adding an existing element change its position?</dt>
+              <dd>No. Insertion order records the first successful insertion. To move a value to the end, remove it and add it again.</dd>
+              <dt>Q. When should you use a sorted set instead?</dt>
+              <dd>Use <code>TreeSet</code> when callers need natural or comparator-defined order and range operations. Do not sort merely because output happens to look nicer.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="ds-map">
+            <h3 class="pattern-section__title"><span class="pattern-letter">10.</span> Java Map</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: customer lookup</h3>
+              <p>
+                A support system needs to find a customer from a customer ID.
+                Scanning every customer is unnecessary when the ID is a key. A
+                <code>Map&lt;K,V&gt;</code> models this association and guarantees
+                that each key has at most one current value.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Keys and values</dt>
+              <dd>Keys are unique; putting a value for an existing key replaces the old value. Values may repeat. Use <code>containsKey</code> when a stored null value must be distinguished from an absent key.</dd>
+              <dt>Views</dt>
+              <dd><code>keySet()</code>, <code>values()</code> and <code>entrySet()</code> are backed views. Iterate <code>entrySet</code> when both key and value are needed, because it avoids a second lookup.</dd>
+              <dt>Useful default methods</dt>
+              <dd><code>getOrDefault</code>, <code>putIfAbsent</code>, <code>computeIfAbsent</code>, <code>computeIfPresent</code>, <code>merge</code> and <code>replaceAll</code> express common update rules clearly.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.HashMap;
+import java.util.Map;
+
+public class CustomerDirectory {
+    public static void main(String[] args) {
+        Map&lt;String, String&gt; customers = new HashMap&lt;&gt;();
+        customers.put("C-10", "Asha");
+        customers.put("C-11", "Ravi");
+        customers.put("C-10", "Asha R."); // replaces the old value
+
+        for (Map.Entry&lt;String, String&gt; entry : customers.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue());
+        }
+        System.out.println(customers.getOrDefault("C-99", "unknown"));
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Map interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Can a map have duplicate keys?</dt>
+              <dd>No. A new value for an existing key replaces the old value. A map can have duplicate values because uniqueness applies to keys.</dd>
+              <dt>Q. Why use <code>entrySet</code> instead of <code>keySet</code> plus <code>get</code>?</dt>
+              <dd><code>entrySet</code> exposes each key and value together. Iterating keys and calling <code>get</code> performs an unnecessary lookup for many implementations.</dd>
+              <dt>Q. What is the difference between an absent key and a key mapped to <code>null</code>?</dt>
+              <dd><code>get</code> returns null for both. Use <code>containsKey</code>, or avoid null values and use a clear domain representation such as <code>Optional</code> at the API boundary.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="ds-hashmap">
+            <h3 class="pattern-section__title"><span class="pattern-letter">11.</span> Java HashMap</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: inventory by SKU</h3>
+              <p>
+                An inventory service repeatedly asks for the stock count of a
+                SKU. <code>HashMap</code> hashes the key to a bucket and normally
+                answers those lookups in constant time on average. It does not
+                promise insertion or sorted order.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Hashing contract</dt>
+              <dd>If two keys are equal, they must have the same hash code. A good immutable key implements <code>equals</code> and <code>hashCode</code> from the same fields and does not mutate those fields while stored.</dd>
+              <dt>Collisions and tree bins</dt>
+              <dd>Different keys can have the same hash. The map resolves collisions inside a bucket. Modern JDKs can treeify a heavily occupied bucket, but application code should still provide good key hashing.</dd>
+              <dt>Load factor and resizing</dt>
+              <dd>When the table becomes sufficiently full, it resizes and redistributes entries. This makes average operations efficient but means a large bulk load may benefit from a suitable initial capacity.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.HashMap;
+import java.util.Map;
+
+public class InventoryCounter {
+    public static void main(String[] args) {
+        Map&lt;String, Integer&gt; stock = new HashMap&lt;&gt;();
+        String[] received = {"SKU-A", "SKU-B", "SKU-A", "SKU-A"};
+
+        for (String sku : received) {
+            stock.merge(sku, 1, Integer::sum);
+        }
+        stock.computeIfPresent("SKU-A", (sku, count) -&gt; count - 1);
+        System.out.println(stock);
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">HashMap interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. How does <code>HashMap</code> find a value?</dt>
+              <dd>It hashes the key, selects a bucket, then compares candidate keys using hash information and <code>equals</code>. Average lookup is O(1), while collisions and resizing affect the actual work.</dd>
+              <dt>Q. Why should a <code>HashMap</code> key be immutable?</dt>
+              <dd>If the key's hash or equality fields change after insertion, the entry may remain in the old bucket and become unreachable through a lookup using the mutated key.</dd>
+              <dt>Q. Is <code>HashMap</code> thread-safe, and what about a null key?</dt>
+              <dd><code>HashMap</code> is not thread-safe. It permits one null key and multiple null values, but concurrent mutation needs a safe alternative. A null key may also violate a domain rule, so decide explicitly.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="ds-treemap">
+            <h3 class="pattern-section__title"><span class="pattern-letter">12.</span> Java TreeMap</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: appointment schedule</h3>
+              <p>
+                A calendar needs the appointment at or after a requested time,
+                all appointments in a range, and the next appointment. A
+                <code>TreeMap</code> keeps keys sorted and provides navigable
+                operations for this kind of time-based lookup.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Sorted keys</dt>
+              <dd>Keys use natural ordering or a supplied comparator. Values are not sorted. If a comparator returns zero for two keys, the second value replaces the first key's value.</dd>
+              <dt>Performance</dt>
+              <dd><code>get</code>, <code>put</code> and <code>remove</code> are O(log n). Use it for ordered traversal and ranges, not merely because the word map sounds general.</dd>
+              <dt>Navigable operations</dt>
+              <dd><code>floorEntry</code>, <code>ceilingEntry</code>, <code>lowerEntry</code>, <code>higherEntry</code>, <code>headMap</code>, <code>tailMap</code> and <code>subMap</code> answer neighbor and range queries.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.time.LocalTime;
+import java.util.NavigableMap;
+import java.util.TreeMap;
+
+public class AppointmentSchedule {
+    public static void main(String[] args) {
+        NavigableMap&lt;LocalTime, String&gt; schedule = new TreeMap&lt;&gt;();
+        schedule.put(LocalTime.of(9, 0), "Stand-up");
+        schedule.put(LocalTime.of(11, 0), "Customer call");
+        schedule.put(LocalTime.of(14, 0), "Code review");
+
+        System.out.println(schedule.ceilingEntry(LocalTime.of(10, 30)));
+        System.out.println(schedule.subMap(LocalTime.of(9, 0), true,
+                LocalTime.of(14, 0), false));
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">TreeMap interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. How is <code>TreeMap</code> different from <code>HashMap</code>?</dt>
+              <dd><code>TreeMap</code> keeps keys sorted and gives O(log n) basic operations plus range queries. <code>HashMap</code> gives O(1) average basic operations but no order guarantee.</dd>
+              <dt>Q. Can a <code>TreeMap</code> have null keys?</dt>
+              <dd>With natural ordering, a null key cannot be compared and normally causes a <code>NullPointerException</code>. A comparator can define null handling, but use it only when null has a clear meaning.</dd>
+              <dt>Q. What happens when a comparator is inconsistent with <code>equals</code>?</dt>
+              <dd>Keys that are unequal by <code>equals</code> can still be treated as the same key when comparison returns zero. This can silently replace values, so keep the ordering contract clear.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="ds-linkedhashmap">
+            <h3 class="pattern-section__title"><span class="pattern-letter">13.</span> Java LinkedHashMap</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: a small browser cache</h3>
+              <p>
+                A cache has a maximum size. When it fills, it should remove the
+                least recently used entry. <code>LinkedHashMap</code> can preserve
+                insertion order or access order, and its removal hook can encode
+                this bounded-cache policy.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Insertion order versus access order</dt>
+              <dd>The default iteration order is insertion order. The constructor overload with <code>accessOrder = true</code> moves an accessed entry toward the end, which is useful for LRU behavior.</dd>
+              <dt>Removing the eldest entry</dt>
+              <dd>Override <code>removeEldestEntry</code> to enforce a size limit. This is a useful building block, not a complete production cache: consider concurrency, expiration, metrics and persistence separately.</dd>
+              <dt>Performance</dt>
+              <dd>Basic hash-map operations remain O(1) on average, with extra linked-list maintenance for predictable iteration order.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class LruCache&lt;K, V&gt; extends LinkedHashMap&lt;K, V&gt; {
+    private final int maximumSize;
+
+    public LruCache(int maximumSize) {
+        super(16, 0.75f, true); // access order
+        this.maximumSize = maximumSize;
+    }
+
+    @Override
+    protected boolean removeEldestEntry(Map.Entry&lt;K, V&gt; eldest) {
+        return size() &gt; maximumSize;
+    }
+
+    public static void main(String[] args) {
+        LruCache&lt;String, String&gt; cache = new LruCache&lt;&gt;(2);
+        cache.put("A", "page A");
+        cache.put("B", "page B");
+        cache.get("A");
+        cache.put("C", "page C"); // B is the least recently used
+        System.out.println(cache.keySet());
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">LinkedHashMap interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. How is <code>LinkedHashMap</code> different from <code>HashMap</code>?</dt>
+              <dd>It keeps the hash-map lookup behavior while linking entries for predictable insertion or access order. The links use extra memory.</dd>
+              <dt>Q. How do you implement an LRU cache with it?</dt>
+              <dd>Construct it with access order enabled and override <code>removeEldestEntry</code> to return true when the size exceeds the limit. Add synchronization or a concurrent cache design if multiple threads use it.</dd>
+              <dt>Q. Does calling <code>get</code> modify an access-ordered map?</dt>
+              <dd>Yes. A successful access moves the entry in the linked order, so iteration order changes and the operation is considered a structural modification for iterator purposes.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="ds-iterator">
+            <h3 class="pattern-section__title"><span class="pattern-letter">14.</span> Java Iterator</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: inspecting a queue of tickets</h3>
+              <p>
+                A reviewer walks through tickets one at a time. If a ticket is
+                cancelled, the reviewer removes it through the same official
+                process used to walk the queue. An <code>Iterator</code> provides
+                <code>hasNext</code>, <code>next</code> and, when supported,
+                <code>remove</code> for this controlled traversal.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Iterator protocol</dt>
+              <dd>Call <code>hasNext</code> before <code>next</code> when the end is possible. Calling <code>next</code> with no remaining element throws <code>NoSuchElementException</code>. Call <code>remove</code> only once after a successful <code>next</code>.</dd>
+              <dt>Safe removal</dt>
+              <dd><code>Iterator.remove</code> removes the last element returned by that iterator. Modern collections also support <code>removeIf</code>, which is usually clearer for a predicate-based removal.</dd>
+              <dt>Fail-fast is not synchronization</dt>
+              <dd>Many iterators detect some outside structural changes and throw <code>ConcurrentModificationException</code>. This is a bug signal, not a concurrency guarantee. Use a concurrent collection or synchronization for concurrent access.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+public class IteratorRemoval {
+    public static void main(String[] args) {
+        List&lt;String&gt; statuses = new ArrayList&lt;&gt;(List.of(
+                "READY", "CANCELLED", "READY", "CANCELLED"));
+
+        Iterator&lt;String&gt; iterator = statuses.iterator();
+        while (iterator.hasNext()) {
+            if (iterator.next().equals("CANCELLED")) {
+                iterator.remove();
+            }
+        }
+        System.out.println(statuses); // [READY, READY]
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Iterator interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between <code>Iterator</code> and <code>ListIterator</code>?</dt>
+              <dd><code>Iterator</code> moves forward through any <code>Iterable</code>. <code>ListIterator</code> is list-specific and supports forward/backward movement, indexes, <code>add</code>, <code>set</code> and <code>remove</code>.</dd>
+              <dt>Q. What causes <code>ConcurrentModificationException</code>?</dt>
+              <dd>Usually, a collection is structurally changed directly after an iterator is created. It can happen in a single thread and is not limited to multi-threaded programs. Use the iterator's mutation method or a collection operation designed for the job.</dd>
+              <dt>Q. Can an iterator be reused after it reaches the end?</dt>
+              <dd>No. An iterator is a one-use traversal object. Create a new iterator to traverse the collection again.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="ds-algorithms">
+            <h3 class="pattern-section__title"><span class="pattern-letter">15.</span> Java Algorithms</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: processing a support report</h3>
+              <p>
+                A report may count issue types, find the highest-priority case,
+                sort tickets for an agent and remove duplicates from imported
+                data. The algorithm should match the data structure: a map for
+                frequency counting, a set for membership, and a list for ordered
+                output.
+              </p>
+            </div>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Problem</th><th scope="col">Useful approach</th><th scope="col">Typical complexity</th></tr></thead>
+              <tbody>
+                <tr><td>Membership in unsorted values</td><td><code>HashSet.contains</code></td><td>O(1) average</td></tr>
+                <tr><td>Count occurrences</td><td><code>Map.merge</code> or <code>groupingBy</code></td><td>O(n) average</td></tr>
+                <tr><td>Sorted output</td><td><code>List.sort</code> or <code>TreeSet</code></td><td>O(n log n)</td></tr>
+                <tr><td>Binary search</td><td><code>Collections.binarySearch</code></td><td>O(log n), only when sorted</td></tr>
+                <tr><td>Remove values by rule</td><td><code>removeIf</code></td><td>Usually O(n)</td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt>Search correctly</dt>
+              <dd><code>Collections.binarySearch</code> requires the list to be sorted using the same ordering. If the value is absent, it returns a negative insertion-point encoding rather than simply -1.</dd>
+              <dt>Choose the algorithm from the operation</dt>
+              <dd>Repeated membership checks should not repeatedly scan a list. Convert the reference values to a set once. Repeated key lookup should use a map. Sorting once can be cheaper and clearer than repeatedly selecting a minimum.</dd>
+              <dt>Streams versus collection algorithms</dt>
+              <dd>Stream pipelines can express filtering, mapping, grouping and reduction clearly. They do not automatically make an algorithm faster, and a loop is often better when control flow, short-circuiting or mutation is central.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+public class ReportAlgorithms {
+    public static void main(String[] args) {
+        List&lt;String&gt; issues = new ArrayList&lt;&gt;(List.of(
+                "PAYMENT", "LOGIN", "PAYMENT", "SEARCH"));
+
+        Map&lt;String, Integer&gt; counts = new HashMap&lt;&gt;();
+        for (String issue : issues) counts.merge(issue, 1, Integer::sum);
+
+        Set&lt;String&gt; known = new HashSet&lt;&gt;(List.of("PAYMENT", "LOGIN"));
+        issues.removeIf(known::contains);
+        issues.sort(String::compareTo);
+
+        int position = Collections.binarySearch(issues, "SEARCH");
+        System.out.println(counts + " remaining=" + issues + " at=" + position);
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Algorithms interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. When can you use <code>Collections.binarySearch</code>?</dt>
+              <dd>Only when the list is sorted according to the same natural order or comparator supplied to the search. Otherwise the result is undefined and cannot be trusted.</dd>
+              <dt>Q. How do you count frequencies efficiently?</dt>
+              <dd>Use a map from value to count and update it with <code>merge(value, 1, Integer::sum)</code>. This is O(n) average for hash-based keys and avoids a nested scan for every value.</dd>
+              <dt>Q. What is the difference between time and space complexity?</dt>
+              <dd>Time complexity describes how work grows with input size. Space complexity describes additional memory used. A hash set can reduce repeated membership checks from O(n) per check to O(1) average by spending O(n) extra memory.</dd>
+              <dt>Q. Which sorting algorithm does Java use?</dt>
+              <dd>The exact implementation depends on the API and data type and can change between JDK versions. Know the API contract and complexity expectations rather than depending on private implementation details.</dd>
+              <dt>Q. How do you avoid an accidental O(n&sup2;) solution?</dt>
+              <dd>Look for a loop that scans the same collection inside another loop. Replace repeated membership scans with a set or map, sort once when appropriate, and measure after identifying the real hot path.</dd>
+            </dl>
+          </article>
+
+          <div class="notes-callout notes-callout--remember">
+            <h3>Java data structures: quick selection guide</h3>
+            <p class="notes-remember-punch"><strong>Need order and indexes? Choose a List. Need uniqueness? Choose a Set. Need key lookup? Choose a Map. Then choose hash order, insertion order or sorted order based on the actual requirement.</strong></p>
+          </div>
+        </section>
+
+        <section id="java-advanced">
+          <h2>31. Java Advanced</h2>
+          <p class="lead">
+            Advanced Java features help you express reusable type-safe code,
+            attach metadata, validate structured text, coordinate work, and
+            model values that may be absent. Use these features to make a
+            design clearer, not merely to make it shorter. The examples below
+            use practical service, API, reporting and background-job scenarios.
+          </p>
+          <div class="notes-callout notes-callout--analogy">
+            <h3>Real-life example: an order platform</h3>
+            <p>
+              An order platform receives text from outside systems, converts
+              values into domain types, validates requests, runs independent
+              jobs, and sorts reports for users. Wrapper classes represent
+              nullable numbers, generics keep reusable components type-safe,
+              annotations describe rules, regular expressions validate formats,
+              threads run background work, lambdas define small behaviors,
+              <code>Optional</code> models a missing result, and advanced
+              comparators produce predictable reports.
+            </p>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java Advanced topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#adv-wrapper-classes"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Wrapper Classes</span><span class="pattern-index__desc">Boxing, unboxing, parsing and nullable values</span></span></a></li>
+              <li><a class="pattern-index__link" href="#adv-generics"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Generics</span><span class="pattern-index__desc">Reusable type-safe classes, methods and wildcards</span></span></a></li>
+              <li><a class="pattern-index__link" href="#adv-annotations"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Annotations</span><span class="pattern-index__desc">Metadata for the compiler, tools and runtime</span></span></a></li>
+              <li><a class="pattern-index__link" href="#adv-regex"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Java RegEx</span><span class="pattern-index__desc">Validate, search and extract structured text</span></span></a></li>
+              <li><a class="pattern-index__link" href="#adv-threads"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Threads</span><span class="pattern-index__desc">Run work concurrently and coordinate shared state</span></span></a></li>
+              <li><a class="pattern-index__link" href="#adv-lambda"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Lambda</span><span class="pattern-index__desc">Pass behavior with functional interfaces</span></span></a></li>
+              <li><a class="pattern-index__link" href="#adv-optional"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Optional</span><span class="pattern-index__desc">Represent a value that may be absent</span></span></a></li>
+              <li><a class="pattern-index__link" href="#adv-sorting"><span class="pattern-letter">8.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Advanced Sorting</span><span class="pattern-index__desc">Compose safe, multi-field and domain-specific orderings</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="adv-wrapper-classes">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Java Wrapper Classes</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: an optional order quantity</h3>
+              <p>
+                A primitive <code>int</code> always has a numeric value, but an
+                imported order may omit its quantity. <code>Integer</code> can
+                represent that missing value with <code>null</code>, and it can
+                also be placed in generic collections such as
+                <code>List&lt;Integer&gt;</code>. Validate before unboxing so a
+                missing field does not become an unexpected
+                <code>NullPointerException</code>.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Primitive and wrapper pairs</dt>
+              <dd><code>byte/Byte</code>, <code>short/Short</code>, <code>int/Integer</code>, <code>long/Long</code>, <code>float/Float</code>, <code>double/Double</code>, <code>char/Character</code> and <code>boolean/Boolean</code> pair a primitive with an object type. <code>void</code> has the <code>Void</code> wrapper.</dd>
+              <dt>Autoboxing and unboxing</dt>
+              <dd>Java automatically converts between a primitive and its wrapper in assignment, method calls and expressions. The conversion is convenient but can allocate objects, create surprising overload choices, and throw when unboxing <code>null</code>.</dd>
+              <dt>Parsing is conversion, not casting</dt>
+              <dd>Use <code>Integer.parseInt</code> for an <code>int</code>, <code>Integer.valueOf</code> for an <code>Integer</code>, and corresponding methods for other numeric types. Bad text throws <code>NumberFormatException</code>; a cast cannot turn a <code>String</code> into a number.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.ArrayList;
+import java.util.List;
+
+public class WrapperOrderDemo {
+    static int quantityOrDefault(Integer quantity) {
+        return quantity == null ? 1 : quantity;
+    }
+
+    public static void main(String[] args) {
+        Integer quantity = Integer.valueOf("3");
+        List&lt;Integer&gt; quantities = new ArrayList&lt;&gt;();
+        quantities.add(quantity);             // boxing is not needed here
+        quantities.add(5);                    // int autoboxes to Integer
+
+        int safeQuantity = quantityOrDefault(null);
+        System.out.println(quantities + " default=" + safeQuantity);
+
+        try {
+            int invalid = Integer.parseInt("three");
+            System.out.println(invalid);
+        } catch (NumberFormatException ex) {
+            System.out.println("Quantity must be a whole number");
+        }
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Wrapper classes interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Why are wrapper classes needed?</dt>
+              <dd>Collections and generics work with reference types, not primitives. Wrappers also provide utility methods, constants and a way to represent the absence of a primitive value with <code>null</code>.</dd>
+              <dt>Q. What happens when an <code>Integer</code> containing <code>null</code> is assigned to <code>int</code>?</dt>
+              <dd>Unboxing requires a real integer, so Java throws <code>NullPointerException</code>. Check for null or use an explicit default before unboxing.</dd>
+              <dt>Q. What is the difference between <code>parseInt</code> and <code>valueOf</code>?</dt>
+              <dd><code>parseInt</code> returns the primitive <code>int</code>. <code>valueOf</code> returns an <code>Integer</code>. Both parse text and throw <code>NumberFormatException</code> for invalid input.</dd>
+              <dt>Q. Why should wrapper values be compared with <code>equals</code>?</dt>
+              <dd><code>==</code> compares references when both operands are wrappers, and cached values can make small numbers appear to work. Use <code>equals</code> or safely unbox after handling null.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="adv-generics">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Java Generics</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: a reusable API response</h3>
+              <p>
+                A web service may return a customer, a list of orders, or an
+                error. A generic response container can reuse the same envelope
+                while preserving the exact payload type. The compiler then
+                catches a response being treated as the wrong kind of object.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Generic type parameters</dt>
+              <dd>A class such as <code>Box&lt;T&gt;</code> or a method such as <code>&lt;T&gt; T first(List&lt;T&gt; values)</code> leaves the element type to the caller. The compiler checks the type at use sites and inserts necessary casts after compilation.</dd>
+              <dt>Bounds</dt>
+              <dd><code>&lt;T extends Number&gt;</code> lets code use members guaranteed by <code>Number</code>. A bound can also require an interface, such as <code>&lt;T extends Comparable&lt;T&gt;&gt;</code>, when an algorithm needs comparison.</dd>
+              <dt>Wildcards</dt>
+              <dd><code>? extends T</code> is useful for reading producers, while <code>? super T</code> is useful for writing consumers. The mnemonic is PECS: Producer Extends, Consumer Super.</dd>
+              <dt>Type erasure</dt>
+              <dd>Generic type arguments mainly provide compile-time checks. At runtime most type arguments are erased, so you cannot use <code>new T()</code>, <code>instanceof List&lt;String&gt;</code>, or overload methods only by their generic arguments.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.ArrayList;
+import java.util.List;
+
+record ApiResponse&lt;T&gt;(int status, T body) {}
+
+public class GenericsDemo {
+    static &lt;T extends Number&gt; double sum(List&lt;? extends T&gt; values) {
+        double total = 0;
+        for (T value : values) total += value.doubleValue();
+        return total;
+    }
+
+    static &lt;T&gt; void copy(List&lt;? super T&gt; target, List&lt;? extends T&gt; source) {
+        target.addAll(source);
+    }
+
+    public static void main(String[] args) {
+        ApiResponse&lt;String&gt; customer = new ApiResponse&lt;&gt;(200, "Asha");
+        List&lt;Integer&gt; source = List.of(10, 20, 30);
+        List&lt;Number&gt; target = new ArrayList&lt;&gt;();
+        copy(target, source);                  // Integer produces, Number consumes
+        System.out.println(customer.body() + " total=" + sum(source));
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Generics interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the benefit of generics?</dt>
+              <dd>They express the allowed type at the API boundary, catch incompatible values at compile time, reduce explicit casts and make reusable code easier to understand.</dd>
+              <dt>Q. Why is <code>List&lt;Integer&gt;</code> not a subtype of <code>List&lt;Number&gt;</code>?</dt>
+              <dd>If it were, code accepting <code>List&lt;Number&gt;</code> could add a <code>Double</code> to a list intended for integers. Java keeps generic types invariant and uses wildcards for safe variance.</dd>
+              <dt>Q. What is the difference between <code>extends</code> and <code>super</code> in a wildcard?</dt>
+              <dd><code>? extends T</code> safely produces values as <code>T</code> but does not accept arbitrary new T values. <code>? super T</code> safely accepts T values, but reading gives only <code>Object</code> without another type guarantee.</dd>
+              <dt>Q. What is a raw type?</dt>
+              <dd>A generic type used without its type argument, such as <code>List list</code>. It disables useful checks and can cause a <code>ClassCastException</code>, so use a parameterized type instead.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="adv-annotations">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Java Annotations</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: documenting an API endpoint</h3>
+              <p>
+                A web framework can inspect annotations on a controller method
+                to learn its route, HTTP method and authorization rule. The
+                annotation does not perform the work by itself. A compiler,
+                annotation processor, reflection-based framework or test tool
+                must read it and act on its metadata.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Built-in annotations</dt>
+              <dd><code>@Override</code> asks the compiler to verify an override, <code>@Deprecated</code> warns callers about an old API, and <code>@SuppressWarnings</code> suppresses a specific diagnostic when the reason is understood and documented.</dd>
+              <dt>Declaring an annotation</dt>
+              <dd>Use <code>@interface</code> to define annotation elements. <code>@Target</code> limits where it can appear, <code>@Retention</code> controls how long it is kept, and <code>@Documented</code> includes it in generated API documentation.</dd>
+              <dt>Retention policies</dt>
+              <dd><code>SOURCE</code> is available only to source processors, <code>CLASS</code> is stored in bytecode but not necessarily available through reflection, and <code>RUNTIME</code> is available to reflection while the program runs.</dd>
+              <dt>Annotation processing versus reflection</dt>
+              <dd>Compile-time annotation processors can generate or validate code before the program runs. Runtime reflection is flexible but adds startup and maintenance costs. Choose the phase that matches the tool's job.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+import java.lang.reflect.Method;
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+@interface Audited {
+    String action();
+}
+
+public class AnnotationDemo {
+    @Audited(action = "create-order")
+    static void createOrder() { }
+
+    public static void main(String[] args) throws Exception {
+        Method method = AnnotationDemo.class.getDeclaredMethod("createOrder");
+        Audited metadata = method.getAnnotation(Audited.class);
+        System.out.println("audit action: " + metadata.action());
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Annotations interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is an annotation?</dt>
+              <dd>It is metadata attached to program elements such as classes, methods, fields or parameters. The compiler, tools or runtime framework can read that metadata and apply a rule.</dd>
+              <dt>Q. What is the difference between <code>@Override</code> and a custom runtime annotation?</dt>
+              <dd><code>@Override</code> is checked by the compiler and does not need runtime reflection. A custom runtime annotation is retained in the class and can be discovered by reflection or a framework while the program runs.</dd>
+              <dt>Q. What does <code>@Retention(RUNTIME)</code> do?</dt>
+              <dd>It keeps the annotation available through reflection at runtime. Without it, an annotation may be unavailable after compilation even if it was present in source.</dd>
+              <dt>Q. Can annotations contain arbitrary executable code?</dt>
+              <dd>No. Annotation elements are restricted to supported constant-like values, types, enums, annotations and arrays of those values. A separate processor or framework interprets the metadata.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="adv-regex">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Java RegEx</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: validating an order reference</h3>
+              <p>
+                An order reference may need the exact form
+                <code>ORD-2026-1234</code>. A regular expression can check the
+                complete format and extract parts, but business rules such as
+                whether the ID exists or the year is allowed still belong in
+                ordinary Java code.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Match versus find</dt>
+              <dd><code>String.matches</code> and <code>Matcher.matches</code> require the entire input to match. <code>Matcher.find</code> searches for the next matching region inside larger text. Choose deliberately; a validation pattern normally uses anchors or whole-input matching.</dd>
+              <dt>Pattern and Matcher</dt>
+              <dd><code>Pattern</code> is the compiled expression and can be reused. <code>Matcher</code> applies it to a particular input. Compile once outside a loop when many values use the same expression.</dd>
+              <dt>Groups and escaping</dt>
+              <dd>Parentheses capture groups, <code>group(1)</code> returns captured text, and named groups improve readability. Java string literals need a second backslash, so the regex <code>\d+</code> is written <code>"\\d+"</code>.</dd>
+              <dt>Security and limits</dt>
+              <dd>Complex patterns with nested quantifiers can backtrack heavily on hostile input. Keep expressions bounded and simple at trust boundaries, and avoid using regex as a full parser for nested languages.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class OrderReferenceDemo {
+    private static final Pattern ORDER = Pattern.compile(
+            "^ORD-(?&lt;year&gt;\\d{4})-(?&lt;number&gt;\\d{4})$");
+
+    public static void main(String[] args) {
+        String input = "ORD-2026-1234";
+        Matcher matcher = ORDER.matcher(input);
+
+        if (matcher.matches()) {
+            int year = Integer.parseInt(matcher.group("year"));
+            String number = matcher.group("number");
+            System.out.println("year=" + year + ", number=" + number);
+        } else {
+            System.out.println("Invalid order reference");
+        }
+
+        Matcher words = Pattern.compile("#[A-Za-z0-9_]+").matcher("#java #backend");
+        while (words.find()) System.out.println(words.group());
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">RegEx interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between <code>matches</code> and <code>find</code>?</dt>
+              <dd><code>matches</code> requires the whole input to match the pattern. <code>find</code> locates one matching region at a time inside the input and can be called repeatedly.</dd>
+              <dt>Q. Why are backslashes doubled in Java regex strings?</dt>
+              <dd>The Java compiler processes the string literal first, and the regex engine processes the resulting text second. A regex backslash therefore usually needs <code>\\</code> in the Java source.</dd>
+              <dt>Q. Why reuse a compiled <code>Pattern</code>?</dt>
+              <dd>Compilation parses and prepares the expression. Reusing a <code>Pattern</code> avoids repeating that work in a loop; create a new <code>Matcher</code> for each input.</dd>
+              <dt>Q. Can regex validate an email address perfectly?</dt>
+              <dd>No practical one-line pattern can capture every valid address rule and provider behavior. Use a reasonable syntax check, then verify the address through an application flow when that matters.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="adv-threads">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Java Threads</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: processing independent reports</h3>
+              <p>
+                A nightly service can generate several independent reports at
+                the same time. A thread performs one task, but a bounded
+                <code>ExecutorService</code> controls how many tasks run and
+                shuts down cleanly. Shared mutable state needs a synchronization
+                strategy; creating more threads does not make unsafe code safe.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Thread lifecycle</dt>
+              <dd>A thread is created, started, runs its task, and eventually terminates. Call <code>start</code> to create a new execution path; calling <code>run</code> directly is an ordinary method call on the current thread.</dd>
+              <dt>Runnable and Callable</dt>
+              <dd><code>Runnable</code> represents work without a result. <code>Callable&lt;V&gt;</code> returns a value and may throw an exception. Submit tasks to an executor and use <code>Future</code> to observe completion or retrieve the result.</dd>
+              <dt>Visibility and atomicity</dt>
+              <dd><code>volatile</code> makes a field's updates visible but does not make compound operations such as <code>count++</code> atomic. Use locks, synchronized blocks, atomics or a concurrent collection for read-modify-write operations.</dd>
+              <dt>Interruption and shutdown</dt>
+              <dd>Interruption is a cooperative cancellation request. Preserve the interrupt status when catching <code>InterruptedException</code> unless the method deliberately handles cancellation. Always shut down an executor that the application owns.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+public class ReportThreads {
+    static String createReport(String name) throws InterruptedException {
+        Thread.sleep(50); // stand-in for I/O
+        return name + " complete on " + Thread.currentThread().getName();
+    }
+
+    public static void main(String[] args) throws Exception {
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            List&lt;Future&lt;String&gt;&gt; reports = List.of(
+                    pool.submit(() -&gt; createReport("sales")),
+                    pool.submit(() -&gt; createReport("inventory")));
+            for (Future&lt;String&gt; report : reports) {
+                System.out.println(report.get());
+            }
+        } finally {
+            pool.shutdown();
+        }
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Threads interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between <code>start()</code> and <code>run()</code>?</dt>
+              <dd><code>start()</code> asks the JVM to schedule a new thread and then invokes its <code>run</code> method. Calling <code>run()</code> yourself does not create a new thread.</dd>
+              <dt>Q. What is a race condition?</dt>
+              <dd>It is a result that depends on the timing of unsynchronized operations on shared state. Protect the whole invariant or compound operation with an appropriate lock, atomic operation or concurrent data structure.</dd>
+              <dt>Q. What does <code>volatile</code> guarantee?</dt>
+              <dd>It provides visibility and ordering guarantees for reads and writes of that variable. It does not make a sequence such as read, increment and write atomic.</dd>
+              <dt>Q. Why use an executor instead of creating unlimited threads?</dt>
+              <dd>An executor bounds concurrency, reuses worker threads, manages a task queue and gives the application a lifecycle to shut down. Unlimited threads can exhaust memory and scheduling capacity.</dd>
+              <dt>Q. What should code do after catching <code>InterruptedException</code>?</dt>
+              <dd>Stop or propagate cancellation when appropriate, and usually call <code>Thread.currentThread().interrupt()</code> before returning or throwing so higher-level code can observe the interruption.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="adv-lambda">
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Java Lambda</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: configurable order rules</h3>
+              <p>
+                A report generator may filter paid orders, transform totals,
+                or run an audit callback. Instead of creating a separate class
+                for every tiny behavior, pass a lambda to a method whose
+                parameter is a functional interface.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Functional interface</dt>
+              <dd>An interface with one abstract method can be implemented by a lambda or method reference. <code>Predicate&lt;T&gt;</code> returns a boolean, <code>Function&lt;T,R&gt;</code> maps a value, <code>Consumer&lt;T&gt;</code> performs an action, and <code>Supplier&lt;T&gt;</code> creates a value.</dd>
+              <dt>Target typing</dt>
+              <dd>A lambda has no standalone type. The compiler infers its parameter and return types from the functional-interface context. Use an explicit parameter type or cast when overloads make the target ambiguous.</dd>
+              <dt>Captured local variables</dt>
+              <dd>A lambda may capture a local variable only when it is final or effectively final. Instance fields can change, but shared mutable state inside a lambda still needs the same thread-safety rules as any other code.</dd>
+              <dt>Method references</dt>
+              <dd>Forms such as <code>String::trim</code>, <code>System.out::println</code> and <code>Order::total</code> are concise references to existing methods when their signatures match the target interface.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.List;
+import java.util.function.Function;
+import java.util.function.Predicate;
+
+record LambdaOrder(String id, double total, boolean paid) {}
+
+public class LambdaOrderDemo {
+    static List&lt;LambdaOrder&gt; filter(List&lt;LambdaOrder&gt; orders,
+                                     Predicate&lt;LambdaOrder&gt; rule) {
+        return orders.stream().filter(rule).toList();
+    }
+
+    static &lt;T, R&gt; List&lt;R&gt; map(List&lt;T&gt; values, Function&lt;T, R&gt; converter) {
+        return values.stream().map(converter).toList();
+    }
+
+    public static void main(String[] args) {
+        List&lt;LambdaOrder&gt; orders = List.of(
+                new LambdaOrder("O-1", 120.0, true),
+                new LambdaOrder("O-2", 80.0, false));
+        var paid = filter(orders, LambdaOrder::paid);
+        var ids = map(paid, LambdaOrder::id);
+        System.out.println(ids);
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Lambda interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is a lambda expression?</dt>
+              <dd>It is a concise implementation of a functional interface. It describes behavior as parameters, an arrow and an expression or block, such as <code>x -&gt; x * 2</code>.</dd>
+              <dt>Q. Can a lambda be assigned to <code>Object</code>?</dt>
+              <dd>Not directly. A lambda needs a target functional-interface type. Assign it to <code>Predicate</code>, <code>Runnable</code>, a custom functional interface or another compatible interface.</dd>
+              <dt>Q. Why must captured local variables be effectively final?</dt>
+              <dd>Local variables live on a method's stack frame, while a lambda may outlive that call. Java captures a stable value rather than exposing a changing stack variable.</dd>
+              <dt>Q. Lambda versus anonymous class?</dt>
+              <dd>A lambda is more concise and targets one abstract method. An anonymous class can define additional methods, fields and initialization behavior, so it remains useful when a full object body is needed.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="adv-optional">
+            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Java Optional</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: looking up a customer</h3>
+              <p>
+                A repository lookup may find a customer or may find nothing.
+                Returning <code>Optional&lt;Customer&gt;</code> makes that choice
+                visible to the caller and encourages an explicit fallback or
+                error. It is most useful at return boundaries, not as a
+                replacement for every nullable field.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Creating an Optional</dt>
+              <dd>Use <code>Optional.of(value)</code> when null is impossible, <code>Optional.ofNullable(value)</code> when it may be null, and <code>Optional.empty()</code> for no value. Never pass null to <code>of</code>.</dd>
+              <dt>Transforming and consuming</dt>
+              <dd>Use <code>map</code> for a value-producing transformation, <code>flatMap</code> when the transformation already returns an Optional, <code>filter</code> for a condition, and <code>ifPresent</code> for an action.</dd>
+              <dt>Fallback methods</dt>
+              <dd><code>orElse</code> evaluates its fallback immediately. <code>orElseGet</code> calls a supplier only when empty, which matters when fallback creation is expensive or has side effects. <code>orElseThrow</code> expresses a required result.</dd>
+              <dt>Good boundaries</dt>
+              <dd>Use Optional mainly as a method return type. Avoid Optional fields, serialization contracts and method parameters unless a framework or API design explicitly benefits from them.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.Map;
+import java.util.Optional;
+
+record Customer(String id, String email) {}
+
+public class CustomerLookup {
+    private static final Map&lt;String, Customer&gt; CUSTOMERS = Map.of(
+            "C-1", new Customer("C-1", "asha@example.com"));
+
+    static Optional&lt;Customer&gt; findCustomer(String id) {
+        return Optional.ofNullable(CUSTOMERS.get(id));
+    }
+
+    public static void main(String[] args) {
+        String email = findCustomer("C-1")
+                .map(Customer::email)
+                .filter(value -&gt; value.endsWith(".com"))
+                .orElseThrow(() -&gt; new IllegalArgumentException("Email missing"));
+
+        String display = findCustomer("C-99")
+                .map(Customer::id)
+                .orElseGet(() -&gt; "guest");
+        System.out.println(email + " / " + display);
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Optional interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Why use <code>Optional</code>?</dt>
+              <dd>It makes an absent return value explicit and gives callers operations for mapping, filtering and fallback. It does not eliminate all nulls or guarantee that a program cannot throw a null-related exception.</dd>
+              <dt>Q. What is the difference between <code>orElse</code> and <code>orElseGet</code>?</dt>
+              <dd><code>orElse</code> evaluates its argument before the method call, even when a value is present. <code>orElseGet</code> evaluates a supplier only when the Optional is empty.</dd>
+              <dt>Q. What is the difference between <code>map</code> and <code>flatMap</code>?</dt>
+              <dd><code>map</code> wraps a normal result in an Optional. <code>flatMap</code> avoids nested <code>Optional&lt;Optional&lt;T&gt;&gt;</code> when the mapping function already returns an Optional.</dd>
+              <dt>Q. Should every nullable field be an Optional field?</dt>
+              <dd>No. Optional is usually clearer as a return type. Fields and parameters can make serialization, memory use and framework integration more complicated; use the domain's established nullability model.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="adv-sorting">
+            <h3 class="pattern-section__title"><span class="pattern-letter">8.</span> Java Advanced Sorting</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: a customer report</h3>
+              <p>
+                A customer report sorts active customers first, then customers
+                with the highest spend, then names alphabetically. Missing names
+                must go last and equal records need a deterministic tie-breaker.
+                A composed comparator expresses those rules in one place and
+                avoids fragile multi-pass sorting.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Compose one comparator</dt>
+              <dd>Start with the primary key, choose ascending or descending order, then add <code>thenComparing</code> rules. Put the most important business rule first and end with a stable unique key when reproducible output matters.</dd>
+              <dt>Null-safe and locale-aware ordering</dt>
+              <dd>Use <code>Comparator.nullsFirst</code> or <code>nullsLast</code> for nullable values. For human text, use a <code>Collator</code> or normalized comparison when locale rules matter; plain Unicode code-point order is not a complete user-facing language sort.</dd>
+              <dt>Sorting a copy</dt>
+              <dd><code>List.sort</code> changes the list. Use <code>stream().sorted()</code> or <code>new ArrayList&lt;&gt;(original)</code> when the input order is shared or must remain unchanged.</dd>
+              <dt>Top-k and large data</dt>
+              <dd>Sorting all n values costs roughly O(n log n). If only the best k values are needed and k is small, a bounded heap can reduce work to roughly O(n log k). Measure and choose based on the data size and access pattern.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+record CustomerRow(String name, boolean active, double spend, String id) {}
+
+public class AdvancedSortingDemo {
+    public static void main(String[] args) {
+        List&lt;CustomerRow&gt; source = List.of(
+                new CustomerRow(null, true, 100.0, "C-2"),
+                new CustomerRow("Asha", false, 900.0, "C-3"),
+                new CustomerRow("Asha", true, 900.0, "C-1"));
+
+        Comparator&lt;CustomerRow&gt; reportOrder =
+                Comparator.comparing(CustomerRow::active).reversed()
+                        .thenComparing(Comparator.comparingDouble(CustomerRow::spend).reversed())
+                        .thenComparing(CustomerRow::name,
+                                Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER))
+                        .thenComparing(CustomerRow::id);
+
+        List&lt;CustomerRow&gt; sortedCopy = new ArrayList&lt;&gt;(source);
+        sortedCopy.sort(reportOrder);
+        sortedCopy.forEach(System.out::println);
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Advanced sorting interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. How do you sort by multiple fields?</dt>
+              <dd>Build a comparator for the primary field and chain <code>thenComparing</code> for secondary and tie-breaker fields. This documents the full ordering and avoids relying on accidental input order.</dd>
+              <dt>Q. How do you sort null values last?</dt>
+              <dd>Wrap the value comparator with <code>Comparator.nullsLast</code>, for example <code>Comparator.comparing(User::name, Comparator.nullsLast(String::compareTo))</code>.</dd>
+              <dt>Q. What makes a comparator invalid?</dt>
+              <dd>It must be consistent, transitive and antisymmetric. A comparator that changes behavior, violates transitivity or returns inconsistent results can produce incorrect ordering or throw during sorting.</dd>
+              <dt>Q. How do you sort without modifying the original list?</dt>
+              <dd>Copy it before calling <code>sort</code>, or create a sorted stream and collect the result. A comparator alone does not make a mutating sort non-mutating.</dd>
+              <dt>Q. When is a heap better than sorting?</dt>
+              <dd>When only a small top or bottom k is required from a much larger input. A bounded heap can keep k candidates while scanning once, instead of fully sorting every value.</dd>
+            </dl>
+          </article>
+
+          <div class="notes-callout notes-callout--remember">
+            <h3>Java Advanced: quick mental model</h3>
+            <p class="notes-remember-punch"><strong>Use wrappers for object-compatible nullable values, generics for type-safe reuse, annotations for metadata, regex for bounded text patterns, executors for managed concurrency, lambdas for behavior, Optional for absent returns, and composed comparators for explicit ordering.</strong></p>
           </div>
         </section>
       </main>
