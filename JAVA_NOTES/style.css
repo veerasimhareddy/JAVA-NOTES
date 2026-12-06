@@ -1576,3 +1576,23 @@ a.term-link:hover,
 a.term-link:focus-visible {
   text-decoration-style: solid;
 }
+
+/* Collapsible solutions (Java Method Challenge) */
+.notes-solution {
+  margin: 0.5rem 0 1.25rem;
+}
+
+.notes-solution > summary {
+  cursor: pointer;
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.notes-solution[open] > summary {
+  margin-bottom: 0.75rem;
+}
