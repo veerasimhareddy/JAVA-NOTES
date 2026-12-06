@@ -82,106 +82,112 @@
             </a>
           </li>
           <li>
-            <a href="#jdk-jvm-jre">
+            <a href="#class-loaders">
               <span class="num">4</span>
+              Class Loaders
+            </a>
+          </li>
+          <li>
+            <a href="#jdk-jvm-jre">
+              <span class="num">5</span>
               SDK, JDK, JRE &amp; JVM
             </a>
           </li>
           <li>
             <a href="#java-versions">
-              <span class="num">5</span>
+              <span class="num">6</span>
               Java Versions &amp; Features
             </a>
           </li>
           <li>
             <a href="#design-patterns">
-              <span class="num">6</span>
+              <span class="num">7</span>
               Design Patterns
             </a>
           </li>
 
           <li>
             <a href="#java-variables">
-              <span class="num">7</span>
+              <span class="num">8</span>
               Java Variables
             </a>
           </li>
           <li>
             <a href="#java-data-types">
-              <span class="num">8</span>
+              <span class="num">9</span>
               Java Data Types
             </a>
           </li>
           <li>
             <a href="#java-type-casting">
-              <span class="num">9</span>
+              <span class="num">10</span>
               Java Type Casting
             </a>
           </li>
           <li>
             <a href="#java-memory">
-              <span class="num">10</span>
+              <span class="num">11</span>
               Java Memory
             </a>
           </li>
 
           <li>
             <a href="#java-operators">
-              <span class="num">11</span>
+              <span class="num">12</span>
               Java Operators
             </a>
           </li>
           <li>
             <a href="#java-strings">
-              <span class="num">12</span>
+              <span class="num">13</span>
               Java Strings
             </a>
           </li>
           <li>
             <a href="#java-math">
-              <span class="num">13</span>
+              <span class="num">14</span>
               Java Math
             </a>
           </li>
           <li>
             <a href="#java-boolean">
-              <span class="num">14</span>
+              <span class="num">15</span>
               Java Boolean
             </a>
           </li>
           <li>
             <a href="#java-if-else">
-              <span class="num">15</span>
+              <span class="num">16</span>
               Java If, Else If, Else
             </a>
           </li>
           <li>
             <a href="#java-switch">
-              <span class="num">16</span>
+              <span class="num">17</span>
               Java Switch
             </a>
           </li>
           <li>
             <a href="#java-while">
-              <span class="num">17</span>
+              <span class="num">18</span>
               Java While and Do While
             </a>
           </li>
           <li>
             <a href="#java-for">
-              <span class="num">18</span>
+              <span class="num">19</span>
               Java For Loop
             </a>
           </li>
           <li>
             <a href="#java-break-continue">
-              <span class="num">19</span>
+              <span class="num">20</span>
               Java Break and Continue
             </a>
           </li>
           <li>
             <a href="#java-arrays">
-              <span class="num">20</span>
+              <span class="num">21</span>
               Java Arrays
             </a>
           </li>
@@ -1006,8 +1012,522 @@ Hello, World!</pre>
           </div>
         </section>
 
+        <section id="class-loaders">
+          <h2>4. Class Loaders</h2>
+
+          <p class="lead">
+            A <strong>class loader</strong> is the part of the JVM that finds a
+            <code>.class</code> file, reads its bytes and turns them into a
+            <code>Class</code> object in memory. Java loads classes
+            <strong>lazily</strong>: a class is loaded the first time your
+            program needs it, not all at once at start-up.
+          </p>
+
+          <div class="notes-ref">
+            <p class="notes-flow">
+              <span class="notes-flow__step">Hello.class</span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step">Loading</span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step">Linking</span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step">Initialization</span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step">Ready to run</span>
+            </p>
+          </div>
+
+          <h3 class="notes-subtitle">Class loading phases</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">What happens</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Loading</strong></td>
+                <td>
+                  A class loader finds the <code>.class</code> file, reads the
+                  bytes and creates a <code>Class</code> object (metadata is
+                  stored in Metaspace).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. Linking: verify</strong></td>
+                <td>
+                  Checks the bytecode is valid and safe (correct format, no
+                  illegal operations). Failure throws
+                  <code>VerifyError</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. Linking: prepare</strong></td>
+                <td>
+                  Allocates memory for <code>static</code> fields and sets them
+                  to <strong>default values</strong> (<code>0</code>,
+                  <code>false</code>, <code>null</code>).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. Linking: resolve</strong></td>
+                <td>
+                  Replaces symbolic references (names) in the constant pool
+                  with direct references. This may be done lazily.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3. Initialization</strong></td>
+                <td>
+                  Runs <code>static</code> initializers and
+                  <code>static { }</code> blocks, and assigns the real values
+                  to static fields. The parent class is initialized first.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="notes-subtitle">Types of class loaders</h3>
+          <div class="notes-grid">
+            <article class="notes-callout">
+              <h3>Bootstrap class loader</h3>
+              <ul class="notes-list">
+                <li>
+                  <strong>Loads:</strong> core Java classes
+                  (<code>java.lang.*</code>, <code>java.util.*</code>, and so
+                  on) from the JDK runtime image
+                </li>
+                <li>
+                  <strong>Written in:</strong> native code (C/C++), part of the
+                  JVM
+                </li>
+                <li>
+                  <strong>In code:</strong> shown as <code>null</code>, for
+                  example <code>String.class.getClassLoader()</code>
+                </li>
+                <li><strong>Parent:</strong> none (top of the hierarchy)</li>
+              </ul>
+            </article>
+
+            <article class="notes-callout">
+              <h3>Platform (Extension) class loader</h3>
+              <ul class="notes-list">
+                <li>
+                  <strong>Loads:</strong> platform modules such as
+                  <code>java.sql</code>
+                </li>
+                <li>
+                  <strong>Java 8:</strong> called the <em>Extension</em> class
+                  loader; loads JARs from <code>jre/lib/ext</code>
+                </li>
+                <li>
+                  <strong>Java 9+:</strong> renamed <em>Platform</em> class
+                  loader; the <code>ext</code> folder was removed
+                </li>
+                <li><strong>Parent:</strong> Bootstrap</li>
+              </ul>
+            </article>
+
+            <article class="notes-callout">
+              <h3>Application (System) class loader</h3>
+              <ul class="notes-list">
+                <li>
+                  <strong>Loads:</strong> your classes from the
+                  <strong>classpath</strong> (<code>-cp</code>) or module path
+                </li>
+                <li>
+                  <strong>Used for:</strong> <code>HelloWorld</code> and every
+                  library JAR you add
+                </li>
+                <li>
+                  <strong>Get it:</strong>
+                  <code>ClassLoader.getSystemClassLoader()</code>
+                </li>
+                <li><strong>Parent:</strong> Platform</li>
+              </ul>
+            </article>
+
+            <article class="notes-callout">
+              <h3>Custom class loader</h3>
+              <ul class="notes-list">
+                <li>
+                  <strong>Loads:</strong> classes from anywhere you choose
+                  (network, database, encrypted files)
+                </li>
+                <li>
+                  <strong>How:</strong> extend <code>ClassLoader</code> and
+                  override <code>findClass()</code>
+                </li>
+                <li>
+                  <strong>Used by:</strong> Tomcat, OSGi, plugin systems, hot
+                  reload tools
+                </li>
+                <li>
+                  <strong>Parent:</strong> usually the Application loader
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <h3 class="notes-subtitle">Delegation hierarchy</h3>
+          <p class="notes-flow">
+            <span class="notes-flow__step">Custom</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Application</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Platform</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Bootstrap</span>
+          </p>
+
+          <article class="notes-callout notes-callout--analogy">
+            <h3 class="notes-subtitle">Parent delegation model</h3>
+            <ul class="notes-list notes-list--compact">
+              <li>
+                When asked to load a class, a loader first
+                <strong>asks its parent</strong>. The request goes up to
+                Bootstrap.
+              </li>
+              <li>
+                If the parent cannot find the class, the child tries to load it
+                itself. If nobody finds it, you get
+                <code>ClassNotFoundException</code>.
+              </li>
+              <li>
+                <strong>Why:</strong> you cannot replace core classes. A fake
+                <code>java.lang.String</code> on your classpath is ignored,
+                because Bootstrap loads the real one first. Each class is also
+                loaded only once.
+              </li>
+              <li>
+                <strong>Visibility rule:</strong> a child can see classes loaded
+                by its parent, but a parent cannot see classes loaded by its
+                child.
+              </li>
+            </ul>
+          </article>
+
+          <h3 class="notes-subtitle">Example 1: find which loader loaded a class</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button
+                type="button"
+                class="code-card__copy"
+                aria-label="Copy code"
+              >
+                <svg
+                  class="code-card__copy-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span class="code-card__copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">public class LoaderDemo {
+    public static void main(String[] args) {
+        // Core class: loaded by Bootstrap, which prints as null
+        System.out.println(String.class.getClassLoader());
+
+        // Platform module class
+        System.out.println(java.sql.Driver.class.getClassLoader());
+
+        // Your own class: loaded by the Application loader
+        System.out.println(LoaderDemo.class.getClassLoader());
+
+        // Walk up the parent chain
+        ClassLoader cl = LoaderDemo.class.getClassLoader();
+        while (cl != null) {
+            System.out.println("-> " + cl.getClass().getSimpleName());
+            cl = cl.getParent();
+        }
+    }
+}
+
+// Output (Java 17; the hash after @ will differ):
+// null
+// jdk.internal.loader.ClassLoaders$PlatformClassLoader@1b2c3d4
+// jdk.internal.loader.ClassLoaders$AppClassLoader@5e6f7a8
+// -> AppClassLoader
+// -> PlatformClassLoader</pre>
+            </div>
+          </div>
+          <p class="notes-hint">
+            The chain stops before Bootstrap because
+            <code>getParent()</code> returns <code>null</code> for the
+            Platform loader.
+          </p>
+
+          <h3 class="notes-subtitle">Example 2: load a class by name at run time</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button
+                type="button"
+                class="code-card__copy"
+                aria-label="Copy code"
+              >
+                <svg
+                  class="code-card__copy-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span class="code-card__copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">public class DynamicLoad {
+    static class Config {
+        static { System.out.println("Config initialized"); }
+    }
+
+    public static void main(String[] args) throws Exception {
+        ClassLoader loader = DynamicLoad.class.getClassLoader();
+
+        // loadClass: loads the class but does NOT initialize it
+        Class&lt;?&gt; c1 = loader.loadClass("DynamicLoad$Config");
+        System.out.println("loadClass done");
+
+        // Class.forName: loads AND initializes (runs static block)
+        Class&lt;?&gt; c2 = Class.forName("DynamicLoad$Config");
+        System.out.println("forName done");
+
+        System.out.println(c1 == c2);   // true: same loader, loaded once
+
+        try {
+            Class.forName("com.example.Missing");
+        } catch (ClassNotFoundException e) {
+            System.out.println("Not found: " + e.getMessage());
+        }
+    }
+}
+
+// Output:
+// loadClass done
+// Config initialized
+// forName done
+// true
+// Not found: com.example.Missing</pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Example 3: a custom class loader</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button
+                type="button"
+                class="code-card__copy"
+                aria-label="Copy code"
+              >
+                <svg
+                  class="code-card__copy-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span class="code-card__copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class FolderClassLoader extends ClassLoader {
+    private final Path folder;
+
+    public FolderClassLoader(Path folder, ClassLoader parent) {
+        super(parent);               // keep parent delegation
+        this.folder = folder;
+    }
+
+    // Called only after the parent failed to find the class
+    @Override
+    protected Class&lt;?&gt; findClass(String name) throws ClassNotFoundException {
+        try {
+            Path file = folder.resolve(name.replace('.', '/') + ".class");
+            byte[] bytes = Files.readAllBytes(file);
+            return defineClass(name, bytes, 0, bytes.length);
+        } catch (IOException e) {
+            throw new ClassNotFoundException(name, e);
+        }
+    }
+}
+
+// Usage:
+// ClassLoader loader = new FolderClassLoader(
+//         Path.of("plugins"), ClassLoader.getSystemClassLoader());
+// Class&lt;?&gt; plugin = loader.loadClass("PluginA");
+// Object obj = plugin.getDeclaredConstructor().newInstance();</pre>
+            </div>
+          </div>
+          <p class="notes-hint">
+            Override <code>findClass()</code>, not <code>loadClass()</code>, so
+            the parent-first rule keeps working.
+          </p>
+
+          <h3 class="notes-subtitle">Key points to remember</h3>
+          <ul class="notes-list notes-list--compact">
+            <li>
+              A class is identified by its <strong>full name plus the loader</strong>
+              that loaded it. The same <code>.class</code> file loaded by two
+              different loaders gives two different, incompatible classes.
+            </li>
+            <li>
+              Classes are loaded <strong>on demand</strong>: when first used by
+              <code>new</code>, a static member access, or
+              <code>Class.forName()</code>.
+            </li>
+            <li>
+              Class metadata lives in <strong>Metaspace</strong> (Java 8+). A
+              class can be unloaded only when its loader is garbage collected.
+            </li>
+            <li>
+              Class loaders form a <strong>hierarchy</strong>, not an
+              inheritance chain: the parent is a field, not a superclass.
+            </li>
+          </ul>
+
+          <h3 class="notes-subtitle" id="cl-interview">Interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. What is a class loader?</dt>
+            <dd>
+              A JVM component that loads <code>.class</code> files into memory
+              and creates a <code>Class</code> object for each. It is part of the
+              JRE and runs the first step of executing a program.
+            </dd>
+
+            <dt>Q. Name the built-in class loaders.</dt>
+            <dd>
+              Bootstrap, Extension (called Platform from Java 9) and
+              Application (System). You can add custom loaders on top.
+            </dd>
+
+            <dt>Q. Explain the parent delegation model.</dt>
+            <dd>
+              A loader passes a load request to its parent first and only loads
+              the class itself if the parent cannot. This protects core classes
+              from being replaced and prevents loading a class twice.
+            </dd>
+
+            <dt>Q. Why does <code>String.class.getClassLoader()</code> return <code>null</code>?</dt>
+            <dd>
+              <code>String</code> is loaded by the Bootstrap loader, which is
+              native code and has no <code>ClassLoader</code> object. Java
+              represents it as <code>null</code>.
+            </dd>
+
+            <dt>Q. <code>ClassNotFoundException</code> vs <code>NoClassDefFoundError</code>?</dt>
+            <dd>
+              <code>ClassNotFoundException</code> is a checked exception thrown
+              when you load a class by name (<code>Class.forName</code>,
+              <code>loadClass</code>) and it is not found.
+              <code>NoClassDefFoundError</code> is an <code>Error</code>: the
+              class was present at compile time but is missing at run time, or
+              its static initialization failed earlier.
+            </dd>
+
+            <dt>Q. <code>Class.forName()</code> vs <code>ClassLoader.loadClass()</code>?</dt>
+            <dd>
+              <code>forName</code> loads and <strong>initializes</strong> the
+              class (static blocks run). <code>loadClass</code> only loads it;
+              initialization waits until first use.
+            </dd>
+
+            <dt>Q. What are the class loading phases?</dt>
+            <dd>
+              Loading, linking (verify, prepare, resolve) and initialization.
+            </dd>
+
+            <dt>Q. How do you write a custom class loader?</dt>
+            <dd>
+              Extend <code>ClassLoader</code>, override <code>findClass()</code>
+              to read the class bytes, and call <code>defineClass()</code> to
+              turn them into a <code>Class</code>.
+            </dd>
+
+            <dt>Q. Why would you write a custom class loader?</dt>
+            <dd>
+              To load classes from non-standard sources, isolate plugins or web
+              applications (Tomcat), support hot reload, or decrypt class files
+              before loading.
+            </dd>
+
+            <dt>Q. Can two classes with the same name exist in one JVM?</dt>
+            <dd>
+              Yes, if different class loaders load them. They are different
+              types, so casting one to the other throws
+              <code>ClassCastException</code>.
+            </dd>
+
+            <dt>Q. What changed in Java 9 for class loaders?</dt>
+            <dd>
+              The Extension loader became the Platform loader and the
+              <code>ext</code> folder was removed. The Application loader is no
+              longer a <code>URLClassLoader</code>, so old code that casts it
+              to <code>URLClassLoader</code> fails with
+              <code>ClassCastException</code>.
+            </dd>
+
+            <dt>Q. Can a class be unloaded?</dt>
+            <dd>
+              Only when its class loader is garbage collected. Classes from the
+              Bootstrap, Platform and Application loaders are effectively never
+              unloaded. Leaking custom loaders can cause
+              <code>OutOfMemoryError: Metaspace</code>.
+            </dd>
+          </dl>
+        </section>
+
         <section id="jdk-jvm-jre">
-          <h2>4. SDK, JDK, JRE &amp; JVM</h2>
+          <h2>5. SDK, JDK, JRE &amp; JVM</h2>
 
           <p class="notes-mnemonic" role="note">
             <span class="notes-mnemonic__label">Remember like this</span>
@@ -1428,7 +1948,7 @@ javac -version
         </section>
 
         <section id="java-versions">
-          <h2>5. Java Versions &amp; Features</h2>
+          <h2>6. Java Versions &amp; Features</h2>
           <p class="lead">
             Java ships a <strong>new feature release every 6 months</strong>.
             Every few years, Oracle marks a release as
@@ -1645,7 +2165,7 @@ javac -version
         </section>
 
         <section id="design-patterns">
-          <h2>6. Design Patterns</h2>
+          <h2>7. Design Patterns</h2>
           <p class="lead">
             Design patterns are reusable answers to common design problems. The
             classic set for Java is the <strong>23 Gang of Four (GoF)</strong>
@@ -2196,7 +2716,7 @@ drink = <span class="token-keyword">new</span> <span class="token-class">SugarDe
         </section>
 
         <section id="java-variables">
-          <h2>7. Java Variables</h2>
+          <h2>8. Java Variables</h2>
           <p class="lead">
             A <strong>variable</strong> is a named place in memory that holds a
             value. Java is <strong>statically typed</strong>: you declare the
@@ -2718,7 +3238,7 @@ public class FinalDemo {
         </section>
 
         <section id="java-data-types">
-          <h2>8. Java Data Types</h2>
+          <h2>9. Java Data Types</h2>
           <p class="lead">
             A <strong>data type</strong> tells the compiler what kind of value
             a variable can hold, how much memory it uses, and which operations
@@ -3206,7 +3726,7 @@ public class VarDemo {
         </section>
 
         <section id="java-type-casting">
-          <h2>9. Java Type Casting</h2>
+          <h2>10. Java Type Casting</h2>
           <p class="lead">
             <strong>Type casting</strong> converts a value from one type to
             another. Java does it in two situations: between
@@ -3863,7 +4383,7 @@ public class ObjectCastDemo {
         </section>
 
         <section id="java-memory">
-          <h2>10. Java Memory</h2>
+          <h2>11. Java Memory</h2>
           <p class="lead">
             Every value your program uses lives somewhere in memory. Java
             splits that memory into areas with different rules, and the JVM
@@ -4592,7 +5112,7 @@ jmap -dump:live,format=b,file=heap.hprof &lt;pid&gt;   # heap dump</pre>
         </section>
 
         <section id="java-operators">
-          <h2>11. Java Operators</h2>
+          <h2>12. Java Operators</h2>
           <p class="lead">
             An <strong>operator</strong> is a symbol that does something with
             one or more <strong>operands</strong> (values or variables) and
@@ -5276,7 +5796,7 @@ jmap -dump:live,format=b,file=heap.hprof &lt;pid&gt;   # heap dump</pre>
         </section>
 
         <section id="java-strings">
-          <h2>12. Java Strings</h2>
+          <h2>13. Java Strings</h2>
           <p class="lead">
             A <strong>String</strong> is an object that holds a sequence of
             characters (<code>java.lang.String</code>). It is the most used
@@ -6251,7 +6771,7 @@ public class StringExtractDemo {
         </section>
 
         <section id="java-math">
-          <h2>13. Java Math</h2>
+          <h2>14. Java Math</h2>
           <p class="lead">
             <code>java.lang.Math</code> is a utility class with
             <strong>static</strong> methods for common calculations: powers,
@@ -6843,7 +7363,7 @@ public class StringExtractDemo {
         </section>
 
         <section id="java-boolean">
-          <h2>14. Java Boolean</h2>
+          <h2>15. Java Boolean</h2>
           <p class="lead">
             <code>boolean</code> is a primitive type with only two values:
             <code>true</code> and <code>false</code>. It is the type of every
@@ -7091,7 +7611,7 @@ public class StringExtractDemo {
         </section>
 
         <section id="java-if-else">
-          <h2>15. Java If, Else If, Else</h2>
+          <h2>16. Java If, Else If, Else</h2>
           <p class="lead">
             <strong>Decision statements</strong> run a block of code only when
             a condition is <code>true</code>. The condition must be a
@@ -7266,7 +7786,7 @@ public class StringExtractDemo {
         </section>
 
         <section id="java-switch">
-          <h2>16. Java Switch</h2>
+          <h2>17. Java Switch</h2>
           <p class="lead">
             <code>switch</code> chooses one path from many by comparing a
             single value against <code>case</code> labels. It is cleaner than a
@@ -7627,7 +8147,7 @@ public class StringExtractDemo {
         </section>
 
         <section id="java-while">
-          <h2>17. Java While and Do While</h2>
+          <h2>18. Java While and Do While</h2>
           <p class="lead">
             A <strong>loop</strong> repeats a block while a condition is true.
             <code>while</code> checks the condition <em>before</em> each
@@ -7804,7 +8324,7 @@ public class WhileDemo {
         </section>
 
         <section id="java-for">
-          <h2>18. Java For Loop</h2>
+          <h2>19. Java For Loop</h2>
           <p class="lead">
             The <code>for</code> loop is used when you know the number of
             rounds, or you have a counter. It puts initialization, condition
@@ -7990,7 +8510,7 @@ public class ForDemo {
         </section>
 
         <section id="java-break-continue">
-          <h2>19. Java Break and Continue</h2>
+          <h2>20. Java Break and Continue</h2>
           <p class="lead">
             <code>break</code> and <code>continue</code> change the normal flow
             of a loop. <code>break</code> <strong>exits</strong> the loop (or
@@ -8186,7 +8706,7 @@ public class ForDemo {
         </section>
 
         <section id="java-arrays">
-          <h2>20. Java Arrays</h2>
+          <h2>21. Java Arrays</h2>
           <p class="lead">
             An <strong>array</strong> is a fixed-size, ordered group of values
             of the <strong>same type</strong>, stored one after another in
