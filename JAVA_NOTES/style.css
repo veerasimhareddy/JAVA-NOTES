@@ -1175,6 +1175,9 @@ section p.lead code {
   nav.toc {
     position: sticky;
     top: 5.5rem;
+    max-height: calc(100vh - 7rem);
+    display: flex;
+    flex-direction: column;
     width: 100%;
     max-width: 100%;
     margin-bottom: 0;
@@ -1214,6 +1217,25 @@ section p.lead code {
 
   nav.toc {
     top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+  }
+}
+
+/* Only the contents list scrolls; heading and search stay fixed */
+@media (min-width: 768px) {
+  nav.toc h2,
+  nav.toc .toc-search,
+  nav.toc .toc__empty {
+    flex-shrink: 0;
+  }
+
+  nav.toc ol.toc__list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
   }
 }
 

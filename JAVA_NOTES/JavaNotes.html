@@ -124,6 +124,67 @@
               Java Memory
             </a>
           </li>
+
+          <li>
+            <a href="#java-operators">
+              <span class="num">11</span>
+              Java Operators
+            </a>
+          </li>
+          <li>
+            <a href="#java-strings">
+              <span class="num">12</span>
+              Java Strings
+            </a>
+          </li>
+          <li>
+            <a href="#java-math">
+              <span class="num">13</span>
+              Java Math
+            </a>
+          </li>
+          <li>
+            <a href="#java-boolean">
+              <span class="num">14</span>
+              Java Boolean
+            </a>
+          </li>
+          <li>
+            <a href="#java-if-else">
+              <span class="num">15</span>
+              Java If, Else If, Else
+            </a>
+          </li>
+          <li>
+            <a href="#java-switch">
+              <span class="num">16</span>
+              Java Switch
+            </a>
+          </li>
+          <li>
+            <a href="#java-while">
+              <span class="num">17</span>
+              Java While and Do While
+            </a>
+          </li>
+          <li>
+            <a href="#java-for">
+              <span class="num">18</span>
+              Java For Loop
+            </a>
+          </li>
+          <li>
+            <a href="#java-break-continue">
+              <span class="num">19</span>
+              Java Break and Continue
+            </a>
+          </li>
+          <li>
+            <a href="#java-arrays">
+              <span class="num">20</span>
+              Java Arrays
+            </a>
+          </li>
         </ol>
     </nav>
 
@@ -4526,6 +4587,4074 @@ jmap -dump:live,format=b,file=heap.hprof &lt;pid&gt;   # heap dump</pre>
               large: longer pauses with some collectors, and the OS may kill the
               process if the container limit is lower than the heap plus native
               memory (Metaspace, thread stacks, direct buffers).
+            </dd>
+          </dl>
+        </section>
+
+        <section id="java-operators">
+          <h2>11. Java Operators</h2>
+          <p class="lead">
+            An <strong>operator</strong> is a symbol that does something with
+            one or more <strong>operands</strong> (values or variables) and
+            produces a result. In <code>a + b</code>, the
+            <code>+</code> is the operator and <code>a</code> and
+            <code>b</code> are the operands.
+          </p>
+
+          <h3 class="notes-subtitle">Quick comparison</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Kind</th>
+                <th scope="col">Operators</th>
+                <th scope="col">Result type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Arithmetic</strong></td>
+                <td><code>+ - * / %</code></td>
+                <td>Number (or <code>String</code> for <code>+</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Unary</strong></td>
+                <td><code>+ - ++ -- ! ~</code></td>
+                <td>Same type as operand (<code>boolean</code> for <code>!</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Relational</strong></td>
+                <td><code>== != &lt; &gt; &lt;= &gt;= instanceof</code></td>
+                <td><code>boolean</code></td>
+              </tr>
+              <tr>
+                <td><strong>Logical</strong></td>
+                <td><code>&amp;&amp; || !</code></td>
+                <td><code>boolean</code></td>
+              </tr>
+              <tr>
+                <td><strong>Bitwise</strong></td>
+                <td><code>&amp; | ^ ~</code></td>
+                <td>Integer (or <code>boolean</code> for <code>&amp; | ^</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Shift</strong></td>
+                <td><code>&lt;&lt; &gt;&gt; &gt;&gt;&gt;</code></td>
+                <td>Integer</td>
+              </tr>
+              <tr>
+                <td><strong>Assignment</strong></td>
+                <td><code>= += -= *= /= %= &amp;= |= ^= &lt;&lt;= &gt;&gt;= &gt;&gt;&gt;=</code></td>
+                <td>Type of the left side</td>
+              </tr>
+              <tr>
+                <td><strong>Ternary</strong></td>
+                <td><code>condition ? a : b</code></td>
+                <td>Type of <code>a</code> / <code>b</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- 1. ARITHMETIC -->
+          <article class="pattern-section" id="op-arithmetic">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">1.</span> Arithmetic operators
+            </h3>
+            <dl class="notes-defs">
+              <dt>What they do</dt>
+              <dd>
+                <code>+</code> add, <code>-</code> subtract,
+                <code>*</code> multiply, <code>/</code> divide,
+                <code>%</code> remainder (modulus).
+              </dd>
+              <dt>Integer division</dt>
+              <dd>
+                <code>int / int</code> gives an <code>int</code> and drops the
+                fraction. Dividing an integer by <code>0</code> throws
+                <code>ArithmeticException</code>. Dividing a
+                <code>double</code> by <code>0</code> gives
+                <code>Infinity</code> or <code>NaN</code>.
+              </dd>
+              <dt>Remainder sign</dt>
+              <dd>
+                The result of <code>%</code> has the sign of the
+                <strong>left</strong> operand.
+              </dd>
+              <dt>String concatenation</dt>
+              <dd>
+                If either operand of <code>+</code> is a <code>String</code>,
+                the other is converted to text and joined. Evaluation goes left
+                to right.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class ArithmeticDemo {
+    public static void main(String[] args) {
+        int a = 10, b = 3;
+        System.out.println(a + b);       // 13
+        System.out.println(a - b);       // 7
+        System.out.println(a * b);       // 30
+        System.out.println(a / b);       // 3   (fraction dropped)
+        System.out.println(a % b);       // 1
+        System.out.println(a / 3.0);     // 3.3333333333333335
+
+        System.out.println(-7 % 3);      // -1  (sign of the left operand)
+        System.out.println(7 % -3);      // 1
+        System.out.println(5.5 % 2);     // 1.5
+
+        System.out.println(10.0 / 0);    // Infinity
+        System.out.println(0.0 / 0);     // NaN
+        // System.out.println(10 / 0);   // ArithmeticException: / by zero
+
+        System.out.println("a" + 1 + 2); // a12  (String first, so joins)
+        System.out.println(1 + 2 + "a"); // 3a   (adds first, then joins)
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the output of <code>-7 % 3</code>?</dt>
+              <dd>
+                <code>-1</code>. Java's <code>%</code> takes the sign of the
+                left operand, so it is a remainder, not a mathematical modulo.
+                Use <code>Math.floorMod(-7, 3)</code> to get <code>2</code>.
+              </dd>
+              <dt>Q. What is the difference between <code>10 / 0</code> and <code>10.0 / 0</code>?</dt>
+              <dd>
+                The integer version throws <code>ArithmeticException</code>.
+                The floating-point version returns <code>Infinity</code>
+                (and <code>0.0 / 0</code> returns <code>NaN</code>).
+              </dd>
+              <dt>Q. Why does <code>0.1 + 0.2</code> not equal <code>0.3</code>?</dt>
+              <dd>
+                <code>double</code> stores binary fractions, and 0.1 and 0.2
+                cannot be represented exactly. The sum is
+                <code>0.30000000000000004</code>. Use <code>BigDecimal</code>
+                for money.
+              </dd>
+              <dt>Q. What does <code>"a" + 1 + 2</code> print versus <code>1 + 2 + "a"</code>?</dt>
+              <dd>
+                <code>a12</code> and <code>3a</code>. The expression is
+                evaluated left to right, and <code>+</code> only concatenates
+                once a <code>String</code> is involved.
+              </dd>
+              <dt>Q. What happens on <code>Integer.MAX_VALUE + 1</code>?</dt>
+              <dd>
+                It overflows silently to <code>Integer.MIN_VALUE</code>. Use
+                <code>Math.addExact()</code> to throw an
+                <code>ArithmeticException</code> instead.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 2. UNARY -->
+          <article class="pattern-section" id="op-unary">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">2.</span> Unary operators (increment and decrement)
+            </h3>
+            <dl class="notes-defs">
+              <dt>Prefix vs postfix</dt>
+              <dd>
+                <code>++i</code> (prefix) increments first, then gives the new
+                value. <code>i++</code> (postfix) gives the old value, then
+                increments. Same for <code>--</code>.
+              </dd>
+              <dt>Other unary operators</dt>
+              <dd>
+                <code>+x</code> / <code>-x</code> sign, <code>!b</code> flips a
+                <code>boolean</code>, <code>~n</code> flips every bit of an
+                integer.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class UnaryDemo {
+    public static void main(String[] args) {
+        int i = 5;
+        int j = i++;                 // j gets 5, then i becomes 6
+        System.out.println(j + " " + i);   // 5 6
+
+        int k = ++i;                 // i becomes 7, then k gets 7
+        System.out.println(k + " " + i);   // 7 7
+
+        int n = 5;
+        n = n++;                     // n++ returns 5, then the assignment stores 5 back
+        System.out.println(n);       // 5
+
+        int m = 5;
+        int r = m++ + ++m;           // 5 + 7
+        System.out.println(r);       // 12
+
+        System.out.println(!true);   // false
+        System.out.println(~5);      // -6
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between <code>i++</code> and <code>++i</code>?</dt>
+              <dd>
+                Both add 1 to <code>i</code>. The expression value differs:
+                <code>i++</code> yields the old value and <code>++i</code>
+                yields the new one. As a standalone statement they behave the
+                same.
+              </dd>
+              <dt>Q. What does <code>int n = 5; n = n++;</code> leave in <code>n</code>?</dt>
+              <dd>
+                <code>5</code>. The old value is saved, <code>n</code> is
+                incremented to 6, and then the assignment overwrites it with the
+                saved 5.
+              </dd>
+              <dt>Q. Is <code>i++</code> thread-safe?</dt>
+              <dd>
+                No. It is read, add and write as three steps. Use
+                <code>AtomicInteger.incrementAndGet()</code> or
+                synchronization when threads share the variable.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 3. RELATIONAL -->
+          <article class="pattern-section" id="op-relational">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">3.</span> Relational operators
+            </h3>
+            <dl class="notes-defs">
+              <dt>What they do</dt>
+              <dd>
+                Compare two values and give a <code>boolean</code>:
+                <code>==</code>, <code>!=</code>, <code>&lt;</code>,
+                <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>.
+                <code>instanceof</code> checks whether an object is of a given
+                type.
+              </dd>
+              <dt><code>==</code> on references</dt>
+              <dd>
+                For objects, <code>==</code> compares <strong>references</strong>
+                (same object in memory), not contents. Use
+                <code>equals()</code> to compare contents.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class RelationalDemo {
+    public static void main(String[] args) {
+        System.out.println(5 &gt; 3);               // true
+        System.out.println(5 == 5.0);            // true  (5 is promoted to double)
+
+        String s1 = new String("hi");
+        String s2 = new String("hi");
+        System.out.println(s1 == s2);            // false (two different objects)
+        System.out.println(s1.equals(s2));       // true  (same text)
+
+        String t1 = "hi";
+        String t2 = "hi";
+        System.out.println(t1 == t2);            // true  (same String pool entry)
+
+        Integer x = 127, y = 127;
+        System.out.println(x == y);              // true  (cached -128..127)
+        Integer p = 128, q = 128;
+        System.out.println(p == q);              // false (different objects)
+        System.out.println(p.equals(q));         // true
+
+        System.out.println(Double.NaN == Double.NaN); // false
+
+        Object o = "hello";
+        if (o instanceof String s) {             // pattern matching (Java 16+)
+            System.out.println(s.length());      // 5
+        }
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between <code>==</code> and <code>equals()</code>?</dt>
+              <dd>
+                For primitives, <code>==</code> compares values. For objects,
+                it compares references. <code>equals()</code> compares content
+                when the class overrides it (as <code>String</code> does).
+              </dd>
+              <dt>Q. Why is <code>new String("hi") == "hi"</code> false?</dt>
+              <dd>
+                <code>new</code> always creates a new object on the heap. The
+                literal <code>"hi"</code> is a shared object in the String pool.
+                They are different objects.
+              </dd>
+              <dt>Q. Why is <code>Integer 127 == 127</code> true but <code>128 == 128</code> false?</dt>
+              <dd>
+                Autoboxing uses <code>Integer.valueOf()</code>, which caches
+                values from -128 to 127. Outside that range each boxing creates a
+                new object, so <code>==</code> sees two references.
+              </dd>
+              <dt>Q. Does <code>instanceof</code> return true for <code>null</code>?</dt>
+              <dd>
+                No. <code>null instanceof AnyType</code> is always
+                <code>false</code>, so the check also guards against a
+                <code>NullPointerException</code>.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 4. LOGICAL -->
+          <article class="pattern-section" id="op-logical">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">4.</span> Logical operators
+            </h3>
+            <dl class="notes-defs">
+              <dt>What they do</dt>
+              <dd>
+                <code>&amp;&amp;</code> AND, <code>||</code> OR,
+                <code>!</code> NOT. They work on <code>boolean</code> values.
+              </dd>
+              <dt>Short-circuit</dt>
+              <dd>
+                <code>&amp;&amp;</code> skips the right side if the left is
+                <code>false</code>. <code>||</code> skips it if the left is
+                <code>true</code>. The non-short-circuit forms
+                <code>&amp;</code> and <code>|</code> always evaluate both
+                sides.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class LogicalDemo {
+    public static void main(String[] args) {
+        System.out.println(true &amp;&amp; false);   // false
+        System.out.println(true || false);   // true
+        System.out.println(!true);           // false
+        System.out.println(true ^ true);     // false (XOR: true only if different)
+
+        int x = 0;
+        // Safe: 10 / x is never evaluated because x != 0 is false
+        if (x != 0 &amp;&amp; 10 / x &gt; 1) {
+            System.out.println("big");
+        }
+        // if (x != 0 &amp; 10 / x &gt; 1) { }   // ArithmeticException: both sides run
+
+        String name = null;
+        if (name != null &amp;&amp; name.length() &gt; 3) {   // null check first
+            System.out.println("long name");
+        }
+
+        int count = 0;
+        boolean r = (5 &lt; 3) &amp;&amp; (++count &gt; 0);
+        System.out.println(count);           // 0 (right side was skipped)
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is short-circuit evaluation?</dt>
+              <dd>
+                The right operand of <code>&amp;&amp;</code> or <code>||</code>
+                is evaluated only when the left one does not already decide the
+                result. It saves work and lets you write guards such as
+                <code>obj != null &amp;&amp; obj.isReady()</code>.
+              </dd>
+              <dt>Q. What is the difference between <code>&amp;&amp;</code> and <code>&amp;</code>?</dt>
+              <dd>
+                <code>&amp;&amp;</code> short-circuits and works only on
+                booleans. <code>&amp;</code> evaluates both sides and also works
+                as a bitwise AND on integers.
+              </dd>
+              <dt>Q. What is the precedence between <code>&amp;&amp;</code> and <code>||</code>?</dt>
+              <dd>
+                <code>&amp;&amp;</code> binds tighter. So
+                <code>true || false &amp;&amp; false</code> is
+                <code>true || (false &amp;&amp; false)</code>, which is
+                <code>true</code>.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 5. BITWISE AND SHIFT -->
+          <article class="pattern-section" id="op-bitwise">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">5.</span> Bitwise and shift operators
+            </h3>
+            <dl class="notes-defs">
+              <dt>Bitwise</dt>
+              <dd>
+                Work on each bit: <code>&amp;</code> AND, <code>|</code> OR,
+                <code>^</code> XOR, <code>~</code> NOT (flip all bits).
+              </dd>
+              <dt>Shift</dt>
+              <dd>
+                <code>&lt;&lt;</code> shifts left (fills with 0, like
+                multiplying by a power of 2). <code>&gt;&gt;</code> shifts
+                right and keeps the sign bit (<strong>signed</strong>).
+                <code>&gt;&gt;&gt;</code> shifts right and fills with 0
+                (<strong>unsigned</strong>).
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class BitwiseDemo {
+    public static void main(String[] args) {
+        // 5 = 0101, 3 = 0011
+        System.out.println(5 &amp; 3);       // 1   (0001)
+        System.out.println(5 | 3);       // 7   (0111)
+        System.out.println(5 ^ 3);       // 6   (0110)
+        System.out.println(~5);          // -6  (flip all 32 bits)
+
+        System.out.println(5 &lt;&lt; 2);      // 20  (5 * 2^2)
+        System.out.println(20 &gt;&gt; 2);     // 5   (20 / 2^2)
+        System.out.println(-16 &gt;&gt; 2);    // -4  (sign bit kept)
+        System.out.println(-16 &gt;&gt;&gt; 28);  // 15  (zeros shifted in)
+
+        // Even / odd check
+        int n = 7;
+        System.out.println((n &amp; 1) == 0 ? "even" : "odd");  // odd
+
+        // Swap two ints without a temp variable
+        int a = 4, b = 9;
+        a = a ^ b;
+        b = a ^ b;
+        a = a ^ b;
+        System.out.println(a + " " + b);   // 9 4
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between <code>&gt;&gt;</code> and <code>&gt;&gt;&gt;</code>?</dt>
+              <dd>
+                <code>&gt;&gt;</code> copies the sign bit into the vacated
+                positions, so negatives stay negative. <code>&gt;&gt;&gt;</code>
+                always fills with <code>0</code>, so the result of a negative
+                number becomes a large positive number.
+              </dd>
+              <dt>Q. How do you check whether a number is a power of two?</dt>
+              <dd>
+                <code>n &gt; 0 &amp;&amp; (n &amp; (n - 1)) == 0</code>. A
+                power of two has a single 1 bit, and subtracting 1 flips it and
+                all lower bits.
+              </dd>
+              <dt>Q. How can you check whether an int is even without <code>%</code>?</dt>
+              <dd>
+                <code>(n &amp; 1) == 0</code>. The lowest bit of an even number
+                is always 0.
+              </dd>
+              <dt>Q. What does <code>1 &lt;&lt; 33</code> give for an <code>int</code>?</dt>
+              <dd>
+                <code>2</code>. For an <code>int</code> only the low 5 bits of
+                the shift count are used, so 33 acts as 1. For a
+                <code>long</code> the low 6 bits are used.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 6. ASSIGNMENT AND TERNARY -->
+          <article class="pattern-section" id="op-assignment-ternary">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">6.</span> Assignment and ternary operators
+            </h3>
+            <dl class="notes-defs">
+              <dt>Assignment</dt>
+              <dd>
+                <code>=</code> stores a value. Compound forms such as
+                <code>+=</code> and <code>*=</code> combine an operation with
+                assignment and include a hidden cast to the left side's type.
+              </dd>
+              <dt>Ternary</dt>
+              <dd>
+                <code>condition ? valueIfTrue : valueIfFalse</code> is a
+                one-line <code>if/else</code> that produces a value. Only the
+                chosen branch is evaluated.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class AssignTernaryDemo {
+    public static void main(String[] args) {
+        int x = 10;
+        x += 5;                          // x = x + 5  -&gt; 15
+        x *= 2;                          // x = x * 2  -&gt; 30
+        x %= 7;                          // x = x % 7  -&gt; 2
+        System.out.println(x);           // 2
+
+        byte b = 10;
+        b += 5;                          // OK: hidden cast to byte
+        // b = b + 5;                    // compile error: int cannot fit in byte
+
+        int a = 8, c = 3;
+        int max = (a &gt; c) ? a : c;
+        System.out.println(max);         // 8
+
+        int score = 72;
+        String grade = score &gt;= 90 ? "A" : score &gt;= 60 ? "B" : "C";  // nested
+        System.out.println(grade);       // B
+
+        System.out.println(true ? 1 : 2.0);  // 1.0 (both branches promoted to double)
+
+        int p, q;
+        p = q = 4;                       // assignment is an expression, right to left
+        System.out.println(p + " " + q); // 4 4
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Why does <code>b += 5</code> compile for a <code>byte</code> but <code>b = b + 5</code> does not?</dt>
+              <dd>
+                <code>b + 5</code> is an <code>int</code>, which needs an
+                explicit cast to fit in a <code>byte</code>. A compound
+                assignment inserts that cast for you.
+              </dd>
+              <dt>Q. What does <code>System.out.println(true ? 1 : 2.0)</code> print?</dt>
+              <dd>
+                <code>1.0</code>. The two branches are promoted to a common type
+                (<code>double</code>) before the result is produced.
+              </dd>
+              <dt>Q. Can the ternary operator throw a <code>NullPointerException</code>?</dt>
+              <dd>
+                Yes. With <code>Integer</code> and <code>int</code> branches,
+                such as <code>flag ? someInteger : 0</code>, a
+                <code>null</code> <code>Integer</code> is unboxed and throws.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 7. PRECEDENCE -->
+          <article class="pattern-section" id="op-precedence">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">7.</span> Operator precedence
+            </h3>
+            <p class="notes-hint">
+              When an expression has several operators, the higher row below is
+              applied first. Operators on the same row are applied in the stated
+              order. Use parentheses when in doubt.
+            </p>
+            <table class="notes-table">
+              <thead>
+                <tr>
+                  <th scope="col">Priority</th>
+                  <th scope="col">Operators</th>
+                  <th scope="col">Order</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1 (highest)</td><td><code>x++ x--</code>, <code>()</code>, <code>[]</code>, <code>.</code></td><td>Left to right</td></tr>
+                <tr><td>2</td><td><code>++x --x +x -x ~ !</code>, cast</td><td>Right to left</td></tr>
+                <tr><td>3</td><td><code>* / %</code></td><td>Left to right</td></tr>
+                <tr><td>4</td><td><code>+ -</code></td><td>Left to right</td></tr>
+                <tr><td>5</td><td><code>&lt;&lt; &gt;&gt; &gt;&gt;&gt;</code></td><td>Left to right</td></tr>
+                <tr><td>6</td><td><code>&lt; &lt;= &gt; &gt;= instanceof</code></td><td>Left to right</td></tr>
+                <tr><td>7</td><td><code>== !=</code></td><td>Left to right</td></tr>
+                <tr><td>8</td><td><code>&amp;</code></td><td>Left to right</td></tr>
+                <tr><td>9</td><td><code>^</code></td><td>Left to right</td></tr>
+                <tr><td>10</td><td><code>|</code></td><td>Left to right</td></tr>
+                <tr><td>11</td><td><code>&amp;&amp;</code></td><td>Left to right</td></tr>
+                <tr><td>12</td><td><code>||</code></td><td>Left to right</td></tr>
+                <tr><td>13</td><td><code>? :</code></td><td>Right to left</td></tr>
+                <tr><td>14 (lowest)</td><td><code>= += -= *= /= %= ...</code></td><td>Right to left</td></tr>
+              </tbody>
+            </table>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class PrecedenceDemo {
+    public static void main(String[] args) {
+        System.out.println(2 + 3 * 4);       // 14  (* before +)
+        System.out.println((2 + 3) * 4);     // 20  (parentheses first)
+        System.out.println(10 - 4 - 3);      // 3   (left to right)
+        System.out.println(1 + 2 &lt;&lt; 1);      // 6   (+ before &lt;&lt;: 3 &lt;&lt; 1)
+        System.out.println(true || false &amp;&amp; false);  // true (&amp;&amp; before ||)
+
+        int a = 5;
+        int b = a++ * 2;                     // 5 * 2, then a becomes 6
+        System.out.println(b + " " + a);     // 10 6
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between precedence and associativity?</dt>
+              <dd>
+                Precedence decides which operator is applied first when
+                different operators are mixed. Associativity decides the order
+                when operators have the same precedence (for example
+                <code>10 - 4 - 3</code> is left to right).
+              </dd>
+              <dt>Q. What is the output of <code>1 + 2 &lt;&lt; 1</code>?</dt>
+              <dd>
+                <code>6</code>. Addition has higher precedence than shift, so it
+                is <code>(1 + 2) &lt;&lt; 1</code>.
+              </dd>
+              <dt>Q. Does Java guarantee the order in which operands are evaluated?</dt>
+              <dd>
+                Yes, left to right. In <code>f() + g()</code>,
+                <code>f()</code> is always called first, unlike in C and C++
+                where the order is unspecified.
+              </dd>
+            </dl>
+          </article>
+
+          <h3 class="notes-subtitle" id="op-interview">More interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. Can you overload operators in Java like in C++?</dt>
+            <dd>
+              No. Java does not support user-defined operator overloading. The
+              only built-in overload is <code>+</code> for
+              <code>String</code> concatenation.
+            </dd>
+            <dt>Q. Why does <code>short s = 1; s = s + 1;</code> fail to compile?</dt>
+            <dd>
+              <code>s + 1</code> is promoted to <code>int</code>, and an
+              <code>int</code> cannot be assigned to a <code>short</code>
+              without a cast. <code>s += 1</code> and <code>s++</code> work
+              because they include the cast.
+            </dd>
+            <dt>Q. What operators work on <code>boolean</code> operands?</dt>
+            <dd>
+              <code>! &amp;&amp; || &amp; | ^ == !=</code> and the ternary
+              condition. Arithmetic and relational (<code>&lt;</code>,
+              <code>&gt;</code>) operators do not.
+            </dd>
+            <dt>Q. What does <code>i = i++ + ++i</code> give when <code>i = 1</code>?</dt>
+            <dd>
+              <code>4</code>. Left to right: <code>i++</code> yields 1 (i
+              becomes 2), <code>++i</code> yields 3 (i becomes 3), and
+              1 + 3 = 4 is stored into <code>i</code>.
+            </dd>
+          </dl>
+        </section>
+
+        <section id="java-strings">
+          <h2>12. Java Strings</h2>
+          <p class="lead">
+            A <strong>String</strong> is an object that holds a sequence of
+            characters (<code>java.lang.String</code>). It is the most used
+            class in Java. Every string literal such as
+            <code>"Hello"</code> is a <code>String</code> object, and the class
+            has methods for searching, comparing, slicing and converting text.
+          </p>
+
+          <h3 class="notes-subtitle">Key facts</h3>
+          <dl class="notes-defs">
+            <dt>Immutable</dt>
+            <dd>
+              A <code>String</code> never changes after it is created. Methods
+              such as <code>toUpperCase()</code> return a <strong>new</strong>
+              string and leave the original as is. Calling
+              <code>s.toUpperCase();</code> and ignoring the result does
+              nothing.
+            </dd>
+            <dt>String pool</dt>
+            <dd>
+              Literals are stored once in a shared area of the heap called the
+              <strong>String pool</strong>. <code>"hi"</code> written twice
+              points to the same object. <code>new String("hi")</code> always
+              creates a separate object outside the pool.
+            </dd>
+            <dt>Why immutable?</dt>
+            <dd>
+              Safe to share between threads, safe as a <code>HashMap</code> key
+              (the hash code can be cached), safe for security-sensitive values
+              such as file paths and class names, and it makes the String pool
+              possible.
+            </dd>
+            <dt>Indexing</dt>
+            <dd>
+              Characters are numbered from <code>0</code>. The last index is
+              <code>length() - 1</code>. A bad index throws
+              <code>StringIndexOutOfBoundsException</code>.
+            </dd>
+          </dl>
+
+          <h3 class="notes-subtitle">String, StringBuilder and StringBuffer</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">Mutable?</th>
+                <th scope="col">Thread-safe?</th>
+                <th scope="col">Use it for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>String</code></td>
+                <td>No</td>
+                <td>Yes (immutable)</td>
+                <td>Fixed text, map keys, most code</td>
+              </tr>
+              <tr>
+                <td><code>StringBuilder</code></td>
+                <td>Yes</td>
+                <td>No</td>
+                <td>Building text in a loop on one thread</td>
+              </tr>
+              <tr>
+                <td><code>StringBuffer</code></td>
+                <td>Yes</td>
+                <td>Yes (synchronized, slower)</td>
+                <td>Rare. Building text shared between threads</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="notes-subtitle">All String methods by group</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Group</th>
+                <th scope="col">Methods</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="#str-basic">1. Create and inspect</a></td>
+                <td><code>length</code>, <code>isEmpty</code>, <code>isBlank</code>, <code>charAt</code>, <code>codePointAt</code>, <code>valueOf</code>, <code>copyValueOf</code>, <code>toCharArray</code>, <code>format</code>, <code>formatted</code>, <code>join</code>, <code>repeat</code></td>
+              </tr>
+              <tr>
+                <td><a href="#str-compare">2. Compare</a></td>
+                <td><code>equals</code>, <code>equalsIgnoreCase</code>, <code>compareTo</code>, <code>compareToIgnoreCase</code>, <code>contentEquals</code>, <code>regionMatches</code>, <code>hashCode</code>, <code>intern</code></td>
+              </tr>
+              <tr>
+                <td><a href="#str-search">3. Search</a></td>
+                <td><code>indexOf</code>, <code>lastIndexOf</code>, <code>contains</code>, <code>startsWith</code>, <code>endsWith</code>, <code>matches</code></td>
+              </tr>
+              <tr>
+                <td><a href="#str-extract">4. Extract and split</a></td>
+                <td><code>substring</code>, <code>subSequence</code>, <code>split</code>, <code>chars</code>, <code>lines</code>, <code>codePoints</code>, <code>getBytes</code>, <code>getChars</code></td>
+              </tr>
+              <tr>
+                <td><a href="#str-transform">5. Transform</a></td>
+                <td><code>concat</code>, <code>replace</code>, <code>replaceAll</code>, <code>replaceFirst</code>, <code>toUpperCase</code>, <code>toLowerCase</code>, <code>trim</code>, <code>strip</code>, <code>stripLeading</code>, <code>stripTrailing</code>, <code>stripIndent</code>, <code>translateEscapes</code>, <code>indent</code>, <code>transform</code>, <code>toString</code></td>
+              </tr>
+              <tr>
+                <td><a href="#str-builder">6. StringBuilder</a></td>
+                <td><code>append</code>, <code>insert</code>, <code>reverse</code>, <code>delete</code>, <code>deleteCharAt</code>, <code>replace</code>, <code>setCharAt</code>, <code>setLength</code>, <code>capacity</code></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="notes-hint">
+            Output shown in the examples was produced by running the code on
+            Java 17.
+          </p>
+
+          <!-- 1. CREATE AND INSPECT -->
+          <article class="pattern-section" id="str-basic">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">1.</span> Create and inspect
+            </h3>
+            <dl class="notes-defs">
+              <dt>Ways to create</dt>
+              <dd>
+                A literal (<code>String s = "Hello";</code>, goes to the pool),
+                <code>new String("Hello")</code> (new heap object),
+                <code>new String(charArray)</code>, or the result of any
+                String method.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>import java.util.List;
+
+public class StringBasicDemo {
+    public static void main(String[] args) {
+        String s = "Hello";
+
+        // length() - number of chars
+        System.out.println(s.length());                    // 5
+
+        // isEmpty() - true only when length is 0
+        System.out.println("".isEmpty());                  // true
+        System.out.println("   ".isEmpty());               // false
+
+        // isBlank() (Java 11) - empty or only whitespace
+        System.out.println("   ".isBlank());               // true
+
+        // charAt(index) - char at a position
+        System.out.println(s.charAt(1));                   // e
+
+        // codePointAt(index) - Unicode code of the char
+        System.out.println(s.codePointAt(0));              // 72
+
+        // valueOf(...) - any value to String
+        System.out.println(String.valueOf(42) + String.valueOf(true)
+                + String.valueOf(3.5) + String.valueOf(new char[]{'a', 'b'}));  // 42true3.5ab
+        System.out.println(String.valueOf((Object) null)); // null  (the text "null")
+
+        // toCharArray() and new String(char[]) - String to char[] and back
+        char[] arr = s.toCharArray();
+        arr[0] = 'J';
+        System.out.println(new String(arr));               // Jello
+        System.out.println(new String(arr, 1, 3));         // ell  (offset 1, count 3)
+
+        // copyValueOf(char[]) - same as new String(char[])
+        System.out.println(String.copyValueOf(arr));       // Jello
+
+        // format(...) and formatted(...) (Java 15) - printf-style text
+        System.out.println(String.format("%s is %d years, %.2f m", "Ravi", 25, 1.756));
+                                                           // Ravi is 25 years, 1.76 m
+        System.out.println("%s-%05d".formatted("id", 42)); // id-00042
+
+        // join(delimiter, parts...) (Java 8)
+        System.out.println(String.join(", ", "a", "b", "c"));   // a, b, c
+        System.out.println(String.join("|", List.of("x", "y"))); // x|y
+
+        // repeat(n) (Java 11)
+        System.out.println("ab".repeat(3));                // ababab
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. <code>length()</code>: how is it different from an array's <code>length</code>?</dt>
+              <dd>
+                <code>String.length()</code> is a method. An array's
+                <code>length</code> is a field with no parentheses. For
+                strings with emoji, <code>length()</code> counts UTF-16 units,
+                not visible characters.
+              </dd>
+              <dt>Q. <code>isEmpty()</code> vs <code>isBlank()</code>?</dt>
+              <dd>
+                <code>isEmpty()</code> is true only for length 0.
+                <code>isBlank()</code> (Java 11) is also true for strings made
+                only of whitespace. Neither accepts <code>null</code>; calling
+                them on <code>null</code> throws a
+                <code>NullPointerException</code>.
+              </dd>
+              <dt>Q. What does <code>charAt()</code> throw for a bad index?</dt>
+              <dd>
+                <code>StringIndexOutOfBoundsException</code>. Valid indexes are
+                <code>0</code> to <code>length() - 1</code>.
+              </dd>
+              <dt>Q. When do you use <code>codePointAt()</code> instead of <code>charAt()</code>?</dt>
+              <dd>
+                For characters outside the Basic Multilingual Plane (such as
+                emoji), which take two <code>char</code> values. A
+                <code>charAt()</code> call returns only half of such a pair.
+              </dd>
+              <dt>Q. What does <code>String.valueOf(null)</code> do?</dt>
+              <dd>
+                A bare <code>null</code> picks the <code>char[]</code> overload
+                and throws a <code>NullPointerException</code>. Cast it,
+                <code>String.valueOf((Object) null)</code>, to get the text
+                <code>"null"</code>.
+              </dd>
+              <dt>Q. Why can <code>toCharArray()</code> be a safe way to hold a password?</dt>
+              <dd>
+                A <code>char[]</code> can be overwritten with zeros after use.
+                A <code>String</code> stays in memory (and the pool) until
+                garbage collection, so it cannot be wiped.
+              </dd>
+              <dt>Q. <code>copyValueOf()</code> vs <code>valueOf(char[])</code>?</dt>
+              <dd>
+                They do the same thing. <code>copyValueOf()</code> is an older
+                name kept for compatibility.
+              </dd>
+              <dt>Q. <code>String.format()</code> vs <code>formatted()</code>?</dt>
+              <dd>
+                <code>format()</code> is static and takes the pattern as the
+                first argument. <code>formatted()</code> (Java 15) is an
+                instance method called on the pattern. Both use the same
+                specifiers (<code>%s %d %.2f %n</code>).
+              </dd>
+              <dt>Q. What does <code>String.join()</code> do with a <code>null</code> element?</dt>
+              <dd>
+                It appends the text <code>"null"</code>. The delimiter must not
+                be <code>null</code>.
+              </dd>
+              <dt>Q. What does <code>repeat(0)</code> return, and what about a negative count?</dt>
+              <dd>
+                An empty string for <code>0</code>. A negative count throws
+                <code>IllegalArgumentException</code>.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 2. COMPARE -->
+          <article class="pattern-section" id="str-compare">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">2.</span> Compare
+            </h3>
+            <dl class="notes-defs">
+              <dt>Rule</dt>
+              <dd>
+                Never compare string contents with <code>==</code>. It checks
+                whether two variables point to the same object. Use
+                <code>equals()</code>.
+              </dd>
+              <dt><code>compareTo</code> result</dt>
+              <dd>
+                Negative if the first string is smaller (dictionary order,
+                by Unicode value), <code>0</code> if equal, positive if larger.
+                When one string is a prefix of the other, the result is the
+                difference in length.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class StringCompareDemo {
+    public static void main(String[] args) {
+        String a = "java", b = "JAVA", c = new String("java");
+
+        // equals() - same characters?
+        System.out.println(a.equals(c));                   // true
+        System.out.println(a == c);                        // false (different objects)
+
+        // intern() - returns the pooled copy
+        System.out.println(a == c.intern());               // true
+
+        // equalsIgnoreCase()
+        System.out.println(a.equalsIgnoreCase(b));         // true
+
+        // compareTo() - dictionary order
+        System.out.println("apple".compareTo("banana"));   // -1  ('a' - 'b')
+        System.out.println("b".compareTo("a"));            // 1
+        System.out.println("apple".compareTo("app"));      // 2   (length difference)
+        System.out.println("Apple".compareTo("apple"));    // -32 ('A' is 65, 'a' is 97)
+
+        // compareToIgnoreCase()
+        System.out.println("Apple".compareToIgnoreCase("apple")); // 0
+
+        // contentEquals() - compare with any CharSequence
+        System.out.println("abc".contentEquals(new StringBuilder("abc"))); // true
+
+        // regionMatches() - compare a part of each string
+        System.out.println("Hello World".regionMatches(6, "World", 0, 5));       // true
+        System.out.println("Hello World".regionMatches(true, 6, "WORLD", 0, 5)); // true (ignore case)
+
+        // hashCode() - s[0]*31^(n-1) + ... + s[n-1]
+        System.out.println("abc".hashCode());              // 96354
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. <code>==</code> vs <code>equals()</code> for strings?</dt>
+              <dd>
+                <code>==</code> compares references. <code>equals()</code>
+                compares characters. Two literals with the same text are
+                <code>==</code> because of the pool, but
+                <code>new String("a") == "a"</code> is false.
+              </dd>
+              <dt>Q. How do you avoid a <code>NullPointerException</code> in <code>equals()</code>?</dt>
+              <dd>
+                Put the literal first: <code>"admin".equals(user)</code>, or use
+                <code>Objects.equals(a, b)</code>.
+              </dd>
+              <dt>Q. Why is <code>"hello" == "hel" + "lo"</code> true but not when one part is a variable?</dt>
+              <dd>
+                The compiler joins two constants at compile time into one
+                pooled literal. With a non-final variable the concatenation
+                happens at run time and creates a new object. See
+                <a href="#term-compile-run-time">compile time vs run time</a>.
+              </dd>
+              <dt>Q. What does <code>equalsIgnoreCase()</code> not handle well?</dt>
+              <dd>
+                It compares characters one by one in a simple way. For
+                locale-specific rules, use <code>java.text.Collator</code>.
+              </dd>
+              <dt>Q. How does <code>compareTo()</code> decide the result?</dt>
+              <dd>
+                It finds the first position where the chars differ and returns
+                their difference. If one string is a prefix of the other, it
+                returns the difference in lengths. Uppercase letters sort
+                before lowercase ones.
+              </dd>
+              <dt>Q. How do you sort strings case-insensitively?</dt>
+              <dd>
+                <code>list.sort(String.CASE_INSENSITIVE_ORDER)</code>, which
+                uses <code>compareToIgnoreCase()</code>.
+              </dd>
+              <dt>Q. When is <code>contentEquals()</code> useful?</dt>
+              <dd>
+                To compare a <code>String</code> with a
+                <code>StringBuilder</code> or <code>StringBuffer</code>.
+                <code>equals()</code> returns false for a non-String argument.
+              </dd>
+              <dt>Q. What is <code>regionMatches()</code> for?</dt>
+              <dd>
+                To compare a slice of one string with a slice of another
+                without creating substrings. The first overload also accepts an
+                <code>ignoreCase</code> flag.
+              </dd>
+              <dt>Q. How is <code>String.hashCode()</code> calculated, and why 31?</dt>
+              <dd>
+                <code>s[0]*31^(n-1) + s[1]*31^(n-2) + ... + s[n-1]</code>. 31 is
+                an odd prime, and <code>31 * x</code> can be computed as
+                <code>(x &lt;&lt; 5) - x</code>. The hash is cached after the
+                first call. Equal strings always give equal hashes.
+              </dd>
+              <dt>Q. What does <code>intern()</code> do and when should you use it?</dt>
+              <dd>
+                It returns the pooled string with the same content (adding it
+                if absent). It can save memory when you hold many duplicate
+                strings, but it is rarely needed in modern code.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 3. SEARCH -->
+          <article class="pattern-section" id="str-search">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">3.</span> Search
+            </h3>
+            <dl class="notes-defs">
+              <dt>Return value</dt>
+              <dd>
+                <code>indexOf</code> and <code>lastIndexOf</code> return the
+                position, or <code>-1</code> when the text is not found.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class StringSearchDemo {
+    public static void main(String[] args) {
+        String t = "banana";
+
+        // indexOf() - first match
+        System.out.println(t.indexOf('a'));        // 1
+        System.out.println(t.indexOf("an"));       // 1
+        System.out.println(t.indexOf('a', 2));     // 3  (start searching at index 2)
+        System.out.println(t.indexOf("x"));        // -1
+
+        // lastIndexOf() - last match
+        System.out.println(t.lastIndexOf('a'));    // 5
+        System.out.println(t.lastIndexOf("an"));   // 3
+
+        // contains()
+        System.out.println(t.contains("nan"));     // true
+
+        // startsWith() / endsWith()
+        System.out.println(t.startsWith("ban"));   // true
+        System.out.println(t.startsWith("nan", 2)); // true (check from index 2)
+        System.out.println(t.endsWith("na"));      // true
+
+        // matches() - whole string must match the regex
+        System.out.println("12345".matches("\\d+")); // true
+        System.out.println("12a".matches("\\d+"));   // false
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What does <code>indexOf()</code> return when nothing matches?</dt>
+              <dd>
+                <code>-1</code>. Always compare with <code>-1</code> (or
+                <code>&gt;= 0</code>), not with <code>0</code>, because
+                <code>0</code> is a valid index.
+              </dd>
+              <dt>Q. How do you find every occurrence of a word?</dt>
+              <dd>
+                Loop with the two-argument form:
+                <code>i = s.indexOf(w, i + 1)</code> until it returns
+                <code>-1</code>.
+              </dd>
+              <dt>Q. What is the difference between <code>indexOf</code> and <code>lastIndexOf</code>?</dt>
+              <dd>
+                <code>indexOf</code> scans from the left,
+                <code>lastIndexOf</code> scans from the right. The returned
+                index is always counted from the left.
+              </dd>
+              <dt>Q. What does <code>contains()</code> accept?</dt>
+              <dd>
+                Any <code>CharSequence</code> (a <code>String</code> or
+                <code>StringBuilder</code>), not a <code>char</code>, and it
+                throws <code>NullPointerException</code> for
+                <code>null</code>. It is case-sensitive. For ignoring case,
+                lower-case both strings first.
+              </dd>
+              <dt>Q. What does <code>"abc".contains("")</code> return?</dt>
+              <dd>
+                <code>true</code>. Every string contains the empty string.
+                Likewise <code>startsWith("")</code> and
+                <code>endsWith("")</code> are true.
+              </dd>
+              <dt>Q. How does <code>matches()</code> differ from a regex <code>find()</code>?</dt>
+              <dd>
+                <code>matches()</code> needs the <strong>entire</strong> string
+                to match. <code>"12a".matches("\\d+")</code> is false. For a
+                partial match use <code>Pattern</code> and
+                <code>Matcher.find()</code>.
+              </dd>
+              <dt>Q. Why compile a <code>Pattern</code> instead of calling <code>matches()</code> in a loop?</dt>
+              <dd>
+                <code>String.matches()</code> compiles the regex on every call.
+                A precompiled <code>Pattern</code> is reused and faster.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 4. EXTRACT AND SPLIT -->
+          <article class="pattern-section" id="str-extract">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">4.</span> Extract and split
+            </h3>
+            <dl class="notes-defs">
+              <dt><code>substring(begin, end)</code></dt>
+              <dd>
+                Includes <code>begin</code> and excludes <code>end</code>. So
+                the result length is <code>end - begin</code>.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>import java.util.Arrays;
+
+public class StringExtractDemo {
+    public static void main(String[] args) {
+        String u = "Hello, World";
+
+        // substring()
+        System.out.println(u.substring(7));        // World
+        System.out.println(u.substring(0, 5));     // Hello
+
+        // subSequence() - same, returns a CharSequence
+        System.out.println(u.subSequence(0, 5));   // Hello
+
+        // split(regex)  - trailing empty strings are removed
+        System.out.println(Arrays.toString("a,b,,c,,".split(",")));      // [a, b, , c]
+        System.out.println(Arrays.toString("a,b,,c,,".split(",", -1)));  // [a, b, , c, , ]  (keep all)
+        System.out.println(Arrays.toString("a,b,c".split(",", 2)));      // [a, b,c]  (at most 2 parts)
+        System.out.println(Arrays.toString("a1b22c".split("\\d+")));     // [a, b, c]
+        System.out.println(Arrays.toString("a b   c".split("\\s+")));    // [a, b, c]
+        System.out.println(Arrays.toString(" a".split(" ")));            // [, a]  (leading empty kept)
+
+        // chars() - IntStream of char codes
+        System.out.println("abc".chars().sum());   // 294
+        System.out.println("hello".chars().filter(ch -&gt; ch == 'l').count()); // 2
+
+        // lines() (Java 11) - Stream of lines
+        System.out.println("l1\nl2\r\nl3".lines().toList());  // [l1, l2, l3]
+
+        // codePoints() - one entry per Unicode character
+        System.out.println("A\uD83D\uDE00".length() + " " + "A\uD83D\uDE00".codePoints().count()); // 3 2
+
+        // getBytes() - bytes in the platform/charset encoding
+        System.out.println(Arrays.toString("Hi".getBytes()));  // [72, 105]
+
+        // getChars(srcBegin, srcEnd, dst, dstBegin)
+        char[] dst = new char[3];
+        "Hello".getChars(1, 4, dst, 0);
+        System.out.println(new String(dst));       // ell
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What are the arguments of <code>substring()</code>, and what does it throw?</dt>
+              <dd>
+                <code>begin</code> inclusive, <code>end</code> exclusive. It
+                throws <code>StringIndexOutOfBoundsException</code> if
+                <code>begin &lt; 0</code>, <code>end &gt; length()</code> or
+                <code>begin &gt; end</code>.
+              </dd>
+              <dt>Q. Did <code>substring()</code> change in Java 7?</dt>
+              <dd>
+                Yes. Before Java 7u6 it shared the original char array (which
+                could keep a huge string alive). Now it copies the characters.
+              </dd>
+              <dt>Q. <code>subSequence()</code> vs <code>substring()</code>?</dt>
+              <dd>
+                Same result. <code>subSequence()</code> exists because
+                <code>String</code> implements <code>CharSequence</code>, and it
+                returns that interface type.
+              </dd>
+              <dt>Q. Why does <code>split()</code> drop trailing empty strings?</dt>
+              <dd>
+                The default limit is <code>0</code>, which removes them. Pass
+                <code>-1</code> to keep them. A positive limit caps the number
+                of parts.
+              </dd>
+              <dt>Q. How do you split on a dot or a pipe?</dt>
+              <dd>
+                The argument is a regex, so escape it:
+                <code>split("\\.")</code> or <code>split("\\|")</code>. Without
+                escaping, <code>"a.b".split(".")</code> returns an empty array.
+              </dd>
+              <dt>Q. What does <code>"".split(",")</code> return?</dt>
+              <dd>
+                An array with one empty string (<code>[""]</code>), not an empty
+                array. For a string with no match the result is the original
+                string as the single element.
+              </dd>
+              <dt>Q. How do you count a character in a string?</dt>
+              <dd>
+                <code>s.chars().filter(c -&gt; c == 'l').count()</code>.
+              </dd>
+              <dt>Q. What does <code>lines()</code> split on?</dt>
+              <dd>
+                <code>\n</code>, <code>\r</code> and <code>\r\n</code>, and it
+                does not return a trailing empty line.
+              </dd>
+              <dt>Q. Why can <code>length()</code> and <code>codePoints().count()</code> differ?</dt>
+              <dd>
+                An emoji uses two <code>char</code> values (a surrogate pair).
+                <code>length()</code> counts both, <code>codePoints()</code>
+                counts it as one character.
+              </dd>
+              <dt>Q. Why should you pass a charset to <code>getBytes()</code>?</dt>
+              <dd>
+                The no-argument form uses the platform default, so the bytes
+                can differ between machines. Use
+                <code>getBytes(StandardCharsets.UTF_8)</code>.
+              </dd>
+              <dt>Q. When do you use <code>getChars()</code>?</dt>
+              <dd>
+                To copy part of a string into an existing <code>char[]</code>
+                without creating an intermediate substring or full array.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 5. TRANSFORM -->
+          <article class="pattern-section" id="str-transform">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">5.</span> Transform
+            </h3>
+            <dl class="notes-defs">
+              <dt>Remember</dt>
+              <dd>
+                These methods return a new string. Assign the result:
+                <code>s = s.trim();</code>.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class StringTransformDemo {
+    public static void main(String[] args) {
+        // concat()
+        System.out.println("Hello".concat(" World"));          // Hello World
+
+        // replace(char, char) and replace(CharSequence, CharSequence) - literal text
+        System.out.println("banana".replace('a', 'o'));        // bonono
+        System.out.println("banana".replace("na", "NA"));      // baNANA
+
+        // replaceAll(regex, replacement) and replaceFirst(regex, replacement)
+        System.out.println("a1b22".replaceAll("\\d+", "#"));   // a#b#
+        System.out.println("a1b22".replaceFirst("\\d+", "#")); // a#b22
+        System.out.println("John Smith".replaceAll("(\\w+) (\\w+)", "$2, $1")); // Smith, John
+
+        // toUpperCase() / toLowerCase()
+        System.out.println("Hello".toUpperCase());             // HELLO
+        System.out.println("Hello".toLowerCase());             // hello
+
+        // trim() / strip() / stripLeading() / stripTrailing()
+        System.out.println("[" + "  hi  ".trim() + "]");       // [hi]
+        System.out.println("[" + "  hi  ".strip() + "]");      // [hi]
+        System.out.println("[" + "  hi  ".stripLeading() + "]");  // [hi  ]
+        System.out.println("[" + "  hi  ".stripTrailing() + "]"); // [  hi]
+        System.out.println("\u2003hi\u2003".trim().length());  // 4  (em space not removed)
+        System.out.println("\u2003hi\u2003".strip().length()); // 2  (Unicode whitespace removed)
+
+        // stripIndent() (Java 15) - remove common leading spaces
+        System.out.println("  a\n    b".stripIndent());        // a
+                                                               //   b
+
+        // translateEscapes() (Java 15) - turn \t, \n ... text into real characters
+        System.out.println("a\\tb".translateEscapes());        // a	b  (a real tab)
+
+        // indent(n) (Java 12) - add (or remove, if negative) n spaces on every line
+        System.out.print("a\nb".indent(2));                    //   a
+                                                               //   b
+
+        // transform(function) (Java 12) - apply a function to the string
+        String tr = "hello".transform(x -&gt; x + "!");
+        System.out.println(tr);                                // hello!
+
+        // toString() - returns the string itself
+        System.out.println("abc".toString());                  // abc
+
+        // Text block (Java 15) - multi-line literal
+        String tb = """
+            Hi
+              there
+            """;
+        System.out.print(tb);                                  // Hi
+                                                               //   there
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Does <code>s.toUpperCase();</code> change <code>s</code>?</dt>
+              <dd>
+                No. Strings are immutable. The method returns a new string, so
+                write <code>s = s.toUpperCase();</code>.
+              </dd>
+              <dt>Q. <code>concat()</code> vs <code>+</code>?</dt>
+              <dd>
+                <code>concat()</code> accepts only a <code>String</code> and
+                throws <code>NullPointerException</code> for
+                <code>null</code>. <code>+</code> converts any type (and
+                <code>null</code> becomes <code>"null"</code>). In a loop, use
+                <code>StringBuilder</code> for both.
+              </dd>
+              <dt>Q. <code>replace()</code> vs <code>replaceAll()</code>?</dt>
+              <dd>
+                <code>replace()</code> treats the argument as literal text and
+                replaces all matches. <code>replaceAll()</code> treats it as a
+                regex, and <code>$1</code> or a backslash in the replacement
+                has a special meaning. <code>"a.b".replace(".", "-")</code> gives
+                <code>a-b</code>, while <code>replaceAll(".", "-")</code> gives
+                <code>---</code>.
+              </dd>
+              <dt>Q. What does <code>replaceFirst()</code> do?</dt>
+              <dd>
+                The same as <code>replaceAll()</code> but only for the first
+                match.
+              </dd>
+              <dt>Q. Why should you pass a <code>Locale</code> to <code>toUpperCase()</code>?</dt>
+              <dd>
+                The default locale can change the result. In a Turkish locale
+                <code>"title".toUpperCase()</code> produces a dotted capital
+                <code>I</code> and breaks comparisons. Use
+                <code>toUpperCase(Locale.ROOT)</code> for programmatic text.
+              </dd>
+              <dt>Q. <code>trim()</code> vs <code>strip()</code>?</dt>
+              <dd>
+                <code>trim()</code> removes chars up to and including space
+                (code <code>&lt;= 32</code>). <code>strip()</code> (Java 11)
+                removes any Unicode whitespace, such as the em space. Prefer
+                <code>strip()</code>.
+              </dd>
+              <dt>Q. When do you use <code>stripLeading()</code> and <code>stripTrailing()</code>?</dt>
+              <dd>
+                To remove whitespace from only one end, for example to keep
+                trailing alignment or to clean the right side of a line.
+              </dd>
+              <dt>Q. What is <code>stripIndent()</code> used for?</dt>
+              <dd>
+                It removes the common leading whitespace of all lines, the same
+                rule the compiler applies to text blocks.
+              </dd>
+              <dt>Q. What does <code>translateEscapes()</code> do?</dt>
+              <dd>
+                It converts escape sequences written as text (such as
+                <code>\n</code> or <code>\t</code>) into the real characters.
+              </dd>
+              <dt>Q. What does <code>indent()</code> do to line endings?</dt>
+              <dd>
+                It normalizes every line ending to <code>\n</code> and adds a
+                trailing line break. A negative value removes up to that many
+                leading spaces.
+              </dd>
+              <dt>Q. What is <code>transform()</code> good for?</dt>
+              <dd>
+                Chaining a custom step in a fluent expression, such as
+                <code>s.strip().transform(this::parse)</code>.
+              </dd>
+              <dt>Q. What does <code>toString()</code> on a String return?</dt>
+              <dd>
+                The same object (<code>this</code>). It exists because every
+                class inherits <code>toString()</code> from
+                <code>Object</code>.
+              </dd>
+              <dt>Q. What is a text block?</dt>
+              <dd>
+                A multi-line string literal between <code>"""</code> markers
+                (Java 15). The compiler removes the common indentation and
+                keeps line breaks. Good for JSON, SQL and HTML.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 6. STRINGBUILDER -->
+          <article class="pattern-section" id="str-builder">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">6.</span> StringBuilder and StringBuffer
+            </h3>
+            <dl class="notes-defs">
+              <dt>Why they exist</dt>
+              <dd>
+                Each <code>s = s + x</code> on a <code>String</code> creates a
+                new object. In a loop with many iterations that is slow and
+                makes a lot of garbage. <code>StringBuilder</code> changes one
+                internal buffer in place. <code>StringBuffer</code> has the same
+                methods but every method is <code>synchronized</code>.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class StringBuilderDemo {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder("hello");
+
+        // append() - add to the end (returns the same builder, so calls chain)
+        sb.append(" world").append('!').append(1);
+        System.out.println(sb);                // hello world!1
+
+        // insert(index, value)
+        sb.insert(0, "&gt;&gt; ");
+        System.out.println(sb);                // &gt;&gt; hello world!1
+
+        // reverse()
+        sb.reverse();
+        System.out.println(sb);                // 1!dlrow olleh &gt;&gt;
+        sb.reverse();
+
+        // delete(start, end) - end is exclusive
+        sb.delete(0, 3);
+        System.out.println(sb);                // hello world!1
+
+        // deleteCharAt(index)
+        sb.deleteCharAt(sb.length() - 1);
+        System.out.println(sb);                // hello world!
+
+        // replace(start, end, text)
+        sb.replace(0, 5, "HELLO");
+        System.out.println(sb);                // HELLO world!
+
+        // setCharAt(index, char)
+        sb.setCharAt(0, 'J');
+        System.out.println(sb);                // JELLO world!
+
+        // setLength(n) - cut (or pad with \0)
+        sb.setLength(5);
+        System.out.println(sb);                // JELLO
+
+        // length() and capacity()
+        System.out.println(sb.length());                          // 5
+        System.out.println(new StringBuilder().capacity());       // 16 (default)
+        System.out.println(new StringBuilder("hello").capacity()); // 21 (16 + 5)
+
+        // indexOf(), charAt() and toString() work like on String
+        System.out.println(sb.indexOf("L") + " " + sb.charAt(1)); // 2 E
+        String result = sb.toString();                            // convert back to String
+        System.out.println(result.equals("JELLO"));               // true
+
+        // StringBuilder does not override equals()
+        System.out.println(new StringBuilder("a").equals(new StringBuilder("a"))); // false
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Why use <code>StringBuilder</code> instead of <code>+</code> in a loop?</dt>
+              <dd>
+                Each <code>+</code> in a loop creates a new <code>String</code>
+                and copies the old content, which is O(n&sup2;) overall.
+                <code>StringBuilder.append()</code> adds to one buffer, which is
+                O(n). Outside loops the compiler already optimizes
+                <code>+</code>.
+              </dd>
+              <dt>Q. How does <code>append()</code> allow chaining?</dt>
+              <dd>
+                It returns <code>this</code>, so
+                <code>sb.append(a).append(b)</code> works.
+              </dd>
+              <dt>Q. What does <code>insert()</code> cost?</dt>
+              <dd>
+                It shifts all characters after the index, so inserting at the
+                front of a long builder is O(n).
+              </dd>
+              <dt>Q. How do you reverse a string?</dt>
+              <dd>
+                <code>new StringBuilder(s).reverse().toString()</code>. A
+                <code>String</code> has no <code>reverse()</code> method. This
+                also treats surrogate pairs (emoji) as a single character.
+              </dd>
+              <dt>Q. <code>delete()</code> vs <code>deleteCharAt()</code>?</dt>
+              <dd>
+                <code>delete(start, end)</code> removes a range (end exclusive).
+                <code>deleteCharAt(i)</code> removes one character. Both throw
+                <code>StringIndexOutOfBoundsException</code> for a bad index.
+              </dd>
+              <dt>Q. How is <code>replace()</code> on <code>StringBuilder</code> different from the String one?</dt>
+              <dd>
+                It takes a position range plus new text
+                (<code>replace(start, end, text)</code>) and changes the
+                builder in place. It does not search for text.
+              </dd>
+              <dt>Q. What is <code>setCharAt()</code> and why does String lack it?</dt>
+              <dd>
+                It overwrites one character in place. A <code>String</code> is
+                immutable, so it has no such method.
+              </dd>
+              <dt>Q. What does <code>setLength()</code> do when the new length is larger?</dt>
+              <dd>
+                It pads the end with the null character (<code>'\0'</code>).
+                A smaller length cuts the content.
+              </dd>
+              <dt>Q. What are <code>length()</code> and <code>capacity()</code>?</dt>
+              <dd>
+                <code>length()</code> is the number of characters stored.
+                <code>capacity()</code> is the size of the internal buffer. The
+                default capacity is 16, or 16 plus the initial string length.
+                When full, it grows to <code>(old + 1) * 2</code> (roughly
+                double). Setting a good initial capacity avoids resizing.
+              </dd>
+              <dt>Q. <code>StringBuilder</code> vs <code>StringBuffer</code>?</dt>
+              <dd>
+                Same API. <code>StringBuffer</code> is synchronized (thread-safe
+                but slower) and dates from Java 1.0. <code>StringBuilder</code>
+                (Java 5) is not synchronized and is the usual choice. A builder
+                kept in a local variable never needs synchronization.
+              </dd>
+              <dt>Q. Does <code>StringBuilder</code> override <code>equals()</code>?</dt>
+              <dd>
+                No. It uses the <code>Object</code> version, which compares
+                references. Compare with <code>sb.toString().equals(...)</code>
+                or <code>sb.compareTo(other)</code>.
+              </dd>
+            </dl>
+          </article>
+
+          <h3 class="notes-subtitle" id="str-interview">More String interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. Why is <code>String</code> immutable, and how is it made so?</dt>
+            <dd>
+              The class is <code>final</code>, its internal array is
+              <code>private final</code>, and no method changes it. Benefits:
+              pooling, cached hash code, thread safety and security.
+            </dd>
+            <dt>Q. How many objects does <code>String s = new String("hi");</code> create?</dt>
+            <dd>
+              Up to two: the literal <code>"hi"</code> in the pool (if not
+              already there) and a new object on the heap that <code>s</code>
+              points to.
+            </dd>
+            <dt>Q. Where is the String pool stored?</dt>
+            <dd>
+              On the heap since Java 7 (earlier in PermGen). See
+              <a href="#java-memory">Java Memory</a>.
+            </dd>
+            <dt>Q. Is <code>String</code> a primitive type?</dt>
+            <dd>
+              No. It is a class, which is why a <code>String</code> variable
+              can be <code>null</code> and why it has methods.
+            </dd>
+            <dt>Q. How do you check that a string is a palindrome?</dt>
+            <dd>
+              <code>s.equals(new StringBuilder(s).reverse().toString())</code>,
+              or compare characters from both ends with two indexes (no extra
+              memory).
+            </dd>
+            <dt>Q. How do you convert a String to a number and back?</dt>
+            <dd>
+              <code>Integer.parseInt("42")</code> and
+              <code>String.valueOf(42)</code>. Bad input throws
+              <code>NumberFormatException</code>. See
+              <a href="#cast-wrapper-string">Wrappers and Strings</a>.
+            </dd>
+            <dt>Q. What does <code>"Hello".charAt(0) + 1</code> print?</dt>
+            <dd>
+              <code>73</code>. A <code>char</code> plus an <code>int</code> is
+              an <code>int</code>. Writing <code>"" + 'a' + 1</code> gives the
+              text <code>a1</code>.
+            </dd>
+            <dt>Q. Can a <code>String</code> be used in a <code>switch</code>?</dt>
+            <dd>
+              Yes, since Java 7. It uses <code>equals()</code> and
+              <code>hashCode()</code>, and it throws a
+              <code>NullPointerException</code> for <code>null</code>.
+            </dd>
+          </dl>
+        </section>
+
+        <section id="java-math">
+          <h2>13. Java Math</h2>
+          <p class="lead">
+            <code>java.lang.Math</code> is a utility class with
+            <strong>static</strong> methods for common calculations: powers,
+            roots, rounding, trigonometry, logarithms and overflow-safe
+            arithmetic. You call them on the class
+            (<code>Math.sqrt(16)</code>) and never create a
+            <code>Math</code> object. It needs no import because it is in
+            <code>java.lang</code>.
+          </p>
+
+          <h3 class="notes-subtitle">Key facts</h3>
+          <dl class="notes-defs">
+            <dt>Constants</dt>
+            <dd>
+              <code>Math.PI</code> (3.141592653589793) and
+              <code>Math.E</code> (2.718281828459045). Both are
+              <code>double</code>.
+            </dd>
+            <dt>Types</dt>
+            <dd>
+              Most methods take and return <code>double</code>. Some, such as
+              <code>abs</code>, <code>max</code>, <code>min</code> and
+              <code>round</code>, have <code>int</code>, <code>long</code>,
+              <code>float</code> and <code>double</code> versions. An
+              <code>int</code> argument passed to a <code>double</code> method
+              is widened automatically.
+            </dd>
+            <dt>Special results</dt>
+            <dd>
+              Floating-point methods do not throw on bad input. They return
+              <code>NaN</code> (<code>Math.sqrt(-1)</code>) or
+              <code>Infinity</code>. Only the <code>...Exact</code> methods
+              throw an exception.
+            </dd>
+            <dt><code>StrictMath</code> and <code>BigDecimal</code></dt>
+            <dd>
+              <code>StrictMath</code> gives the same bit-for-bit results on
+              every platform. <code>BigDecimal</code> (not <code>Math</code>) is
+              the right tool for money, because <code>double</code> cannot
+              store most decimals exactly.
+            </dd>
+          </dl>
+
+          <h3 class="notes-subtitle">All common Math methods by group</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Group</th>
+                <th scope="col">Methods</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="#math-basic">1. Basics</a></td>
+                <td><code>abs</code>, <code>max</code>, <code>min</code>, <code>signum</code>, <code>random</code></td>
+              </tr>
+              <tr>
+                <td><a href="#math-power">2. Powers and roots</a></td>
+                <td><code>pow</code>, <code>sqrt</code>, <code>cbrt</code>, <code>hypot</code>, <code>exp</code>, <code>log</code>, <code>log10</code></td>
+              </tr>
+              <tr>
+                <td><a href="#math-rounding">3. Rounding</a></td>
+                <td><code>ceil</code>, <code>floor</code>, <code>round</code>, <code>rint</code></td>
+              </tr>
+              <tr>
+                <td><a href="#math-exact">4. Division and exact arithmetic</a></td>
+                <td><code>floorDiv</code>, <code>floorMod</code>, <code>addExact</code>, <code>subtractExact</code>, <code>multiplyExact</code>, <code>incrementExact</code>, <code>negateExact</code>, <code>toIntExact</code></td>
+              </tr>
+              <tr>
+                <td><a href="#math-trig">5. Trigonometry</a></td>
+                <td><code>sin</code>, <code>cos</code>, <code>tan</code>, <code>asin</code>, <code>acos</code>, <code>atan</code>, <code>atan2</code>, <code>toRadians</code>, <code>toDegrees</code></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="notes-hint">
+            Output shown in the examples was produced by running the code on
+            Java 17. Java 21 adds <code>Math.clamp(value, min, max)</code>.
+          </p>
+
+          <!-- 1. BASICS -->
+          <article class="pattern-section" id="math-basic">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">1.</span> Basics
+            </h3>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class MathBasicDemo {
+    public static void main(String[] args) {
+        // Constants
+        System.out.println(Math.PI);                  // 3.141592653589793
+        System.out.println(Math.E);                   // 2.718281828459045
+
+        // abs() - absolute value
+        System.out.println(Math.abs(-5));             // 5
+        System.out.println(Math.abs(-2.5));           // 2.5
+        System.out.println(Math.abs(Integer.MIN_VALUE)); // -2147483648 (no positive int fits)
+
+        // max() / min() - the two arguments must be compared as one type
+        System.out.println(Math.max(3, 7));           // 7
+        System.out.println(Math.min(3, 7));           // 3
+        System.out.println(Math.max(2, 2.5));         // 2.5 (int promoted to double)
+
+        // signum() - -1.0, 0.0 or 1.0
+        System.out.println(Math.signum(-8.0));        // -1.0
+        System.out.println(Math.signum(0.0));         // 0.0
+        System.out.println(Math.signum(3.2));         // 1.0
+
+        // random() - a double with 0.0 &lt;= value &lt; 1.0
+        double r = Math.random();
+        System.out.println(r &gt;= 0 &amp;&amp; r &lt; 1);        // true
+        int dice = (int) (Math.random() * 6) + 1;     // 1 to 6
+        int inRange = 10 + (int) (Math.random() * 11); // 10 to 20
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Are <code>Math</code> methods static? Can you create a <code>Math</code> object?</dt>
+              <dd>
+                They are static. The constructor is private, so
+                <code>new Math()</code> does not compile. The class is also
+                <code>final</code>.
+              </dd>
+              <dt>Q. What does <code>Math.abs(Integer.MIN_VALUE)</code> return?</dt>
+              <dd>
+                <code>-2147483648</code>. The positive value
+                <code>2147483648</code> does not fit in an <code>int</code>, so
+                it overflows back to the same negative number. The same
+                applies to <code>Long.MIN_VALUE</code>.
+              </dd>
+              <dt>Q. What is the return type of <code>Math.max(2, 2.5)</code>?</dt>
+              <dd>
+                <code>double</code>. The <code>int</code> is promoted to
+                <code>double</code> and the overload
+                <code>max(double, double)</code> is used.
+              </dd>
+              <dt>Q. What does <code>Math.max(a, b)</code> do with <code>NaN</code>?</dt>
+              <dd>
+                It returns <code>NaN</code> if either argument is
+                <code>NaN</code>. It also treats <code>-0.0</code> as smaller
+                than <code>0.0</code>.
+              </dd>
+              <dt>Q. What does <code>signum()</code> return and for which types?</dt>
+              <dd>
+                <code>-1.0</code>, <code>0.0</code> or <code>1.0</code>
+                (<code>double</code> or <code>float</code> only). For an
+                <code>int</code> use <code>Integer.signum()</code>.
+              </dd>
+              <dt>Q. How do you get a random integer between <code>min</code> and <code>max</code> inclusive?</dt>
+              <dd>
+                <code>min + (int) (Math.random() * (max - min + 1))</code>.
+                Preferably use <code>ThreadLocalRandom.current().nextInt(min,
+                max + 1)</code>, or <code>new Random(seed)</code> when you need
+                repeatable numbers.
+              </dd>
+              <dt>Q. Is <code>Math.random()</code> secure for passwords or tokens?</dt>
+              <dd>
+                No. It is a pseudo-random generator that is predictable. Use
+                <code>java.security.SecureRandom</code>.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 2. POWERS AND ROOTS -->
+          <article class="pattern-section" id="math-power">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">2.</span> Powers, roots and logarithms
+            </h3>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class MathPowerDemo {
+    public static void main(String[] args) {
+        // pow(base, exponent) - always returns double
+        System.out.println(Math.pow(2, 10));          // 1024.0
+        System.out.println(Math.pow(9, 0.5));         // 3.0  (square root)
+        System.out.println(Math.pow(2, -1));          // 0.5
+        int p = (int) Math.pow(2, 10);                // 1024 (cast if you need an int)
+
+        // sqrt() / cbrt()
+        System.out.println(Math.sqrt(16));            // 4.0
+        System.out.println(Math.sqrt(-1));            // NaN
+        System.out.println(Math.cbrt(27));            // 3.0
+
+        // hypot(x, y) - sqrt(x*x + y*y) without overflow
+        System.out.println(Math.hypot(3, 4));         // 5.0
+
+        // exp(x) is e^x, log(x) is the natural log, log10(x) is base 10
+        System.out.println(Math.exp(0));              // 1.0
+        System.out.println(Math.log(Math.E));         // 1.0
+        System.out.println(Math.log10(1000));         // 3.0
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the return type of <code>Math.pow()</code>?</dt>
+              <dd>
+                <code>double</code>. <code>int x = Math.pow(2, 3);</code> does
+                not compile. Cast it, <code>(int) Math.pow(2, 3)</code>, or for
+                a power of 2 use <code>1 &lt;&lt; n</code>.
+              </dd>
+              <dt>Q. What does <code>Math.sqrt(-1)</code> return?</dt>
+              <dd>
+                <code>NaN</code>. It does not throw. Check with
+                <code>Double.isNaN(x)</code>, because <code>NaN == NaN</code> is
+                false.
+              </dd>
+              <dt>Q. How do you compute the logarithm of a number to base 2?</dt>
+              <dd>
+                <code>Math.log(x) / Math.log(2)</code>. Rounding errors are
+                possible, so for an exact integer log of a power of 2 use
+                <code>Integer.numberOfTrailingZeros()</code>.
+              </dd>
+              <dt>Q. What does <code>Math.pow(0, 0)</code> give?</dt>
+              <dd>
+                <code>1.0</code>. By definition any number to the power
+                <code>0</code> is 1, including 0.
+              </dd>
+              <dt>Q. Why use <code>hypot()</code> rather than <code>sqrt(x*x + y*y)</code>?</dt>
+              <dd>
+                <code>x*x</code> can overflow to <code>Infinity</code> for
+                large values. <code>hypot()</code> avoids that intermediate
+                overflow and underflow.
+              </dd>
+              <dt>Q. What is the difference between <code>log()</code> and <code>log10()</code>?</dt>
+              <dd>
+                <code>log()</code> is the natural logarithm (base
+                <code>e</code>). <code>log10()</code> is base 10. The log of 0
+                is <code>-Infinity</code> and of a negative number is
+                <code>NaN</code>.
+              </dd>
+              <dt>Q. How do you check whether a number is a perfect square?</dt>
+              <dd>
+                <code>int r = (int) Math.sqrt(n); return r * r == n;</code>.
+                For very large <code>long</code> values prefer
+                <code>Math.sqrt</code> followed by a check of the neighbors, due
+                to <code>double</code> precision.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 3. ROUNDING -->
+          <article class="pattern-section" id="math-rounding">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">3.</span> Rounding
+            </h3>
+            <table class="notes-table">
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">Rule</th>
+                  <th scope="col">Returns</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>ceil(x)</code></td><td>Up toward positive infinity</td><td><code>double</code></td></tr>
+                <tr><td><code>floor(x)</code></td><td>Down toward negative infinity</td><td><code>double</code></td></tr>
+                <tr><td><code>round(x)</code></td><td>Nearest; a tie (.5) goes up</td><td><code>long</code> (<code>int</code> for a <code>float</code>)</td></tr>
+                <tr><td><code>rint(x)</code></td><td>Nearest; a tie goes to the even number</td><td><code>double</code></td></tr>
+              </tbody>
+            </table>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class MathRoundingDemo {
+    public static void main(String[] args) {
+        // ceil() - toward +infinity
+        System.out.println(Math.ceil(4.1));           // 5.0
+        System.out.println(Math.ceil(-4.1));          // -4.0
+
+        // floor() - toward -infinity
+        System.out.println(Math.floor(4.9));          // 4.0
+        System.out.println(Math.floor(-4.1));         // -5.0
+
+        // round() - floor(x + 0.5)
+        System.out.println(Math.round(4.5));          // 5
+        System.out.println(Math.round(-4.5));         // -4  (tie goes up)
+        System.out.println(Math.round(4.4));          // 4
+        System.out.println(Math.round(2.5f));         // 3   (float gives an int)
+        System.out.println(Math.round(-2.6));         // -3
+
+        // rint() - tie goes to the even neighbor ("banker's rounding")
+        System.out.println(Math.rint(2.5));           // 2.0
+        System.out.println(Math.rint(3.5));           // 4.0
+        System.out.println(Math.rint(4.5));           // 4.0
+
+        // Round to 2 decimal places
+        double price = 12.3456;
+        System.out.println(Math.round(price * 100.0) / 100.0);  // 12.35
+
+        // Ceiling of an integer division (pages needed for 25 items, 10 per page)
+        System.out.println(Math.ceil(25 / 10));       // 2.0  (WRONG: 25 / 10 is already 2)
+        System.out.println(Math.ceil(25 / 10.0));     // 3.0
+        System.out.println((25 + 10 - 1) / 10);       // 3    (integer-only way)
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between <code>ceil</code>, <code>floor</code> and <code>round</code>?</dt>
+              <dd>
+                <code>ceil</code> goes up, <code>floor</code> goes down, and
+                <code>round</code> goes to the nearest value. For negatives,
+                <code>ceil(-4.1)</code> is <code>-4.0</code> and
+                <code>floor(-4.1)</code> is <code>-5.0</code>.
+              </dd>
+              <dt>Q. What does <code>Math.round(-4.5)</code> return?</dt>
+              <dd>
+                <code>-4</code>, not <code>-5</code>. <code>round()</code>
+                always rounds a tie up (toward positive infinity).
+              </dd>
+              <dt>Q. What does <code>round()</code> return, and why does <code>int i = Math.round(2.5);</code> fail?</dt>
+              <dd>
+                <code>round(double)</code> returns a <code>long</code>, which
+                cannot be narrowed to <code>int</code> without a cast.
+                <code>round(float)</code> returns an <code>int</code>.
+              </dd>
+              <dt>Q. <code>round()</code> vs <code>rint()</code>?</dt>
+              <dd>
+                On a tie, <code>round()</code> goes up and <code>rint()</code>
+                goes to the nearest even number (<code>rint(2.5)</code> is
+                <code>2.0</code>). <code>rint()</code> returns a
+                <code>double</code>.
+              </dd>
+              <dt>Q. Why does <code>Math.ceil(25 / 10)</code> give <code>2.0</code>?</dt>
+              <dd>
+                <code>25 / 10</code> is integer division and is already
+                <code>2</code> before <code>ceil</code> runs. Make one operand a
+                <code>double</code>: <code>25 / 10.0</code>.
+              </dd>
+              <dt>Q. How do you round to 2 decimal places?</dt>
+              <dd>
+                <code>Math.round(x * 100.0) / 100.0</code> for display. For
+                money or exact results use <code>BigDecimal.setScale(2,
+                RoundingMode.HALF_UP)</code>. For printing only, use
+                <code>String.format("%.2f", x)</code>.
+              </dd>
+              <dt>Q. What do these methods return for <code>NaN</code> or very large values?</dt>
+              <dd>
+                <code>round(NaN)</code> is <code>0</code>. A value beyond
+                <code>Long.MAX_VALUE</code> becomes <code>Long.MAX_VALUE</code>.
+                <code>ceil</code> and <code>floor</code> of <code>NaN</code> or
+                infinity return the same value.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 4. DIVISION AND EXACT -->
+          <article class="pattern-section" id="math-exact">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">4.</span> Division and exact arithmetic
+            </h3>
+            <dl class="notes-defs">
+              <dt>Why <code>...Exact</code> methods</dt>
+              <dd>
+                Plain <code>int</code> and <code>long</code> arithmetic
+                overflows silently. The <code>...Exact</code> methods throw
+                <code>ArithmeticException</code> ("integer overflow" or "long
+                overflow") instead.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class MathExactDemo {
+    public static void main(String[] args) {
+        // floorDiv() / floorMod() - round toward negative infinity
+        System.out.println(-7 / 2);                   // -3  (truncates toward zero)
+        System.out.println(Math.floorDiv(-7, 2));     // -4
+        System.out.println(-7 % 3);                   // -1  (sign of the left operand)
+        System.out.println(Math.floorMod(-7, 3));     // 2   (sign of the divisor)
+
+        // addExact()
+        System.out.println(Math.addExact(2, 3));      // 5
+        try {
+            Math.addExact(Integer.MAX_VALUE, 1);
+        } catch (ArithmeticException e) {
+            System.out.println(e.getMessage());       // integer overflow
+        }
+
+        // multiplyExact()
+        try {
+            Math.multiplyExact(100000, 100000);
+        } catch (ArithmeticException e) {
+            System.out.println(e.getMessage());       // integer overflow
+        }
+
+        // toIntExact() - long to int, throws if it does not fit
+        try {
+            Math.toIntExact(3_000_000_000L);
+        } catch (ArithmeticException e) {
+            System.out.println(e.getMessage());       // integer overflow
+        }
+
+        // subtractExact(), incrementExact(), negateExact()
+        System.out.println(Math.subtractExact(5, 8)); // -3
+        System.out.println(Math.incrementExact(5));   // 6
+        System.out.println(Math.negateExact(5));      // -5
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What happens with <code>Integer.MAX_VALUE + 1</code>?</dt>
+              <dd>
+                It wraps to <code>Integer.MIN_VALUE</code> with no error. Use
+                <code>Math.addExact()</code> to get an exception.
+              </dd>
+              <dt>Q. <code>floorMod()</code> vs <code>%</code>?</dt>
+              <dd>
+                <code>%</code> has the sign of the left operand
+                (<code>-7 % 3</code> is <code>-1</code>).
+                <code>floorMod(-7, 3)</code> has the sign of the divisor and
+                gives <code>2</code>. Use it for wrap-around indexes, such as
+                <code>floorMod(i - 1, n)</code>.
+              </dd>
+              <dt>Q. <code>floorDiv()</code> vs <code>/</code>?</dt>
+              <dd>
+                <code>/</code> truncates toward zero (<code>-7 / 2</code> is
+                <code>-3</code>). <code>floorDiv()</code> rounds toward negative
+                infinity (<code>-4</code>). They agree for positive operands.
+              </dd>
+              <dt>Q. How do you safely cast a <code>long</code> to an <code>int</code>?</dt>
+              <dd>
+                <code>Math.toIntExact(value)</code>. A plain <code>(int)</code>
+                cast silently drops the upper bits. See
+                <a href="#cast-narrowing">narrowing casting</a>.
+              </dd>
+              <dt>Q. How do you detect overflow without the <code>Exact</code> methods?</dt>
+              <dd>
+                Compare after the operation (<code>a &gt; 0 &amp;&amp; b &gt; 0
+                &amp;&amp; a + b &lt; 0</code>), widen to <code>long</code>, or
+                use <code>BigInteger</code> for values of any size.
+              </dd>
+              <dt>Q. What does <code>Math.abs()</code> have in common with <code>negateExact(Integer.MIN_VALUE)</code>?</dt>
+              <dd>
+                Both involve the one <code>int</code> value with no positive
+                counterpart. <code>abs()</code> returns it unchanged, while
+                <code>negateExact()</code> throws.
+              </dd>
+            </dl>
+          </article>
+
+          <!-- 5. TRIGONOMETRY -->
+          <article class="pattern-section" id="math-trig">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">5.</span> Trigonometry
+            </h3>
+            <dl class="notes-defs">
+              <dt>Radians, not degrees</dt>
+              <dd>
+                All angle methods work in <strong>radians</strong>. Convert
+                with <code>toRadians()</code> and <code>toDegrees()</code>.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class MathTrigDemo {
+    public static void main(String[] args) {
+        // toRadians() / toDegrees()
+        System.out.println(Math.toRadians(180));      // 3.141592653589793
+        System.out.println(Math.toDegrees(Math.PI));  // 180.0
+
+        // sin(), cos(), tan()
+        System.out.println(Math.sin(Math.PI / 2));    // 1.0
+        System.out.println(Math.cos(0));              // 1.0
+        System.out.println(Math.tan(0));              // 0.0
+        System.out.println(Math.sin(Math.PI));        // 1.2246467991473532E-16 (not exactly 0)
+
+        // asin(), acos(), atan() - inverse functions, return radians
+        System.out.println(Math.asin(1));             // 1.5707963267948966
+
+        // atan2(y, x) - angle of the point (x, y) in radians
+        System.out.println(Math.atan2(1, 1));         // 0.7853981633974483 (45 degrees)
+
+        // Sine of 30 degrees
+        System.out.println(Math.sin(Math.toRadians(30))); // about 0.5
+    }
+}</code></pre>
+              </div>
+            </div>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Does <code>Math.sin()</code> take degrees or radians?</dt>
+              <dd>
+                Radians. <code>Math.sin(90)</code> is not 1. Use
+                <code>Math.sin(Math.toRadians(90))</code>.
+              </dd>
+              <dt>Q. Why is <code>Math.sin(Math.PI)</code> not exactly 0?</dt>
+              <dd>
+                <code>Math.PI</code> is only an approximation of pi, so the
+                result is a tiny number (about <code>1.2E-16</code>). Compare
+                floating-point results with a tolerance, not with
+                <code>==</code>.
+              </dd>
+              <dt>Q. <code>atan()</code> vs <code>atan2()</code>?</dt>
+              <dd>
+                <code>atan(y / x)</code> cannot tell which quadrant the point is
+                in and fails when <code>x</code> is 0. <code>atan2(y, x)</code>
+                uses both signs and returns an angle from <code>-PI</code> to
+                <code>PI</code>.
+              </dd>
+              <dt>Q. What is the range of <code>asin()</code> and <code>acos()</code>?</dt>
+              <dd>
+                The input must be between -1 and 1, otherwise the result is
+                <code>NaN</code>. <code>asin</code> returns -PI/2 to PI/2 and
+                <code>acos</code> returns 0 to PI.
+              </dd>
+              <dt>Q. How do you compare two <code>double</code> results safely?</dt>
+              <dd>
+                <code>Math.abs(a - b) &lt; 1e-9</code>. Exact equality is
+                unreliable after calculations.
+              </dd>
+            </dl>
+          </article>
+
+          <h3 class="notes-subtitle" id="math-interview">More Math interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. What is the difference between <code>Math</code> and <code>StrictMath</code>?</dt>
+            <dd>
+              <code>StrictMath</code> must return identical results on every
+              platform (it follows the fdlibm algorithms).
+              <code>Math</code> may use faster hardware or intrinsic code that
+              differs in the last digit.
+            </dd>
+            <dt>Q. Why does <code>0.1 + 0.2</code> not equal <code>0.3</code>, and what do you use for money?</dt>
+            <dd>
+              Binary floating point cannot store 0.1 or 0.2 exactly. Use
+              <code>BigDecimal</code> (created from a <code>String</code>:
+              <code>new BigDecimal("0.1")</code>) or store amounts in cents as a
+              <code>long</code>.
+            </dd>
+            <dt>Q. How do you find the largest of three numbers?</dt>
+            <dd>
+              <code>Math.max(a, Math.max(b, c))</code>.
+            </dd>
+            <dt>Q. How do you swap the sign or check for even and odd?</dt>
+            <dd>
+              Negate with <code>-x</code> (or <code>Math.negateExact(x)</code>).
+              For parity, <code>x % 2 == 0</code> is correct for evens, but test
+              odd with <code>x % 2 != 0</code>, because <code>-3 % 2</code> is
+              <code>-1</code>, not <code>1</code>.
+            </dd>
+            <dt>Q. Which class handles numbers too large for <code>long</code>?</dt>
+            <dd>
+              <code>java.math.BigInteger</code> for integers and
+              <code>java.math.BigDecimal</code> for exact decimals. They are
+              slower and use methods such as <code>add()</code> rather than
+              operators.
+            </dd>
+          </dl>
+        </section>
+
+        <section id="java-boolean">
+          <h2>14. Java Boolean</h2>
+          <p class="lead">
+            <code>boolean</code> is a primitive type with only two values:
+            <code>true</code> and <code>false</code>. It is the type of every
+            condition in <code>if</code>, <code>while</code>,
+            <code>for</code> and the ternary operator.
+            <code>java.lang.Boolean</code> is its <strong>wrapper class</strong>,
+            used when an object is needed (collections, generics,
+            <code>null</code> for "unknown").
+          </p>
+
+          <h3 class="notes-subtitle">boolean vs Boolean</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col"><code>boolean</code></th>
+                <th scope="col"><code>Boolean</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kind</strong></td>
+                <td>Primitive</td>
+                <td>Class (wrapper)</td>
+              </tr>
+              <tr>
+                <td><strong>Can be <code>null</code></strong></td>
+                <td>No</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td><strong>Default value</strong></td>
+                <td><code>false</code> (fields and arrays)</td>
+                <td><code>null</code></td>
+              </tr>
+              <tr>
+                <td><strong>Has methods</strong></td>
+                <td>No</td>
+                <td>Yes (<code>parseBoolean</code>, <code>valueOf</code>, ...)</td>
+              </tr>
+              <tr>
+                <td><strong>Use in <code>List</code> / generics</strong></td>
+                <td>No</td>
+                <td><code>List&lt;Boolean&gt;</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="notes-subtitle">Key facts</h3>
+          <dl class="notes-defs">
+            <dt>Not a number</dt>
+            <dd>
+              Unlike C or C++, Java has no link between booleans and integers.
+              <code>if (1)</code> and <code>boolean b = 0;</code> do not
+              compile. A condition must be a real <code>boolean</code>.
+            </dd>
+            <dt>Autoboxing</dt>
+            <dd>
+              Java converts between <code>boolean</code> and
+              <code>Boolean</code> automatically. Unboxing a
+              <code>null</code> <code>Boolean</code> throws
+              <code>NullPointerException</code>.
+            </dd>
+            <dt>Ways to get a boolean</dt>
+            <dd>
+              Literals (<code>true</code>, <code>false</code>), comparison and
+              logical operators (see <a href="#java-operators">Java Operators</a>),
+              and methods that return one (<code>isEmpty()</code>,
+              <code>contains()</code>, <code>equals()</code>).
+            </dd>
+          </dl>
+
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"><code>public class BooleanDemo {
+    public static void main(String[] args) {
+        // Primitive and wrapper
+        boolean a = true;
+        Boolean b = Boolean.valueOf("TRUE");              // case-insensitive "true"
+        System.out.println(b);                            // true
+
+        // parseBoolean(String) - true only for "true" (any case), else false
+        System.out.println(Boolean.parseBoolean("True")); // true
+        System.out.println(Boolean.parseBoolean("yes"));  // false (not an error)
+        System.out.println(Boolean.parseBoolean(null));   // false
+
+        // Constants
+        System.out.println(Boolean.TRUE);                 // true
+        System.out.println(Boolean.FALSE);                // false
+
+        // toString()
+        System.out.println(Boolean.toString(false));      // false
+        System.out.println(Boolean.valueOf(true).toString()); // true
+
+        // booleanValue() - unbox
+        System.out.println(b.booleanValue());             // true
+
+        // logicalAnd() / logicalOr() / logicalXor()
+        System.out.println(Boolean.logicalAnd(true, false)); // false
+        System.out.println(Boolean.logicalOr(true, false));  // true
+        System.out.println(Boolean.logicalXor(true, true));  // false
+
+        // compare() / compareTo() - false is smaller than true
+        System.out.println(Boolean.compare(true, false));    // 1
+        System.out.println(Boolean.TRUE.compareTo(Boolean.FALSE)); // 1
+        System.out.println(Boolean.FALSE.compareTo(Boolean.TRUE)); // -1
+
+        // equals() / hashCode()
+        System.out.println(Boolean.TRUE.equals(true));    // true
+        System.out.println(Boolean.hashCode(true));       // 1231
+        System.out.println(Boolean.hashCode(false));      // 1237
+
+        // valueOf() reuses the two cached objects
+        System.out.println(Boolean.valueOf(true) == Boolean.valueOf(true)); // true
+
+        // getBoolean(name) - reads a SYSTEM PROPERTY, not a string
+        System.out.println(Boolean.getBoolean("nope"));   // false
+
+        // Defaults
+        boolean[] flags = new boolean[2];
+        Boolean[] objs = new Boolean[1];
+        System.out.println(java.util.Arrays.toString(flags)); // [false, false]
+        System.out.println(objs[0]);                      // null
+
+        // Unboxing null throws
+        Boolean n = null;
+        try {
+            if (n) { }                                    // unboxing null
+        } catch (NullPointerException e) {
+            System.out.println("NPE");                    // NPE
+        }
+        System.out.println(Boolean.TRUE.equals(n));       // false (null-safe check)
+
+        // Classic bug: = instead of ==
+        boolean x = false;
+        if (x = true) {                                   // assigns true, then tests it
+            System.out.println("assigned");               // assigned
+        }
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. What is the difference between <code>boolean</code> and <code>Boolean</code>?</dt>
+            <dd>
+              <code>boolean</code> is a primitive that is never
+              <code>null</code>. <code>Boolean</code> is an object that can be
+              <code>null</code> and can be used in collections and generics.
+            </dd>
+            <dt>Q. What is the default value of a <code>boolean</code>?</dt>
+            <dd>
+              <code>false</code> for fields and array elements. A local
+              variable has no default and must be assigned before use. A
+              <code>Boolean</code> field defaults to <code>null</code>.
+            </dd>
+            <dt>Q. Can you cast an <code>int</code> to a <code>boolean</code>?</dt>
+            <dd>
+              No. <code>(boolean) 1</code> does not compile. Write
+              <code>n != 0</code> instead.
+            </dd>
+            <dt>Q. What does <code>Boolean.parseBoolean("yes")</code> return?</dt>
+            <dd>
+              <code>false</code>. Only the text <code>"true"</code>, in any
+              letter case, gives <code>true</code>. Every other value
+              (including <code>null</code> and <code>"1"</code>) gives
+              <code>false</code>, and no exception is thrown.
+            </dd>
+            <dt>Q. <code>Boolean.valueOf()</code> vs <code>new Boolean()</code>?</dt>
+            <dd>
+              <code>valueOf()</code> returns the two shared constants
+              <code>Boolean.TRUE</code> and <code>Boolean.FALSE</code>, so
+              <code>==</code> works on them. <code>new Boolean(true)</code>
+              creates a fresh object (<code>new Boolean(true) == new
+              Boolean(true)</code> is <code>false</code>) and the constructor is
+              deprecated for removal.
+            </dd>
+            <dt>Q. Why can <code>if (flag)</code> throw a <code>NullPointerException</code>?</dt>
+            <dd>
+              When <code>flag</code> is a <code>Boolean</code> that is
+              <code>null</code>, Java unboxes it by calling
+              <code>booleanValue()</code> on <code>null</code>. Use
+              <code>Boolean.TRUE.equals(flag)</code> for a null-safe check.
+            </dd>
+            <dt>Q. What does <code>Boolean.getBoolean("true")</code> return?</dt>
+            <dd>
+              <code>false</code>. It does not parse the text. It reads the
+              <strong>system property</strong> with that name (for example one
+              set with <code>-Dfeature.on=true</code>) and parses that value.
+              Use <code>parseBoolean()</code> to parse a string.
+            </dd>
+            <dt>Q. What is the hash code of <code>Boolean.TRUE</code>?</dt>
+            <dd>
+              <code>1231</code>. <code>FALSE</code> is <code>1237</code>. They
+              are two primes chosen so the values spread well in hash tables.
+            </dd>
+            <dt>Q. How many bytes does a <code>boolean</code> use?</dt>
+            <dd>
+              The Java spec does not fix it. In practice the JVM uses 1 byte for
+              a <code>boolean</code> in an array or field, and an
+              <code>int</code>-sized slot for a local variable. A
+              <code>Boolean</code> object adds object header overhead (about 16
+              bytes).
+            </dd>
+            <dt>Q. What does <code>if (x = true)</code> do?</dt>
+            <dd>
+              It assigns <code>true</code> to <code>x</code> and the assignment
+              expression itself is <code>true</code>, so the branch always runs.
+              It compiles only for booleans, which makes the typo easy to miss.
+              Write <code>if (x)</code> instead.
+            </dd>
+            <dt>Q. Which is better: <code>if (flag == true)</code> or <code>if (flag)</code>?</dt>
+            <dd>
+              <code>if (flag)</code>. It is shorter and avoids the
+              <code>=</code> versus <code>==</code> mistake. Name boolean
+              variables like questions, such as <code>isActive</code> or
+              <code>hasItems</code>.
+            </dd>
+            <dt>Q. What is the difference between <code>&amp;&amp;</code> and <code>&amp;</code> on booleans?</dt>
+            <dd>
+              <code>&amp;&amp;</code> stops evaluating when the left side is
+              <code>false</code>. <code>&amp;</code> always evaluates both sides.
+              See <a href="#op-logical">Logical operators</a>.
+            </dd>
+            <dt>Q. Does <code>Boolean</code> implement <code>Comparable</code>?</dt>
+            <dd>
+              Yes. <code>false</code> is considered smaller than
+              <code>true</code>, so a sorted list puts <code>false</code>
+              values first.
+            </dd>
+            <dt>Q. How do you flip a boolean?</dt>
+            <dd>
+              <code>flag = !flag;</code>. With a numeric view, use
+              <code>flag ^= true;</code>.
+            </dd>
+          </dl>
+        </section>
+
+        <section id="java-if-else">
+          <h2>15. Java If, Else If, Else</h2>
+          <p class="lead">
+            <strong>Decision statements</strong> run a block of code only when
+            a condition is <code>true</code>. The condition must be a
+            <code>boolean</code> expression (see
+            <a href="#java-boolean">Java Boolean</a>). Java has
+            <code>if</code>, <code>if-else</code>, the
+            <code>else if</code> ladder, nested <code>if</code>, and the
+            ternary operator <code>? :</code>.
+          </p>
+
+          <h3 class="notes-subtitle">Forms</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Form</th>
+                <th scope="col">Syntax</th>
+                <th scope="col">Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>if</code></td>
+                <td><code>if (cond) { ... }</code></td>
+                <td>Run code only when true</td>
+              </tr>
+              <tr>
+                <td><code>if-else</code></td>
+                <td><code>if (cond) { ... } else { ... }</code></td>
+                <td>Two outcomes</td>
+              </tr>
+              <tr>
+                <td><code>else if</code> ladder</td>
+                <td><code>if ... else if ... else ...</code></td>
+                <td>Many outcomes; the first true branch runs, the rest are skipped</td>
+              </tr>
+              <tr>
+                <td>Nested <code>if</code></td>
+                <td><code>if (a) { if (b) { ... } }</code></td>
+                <td>A second check that depends on the first</td>
+              </tr>
+              <tr>
+                <td>Ternary</td>
+                <td><code>cond ? x : y</code></td>
+                <td>Pick one value in an expression</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"><code>public class IfElseDemo {
+    static String grade(int marks) {
+        if (marks &gt;= 90) {
+            return "A";
+        } else if (marks &gt;= 75) {
+            return "B";
+        } else if (marks &gt;= 50) {
+            return "C";
+        } else {
+            return "F";
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(grade(80));        // B
+        System.out.println(grade(95));        // A
+        System.out.println(grade(10));        // F
+
+        // Ternary: one value from a condition
+        int age = 20;
+        String type = age &gt;= 18 ? "adult" : "minor";
+        System.out.println(type);             // adult
+
+        // Short-circuit guard: the second check runs only if the first is true
+        String str = null;
+        if (str != null &amp;&amp; str.length() &gt; 0) {
+            System.out.println("has text");
+        } else {
+            System.out.println("safe");       // safe
+        }
+
+        // Pattern matching for instanceof (Java 16)
+        Object o = "hello";
+        if (o instanceof String t &amp;&amp; t.length() &gt; 3) {
+            System.out.println(t.toUpperCase());   // HELLO
+        }
+        if (!(o instanceof Integer n)) {
+            System.out.println("not int");    // not int
+        }
+
+        // Dangling else: it belongs to the NEAREST if
+        if (age &gt; 10)
+            if (age &gt; 30) System.out.println("a");
+            else System.out.println("inner else");  // inner else
+
+        // Never compare doubles with ==
+        double d = 0.1 + 0.2;
+        System.out.println(d == 0.3);         // false
+        System.out.println(Math.abs(d - 0.3) &lt; 1e-9);  // true
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. What type must the condition of an <code>if</code> be?</dt>
+            <dd>
+              <code>boolean</code> (or <code>Boolean</code>, which is
+              unboxed). <code>if (1)</code> and <code>if (x = 5)</code> with an
+              <code>int</code> do not compile, unlike in C.
+            </dd>
+            <dt>Q. Are the braces <code>{ }</code> required?</dt>
+            <dd>
+              Not for a single statement, but always use them. Without braces
+              only the next statement belongs to the <code>if</code>, and adding
+              a second line later silently runs it every time.
+            </dd>
+            <dt>Q. In an <code>else if</code> ladder, do all true conditions run?</dt>
+            <dd>
+              No. Conditions are checked top to bottom and only the first true
+              branch runs. Put the most specific condition first. With
+              <code>marks &gt;= 50</code> before <code>marks &gt;= 90</code>,
+              a 95 would get "C".
+            </dd>
+            <dt>Q. What is the dangling-else problem?</dt>
+            <dd>
+              An <code>else</code> always pairs with the nearest unmatched
+              <code>if</code>, whatever the indentation. Braces make the
+              intention explicit.
+            </dd>
+            <dt>Q. What is the difference between <code>=</code> and <code>==</code> inside an <code>if</code>?</dt>
+            <dd>
+              <code>=</code> assigns. For a <code>boolean</code> variable,
+              <code>if (flag = true)</code> compiles and always runs the
+              branch. Write <code>if (flag)</code>.
+            </dd>
+            <dt>Q. <code>if-else</code> vs ternary?</dt>
+            <dd>
+              The ternary is an <em>expression</em> that returns a value and
+              suits simple choices. <code>if-else</code> is a
+              <em>statement</em> and can hold many lines. Avoid deeply nested
+              ternaries.
+            </dd>
+            <dt>Q. Can an <code>if</code> condition be a <code>String</code> comparison with <code>==</code>?</dt>
+            <dd>
+              It compiles but compares references. Use
+              <code>"yes".equals(answer)</code>. See
+              <a href="#str-compare">comparing strings</a>.
+            </dd>
+            <dt>Q. How do you reduce nested <code>if</code> blocks?</dt>
+            <dd>
+              Use <strong>guard clauses</strong>: return early when a condition
+              fails (<code>if (user == null) return;</code>), combine checks
+              with <code>&amp;&amp;</code>, or replace a long ladder with a
+              <a href="#java-switch">switch</a> or a <code>Map</code>.
+            </dd>
+            <dt>Q. Is the code in an <code>if (false) { ... }</code> block an error?</dt>
+            <dd>
+              No. The compiler allows it (it is used for conditional
+              compilation). A <code>while (false) { ... }</code> loop is an
+              "unreachable statement" compile error instead.
+            </dd>
+          </dl>
+        </section>
+
+        <section id="java-switch">
+          <h2>16. Java Switch</h2>
+          <p class="lead">
+            <code>switch</code> chooses one path from many by comparing a
+            single value against <code>case</code> labels. It is cleaner than a
+            long <code>else if</code> ladder when you compare one value to
+            fixed constants. Modern Java added <strong>switch
+            expressions</strong> (arrow form that returns a value), and
+            <strong>pattern matching</strong>.
+          </p>
+
+          <h3 class="notes-subtitle">Allowed types and version history</h3>
+          <dl class="notes-defs">
+            <dt>Selector types</dt>
+            <dd>
+              <code>byte</code>, <code>short</code>, <code>char</code>,
+              <code>int</code> (and their wrappers), <code>String</code>
+              (Java 7), and <code>enum</code>. <code>long</code>,
+              <code>float</code>, <code>double</code> and
+              <code>boolean</code> are not allowed. Since Java 21 any object
+              type is allowed together with patterns.
+            </dd>
+            <dt>Case labels</dt>
+            <dd>
+              Must be compile-time constants and unique.
+            </dd>
+          </dl>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Java</th>
+                <th scope="col">Feature</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>7</td><td><code>switch</code> on <code>String</code></td></tr>
+              <tr><td>14</td><td>Switch expressions: <code>case A, B -&gt; value</code>, <code>yield</code>, no fall-through</td></tr>
+              <tr><td>15</td><td>Text blocks, useful for case results (see <a href="#str-transform">Strings</a>)</td></tr>
+              <tr><td>16</td><td>Pattern matching for <code>instanceof</code></td></tr>
+              <tr><td>21</td><td>Pattern matching for <code>switch</code>: type patterns, <code>when</code> guards, <code>case null</code>, record patterns, sealed-type exhaustiveness</td></tr>
+            </tbody>
+          </table>
+
+          <!-- OLD -->
+          <article class="pattern-section" id="switch-classic">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">1.</span> Classic switch (colon form)
+            </h3>
+            <dl class="notes-defs">
+              <dt>Fall-through</dt>
+              <dd>
+                Execution continues into the next <code>case</code> until a
+                <code>break</code> (or the end). Forgetting <code>break</code>
+                is a common bug. Stacking labels
+                (<code>case 2: case 3:</code>) shares one block on purpose.
+              </dd>
+              <dt><code>default</code></dt>
+              <dd>
+                Runs when nothing matches. It can appear anywhere, but is
+                normally last.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class ClassicSwitchDemo {
+    static String name(int d) {
+        String r;
+        switch (d) {
+            case 1:
+                r = "one";
+                break;
+            case 2:
+            case 3:                       // 2 and 3 share this block
+                r = "two-three";
+                break;
+            default:
+                r = "other";
+        }
+        return r;
+    }
+
+    static String fall(int d) {
+        StringBuilder sb = new StringBuilder();
+        switch (d) {
+            case 1: sb.append("A");       // no break: falls into case 2
+            case 2: sb.append("B");       // no break: falls into case 3
+            case 3: sb.append("C"); break;
+            default: sb.append("D");
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(name(1));      // one
+        System.out.println(name(3));      // two-three
+        System.out.println(name(9));      // other
+        System.out.println(fall(1));      // ABC
+        System.out.println(fall(2));      // BC
+        System.out.println(fall(7));      // D
+
+        String s = null;
+        try {
+            switch (s) { case "a": break; }
+        } catch (NullPointerException e) {
+            System.out.println("switch NPE");   // switch NPE
+        }
+    }
+}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- ARROW -->
+          <article class="pattern-section" id="switch-expression">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">2.</span> Switch expressions and arrow form (Java 14)
+            </h3>
+            <dl class="notes-defs">
+              <dt>Arrow <code>-&gt;</code></dt>
+              <dd>
+                <code>case X -&gt; ...</code> runs only that branch, with
+                <strong>no fall-through</strong> and no <code>break</code>.
+                Several labels can share a branch:
+                <code>case SAT, SUN -&gt; ...</code>.
+              </dd>
+              <dt>As an expression</dt>
+              <dd>
+                <code>var = switch (x) { ... };</code> produces a value. It must
+                be <strong>exhaustive</strong>: cover every possible value, with
+                a <code>default</code> or (for an <code>enum</code>) all
+                constants.
+              </dd>
+              <dt><code>yield</code></dt>
+              <dd>
+                For a multi-line block branch, <code>yield value;</code>
+                returns the result of the switch expression.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class SwitchExpressionDemo {
+    enum Day { MON, TUE, SAT, SUN }
+
+    static String kind(Day d) {
+        return switch (d) {                      // all constants covered: no default needed
+            case SAT, SUN -&gt; "weekend";
+            case MON, TUE -&gt; "weekday";
+        };
+    }
+
+    static int calc(String s) {
+        return switch (s) {
+            case "a" -&gt; 1;
+            case "b" -&gt; {                         // block branch
+                int t = 5;
+                yield t * 2;                     // result of the switch
+            }
+            default -&gt; -1;
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.println(kind(Day.SAT));       // weekend
+        System.out.println(kind(Day.MON));       // weekday
+        System.out.println(calc("a"));           // 1
+        System.out.println(calc("b"));           // 10
+        System.out.println(calc("z"));           // -1
+
+        // Arrow form as a statement: no fall-through, no break needed
+        String k = "b";
+        switch (k) {
+            case "a" -&gt; System.out.println("A");
+            case "b" -&gt; System.out.println("B");   // B
+            default -&gt; System.out.println("D");
+        }
+
+        // Throwing from a branch
+        int days = switch ("feb") {
+            case "jan", "mar" -&gt; 31;
+            case "feb" -&gt; 28;
+            default -&gt; throw new IllegalArgumentException("bad month");
+        };
+        System.out.println(days);                // 28
+    }
+}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- PATTERNS -->
+          <article class="pattern-section" id="switch-pattern">
+            <h3 class="pattern-section__title">
+              <span class="pattern-letter">3.</span> Pattern matching for switch (Java 21)
+            </h3>
+            <dl class="notes-defs">
+              <dt>Type patterns</dt>
+              <dd>
+                <code>case Integer i -&gt; ...</code> tests the type and binds a
+                variable in one step. No cast needed.
+              </dd>
+              <dt>Guards with <code>when</code></dt>
+              <dd>
+                <code>case Integer i when i &gt; 10 -&gt; ...</code> adds an
+                extra condition. Put the more specific case first.
+              </dd>
+              <dt><code>case null</code></dt>
+              <dd>
+                Lets the switch handle <code>null</code> instead of throwing a
+                <code>NullPointerException</code>.
+              </dd>
+              <dt>Records and sealed types</dt>
+              <dd>
+                A <code>record</code> pattern takes a record apart
+                (<code>case Circle(double r)</code>). For a
+                <code>sealed</code> hierarchy the compiler knows every subtype,
+                so a switch that covers them all needs no
+                <code>default</code>, and adding a new subtype later gives a
+                compile error where it is not handled.
+              </dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title">
+                  <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="code-card__lang">Java 21</span>
+                </div>
+                <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public class PatternSwitchDemo {
+    sealed interface Shape permits Circle, Square {}
+    record Circle(double r) implements Shape {}
+    record Square(double side) implements Shape {}
+
+    static String describe(Object o) {
+        return switch (o) {
+            case null -&gt; "null!";
+            case Integer i when i &gt; 10 -&gt; "big int " + i;
+            case Integer i -&gt; "int " + i;
+            case String s -&gt; "string of length " + s.length();
+            case int[] a -&gt; "int array of " + a.length;
+            default -&gt; "other";
+        };
+    }
+
+    static double area(Shape s) {
+        return switch (s) {                       // sealed: no default needed
+            case Circle c -&gt; Math.PI * c.r() * c.r();
+            case Square q -&gt; q.side() * q.side();
+        };
+    }
+
+    static String big(Object o) {
+        if (o instanceof Circle(double r) &amp;&amp; r &gt; 1) {   // record pattern
+            return "big circle";
+        }
+        return "no";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(describe(42));         // big int 42
+        System.out.println(describe(5));          // int 5
+        System.out.println(describe(50));         // big int 50
+        System.out.println(describe("hey"));      // string of length 3
+        System.out.println(describe(null));       // null!
+        System.out.println(area(new Square(2)));  // 4.0
+        System.out.println(big(new Circle(2)));   // big circle
+    }
+}</code></pre>
+              </div>
+            </div>
+            <p class="notes-hint">
+              The Java 21 example above was not compiled when these notes were
+              written, because only a Java 17 compiler was available. Test it
+              with JDK 21 or later. Every other example in this section was run
+              on Java 17.
+            </p>
+          </article>
+
+          <h3 class="notes-subtitle">Interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. Which types can be used in a <code>switch</code>?</dt>
+            <dd>
+              <code>byte</code>, <code>short</code>, <code>char</code>,
+              <code>int</code>, their wrappers, <code>String</code> and
+              <code>enum</code>. Not <code>long</code>, <code>float</code>,
+              <code>double</code> or <code>boolean</code>. Java 21 also
+              allows any reference type with patterns.
+            </dd>
+            <dt>Q. What is fall-through, and how do you stop it?</dt>
+            <dd>
+              Without <code>break</code>, execution continues into the next
+              <code>case</code>. Use <code>break</code>, or the arrow form
+              (<code>-&gt;</code>), which never falls through.
+            </dd>
+            <dt>Q. Is <code>default</code> required?</dt>
+            <dd>
+              In a classic statement, no. In a switch <em>expression</em> it
+              is required unless all cases are covered (all
+              <code>enum</code> constants or all permitted subtypes of a
+              sealed type).
+            </dd>
+            <dt>Q. What happens when the selector of a switch is <code>null</code>?</dt>
+            <dd>
+              A <code>NullPointerException</code> is thrown, unless the switch
+              has a <code>case null</code> (Java 21).
+            </dd>
+            <dt>Q. What is the difference between <code>break</code> and <code>yield</code>?</dt>
+            <dd>
+              <code>break</code> leaves a switch <em>statement</em>.
+              <code>yield</code> returns the value of a switch
+              <em>expression</em> from a block. You cannot <code>break</code>
+              out of a switch expression.
+            </dd>
+            <dt>Q. Can <code>case</code> labels be variables?</dt>
+            <dd>
+              Only compile-time constants: literals, <code>enum</code>
+              names or <code>static final</code> constants with constant
+              values. Labels must also be unique.
+            </dd>
+            <dt>Q. How does <code>switch</code> on a <code>String</code> work?</dt>
+            <dd>
+              The compiler switches on <code>hashCode()</code> and then confirms
+              with <code>equals()</code>. It is case-sensitive.
+            </dd>
+            <dt>Q. Switch vs <code>if-else</code>: when to use which?</dt>
+            <dd>
+              <code>switch</code> for one value compared to many constants (and
+              for enums and sealed types, where the compiler checks
+              exhaustiveness). <code>if-else</code> for ranges and compound
+              conditions such as <code>marks &gt; 50 &amp;&amp; passed</code>.
+            </dd>
+            <dt>Q. Why does the order of pattern cases matter?</dt>
+            <dd>
+              Cases are tried top to bottom. A general case placed before a
+              more specific one makes the specific one unreachable, which is
+              a compile error. Put <code>Integer i when i &gt; 10</code>
+              before <code>Integer i</code>.
+            </dd>
+            <dt>Q. Can the old and new forms be mixed in one switch?</dt>
+            <dd>
+              No. All labels in one switch must use either <code>:</code> or
+              <code>-&gt;</code>.
+            </dd>
+          </dl>
+        </section>
+
+        <section id="java-while">
+          <h2>17. Java While and Do While</h2>
+          <p class="lead">
+            A <strong>loop</strong> repeats a block while a condition is true.
+            <code>while</code> checks the condition <em>before</em> each
+            round, so it can run zero times. <code>do-while</code> checks
+            <em>after</em> each round, so it always runs at least once. Use them
+            when you do not know in advance how many rounds are needed.
+          </p>
+
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col"><code>while</code></th>
+                <th scope="col"><code>do-while</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Syntax</strong></td>
+                <td><code>while (cond) { ... }</code></td>
+                <td><code>do { ... } while (cond);</code></td>
+              </tr>
+              <tr>
+                <td><strong>Condition checked</strong></td>
+                <td>Before the body (entry-controlled)</td>
+                <td>After the body (exit-controlled)</td>
+              </tr>
+              <tr>
+                <td><strong>Minimum runs</strong></td>
+                <td>0</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><strong>Semicolon</strong></td>
+                <td>None after the condition</td>
+                <td>Required after <code>while (cond)</code></td>
+              </tr>
+              <tr>
+                <td><strong>Typical use</strong></td>
+                <td>Read until end, retry, iterate unknown size</td>
+                <td>Menus, "ask until valid" input</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"><code>import java.util.Iterator;
+import java.util.List;
+
+public class WhileDemo {
+    public static void main(String[] args) {
+        // while: sum 1..5
+        int i = 1, sum = 0;
+        while (i &lt;= 5) {
+            sum += i;
+            i++;                           // update, or the loop never ends
+        }
+        System.out.println(sum);           // 15
+
+        // do-while: body runs once even though the condition is false
+        int j = 10;
+        do {
+            System.out.println("do " + j); // do 10
+            j++;
+        } while (j &lt; 10);
+
+        // Count the digits of a number
+        int n = 1234, digits = 0;
+        while (n &gt; 0) {
+            n /= 10;
+            digits++;
+        }
+        System.out.println(digits);        // 4
+
+        // Reverse a number
+        int num = 12345, rev = 0;
+        while (num != 0) {
+            rev = rev * 10 + num % 10;
+            num /= 10;
+        }
+        System.out.println(rev);           // 54321
+
+        // Iterator loop: size not known
+        Iterator&lt;Integer&gt; it = List.of(1, 2, 3).iterator();
+        while (it.hasNext()) {
+            System.out.print(it.next() + " ");   // 1 2 3
+        }
+        System.out.println();
+
+        // 10th Fibonacci number (0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55)
+        long a = 0, b = 1;
+        int count = 0;
+        while (count++ &lt; 10) {
+            long t = a + b;
+            a = b;
+            b = t;
+        }
+        System.out.println(a);             // 55
+
+        // Infinite loop with an exit
+        int w = 0;
+        while (true) {
+            if (++w == 4) break;
+        }
+        System.out.println(w);             // 4
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. What is the difference between <code>while</code> and <code>do-while</code>?</dt>
+            <dd>
+              <code>while</code> tests first and may never run.
+              <code>do-while</code> runs the body first and tests afterwards,
+              so it runs at least once.
+            </dd>
+            <dt>Q. What causes an infinite loop, and how do you find it?</dt>
+            <dd>
+              A condition that never becomes false, such as a missing
+              <code>i++</code>, or a wrong condition. Intentional ones use
+              <code>while (true)</code> with a <code>break</code> or
+              <code>return</code>. Find an accidental one with a thread dump
+              (<code>jstack</code>) that shows the thread stuck in the loop.
+            </dd>
+            <dt>Q. Does <code>while (false) { ... }</code> compile?</dt>
+            <dd>
+              No. The compiler reports the body as an "unreachable statement".
+              A condition that is a constant expression is checked at compile
+              time. <code>while (true)</code> is allowed, but any statement
+              after the loop is then unreachable if the loop has no
+              <code>break</code>.
+            </dd>
+            <dt>Q. Why does <code>do-while</code> need a semicolon?</dt>
+            <dd>
+              <code>do ... while (cond);</code> is one statement, and the
+              semicolon ends it. Plain <code>while</code> has none (a stray
+              <code>;</code> after <code>while (cond)</code> becomes an empty
+              body).
+            </dd>
+            <dt>Q. When do you prefer <code>while</code> over <code>for</code>?</dt>
+            <dd>
+              When the number of rounds is not known up front and there is no
+              natural counter: reading input, polling, retries, or iterating
+              with an <code>Iterator</code>.
+            </dd>
+            <dt>Q. How do you read lines until the end of a file?</dt>
+            <dd>
+              <code>String line; while ((line = reader.readLine()) != null) {
+              ... }</code>. The assignment is inside the condition.
+            </dd>
+            <dt>Q. What happens if you modify a collection while iterating it in a loop?</dt>
+            <dd>
+              The iterator throws <code>ConcurrentModificationException</code>.
+              Remove through <code>it.remove()</code> or use
+              <code>removeIf()</code>.
+            </dd>
+            <dt>Q. Is a loop variable declared in the body visible after the loop?</dt>
+            <dd>
+              No. A variable declared inside the loop block goes out of scope
+              when the block ends. Declare it before the loop if you need its
+              value afterwards.
+            </dd>
+          </dl>
+        </section>
+
+        <section id="java-for">
+          <h2>18. Java For Loop</h2>
+          <p class="lead">
+            The <code>for</code> loop is used when you know the number of
+            rounds, or you have a counter. It puts initialization, condition
+            and update on one line:
+            <code>for (init; condition; update) { body }</code>. The
+            <strong>enhanced for</strong> (for-each) loop walks every element of
+            an array or collection without an index.
+          </p>
+
+          <h3 class="notes-subtitle">Order of execution</h3>
+          <ol class="notes-list">
+            <li><strong>init</strong> runs once at the start.</li>
+            <li><strong>condition</strong> is checked. If false, the loop ends.</li>
+            <li>The <strong>body</strong> runs.</li>
+            <li><strong>update</strong> runs, then go back to step 2.</li>
+          </ol>
+
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"><code>import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.ConcurrentModificationException;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.IntStream;
+
+public class ForDemo {
+    public static void main(String[] args) {
+        // Basic counting
+        for (int x = 0; x &lt; 3; x++) {
+            System.out.print(x + " ");              // 0 1 2
+        }
+        System.out.println();
+
+        // Counting down with a step of 3
+        for (int x = 10; x &gt; 0; x -= 3) {
+            System.out.print(x + " ");              // 10 7 4 1
+        }
+        System.out.println();
+
+        // Two variables
+        for (int x = 0, y = 5; x &lt; y; x++, y--) {
+            System.out.print(x + ":" + y + " ");    // 0:5 1:4 2:3
+        }
+        System.out.println();
+
+        // Variable declared outside stays visible afterwards
+        int z;
+        for (z = 0; z &lt; 5; z++) { }
+        System.out.println(z);                      // 5
+
+        // Enhanced for: arrays
+        int[] arr = {3, 1, 2};
+        for (int v : arr) {
+            System.out.print(v + " ");              // 3 1 2
+        }
+        System.out.println();
+
+        // The loop variable is a COPY: this does not change the array
+        for (int v : arr) {
+            v *= 2;
+        }
+        System.out.println(Arrays.toString(arr));   // [3, 1, 2]
+
+        // Enhanced for: Map entries
+        Map&lt;String, Integer&gt; m = new LinkedHashMap&lt;&gt;();
+        m.put("a", 1);
+        m.put("b", 2);
+        for (Map.Entry&lt;String, Integer&gt; e : m.entrySet()) {
+            System.out.print(e.getKey() + "=" + e.getValue() + " ");  // a=1 b=2
+        }
+        System.out.println();
+
+        // Nested loops: triangle pattern
+        for (int r = 1; r &lt;= 3; r++) {
+            for (int c = 1; c &lt;= r; c++) {
+                System.out.print("*");
+            }
+            System.out.println();                   // *  then **  then ***
+        }
+
+        // Removing while iterating
+        List&lt;Integer&gt; list = new ArrayList&lt;&gt;(List.of(1, 2, 3, 4));
+        try {
+            for (Integer e : list) {
+                if (e == 2) list.remove(e);         // modifies the list mid-loop
+            }
+        } catch (ConcurrentModificationException ex) {
+            System.out.println("CME");              // CME
+        }
+        list.removeIf(e -&gt; e % 2 == 0);
+        System.out.println(list);                   // [1, 3]
+
+        // Stream alternatives
+        IntStream.range(0, 3).forEach(q -&gt; System.out.print(q + " "));       // 0 1 2
+        System.out.println();
+        IntStream.rangeClosed(1, 3).forEach(q -&gt; System.out.print(q + " "));  // 1 2 3
+        System.out.println();
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. What is the difference between <code>for</code>, <code>while</code> and <code>do-while</code>?</dt>
+            <dd>
+              <code>for</code> is best with a counter and a known count.
+              <code>while</code> suits an unknown count and may run zero times.
+              <code>do-while</code> runs at least once. All three can do the
+              same job.
+            </dd>
+            <dt>Q. Which parts of <code>for (;;)</code> are optional?</dt>
+            <dd>
+              All three. <code>for (;;) { ... }</code> is an infinite loop,
+              equal to <code>while (true)</code>. A missing condition means
+              <code>true</code>.
+            </dd>
+            <dt>Q. What is the scope of <code>int i</code> declared in the <code>for</code> header?</dt>
+            <dd>
+              The loop only. To use <code>i</code> after the loop, declare it
+              before the loop.
+            </dd>
+            <dt>Q. Can the enhanced <code>for</code> modify the elements of an array?</dt>
+            <dd>
+              Not through the loop variable. It is a copy of the element (or of
+              the reference). For primitives, use an indexed loop
+              (<code>arr[i] *= 2</code>). For objects, you can change their
+              fields, but you cannot reassign the array slot.
+            </dd>
+            <dt>Q. What can the enhanced <code>for</code> iterate over?</dt>
+            <dd>
+              Arrays and anything that implements <code>Iterable</code>
+              (<code>List</code>, <code>Set</code>, <code>Map.entrySet()</code>
+              and so on). It cannot iterate a <code>Map</code> directly or go
+              backwards.
+            </dd>
+            <dt>Q. Why does removing from a list inside a for-each loop throw <code>ConcurrentModificationException</code>?</dt>
+            <dd>
+              The for-each loop uses an <code>Iterator</code>, which checks a
+              modification counter. A direct <code>list.remove()</code> changes
+              the counter and the next step throws. Use
+              <code>Iterator.remove()</code>, <code>removeIf()</code>, or an
+              index loop going backwards. Removing the second-to-last element
+              happens not to throw, which hides the bug.
+            </dd>
+            <dt>Q. What does <code>for (int i = 0; i &lt; n; i++)</code> do if <code>n</code> is 0 or negative?</dt>
+            <dd>
+              The condition is false at the start, so the body never runs.
+            </dd>
+            <dt>Q. What is the time complexity of two nested loops over <code>n</code>?</dt>
+            <dd>
+              O(n&sup2;). A loop that halves or doubles the counter
+              (<code>i *= 2</code>) is O(log n).
+            </dd>
+            <dt>Q. What is a common bug with <code>for</code> loop limits?</dt>
+            <dd>
+              Off-by-one: <code>i &lt;= arr.length</code> reads past the end and
+              throws <code>ArrayIndexOutOfBoundsException</code>. Use
+              <code>i &lt; arr.length</code>.
+            </dd>
+            <dt>Q. Can a <code>for</code> loop use a <code>float</code> or <code>double</code> counter?</dt>
+            <dd>
+              It compiles, but rounding errors make <code>0.1</code> steps
+              unreliable (the loop may run one time too few or too many). Use an
+              <code>int</code> counter and compute the value from it.
+            </dd>
+            <dt>Q. Is <code>forEach()</code> on a list the same as a for-each loop?</dt>
+            <dd>
+              Similar result, but <code>list.forEach(x -&gt; ...)</code> takes a
+              lambda, so it cannot use <code>break</code>, <code>continue</code>,
+              or change local variables of the method.
+            </dd>
+          </dl>
+        </section>
+
+        <section id="java-break-continue">
+          <h2>19. Java Break and Continue</h2>
+          <p class="lead">
+            <code>break</code> and <code>continue</code> change the normal flow
+            of a loop. <code>break</code> <strong>exits</strong> the loop (or
+            switch) immediately. <code>continue</code> <strong>skips</strong>
+            the rest of the current round and goes to the next one. Both can
+            take a <strong>label</strong> to target an outer loop.
+          </p>
+
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col"><code>break</code></th>
+                <th scope="col"><code>continue</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Effect</strong></td>
+                <td>Ends the loop or switch</td>
+                <td>Ends only the current round</td>
+              </tr>
+              <tr>
+                <td><strong>Allowed in</strong></td>
+                <td>Loops, <code>switch</code>, labeled blocks</td>
+                <td>Loops only</td>
+              </tr>
+              <tr>
+                <td><strong>In a <code>for</code> loop</strong></td>
+                <td>Update is not run</td>
+                <td>Jumps to the update step, then the condition</td>
+              </tr>
+              <tr>
+                <td><strong>In a <code>do-while</code></strong></td>
+                <td>Skips the condition</td>
+                <td>Jumps to the condition check</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"><code>public class BreakContinueDemo {
+    public static void main(String[] args) {
+        // break: stop at 3
+        for (int x = 1; x &lt;= 5; x++) {
+            if (x == 3) break;
+            System.out.print(x + " ");             // 1 2
+        }
+        System.out.println();
+
+        // continue: skip 3
+        for (int x = 1; x &lt;= 5; x++) {
+            if (x == 3) continue;
+            System.out.print(x + " ");             // 1 2 4 5
+        }
+        System.out.println();
+
+        // Search and stop
+        int[] data = {4, 8, 15};
+        int found = -1;
+        for (int x = 0; x &lt; data.length; x++) {
+            if (data[x] == 8) {
+                found = x;
+                break;                             // no need to check the rest
+            }
+        }
+        System.out.println(found);                 // 1
+
+        // Labeled break / continue: control the OUTER loop
+        outer:
+        for (int x = 1; x &lt;= 3; x++) {
+            for (int y = 1; y &lt;= 3; y++) {
+                if (y == 2) continue outer;        // next x
+                if (x == 3) break outer;           // leave both loops
+                System.out.print(x + "" + y + " ");   // 11 21
+            }
+        }
+        System.out.println();
+
+        // continue in do-while: jumps to the condition
+        int q = 0;
+        do {
+            q++;
+            if (q == 2) continue;
+            System.out.print(q + " ");             // 1 3 4
+        } while (q &lt; 4);
+        System.out.println();
+
+        // break inside switch only leaves the switch
+        for (int x = 0; x &lt; 5; x++) {
+            switch (x) {
+                case 1: break;                     // leaves the switch, loop goes on
+                default: System.out.print(x + " ");   // 0 2 3 4
+            }
+        }
+        System.out.println();
+
+        // continue label to skip from inside a switch
+        sw:
+        for (int x = 0; x &lt; 3; x++) {
+            switch (x) {
+                case 1: continue sw;               // next round of the for loop
+                case 2: break sw;                  // leave the for loop
+            }
+            System.out.print("x" + x + " ");       // x0
+        }
+        System.out.println();
+
+        // Labeled block
+        block: {
+            System.out.println("in");              // in
+            if (found == 1) break block;
+            System.out.println("skipped");
+        }
+        System.out.println("out");                 // out
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. What is the difference between <code>break</code> and <code>continue</code>?</dt>
+            <dd>
+              <code>break</code> ends the whole loop. <code>continue</code>
+              ends only the current round and starts the next one.
+            </dd>
+            <dt>Q. Does <code>break</code> inside a nested loop exit all loops?</dt>
+            <dd>
+              No. It leaves only the innermost loop (or switch). Use a labeled
+              break (<code>break outer;</code>) to leave an outer loop.
+            </dd>
+            <dt>Q. How does <code>continue</code> behave in a <code>for</code> loop?</dt>
+            <dd>
+              It jumps to the update expression (<code>i++</code>) and then to
+              the condition. This is why a <code>continue</code> in a
+              <code>for</code> loop is safe, but in a <code>while</code> loop
+              it can skip the manual <code>i++</code> and cause an infinite
+              loop.
+            </dd>
+            <dt>Q. Can you use <code>continue</code> inside a <code>switch</code>?</dt>
+            <dd>
+              Only if the switch is inside a loop. It then continues the loop.
+              Outside a loop it is a compile error. <code>break</code> in that
+              switch leaves only the switch.
+            </dd>
+            <dt>Q. What is a label, and is it the same as <code>goto</code>?</dt>
+            <dd>
+              A label is a name before a statement (<code>outer:</code>).
+              <code>break label</code> and <code>continue label</code> jump
+              only outward to an enclosing statement. <code>goto</code> is a
+              reserved word in Java but is not usable.
+            </dd>
+            <dt>Q. Can <code>break</code> be used outside a loop or switch?</dt>
+            <dd>
+              Only with a label on an enclosing block
+              (<code>block: { ... break block; }</code>). A plain
+              <code>break</code> outside a loop or switch is a compile error.
+            </dd>
+            <dt>Q. What happens to statements after <code>break</code> or <code>continue</code> in the same block?</dt>
+            <dd>
+              They are unreachable, which is a compile error
+              (<code>break; System.out.println();</code>).
+            </dd>
+            <dt>Q. Does <code>return</code> also leave a loop?</dt>
+            <dd>
+              Yes, and it also leaves the whole method. Use
+              <code>break</code> to leave only the loop and continue with the
+              code after it.
+            </dd>
+            <dt>Q. Can <code>break</code> or <code>continue</code> be used in <code>forEach</code> with a lambda?</dt>
+            <dd>
+              No. The lambda is a separate method. Use a plain loop, or
+              <code>return;</code> inside the lambda to act like
+              <code>continue</code> for that element, or stream operations
+              such as <code>filter</code> and <code>takeWhile</code>.
+            </dd>
+            <dt>Q. Are labeled breaks good style?</dt>
+            <dd>
+              Use them rarely. Often a helper method with
+              <code>return</code>, or a flag, reads better than a labeled
+              jump.
+            </dd>
+          </dl>
+        </section>
+
+        <section id="java-arrays">
+          <h2>20. Java Arrays</h2>
+          <p class="lead">
+            An <strong>array</strong> is a fixed-size, ordered group of values
+            of the <strong>same type</strong>, stored one after another in
+            memory and read by an <strong>index</strong> that starts at
+            <code>0</code>. The array itself is an <strong>object</strong> on
+            the heap, and the size is set when it is created and never changes.
+          </p>
+
+          <h3 class="notes-subtitle">Java arrays vs JavaScript arrays</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col">Java array</th>
+                <th scope="col">JavaScript array</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Size</strong></td>
+                <td>Fixed when created</td>
+                <td>Grows and shrinks (<code>push</code>, <code>pop</code>, <code>splice</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Element type</strong></td>
+                <td>One type only (<code>int[]</code>, <code>String[]</code>)</td>
+                <td>Mixed types allowed (<code>[1, "a", true]</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Declaration</strong></td>
+                <td><code>int[] a = new int[3];</code></td>
+                <td><code>const a = [0, 0, 0];</code></td>
+              </tr>
+              <tr>
+                <td><strong>Length</strong></td>
+                <td><code>a.length</code> (a field, no parentheses)</td>
+                <td><code>a.length</code> (a property that can be assigned)</td>
+              </tr>
+              <tr>
+                <td><strong>Default values</strong></td>
+                <td><code>0</code>, <code>false</code>, or <code>null</code> per type</td>
+                <td>Empty slots are <code>undefined</code></td>
+              </tr>
+              <tr>
+                <td><strong>Bad index</strong></td>
+                <td>Throws <code>ArrayIndexOutOfBoundsException</code></td>
+                <td>Read gives <code>undefined</code>; write extends the array</td>
+              </tr>
+              <tr>
+                <td><strong>Built-in methods</strong></td>
+                <td>None on the array. Use <code>java.util.Arrays</code> or streams</td>
+                <td>Many (<code>map</code>, <code>filter</code>, <code>slice</code>, ...)</td>
+              </tr>
+              <tr>
+                <td><strong>Printing</strong></td>
+                <td><code>System.out.println(a)</code> shows <code>[I@1b6d3586</code>; use <code>Arrays.toString(a)</code></td>
+                <td><code>console.log(a)</code> shows the values</td>
+              </tr>
+              <tr>
+                <td><strong>Comparing</strong></td>
+                <td><code>==</code> compares references; use <code>Arrays.equals</code></td>
+                <td><code>===</code> compares references; no built-in deep compare</td>
+              </tr>
+              <tr>
+                <td><strong>Resizable version</strong></td>
+                <td><code>ArrayList</code></td>
+                <td>The array itself</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="notes-subtitle">Create, read, loop</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"><code>import java.util.Arrays;
+
+public class ArrayBasics {
+    public static void main(String[] args) {
+        // Three ways to create
+        int[] a = new int[3];                      // [0, 0, 0] default values
+        int[] b = {10, 20, 30};                    // literal (only at declaration)
+        int[] c = new int[] {1, 2, 3};             // literal anywhere
+
+        String[] names = new String[2];            // [null, null]
+        boolean[] flags = new boolean[2];          // [false, false]
+
+        // Read, write, length
+        System.out.println(b[0]);                  // 10
+        b[1] = 25;
+        System.out.println(b.length);              // 3
+        System.out.println(b[b.length - 1]);       // 30 (last element)
+
+        // Bad index
+        // b[3] = 1;   // ArrayIndexOutOfBoundsException: Index 3 out of bounds for length 3
+        // b[-1] = 1;  // same exception
+
+        // Classic for loop: you need the index
+        for (int i = 0; i &lt; b.length; i++) {
+            System.out.print(b[i] + " ");          // 10 25 30
+        }
+        System.out.println();
+
+        // Enhanced for: read every element, no index
+        for (int v : b) {
+            System.out.print(v + " ");             // 10 25 30
+        }
+        System.out.println();
+
+        // Enhanced for gives a COPY of each primitive, so this changes nothing
+        for (int v : b) {
+            v = 0;
+        }
+        System.out.println(Arrays.toString(b));    // [10, 25, 30]
+
+        // Printing
+        System.out.println(b);                     // [I@... (type and hash, not the values)
+        System.out.println(Arrays.toString(b));    // [10, 25, 30]
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Arrays are objects (reference behavior)</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"><code>import java.util.Arrays;
+
+public class ArrayReference {
+    static void reset(int[] data) {
+        data[0] = 0;                               // changes the caller's array
+        data = new int[] {7, 7};                   // only changes the local variable
+    }
+
+    public static void main(String[] args) {
+        int[] b = {10, 25, 30};
+
+        int[] alias = b;                           // same array, two names
+        alias[0] = 99;
+        System.out.println(b[0]);                  // 99
+
+        int[] copy = Arrays.copyOf(b, b.length);   // new array, same values
+        copy[0] = 1;
+        System.out.println(b[0]);                  // 99 (unchanged)
+
+        System.out.println(b == copy);             // false (different objects)
+        System.out.println(b == alias);            // true  (same object)
+        System.out.println(Arrays.equals(b, Arrays.copyOf(b, 3)));   // true (same values)
+
+        reset(b);
+        System.out.println(Arrays.toString(b));    // [0, 25, 30]
+
+        // Array of objects holds references, copy is shallow
+        StringBuilder[] sb = { new StringBuilder("a") };
+        StringBuilder[] sbCopy = sb.clone();
+        sbCopy[0].append("!");
+        System.out.println(sb[0]);                 // a!  (same StringBuilder object)
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Multi-dimensional arrays</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"><code>import java.util.Arrays;
+
+public class TwoDimensional {
+    public static void main(String[] args) {
+        int[][] grid = {
+            {1, 2, 3},
+            {4, 5, 6}
+        };
+        System.out.println(grid[1][2]);            // 6
+        System.out.println(grid.length);           // 2 (rows)
+        System.out.println(grid[0].length);        // 3 (columns in row 0)
+
+        for (int r = 0; r &lt; grid.length; r++) {
+            for (int c = 0; c &lt; grid[r].length; c++) {
+                System.out.print(grid[r][c] + " ");
+            }
+            System.out.println();                  // 1 2 3 / 4 5 6
+        }
+
+        // Jagged: each row can have its own length
+        int[][] jagged = new int[3][];
+        jagged[0] = new int[] {1};
+        jagged[1] = new int[] {2, 3};
+        jagged[2] = new int[] {4, 5, 6};
+        System.out.println(Arrays.deepToString(jagged));   // [[1], [2, 3], [4, 5, 6]]
+
+        // Created with sizes: all rows exist, values are 0
+        int[][] zeros = new int[2][3];
+        System.out.println(Arrays.deepToString(zeros));    // [[0, 0, 0], [0, 0, 0]]
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Useful methods (<code>Arrays</code>, <code>System</code>, streams)</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Method</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>a.length</code></td>
+                <td>Number of elements (a field)</td>
+              </tr>
+              <tr>
+                <td><code>Arrays.toString(a)</code></td>
+                <td>Readable text such as <code>[1, 2, 3]</code></td>
+              </tr>
+              <tr>
+                <td><code>Arrays.deepToString(a)</code></td>
+                <td>Same for nested arrays</td>
+              </tr>
+              <tr>
+                <td><code>Arrays.sort(a)</code></td>
+                <td>Sorts in place, ascending</td>
+              </tr>
+              <tr>
+                <td><code>Arrays.binarySearch(a, key)</code></td>
+                <td>Index of <code>key</code> in a <strong>sorted</strong> array; negative if missing</td>
+              </tr>
+              <tr>
+                <td><code>Arrays.fill(a, value)</code></td>
+                <td>Sets every element to <code>value</code></td>
+              </tr>
+              <tr>
+                <td><code>Arrays.copyOf(a, newLength)</code></td>
+                <td>New array; pads with defaults or cuts</td>
+              </tr>
+              <tr>
+                <td><code>Arrays.copyOfRange(a, from, to)</code></td>
+                <td>New array of <code>[from, to)</code></td>
+              </tr>
+              <tr>
+                <td><code>Arrays.equals(a, b)</code></td>
+                <td>Same length and equal elements</td>
+              </tr>
+              <tr>
+                <td><code>Arrays.deepEquals(a, b)</code></td>
+                <td>Same check for nested arrays</td>
+              </tr>
+              <tr>
+                <td><code>Arrays.asList(array)</code></td>
+                <td>Fixed-size <code>List</code> view of an object array</td>
+              </tr>
+              <tr>
+                <td><code>System.arraycopy(src, sp, dst, dp, n)</code></td>
+                <td>Fast copy into an existing array</td>
+              </tr>
+              <tr>
+                <td><code>a.clone()</code></td>
+                <td>Shallow copy of the same length</td>
+              </tr>
+              <tr>
+                <td><code>Arrays.stream(a)</code></td>
+                <td>Stream for <code>sum()</code>, <code>max()</code>, <code>filter()</code>, ...</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"><code>import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+public class ArrayMethods {
+    public static void main(String[] args) {
+        int[] n = {5, 2, 9, 1};
+
+        Arrays.sort(n);
+        System.out.println(Arrays.toString(n));              // [1, 2, 5, 9]
+        System.out.println(Arrays.binarySearch(n, 5));       // 2
+        System.out.println(Arrays.binarySearch(n, 4));       // -3 (-(insertion point) - 1)
+
+        int[] filled = new int[4];
+        Arrays.fill(filled, 7);
+        System.out.println(Arrays.toString(filled));         // [7, 7, 7, 7]
+
+        System.out.println(Arrays.toString(Arrays.copyOf(n, 6)));         // [1, 2, 5, 9, 0, 0]
+        System.out.println(Arrays.toString(Arrays.copyOfRange(n, 1, 3))); // [2, 5]
+
+        int[] dest = new int[4];
+        System.arraycopy(n, 0, dest, 0, n.length);
+        System.out.println(Arrays.toString(dest));           // [1, 2, 5, 9]
+
+        System.out.println(Arrays.stream(n).sum());          // 17
+        System.out.println(Arrays.stream(n).max().getAsInt()); // 9
+
+        // Sort descending: needs an object array (Integer[]), not int[]
+        Integer[] boxed = {3, 1, 2};
+        Arrays.sort(boxed, Collections.reverseOrder());
+        System.out.println(Arrays.toString(boxed));          // [3, 2, 1]
+
+        // Array to List (fixed size)
+        String[] words = {"b", "a"};
+        List&lt;String&gt; list = Arrays.asList(words);
+        System.out.println(list);                            // [b, a]
+        // list.add("c");   // UnsupportedOperationException
+
+        // Find the largest value by hand
+        int max = n[0];
+        for (int v : n) {
+            if (v &gt; max) max = v;
+        }
+        System.out.println(max);                             // 9
+
+        // Reverse in place
+        for (int i = 0, j = n.length - 1; i &lt; j; i++, j--) {
+            int tmp = n[i];
+            n[i] = n[j];
+            n[j] = tmp;
+        }
+        System.out.println(Arrays.toString(n));              // [9, 5, 2, 1]
+
+        // Arrays can be varargs parameters and main's args is a String[]
+        System.out.println(sum(1, 2, 3));                    // 6
+    }
+
+    static int sum(int... values) {                          // values is an int[]
+        int total = 0;
+        for (int v : values) total += v;
+        return total;
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. What is the main difference between a Java array and a JavaScript array?</dt>
+            <dd>
+              A Java array has a fixed size and holds one type. A JavaScript
+              array can grow and can hold mixed types. In Java, use
+              <code>ArrayList</code> when you need a resizable list.
+            </dd>
+            <dt>Q. Is an array an object in Java?</dt>
+            <dd>
+              Yes. It is created with <code>new</code>, lives on the heap, and
+              inherits from <code>Object</code>. The variable holds a reference.
+              Even <code>int[]</code> is an object, though its elements are
+              primitives.
+            </dd>
+            <dt>Q. What are the default values of array elements?</dt>
+            <dd>
+              Numbers are <code>0</code> (<code>0.0</code> for floating point),
+              <code>boolean</code> is <code>false</code>, <code>char</code> is
+              <code>'\u0000'</code>, and object types are <code>null</code>.
+            </dd>
+            <dt>Q. What is the difference between <code>length</code> and <code>length()</code>?</dt>
+            <dd>
+              <code>array.length</code> is a field. <code>String.length()</code>
+              is a method. Collections use <code>size()</code>.
+            </dd>
+            <dt>Q. What happens when you use an index outside the array?</dt>
+            <dd>
+              The JVM throws <code>ArrayIndexOutOfBoundsException</code> at run
+              time. The compiler does not check indexes. A negative size in
+              <code>new int[-1]</code> throws
+              <code>NegativeArraySizeException</code>.
+            </dd>
+            <dt>Q. Can you change the size of an array?</dt>
+            <dd>
+              No. Create a new, larger array and copy the values
+              (<code>Arrays.copyOf</code>), or use <code>ArrayList</code>.
+            </dd>
+            <dt>Q. How do you copy an array?</dt>
+            <dd>
+              <code>Arrays.copyOf</code>, <code>Arrays.copyOfRange</code>,
+              <code>System.arraycopy</code>, or <code>clone()</code>.
+              <code>int[] b = a;</code> is not a copy. It makes a second name
+              for the same array. All the real copy methods are
+              <strong>shallow</strong>: for object arrays, both arrays point to
+              the same objects.
+            </dd>
+            <dt>Q. Why does <code>a == b</code> or <code>a.equals(b)</code> fail for equal arrays?</dt>
+            <dd>
+              Both compare references, because arrays do not override
+              <code>equals</code>. Use <code>Arrays.equals(a, b)</code>, or
+              <code>Arrays.deepEquals</code> for nested arrays.
+            </dd>
+            <dt>Q. Why does <code>System.out.println(array)</code> print something like <code>[I@1b6d3586</code>?</dt>
+            <dd>
+              Arrays do not override <code>toString()</code>. The text is the
+              type code (<code>[I</code> means <code>int[]</code>) and the hash
+              code. Use <code>Arrays.toString(a)</code>.
+            </dd>
+            <dt>Q. What is a jagged array?</dt>
+            <dd>
+              A 2D array whose rows have different lengths. A Java
+              <code>int[][]</code> is an array of arrays, so each row is its
+              own object (<code>new int[3][]</code>, then set each row).
+            </dd>
+            <dt>Q. Can you sort an <code>int[]</code> in descending order with <code>Collections.reverseOrder()</code>?</dt>
+            <dd>
+              No. A comparator works only on object arrays. Use
+              <code>Integer[]</code>, or sort ascending and reverse the array.
+            </dd>
+            <dt>Q. What does <code>Arrays.asList</code> return?</dt>
+            <dd>
+              A fixed-size list backed by the array. You can
+              <code>set</code> values (the array changes too) but
+              <code>add</code> and <code>remove</code> throw
+              <code>UnsupportedOperationException</code>. With an
+              <code>int[]</code> it gives a list holding the whole array as one
+              element, not a list of ints.
+            </dd>
+            <dt>Q. What is the difference between an array and an <code>ArrayList</code>?</dt>
+            <dd>
+              An array has a fixed size, can hold primitives, and is faster
+              with less memory. <code>ArrayList</code> resizes, has methods
+              such as <code>add</code> and <code>remove</code>, and stores only
+              objects (primitives are boxed).
+            </dd>
+            <dt>Q. Why does changing the loop variable in a for-each loop not change the array?</dt>
+            <dd>
+              The loop variable is a copy of the element (or a copy of the
+              reference). Assigning to it does not touch the array. Use an
+              index loop to write back. For object elements, calling a method
+              that changes the object does affect the array's object.
+            </dd>
+            <dt>Q. What is the time complexity of array operations?</dt>
+            <dd>
+              Read or write by index is <code>O(1)</code>. Searching an
+              unsorted array is <code>O(n)</code>. Binary search on a sorted
+              array is <code>O(log n)</code>. Inserting or deleting in the
+              middle is <code>O(n)</code> because elements must shift.
+            </dd>
+            <dt>Q. Can an array store different types?</dt>
+            <dd>
+              Only through a common parent type, such as
+              <code>Object[]</code>. Putting the wrong type in an array that is
+              really a <code>String[]</code> but is referenced as
+              <code>Object[]</code> throws <code>ArrayStoreException</code>.
             </dd>
           </dl>
         </section>
