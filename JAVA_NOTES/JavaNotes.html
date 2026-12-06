@@ -191,6 +191,12 @@
               Java Arrays
             </a>
           </li>
+          <li>
+            <a href="#java-labeled-statements">
+              <span class="num">22</span>
+              Java Labeled Statements
+            </a>
+          </li>
         </ol>
     </nav>
 
@@ -1015,6 +1021,34 @@ Hello, World!</pre>
         <section id="class-loaders">
           <h2>4. Class Loaders</h2>
 
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting videos</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=pmrM_deIPOM&amp;t=197s"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Video 1: Class loaders explained (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=LlJvGmpgtj8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Video 2: Class loaders (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
           <p class="lead">
             A <strong>class loader</strong> is the part of the JVM that finds a
             <code>.class</code> file, reads its bytes and turns them into a
@@ -1087,6 +1121,110 @@ Hello, World!</pre>
               </tr>
             </tbody>
           </table>
+
+          <h3 class="notes-subtitle" id="class-life-cycle">Class life cycle</h3>
+          <p class="notes-hint">
+            The phases above are the first half. A class goes through five
+            stages from first use until it is removed from memory.
+          </p>
+          <p class="notes-flow">
+            <span class="notes-flow__step">Loading</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Linking</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Initialization</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Using</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Unloading</span>
+          </p>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Stage</th>
+                <th scope="col">Details</th>
+                <th scope="col">Failure / error</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Loading</strong></td>
+                <td>
+                  Loader finds the bytes and creates the <code>Class</code>
+                  object. Superclasses and interfaces are loaded first.
+                </td>
+                <td>
+                  <code>ClassNotFoundException</code>,
+                  <code>NoClassDefFoundError</code>,
+                  <code>ClassFormatError</code>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Linking</strong></td>
+                <td>Verify, prepare (default static values), resolve.</td>
+                <td>
+                  <code>VerifyError</code>,
+                  <code>UnsupportedClassVersionError</code>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Initialization</strong></td>
+                <td>
+                  Runs static initializers and <code>static { }</code> blocks
+                  once, in the order they appear in the source. Triggered on
+                  first active use.
+                </td>
+                <td>
+                  <code>ExceptionInInitializerError</code>; later uses throw
+                  <code>NoClassDefFoundError</code>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Using</strong></td>
+                <td>
+                  Objects are created and methods run. The class stays in
+                  Metaspace while its loader is alive.
+                </td>
+                <td>Normal program exceptions</td>
+              </tr>
+              <tr>
+                <td><strong>Unloading</strong></td>
+                <td>
+                  The class is removed when no instances, no
+                  <code>Class</code> references and no live loader refer to
+                  it. The garbage collector then frees its Metaspace.
+                </td>
+                <td>
+                  Leaked loaders cause
+                  <code>OutOfMemoryError: Metaspace</code>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4 class="notes-subtitle">What triggers initialization</h4>
+          <ul class="notes-list notes-list--compact">
+            <li>Creating an instance with <code>new</code>.</li>
+            <li>
+              Calling a <code>static</code> method or reading/writing a
+              non-constant <code>static</code> field.
+            </li>
+            <li>
+              <code>Class.forName("Name")</code> (the default form initializes).
+            </li>
+            <li>
+              Initializing a subclass (the parent is initialized first).
+            </li>
+            <li>
+              Running the class that has <code>main</code>.
+            </li>
+          </ul>
+          <p class="notes-hint">
+            These do <strong>not</strong> initialize a class: reading a
+            <code>static final</code> compile-time constant, using
+            <code>Name.class</code>, <code>loadClass()</code>, or declaring an
+            array of the type.
+          </p>
 
           <h3 class="notes-subtitle">Types of class loaders</h3>
           <div class="notes-grid">
@@ -9175,6 +9313,306 @@ public class ArrayMethods {
               <code>Object[]</code>. Putting the wrong type in an array that is
               really a <code>String[]</code> but is referenced as
               <code>Object[]</code> throws <code>ArrayStoreException</code>.
+            </dd>
+          </dl>
+        </section>
+
+        <section id="java-labeled-statements">
+          <h2>22. Java Labeled Statements</h2>
+          <p class="lead">
+            A <strong>label</strong> is a name followed by a colon, placed in
+            front of a statement (usually a loop). You use it with
+            <code>break</code> or <code>continue</code> to jump out of, or
+            skip to the next round of, an <strong>outer</strong> loop from
+            inside an inner one. Java has no <code>goto</code>; labels are the
+            only named jump target.
+          </p>
+
+          <h3 class="notes-subtitle">Syntax</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">labelName:            // label, then a colon
+for (...) {           // the labeled statement
+    for (...) {
+        break labelName;      // leave the labeled loop completely
+        continue labelName;   // jump to the next round of the labeled loop
+    }
+}</pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Why labels are used</h3>
+          <p class="notes-hint">
+            A plain <code>break</code> or <code>continue</code> only affects
+            the <strong>innermost</strong> loop. A label lets you reach the
+            loop outside it.
+          </p>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Statement</th>
+                <th scope="col">Effect</th>
+                <th scope="col">Typical use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>break</code></td>
+                <td>Exits the innermost loop or switch</td>
+                <td>Stop one loop</td>
+              </tr>
+              <tr>
+                <td><code>break label;</code></td>
+                <td>Exits the labeled loop or block, however deep you are</td>
+                <td>Stop a search in nested loops once the item is found</td>
+              </tr>
+              <tr>
+                <td><code>continue</code></td>
+                <td>Skips to the next round of the innermost loop</td>
+                <td>Skip one item</td>
+              </tr>
+              <tr>
+                <td><code>continue label;</code></td>
+                <td>Skips to the next round of the labeled (outer) loop</td>
+                <td>Abandon the current outer item as soon as an inner check fails</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="notes-subtitle">Example 1: break out of nested loops</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">public class LabelBreakDemo {
+    public static void main(String[] args) {
+        int[][] grid = { {1, 2, 3}, {4, 5, 6}, {7, 8, 9} };
+        int target = 5;
+
+        search:
+        for (int r = 0; r &lt; grid.length; r++) {
+            for (int c = 0; c &lt; grid[r].length; c++) {
+                if (grid[r][c] == target) {
+                    System.out.println("Found " + target + " at [" + r + "][" + c + "]");
+                    break search;   // stops BOTH loops
+                }
+            }
+        }
+        System.out.println("Search finished");
+    }
+}
+
+// Output:
+// Found 5 at [1][1]
+// Search finished</pre>
+            </div>
+          </div>
+          <p class="notes-hint">
+            With a plain <code>break</code>, only the inner loop would stop and
+            the outer loop would keep running through rows 2 and 3.
+          </p>
+
+          <h3 class="notes-subtitle">Example 2: continue the outer loop</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">public class LabelContinueDemo {
+    public static void main(String[] args) {
+        // Print the prime numbers from 2 to 20
+        outer:
+        for (int i = 2; i &lt;= 20; i++) {
+            for (int j = 2; j * j &lt;= i; j++) {
+                if (i % j == 0) {
+                    continue outer;   // i is not prime: next i
+                }
+            }
+            System.out.print(i + " ");
+        }
+    }
+}
+
+// Output:
+// 2 3 5 7 11 13 17 19</pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Example 3: break out of a labeled block</h3>
+          <p class="notes-hint">
+            <code>break label</code> also works on a plain
+            <code>{ }</code> block that is not a loop. It acts like an early
+            exit from a chain of checks.
+          </p>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">public class LabelBlockDemo {
+    public static void main(String[] args) {
+        String name = "Asha";
+        int age = 15;
+
+        validate: {
+            if (name == null || name.isEmpty()) {
+                System.out.println("Name is missing");
+                break validate;
+            }
+            if (age &lt; 18) {
+                System.out.println("Must be 18 or older");
+                break validate;
+            }
+            System.out.println("Valid user");
+        }
+        System.out.println("Done");
+    }
+}
+
+// Output:
+// Must be 18 or older
+// Done</pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Rules</h3>
+          <ul class="notes-list notes-list--compact">
+            <li>
+              A label is any valid identifier. By convention it is written in
+              lower case or UPPER_CASE, and it sits on its own line before the
+              statement.
+            </li>
+            <li>
+              <code>break label</code> works with any labeled statement (loop,
+              <code>switch</code> or block).
+              <code>continue label</code> works only when the label is on a
+              <strong>loop</strong>.
+            </li>
+            <li>
+              The <code>break</code> or <code>continue</code> must be
+              <strong>inside</strong> the labeled statement. You cannot jump to
+              a label elsewhere in the method.
+            </li>
+            <li>
+              Labels cannot jump forward or backward to arbitrary lines. That is
+              why they are not the same as <code>goto</code>.
+            </li>
+            <li>
+              A label cannot reuse the name of another label that encloses it.
+              It may share a name with a variable, because they live in
+              separate namespaces.
+            </li>
+            <li>
+              <code>break label</code> exits the labeled statement and runs the
+              code after it. <code>continue label</code> goes to that loop's
+              next update and condition check.
+            </li>
+          </ul>
+
+          <h3 class="notes-subtitle">Alternatives and good practice</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Option</th>
+                <th scope="col">Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Labeled <code>break</code> / <code>continue</code></td>
+                <td>Short and clear for one or two nested loops</td>
+              </tr>
+              <tr>
+                <td>Boolean flag checked in each loop condition</td>
+                <td>Works, but adds a variable and extra checks</td>
+              </tr>
+              <tr>
+                <td>Move the loops into a method and <code>return</code></td>
+                <td>
+                  Often the cleanest choice. The method name also documents
+                  what the search does
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="notes-hint">
+            Use labels sparingly. Deeply nested loops with several labels are
+            hard to read, so consider splitting the code into methods first.
+          </p>
+
+          <h3 class="notes-subtitle" id="label-interview">Interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. What is a labeled statement in Java?</dt>
+            <dd>
+              A statement prefixed with <code>name:</code>. It gives
+              <code>break</code> and <code>continue</code> a target, so they can
+              act on an outer loop or block.
+            </dd>
+
+            <dt>Q. Does Java have <code>goto</code>?</dt>
+            <dd>
+              No. <code>goto</code> is a reserved word but is not used. Labeled
+              <code>break</code> and <code>continue</code> cover the safe cases
+              and can only jump out of or within enclosing statements.
+            </dd>
+
+            <dt>Q. Why would you use a label?</dt>
+            <dd>
+              To leave several nested loops at once, or to skip to the next
+              round of the outer loop, without extra flag variables.
+            </dd>
+
+            <dt>Q. What is the difference between <code>break</code> and <code>break label</code>?</dt>
+            <dd>
+              <code>break</code> exits the innermost loop or switch.
+              <code>break label</code> exits the labeled statement, which can
+              be several levels up.
+            </dd>
+
+            <dt>Q. What is the difference between <code>continue</code> and <code>continue label</code>?</dt>
+            <dd>
+              <code>continue</code> moves to the next round of the innermost
+              loop. <code>continue label</code> moves to the next round of the
+              labeled outer loop, ending the inner loop early.
+            </dd>
+
+            <dt>Q. Can you use <code>continue</code> with a label on a block?</dt>
+            <dd>
+              No. It is a compile error, because <code>continue</code> needs a
+              loop. <code>break</code> works with a labeled block.
+            </dd>
+
+            <dt>Q. Can a label be used outside the statement it labels?</dt>
+            <dd>
+              No. <code>break</code> or <code>continue</code> with a label must
+              appear inside the labeled statement, otherwise you get an
+              "undefined label" error.
+            </dd>
+
+            <dt>Q. Are labels a good practice?</dt>
+            <dd>
+              They are fine in small amounts. If the logic gets hard to follow,
+              extract the loops into a method and use <code>return</code>.
             </dd>
           </dl>
         </section>
