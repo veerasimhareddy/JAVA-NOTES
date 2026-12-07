@@ -253,6 +253,13 @@
               Java Advanced
             </a>
           </li>
+
+          <li>
+            <a href="#java-class-types">
+              <span class="num">32</span>
+              Java Class Types
+            </a>
+          </li>
         </ol>
     </nav>
 
@@ -17640,6 +17647,735 @@ public class AdvancedSortingDemo {
           <div class="notes-callout notes-callout--remember">
             <h3>Java Advanced: quick mental model</h3>
             <p class="notes-remember-punch"><strong>Use wrappers for object-compatible nullable values, generics for type-safe reuse, annotations for metadata, regex for bounded text patterns, executors for managed concurrency, lambdas for behavior, Optional for absent returns, and composed comparators for explicit ordering.</strong></p>
+          </div>
+        </section>
+
+        <section id="java-class-types">
+          <h2>32. Java Class Types</h2>
+          <p class="lead">
+            Java has several class forms for different design needs. A concrete
+            class creates normal objects, an abstract class shares a partial
+            implementation, and a final class closes inheritance. Nested,
+            local and anonymous classes keep small implementations near the code
+            that uses them. Enums, records and sealed classes provide specialized
+            models for fixed values, data carriers and controlled hierarchies.
+            Interfaces are not classes, but they are included because they are a
+            closely related way to define a Java type contract.
+          </p>
+          <div class="notes-callout notes-callout--analogy">
+            <h3>Real-life example: modeling a delivery platform</h3>
+            <p>
+              A delivery platform needs ordinary order objects, a common
+              abstract workflow for payment providers, immutable shipment
+              records, a fixed set of delivery statuses and a restricted family
+              of delivery events. The best class form depends on whether the
+              type needs state, inheritance, a fixed set of values, or only a
+              contract.
+            </p>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java Class Types topics">
+            <h3 class="pattern-index__heading">Jump to a class type</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#class-type-concrete"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Concrete classes</span><span class="pattern-index__desc">Normal instantiable classes with complete behavior</span></span></a></li>
+              <li><a class="pattern-index__link" href="#class-type-abstract"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Abstract classes</span><span class="pattern-index__desc">Partial implementations for related subclasses</span></span></a></li>
+              <li><a class="pattern-index__link" href="#class-type-final"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Final classes</span><span class="pattern-index__desc">Classes that cannot be extended</span></span></a></li>
+              <li><a class="pattern-index__link" href="#class-type-static-nested"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Static nested classes</span><span class="pattern-index__desc">Nested types that do not need an outer object</span></span></a></li>
+              <li><a class="pattern-index__link" href="#class-type-inner"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Inner classes</span><span class="pattern-index__desc">Non-static member classes tied to an outer object</span></span></a></li>
+              <li><a class="pattern-index__link" href="#class-type-local"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Local classes</span><span class="pattern-index__desc">Classes declared inside a method or block</span></span></a></li>
+              <li><a class="pattern-index__link" href="#class-type-anonymous"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Anonymous classes</span><span class="pattern-index__desc">One-time unnamed implementations</span></span></a></li>
+              <li><a class="pattern-index__link" href="#class-type-interface"><span class="pattern-letter">8.</span><span class="pattern-index__body"><span class="pattern-index__name">Interfaces</span><span class="pattern-index__desc">Contracts and capabilities implemented by classes</span></span></a></li>
+              <li><a class="pattern-index__link" href="#class-type-enum"><span class="pattern-letter">9.</span><span class="pattern-index__body"><span class="pattern-index__name">Enum classes</span><span class="pattern-index__desc">A fixed set of named constants with behavior</span></span></a></li>
+              <li><a class="pattern-index__link" href="#class-type-record"><span class="pattern-letter">10.</span><span class="pattern-index__body"><span class="pattern-index__name">Record classes</span><span class="pattern-index__desc">Compact data-carrier classes</span></span></a></li>
+              <li><a class="pattern-index__link" href="#class-type-sealed"><span class="pattern-letter">11.</span><span class="pattern-index__body"><span class="pattern-index__name">Sealed and non-sealed classes</span><span class="pattern-index__desc">Controlled inheritance hierarchies</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="class-type-concrete">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Concrete classes</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: an order</h3>
+              <p>
+                An order is a complete business object that the application can
+                create, store and update. A concrete class provides all required
+                method implementations, so the program can instantiate it with
+                <code>new</code>.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>What is a concrete class?</dt>
+              <dd>A class that is not abstract and has implementations for all inherited abstract methods. It can be instantiated directly and can be used as a variable's declared type.</dd>
+              <dt>When should you use one?</dt>
+              <dd>Use a concrete class when the type represents a complete object and callers should be able to create it directly. Keep its fields private and expose operations that protect valid state.</dd>
+              <dt>Concrete does not mean simple</dt>
+              <dd>A concrete class may implement interfaces, extend an abstract class, contain nested types and use generics. “Concrete” only describes whether it can be instantiated directly.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>public class DeliveryOrder {
+    private final String id;
+    private String status = "CREATED";
+
+    public DeliveryOrder(String id) {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("order id is required");
+        }
+        this.id = id;
+    }
+
+    public void markPacked() {
+        if (!"CREATED".equals(status)) {
+            throw new IllegalStateException("order is not ready to pack");
+        }
+        status = "PACKED";
+    }
+
+    public String summary() {
+        return id + " [" + status + "]";
+    }
+
+    public static void main(String[] args) {
+        DeliveryOrder order = new DeliveryOrder("ORD-100");
+        order.markPacked();
+        System.out.println(order.summary());
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Concrete class interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What makes a class concrete?</dt>
+              <dd>It is not declared <code>abstract</code>, and it provides implementations for all abstract methods it inherits. It can be instantiated directly.</dd>
+              <dt>Q. Can a concrete class extend an abstract class?</dt>
+              <dd>Yes. It must implement every inherited abstract method, unless it is itself declared abstract.</dd>
+              <dt>Q. Can a concrete class implement an interface?</dt>
+              <dd>Yes. It must implement the interface's abstract methods, or it must be declared abstract and leave some implementation to a subclass.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="class-type-abstract">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Abstract classes</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: a payment workflow</h3>
+              <p>
+                Every payment provider validates an amount, records an audit
+                event and reports success, but the actual charge differs for a
+                card and a bank transfer. An abstract class can own the common
+                workflow and require each provider to implement its charge step.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>What is an abstract class?</dt>
+              <dd>A class declared with <code>abstract</code> that represents an incomplete base type. It cannot be instantiated directly, but it can contain fields, constructors, concrete methods, static methods and abstract methods.</dd>
+              <dt>Abstract methods</dt>
+              <dd>An abstract method has a declaration but no body. A concrete subclass must implement it. If the subclass does not implement every abstract method, that subclass must also be abstract.</dd>
+              <dt>Abstract class versus interface</dt>
+              <dd>Use an abstract class when closely related classes need shared state, constructors or implementation. Use an interface when the main need is a capability that unrelated classes can implement.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>abstract class PaymentProcessor {
+    protected final String merchant;
+
+    PaymentProcessor(String merchant) {
+        this.merchant = merchant;
+    }
+
+    final void process(double amount) {
+        if (amount &lt;= 0) throw new IllegalArgumentException("amount must be positive");
+        authorize(amount);
+        recordAudit(amount);
+    }
+
+    protected abstract void authorize(double amount);
+
+    private void recordAudit(double amount) {
+        System.out.println(merchant + " charged " + amount);
+    }
+}
+
+class CardPayment extends PaymentProcessor {
+    CardPayment(String merchant) { super(merchant); }
+
+    @Override
+    protected void authorize(double amount) {
+        System.out.println("Authorizing card payment");
+    }
+}
+
+public class AbstractClassDemo {
+    public static void main(String[] args) {
+        PaymentProcessor payment = new CardPayment("Store");
+        payment.process(49.99);
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Abstract class interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Can an abstract class have a constructor?</dt>
+              <dd>Yes. The constructor runs as part of constructing a concrete subclass and initializes the shared state of the abstract parent.</dd>
+              <dt>Q. Can an abstract class have no abstract methods?</dt>
+              <dd>Yes. It may be abstract only to prevent direct instantiation while providing shared concrete behavior.</dd>
+              <dt>Q. Can an abstract class be <code>final</code>?</dt>
+              <dd>No. An abstract class requires a subclass to complete it, while a final class prevents inheritance. The two design requirements conflict.</dd>
+              <dt>Q. Can an abstract class implement an interface without implementing every method?</dt>
+              <dd>Yes. It can leave interface methods abstract. A concrete subclass must complete them.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="class-type-final">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Final classes</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: a security policy</h3>
+              <p>
+                A security policy class may be audited and trusted as a complete
+                set of rules. Allowing another class to override its behavior
+                could weaken those rules. Declaring the class final prevents
+                subclass-based changes.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>What does <code>final</code> mean on a class?</dt>
+              <dd>A final class cannot be extended. Its methods may still be overridden only if a subclass exists, so in practice a final class also prevents subclass method overrides.</dd>
+              <dt>Final class is not automatically immutable</dt>
+              <dd>Final prevents inheritance; it does not prevent fields from changing. An immutable class normally uses private final fields, defensive copies and no mutators for mutable state.</dd>
+              <dt>Why make a class final?</dt>
+              <dd>Use it when subclassing would break invariants, weaken security, invalidate equality assumptions or create an unsupported extension point. <code>String</code> is a familiar final class.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>public final class ApiKey {
+    private final String value;
+
+    public ApiKey(String value) {
+        if (value == null || value.length() &lt; 20) {
+            throw new IllegalArgumentException("API key is too short");
+        }
+        this.value = value;
+    }
+
+    public boolean matches(String candidate) {
+        return value.equals(candidate);
+    }
+}
+
+// class TestKey extends ApiKey { } // Compile error: ApiKey is final
+
+public class FinalClassDemo {
+    public static void main(String[] args) {
+        ApiKey key = new ApiKey("12345678901234567890");
+        System.out.println(key.matches("12345678901234567890"));
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Final class interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between a final class and an immutable class?</dt>
+              <dd>A final class cannot be subclassed. An immutable class cannot change its observable state after construction. A class can be final but still mutable.</dd>
+              <dt>Q. Can a final class implement an interface?</dt>
+              <dd>Yes. Final controls inheritance, while implementing an interface provides a contract. A final class can implement one or many interfaces.</dd>
+              <dt>Q. Why is <code>String</code> final?</dt>
+              <dd>Preventing subclasses protects its immutability, security-sensitive behavior, cached hash code assumptions and predictable use throughout the JDK.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="class-type-static-nested">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Static nested classes</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: an order builder</h3>
+              <p>
+                An order builder belongs conceptually to <code>Order</code>, but
+                it does not need a partially constructed outer order while it is
+                collecting values. A static nested class keeps the builder's
+                name organized under <code>Order</code> without storing an outer
+                object reference.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>What is a static nested class?</dt>
+              <dd>A class declared inside another class with the <code>static</code> modifier. It is a member of the outer type but does not carry an implicit reference to an outer instance.</dd>
+              <dt>What can it access?</dt>
+              <dd>It can directly access static members of the outer class. It needs an explicit outer object to access instance fields or methods.</dd>
+              <dt>Why use one?</dt>
+              <dd>Use it to group a helper, builder, key type or implementation detail with its owning type without exposing a top-level name or retaining an unnecessary outer object.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>public class OrderRequest {
+    private final String customerId;
+    private final double total;
+
+    private OrderRequest(Builder builder) {
+        this.customerId = builder.customerId;
+        this.total = builder.total;
+    }
+
+    public static class Builder {
+        private String customerId;
+        private double total;
+
+        public Builder customer(String customerId) {
+            this.customerId = customerId;
+            return this;
+        }
+
+        public Builder total(double total) {
+            this.total = total;
+            return this;
+        }
+
+        public OrderRequest build() {
+            if (customerId == null || total &lt;= 0) {
+                throw new IllegalStateException("invalid order request");
+            }
+            return new OrderRequest(this);
+        }
+    }
+
+    public String summary() {
+        return customerId + " / " + total;
+    }
+
+    public static void main(String[] args) {
+        OrderRequest request = new OrderRequest.Builder()
+                .customer("C-10")
+                .total(125.50)
+                .build();
+        System.out.println(request.summary());
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Static nested class interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Does a static nested class require an outer object?</dt>
+              <dd>No. Create it with <code>new Outer.Nested()</code>. A non-static inner class requires <code>outer.new Inner()</code>.</dd>
+              <dt>Q. Can a static nested class access a non-static outer field directly?</dt>
+              <dd>No. It has no implicit outer instance. Pass an outer object or call an instance method through an explicit reference.</dd>
+              <dt>Q. Why are builders often static nested classes?</dt>
+              <dd>The builder is logically associated with the product type but does not need an already-created product. Static nesting keeps the API discoverable without retaining an outer product instance.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="class-type-inner">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Inner classes</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: a car's engine monitor</h3>
+              <p>
+                An engine monitor belongs to one car and needs that car's private
+                fuel level. A non-static inner class expresses that relationship
+                and can read the enclosing object's private state. It should not
+                be used when the helper has an independent lifetime.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>What is an inner class?</dt>
+              <dd>A non-static member class declared inside another class. Each inner-class instance is associated with one outer-class instance.</dd>
+              <dt>How is it created?</dt>
+              <dd>Outside the outer class, create an outer object first and then use <code>outer.new Inner()</code>. The inner object carries an implicit reference to the outer object.</dd>
+              <dt>Memory consideration</dt>
+              <dd>Because it retains the outer object, a long-lived inner object can keep the outer object reachable. Use a static nested class when no outer instance is needed.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>public class Car {
+    private int fuelPercent;
+
+    public Car(int fuelPercent) {
+        this.fuelPercent = fuelPercent;
+    }
+
+    public class EngineMonitor {
+        public boolean canStart() {
+            return fuelPercent &gt; 0;
+        }
+
+        public void printStatus() {
+            System.out.println("fuel=" + fuelPercent + "%");
+        }
+    }
+
+    public static void main(String[] args) {
+        Car car = new Car(75);
+        Car.EngineMonitor monitor = car.new EngineMonitor();
+        monitor.printStatus();
+        System.out.println("can start: " + monitor.canStart());
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Inner class interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between an inner class and a static nested class?</dt>
+              <dd>An inner class has an implicit reference to an outer object and can access its instance state directly. A static nested class does not need or retain an outer object.</dd>
+              <dt>Q. Can an inner class access private members of the outer class?</dt>
+              <dd>Yes. Java allows the nested type to access private members of its enclosing type, and the compiler implements the required access safely.</dd>
+              <dt>Q. When should an inner class be avoided?</dt>
+              <dd>Avoid it when the helper is independent, reused broadly or long-lived. A top-level or static nested class usually communicates that design more clearly and avoids an outer reference.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="class-type-local">
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Local classes</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: a one-method validation helper</h3>
+              <p>
+                A report method may need a small formatter used nowhere else. A
+                local class keeps the helper beside the algorithm, can implement
+                an interface, and can capture method-local values that are final
+                or effectively final.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>What is a local class?</dt>
+              <dd>A named class declared inside a method, constructor or block. Its scope is limited to that declaration area, so other methods cannot directly name the class.</dd>
+              <dt>Captured local variables</dt>
+              <dd>A local class can read local variables only when they are final or effectively final. It may access instance fields of the enclosing object through the enclosing instance.</dd>
+              <dt>Local class versus lambda</dt>
+              <dd>Use a lambda for one small functional-interface method. Use a local class when the helper needs multiple methods, fields, initialization logic or a class rather than a functional interface.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.List;
+
+public class ReportFormatter {
+    public static String format(List&lt;String&gt; rows, String prefix) {
+        final String safePrefix = prefix == null ? "ROW" : prefix;
+
+        class RowLabeler {
+            String label(int index, String value) {
+                return safePrefix + "-" + index + ": " + value.trim();
+            }
+        }
+
+        RowLabeler labeler = new RowLabeler();
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i &lt; rows.size(); i++) {
+            result.append(labeler.label(i + 1, rows.get(i))).append('\n');
+        }
+        return result.toString();
+    }
+
+    public static void main(String[] args) {
+        System.out.print(format(List.of(" first ", " second "), "ITEM"));
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Local class interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Where can a local class be declared?</dt>
+              <dd>Inside a method, constructor, initializer or block. Its name is visible only within the scope where it is declared.</dd>
+              <dt>Q. Why must captured local variables be effectively final?</dt>
+              <dd>The local class may outlive the method call, so Java captures a stable value rather than a changing stack variable. Reassigning the local after capture is not allowed.</dd>
+              <dt>Q. What is the difference between a local class and an anonymous class?</dt>
+              <dd>A local class has a name within its local scope and can be instantiated multiple times there. An anonymous class has no declared name and is normally created for one expression and one purpose.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="class-type-anonymous">
+            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Anonymous classes</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: a one-time callback</h3>
+              <p>
+                A legacy payment library may ask for a callback object for one
+                request. An anonymous class supplies that implementation at the
+                call site without creating a public class for behavior that is
+                never reused.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>What is an anonymous class?</dt>
+              <dd>An unnamed class expression that extends a class or implements an interface immediately. It can override methods and contain fields, but it cannot declare a named constructor.</dd>
+              <dt>When should you use one?</dt>
+              <dd>Use it for one-off implementations, older listener APIs, test doubles or an abstract-class customization. Create a named class when the implementation is reused or needs substantial behavior.</dd>
+              <dt>Anonymous class versus lambda</dt>
+              <dd>A lambda is shorter but requires a functional interface with one abstract method. An anonymous class can extend an abstract class, implement several methods and hold its own fields.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><div class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface UploadListener {
+    void completed(String fileName, long bytes);
+}
+
+class Uploader {
+    void upload(String fileName, UploadListener listener) {
+        long bytes = 2048; // stand-in for the actual upload
+        listener.completed(fileName, bytes);
+    }
+}
+
+public class AnonymousClassTypeDemo {
+    public static void main(String[] args) {
+        Uploader uploader = new Uploader();
+        uploader.upload("invoice.pdf", new UploadListener() {
+            @Override
+            public void completed(String fileName, long bytes) {
+                System.out.println(fileName + " uploaded: " + bytes + " bytes");
+            }
+        });
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Anonymous class interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Can an anonymous class have fields and methods?</dt>
+              <dd>Yes. It can declare fields, override methods and include initialization code. Members added beyond the interface are not visible through an interface-typed reference.</dd>
+              <dt>Q. Can an anonymous class have a constructor?</dt>
+              <dd>It cannot declare a named constructor because it has no class name. Use an instance initializer, captured values or a named class when constructor logic is substantial.</dd>
+              <dt>Q. Can an anonymous class extend an abstract class?</dt>
+              <dd>Yes. It can provide implementations for the abstract methods and create a one-time concrete object.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="class-type-interface">
+            <h3 class="pattern-section__title"><span class="pattern-letter">8.</span> Interfaces: related type contracts</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: notification providers</h3>
+              <p>
+                Email, SMS and push-notification services are different classes,
+                but the application needs the same operation: send a message.
+                An interface defines that capability, so the application can
+                replace one provider with another without changing its caller.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>What is an interface?</dt>
+              <dd>An interface defines a contract that classes can implement. It is not a class, but it is a reference type and an important alternative to class inheritance.</dd>
+              <dt>Modern interface members</dt>
+              <dd>Interfaces can declare abstract methods, default methods with implementations, static methods and private helper methods. Fields are implicitly public, static and final constants.</dd>
+              <dt>Multiple contracts</dt>
+              <dd>A class can implement multiple interfaces, which avoids Java's restriction that a class can extend only one class. The class must resolve conflicting default methods.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface Notifier {
+    void send(String recipient, String message);
+
+    default String channel() {
+        return "notification";
+    }
+}
+
+class EmailNotifier implements Notifier {
+    @Override
+    public void send(String recipient, String message) {
+        System.out.println("Email to " + recipient + ": " + message);
+    }
+}
+
+public class InterfaceTypeDemo {
+    static void alert(Notifier notifier) {
+        notifier.send("ops@example.com", "Server is unavailable");
+    }
+
+    public static void main(String[] args) {
+        alert(new EmailNotifier());
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Interface interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Can an interface have a constructor?</dt>
+              <dd>No. Interfaces are not instantiated directly, so they have no constructors. The implementing class initializes its own object state.</dd>
+              <dt>Q. Can a class implement more than one interface?</dt>
+              <dd>Yes. A class can implement multiple interfaces and must implement their required abstract methods, unless the class remains abstract.</dd>
+              <dt>Q. What happens when two interfaces provide the same default method?</dt>
+              <dd>The implementing class must override the method and resolve the conflict. It can call a specific default with <code>InterfaceName.super.method()</code>.</dd>
+              <dt>Q. Abstract class or interface?</dt>
+              <dd>Choose an abstract class for shared state and implementation in a close family. Choose an interface for a capability or contract that unrelated classes may provide.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="class-type-enum">
+            <h3 class="pattern-section__title"><span class="pattern-letter">9.</span> Enum classes</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: delivery status</h3>
+              <p>
+                A delivery status should be one of a known set of values, not an
+                arbitrary string such as <code>"delivered "</code> or
+                <code>"DELIVRED"</code>. An enum gives the compiler a fixed set
+                of named constants and can hold data and behavior for each one.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Enum constants</dt>
+              <dd>Each constant is a singleton instance of the enum type. Use the enum type in fields, parameters and switch statements instead of scattering string literals through the application.</dd>
+              <dt>Enum constructors and fields</dt>
+              <dd>An enum can have private constructors, fields and methods. Each constant can pass values to the constructor or override behavior through a constant-specific class body.</dd>
+              <dt>Enum comparison</dt>
+              <dd>Use <code>==</code> for enum constants because each constant is a unique instance. Use <code>valueOf</code> carefully for external text and handle invalid input with a controlled error.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>enum DeliveryStatus {
+    CREATED(false),
+    IN_TRANSIT(false),
+    DELIVERED(true),
+    CANCELLED(true);
+
+    private final boolean terminal;
+
+    DeliveryStatus(boolean terminal) {
+        this.terminal = terminal;
+    }
+
+    boolean isTerminal() {
+        return terminal;
+    }
+}
+
+public class EnumTypeDemo {
+    public static void main(String[] args) {
+        DeliveryStatus status = DeliveryStatus.IN_TRANSIT;
+        if (status == DeliveryStatus.IN_TRANSIT) {
+            System.out.println("Track the package");
+        }
+        System.out.println(status.isTerminal());
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Enum class interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Can an enum have constructors and methods?</dt>
+              <dd>Yes. Enum constructors are implicitly private, and an enum can contain fields, methods and constant-specific behavior.</dd>
+              <dt>Q. Can an enum extend another class?</dt>
+              <dd>No. Every enum already extends <code>java.lang.Enum</code>. It can implement interfaces.</dd>
+              <dt>Q. What is the difference between <code>==</code> and <code>equals</code> for enums?</dt>
+              <dd>Both are safe for non-null enum constants, and <code>==</code> clearly expresses identity. If the variable may be null, calling <code>equals</code> on it can throw; compare with a constant on the left or check null.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="class-type-record">
+            <h3 class="pattern-section__title"><span class="pattern-letter">10.</span> Record classes</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: an API response value</h3>
+              <p>
+                A shipping API returns a tracking ID, carrier and estimated
+                date. The response is data, not an object with a long mutable
+                lifecycle. A record provides a compact immutable-style data
+                carrier with accessors, equality, hashing and string output.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>What is a record?</dt>
+              <dd>A record is a special final class for transparent data carriers. Its header declares components, and Java provides a canonical constructor, accessors with component names, <code>equals</code>, <code>hashCode</code> and <code>toString</code>.</dd>
+              <dt>Record immutability</dt>
+              <dd>Record components are final references, but referenced objects can still be mutable. Use immutable component types or defensive copies when deep immutability is required.</dd>
+              <dt>Custom validation</dt>
+              <dd>A compact constructor can validate or normalize input. Do not assign the fields manually in a compact constructor; Java assigns the validated parameters to the record components.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java 16+</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.time.LocalDate;
+
+public record ShipmentSummary(
+        String trackingId,
+        String carrier,
+        LocalDate estimatedDelivery) {
+
+    public ShipmentSummary {
+        if (trackingId == null || trackingId.isBlank()) {
+            throw new IllegalArgumentException("tracking ID is required");
+        }
+        if (estimatedDelivery == null) {
+            throw new IllegalArgumentException("delivery date is required");
+        }
+    }
+
+    public boolean isDomestic(String expectedCarrier) {
+        return carrier.equalsIgnoreCase(expectedCarrier);
+    }
+
+    public static void main(String[] args) {
+        ShipmentSummary summary = new ShipmentSummary(
+                "TRK-100", "FastShip", LocalDate.of(2026, 12, 20));
+        System.out.println(summary.trackingId());
+        System.out.println(summary);
+    }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Record class interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Is a record mutable?</dt>
+              <dd>Its component fields are final, so the component references cannot be reassigned after construction. The objects referenced by those fields can still be mutable.</dd>
+              <dt>Q. Can a record extend another class?</dt>
+              <dd>No. A record implicitly extends <code>java.lang.Record</code>, so it cannot extend another class. It can implement interfaces.</dd>
+              <dt>Q. Can a record have methods and constructors?</dt>
+              <dd>Yes. It can declare methods, static members, a compact canonical constructor or a full canonical constructor, as long as the record rules are respected.</dd>
+              <dt>Q. When should you use a record instead of a normal class?</dt>
+              <dd>Use a record for a small transparent data carrier whose identity is based on its components. Use a normal class when the object needs mutable lifecycle state, inheritance or hidden representation.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="class-type-sealed">
+            <h3 class="pattern-section__title"><span class="pattern-letter">11.</span> Sealed and non-sealed classes</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: approved delivery events</h3>
+              <p>
+                A delivery service may permit only <code>PickedUp</code>,
+                <code>InTransit</code> and <code>Delivered</code> event types.
+                A sealed hierarchy records that closed set, allowing the
+                compiler and reviewers to see every supported event. A
+                <code>non-sealed</code> branch can intentionally reopen extension
+                for a plugin boundary.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Sealed class or interface</dt>
+              <dd>A sealed type lists its direct permitted subclasses with <code>permits</code>. Each permitted subclass must be <code>final</code>, <code>sealed</code> or <code>non-sealed</code>.</dd>
+              <dt>Exhaustive pattern matching</dt>
+              <dd>Because the compiler knows the permitted hierarchy, a modern switch can handle every subtype without a default branch. Adding a subtype then exposes the places that need updating.</dd>
+              <dt>Non-sealed</dt>
+              <dd>A non-sealed permitted subclass reopens inheritance below that point. Use it deliberately when external or downstream implementations are part of the design.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java 17+</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>sealed interface DeliveryEvent
+        permits PickedUp, InTransit, PluginEvent {}
+
+record PickedUp(String location) implements DeliveryEvent {}
+final class InTransit implements DeliveryEvent {
+    final String vehicleId;
+    InTransit(String vehicleId) { this.vehicleId = vehicleId; }
+}
+non-sealed class PluginEvent implements DeliveryEvent {
+}
+class WarehouseEvent extends PluginEvent {
+}
+
+public class SealedTypeDemo {
+    static String describe(DeliveryEvent event) {
+        return switch (event) {
+            case PickedUp p -&gt; "picked up at " + p.location();
+            case InTransit t -&gt; "in vehicle " + t.vehicleId;
+            case PluginEvent p -&gt; "plugin event";
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.println(describe(new PickedUp("Depot A")));
+        System.out.println(describe(new InTransit("V-7")));
+    }
+}</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              The switch pattern example requires Java 21. The sealed hierarchy
+              itself is available from Java 17. Use the JDK version that matches
+              the syntax shown.
+            </p>
+            <h4 class="notes-subtitle">Sealed class interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What problem do sealed classes solve?</dt>
+              <dd>They restrict which types can extend or implement a hierarchy. This makes the domain closed and lets the compiler reason about all permitted alternatives.</dd>
+              <dt>Q. What must a permitted subclass declare?</dt>
+              <dd>It must be <code>final</code>, <code>sealed</code> with its own permits list, or <code>non-sealed</code>. Omitting one of these modifiers is a compile-time error.</dd>
+              <dt>Q. What is the difference between <code>final</code> and <code>sealed</code>?</dt>
+              <dd><code>final</code> prevents all subclassing. <code>sealed</code> permits a specific known set of direct subclasses, allowing controlled extension within that set.</dd>
+              <dt>Q. Can a sealed interface permit a record or enum?</dt>
+              <dd>Yes. Records are implicitly final and enums have a fixed set of instances, so both can participate in a sealed hierarchy when their declarations satisfy the permits relationship.</dd>
+            </dl>
+          </article>
+
+          <div class="notes-callout notes-callout--remember">
+            <h3>Java class types: quick selection guide</h3>
+            <p class="notes-remember-punch"><strong>Use a concrete class for a complete object, an abstract class for shared state and workflow, a final class to close extension, a nested or local class for a closely scoped helper, an anonymous class for one-off behavior, an interface for a capability, an enum for fixed constants, a record for data, and a sealed hierarchy for controlled alternatives.</strong></p>
           </div>
         </section>
       </main>
