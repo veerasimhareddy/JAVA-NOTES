@@ -17049,9 +17049,24 @@ public class CopyBinaryFile {
             </p>
           </div>
 
+          <div class="notes-callout notes-callout--remember">
+            <h3>Thread-safety key</h3>
+            <p>
+              The labels below describe the standard collection implementations
+              when shared and mutated by multiple threads. “Not thread-safe” does
+              not mean unusable in a multithreaded application; it means callers
+              must provide external synchronization, immutable snapshots or a
+              concurrent alternative. For example, use
+              <code>ConcurrentHashMap</code>, <code>CopyOnWriteArrayList</code>,
+              <code>ConcurrentLinkedQueue</code> or a
+              <code>BlockingQueue</code> when that access pattern fits.
+            </p>
+          </div>
+
           <nav class="pattern-index" aria-label="Java Data Structures topics">
             <h3 class="pattern-index__heading">Jump to a topic</h3>
             <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#ds-method-reference"><span class="pattern-letter">0.</span><span class="pattern-index__body"><span class="pattern-index__name">Numbered method reference</span><span class="pattern-index__desc">Core methods for every structure in this section</span></span></a></li>
               <li><a class="pattern-index__link" href="#ds-js-equivalents"><span class="pattern-letter">↔</span><span class="pattern-index__body"><span class="pattern-index__name">Java ↔ JavaScript equivalents</span><span class="pattern-index__desc">Compare Java collections with familiar JavaScript structures</span></span></a></li>
               <li><a class="pattern-index__link" href="#ds-collections"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Collections</span><span class="pattern-index__desc">Framework interfaces, generics and choosing a type</span></span></a></li>
               <li><a class="pattern-index__link" href="#ds-list"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Java List</span><span class="pattern-index__desc">Ordered, index-based values that may contain duplicates</span></span></a></li>
@@ -17070,6 +17085,203 @@ public class CopyBinaryFile {
               <li><a class="pattern-index__link" href="#ds-algorithms"><span class="pattern-letter">15.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Algorithms</span><span class="pattern-index__desc">Searching, sorting, frequency counting and complexity</span></span></a></li>
             </ol>
           </nav>
+
+          <article class="pattern-section" id="ds-method-reference">
+            <h3 class="pattern-section__title"><span class="pattern-letter">0.</span> Numbered method reference</h3>
+            <p class="lead">
+              Use this as a practical method index for the structures in this
+              section. Methods inherited from an interface are listed once in the
+              interface group and referenced by concrete implementations. The
+              numbers restart for each structure so you can study one API at a
+              time.
+            </p>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Read the method names correctly</h3>
+              <p>
+                Methods such as <code>remove</code>, <code>get</code> and
+                <code>put</code> can be overloaded. Check the parameter types and
+                return value. Also distinguish an instance method such as
+                <code>list.add(value)</code> from a static factory such as
+                <code>List.of(value)</code>.
+              </p>
+            </div>
+
+            <h4 class="notes-subtitle">1. Collection&lt;E&gt; common methods</h4>
+            <ol class="notes-list">
+              <li><code>size()</code> — returns the number of elements.</li>
+              <li><code>isEmpty()</code> — checks whether the collection has no elements.</li>
+              <li><code>contains(Object)</code> — checks membership using the collection's equality rules.</li>
+              <li><code>iterator()</code> — returns an iterator for traversal and supported removal.</li>
+              <li><code>toArray()</code> and <code>toArray(T[])</code> — copy elements into an array.</li>
+              <li><code>add(E)</code> — adds one element when the collection supports mutation.</li>
+              <li><code>remove(Object)</code> — removes one matching element, if present.</li>
+              <li><code>containsAll(Collection)</code> — checks whether all supplied values are present.</li>
+              <li><code>addAll(Collection)</code> — adds all supplied values.</li>
+              <li><code>removeAll(Collection)</code> — removes values also present in another collection.</li>
+              <li><code>removeIf(Predicate)</code> — removes elements matching a predicate.</li>
+              <li><code>retainAll(Collection)</code> — keeps only elements present in another collection.</li>
+              <li><code>clear()</code> — removes every element.</li>
+              <li><code>forEach(Consumer)</code>, <code>spliterator()</code>, <code>stream()</code>, and <code>parallelStream()</code> — traverse or create processing pipelines.</li>
+            </ol>
+
+            <h4 class="notes-subtitle">2. List&lt;E&gt; methods</h4>
+            <ol class="notes-list">
+              <li><code>add(E)</code> — appends an element.</li>
+              <li><code>add(int, E)</code> — inserts at an index and shifts later elements.</li>
+              <li><code>addAll(Collection)</code> and <code>addAll(int, Collection)</code> — append or insert a group.</li>
+              <li><code>get(int)</code> — reads the element at an index.</li>
+              <li><code>set(int, E)</code> — replaces an element without changing the size.</li>
+              <li><code>remove(int)</code> — removes and returns the element at an index.</li>
+              <li><code>remove(Object)</code> — removes the first matching value.</li>
+              <li><code>indexOf(Object)</code> and <code>lastIndexOf(Object)</code> — find the first or last matching index.</li>
+              <li><code>subList(int, int)</code> — returns a backed range view.</li>
+              <li><code>listIterator()</code> and <code>listIterator(int)</code> — create a bidirectional list cursor.</li>
+              <li><code>replaceAll(UnaryOperator)</code> — transforms every element in place.</li>
+              <li><code>sort(Comparator)</code> — sorts the list in place.</li>
+              <li><code>List.of(...)</code> and <code>List.copyOf(Collection)</code> — create unmodifiable lists.</li>
+            </ol>
+
+            <h4 class="notes-subtitle">3. ArrayList&lt;E&gt; methods</h4>
+            <ol class="notes-list">
+              <li><code>ArrayList()</code> — creates an empty list.</li>
+              <li><code>ArrayList(int initialCapacity)</code> — creates a list with requested backing capacity.</li>
+              <li><code>ArrayList(Collection)</code> — copies the elements of another collection.</li>
+              <li>All <code>List</code> methods — especially <code>get</code>, <code>set</code>, <code>add</code>, <code>remove</code>, <code>sort</code> and <code>subList</code>.</li>
+              <li><code>ensureCapacity(int)</code> — reserves capacity when a large size is known.</li>
+              <li><code>trimToSize()</code> — reduces capacity to the current size.</li>
+              <li><code>clone()</code> — makes a shallow copy; prefer a copy constructor when teaching normal copying.</li>
+            </ol>
+
+            <h4 class="notes-subtitle">4. LinkedList&lt;E&gt;, Queue&lt;E&gt; and Deque&lt;E&gt; methods</h4>
+            <ol class="notes-list">
+              <li><code>LinkedList()</code> and <code>LinkedList(Collection)</code> — constructors.</li>
+              <li>All <code>List</code> methods — LinkedList implements List, but indexed access is usually O(n).</li>
+              <li><code>add(E)</code>, <code>offer(E)</code>, <code>remove()</code>, <code>poll()</code>, <code>element()</code>, and <code>peek()</code> — queue operations.</li>
+              <li><code>addFirst(E)</code>, <code>addLast(E)</code>, <code>offerFirst(E)</code>, and <code>offerLast(E)</code> — add at either end.</li>
+              <li><code>removeFirst()</code>, <code>removeLast()</code>, <code>pollFirst()</code>, and <code>pollLast()</code> — remove from either end.</li>
+              <li><code>getFirst()</code>, <code>getLast()</code>, <code>peekFirst()</code>, and <code>peekLast()</code> — inspect either end.</li>
+              <li><code>push(E)</code> and <code>pop()</code> — stack-style front insertion and removal.</li>
+              <li><code>removeFirstOccurrence(Object)</code> and <code>removeLastOccurrence(Object)</code> — remove matching values.</li>
+              <li><code>descendingIterator()</code> — traverse from the tail backward.</li>
+            </ol>
+            <p class="notes-hint"><strong>Queue rule:</strong> the exception-based methods such as <code>remove</code> and <code>element</code> fail when empty; the status-based methods such as <code>poll</code> and <code>peek</code> return <code>null</code>. Prefer <code>ArrayDeque</code> for most ordinary queue or stack work.</p>
+
+            <h4 class="notes-subtitle">5. Set&lt;E&gt; methods</h4>
+            <ol class="notes-list">
+              <li><code>add(E)</code> — adds only when the value is not already present; returns whether the set changed.</li>
+              <li><code>addAll(Collection)</code> — adds unique values from another collection.</li>
+              <li><code>contains(Object)</code> and <code>containsAll(Collection)</code> — membership checks.</li>
+              <li><code>remove(Object)</code>, <code>removeAll(Collection)</code>, and <code>retainAll(Collection)</code> — remove one, calculate difference, or keep intersection.</li>
+              <li><code>removeIf(Predicate)</code> — removes values matching a rule.</li>
+              <li><code>size()</code>, <code>isEmpty()</code>, <code>clear()</code>, <code>iterator()</code>, <code>forEach()</code>, and <code>toArray()</code> — common collection operations.</li>
+              <li><code>Set.of(...)</code> and <code>Set.copyOf(Collection)</code> — create unmodifiable sets.</li>
+            </ol>
+
+            <h4 class="notes-subtitle">6. HashSet&lt;E&gt; methods</h4>
+            <ol class="notes-list">
+              <li><code>HashSet()</code> — creates an empty hash set.</li>
+              <li><code>HashSet(int initialCapacity)</code> — sets initial table capacity.</li>
+              <li><code>HashSet(int initialCapacity, float loadFactor)</code> — controls resize density.</li>
+              <li><code>HashSet(Collection)</code> — creates a set from existing values.</li>
+              <li>All <code>Set</code> methods — average O(1) for <code>add</code>, <code>contains</code> and <code>remove</code>, subject to hashing quality.</li>
+              <li><code>clone()</code> — shallow copy; element objects are shared.</li>
+            </ol>
+
+            <h4 class="notes-subtitle">7. TreeSet&lt;E&gt; methods</h4>
+            <ol class="notes-list">
+              <li><code>TreeSet()</code>, <code>TreeSet(Comparator)</code>, <code>TreeSet(Collection)</code>, and <code>TreeSet(SortedSet)</code> — constructors.</li>
+              <li>All <code>Set</code> methods — basic operations are typically O(log n).</li>
+              <li><code>first()</code>, <code>last()</code>, <code>pollFirst()</code>, and <code>pollLast()</code> — boundary values.</li>
+              <li><code>lower(E)</code>, <code>floor(E)</code>, <code>ceiling(E)</code>, and <code>higher(E)</code> — neighboring values.</li>
+              <li><code>headSet(E, boolean)</code>, <code>tailSet(E, boolean)</code>, and <code>subSet(E, boolean, E, boolean)</code> — backed range views.</li>
+              <li><code>descendingSet()</code> and <code>descendingIterator()</code> — reverse-order views and traversal.</li>
+              <li><code>comparator()</code> — returns the custom comparator, or <code>null</code> for natural ordering.</li>
+            </ol>
+
+            <h4 class="notes-subtitle">8. LinkedHashSet&lt;E&gt; methods</h4>
+            <ol class="notes-list">
+              <li><code>LinkedHashSet()</code>, <code>LinkedHashSet(int)</code>, <code>LinkedHashSet(int, float)</code>, and <code>LinkedHashSet(Collection)</code> — constructors.</li>
+              <li>All <code>Set</code> methods — hash-based uniqueness with predictable insertion-order iteration.</li>
+              <li><code>add(E)</code> on an existing value does not move it to the end; remove and re-add when that behavior is required.</li>
+            </ol>
+
+            <h4 class="notes-subtitle">9. Map&lt;K,V&gt; methods</h4>
+            <ol class="notes-list">
+              <li><code>size()</code>, <code>isEmpty()</code>, and <code>clear()</code> — map state.</li>
+              <li><code>get(Object)</code>, <code>getOrDefault(Object, V)</code>, <code>containsKey(Object)</code>, and <code>containsValue(Object)</code> — lookup and membership.</li>
+              <li><code>put(K, V)</code> and <code>putAll(Map)</code> — insert or replace mappings.</li>
+              <li><code>putIfAbsent(K, V)</code> — add only when the key has no mapping.</li>
+              <li><code>remove(Object)</code> and <code>remove(Object, Object)</code> — unconditional or conditional removal.</li>
+              <li><code>replace(K, V)</code>, <code>replace(K, V, V)</code>, and <code>replaceAll(BiFunction)</code> — replace existing values.</li>
+              <li><code>computeIfAbsent</code>, <code>computeIfPresent</code>, and <code>compute</code> — derive a value from a key and current mapping.</li>
+              <li><code>merge(K, V, BiFunction)</code> — combine a new value with an existing mapping.</li>
+              <li><code>keySet()</code>, <code>values()</code>, and <code>entrySet()</code> — backed views into the map.</li>
+              <li><code>forEach(BiConsumer)</code>, <code>equals</code>, <code>hashCode</code>, and <code>toString</code> — traversal and object operations.</li>
+              <li><code>Map.of(...)</code>, <code>Map.ofEntries(...)</code>, <code>Map.entry(K,V)</code>, and <code>Map.copyOf(Map)</code> — unmodifiable map factories.</li>
+            </ol>
+
+            <h4 class="notes-subtitle">10. HashMap&lt;K,V&gt; methods</h4>
+            <ol class="notes-list">
+              <li><code>HashMap()</code>, <code>HashMap(int)</code>, <code>HashMap(int, float)</code>, and <code>HashMap(Map)</code> — constructors.</li>
+              <li>All <code>Map</code> methods — average O(1) lookup, insertion and removal when hashes distribute well.</li>
+              <li><code>clone()</code> — shallow copy; prefer a copy constructor when the intended mutability is clear.</li>
+              <li>Behavior note: one null key and multiple null values are allowed, and keys must remain stable after insertion.</li>
+            </ol>
+
+            <h4 class="notes-subtitle">11. TreeMap&lt;K,V&gt; methods</h4>
+            <ol class="notes-list">
+              <li><code>TreeMap()</code>, <code>TreeMap(Comparator)</code>, <code>TreeMap(Map)</code>, and <code>TreeMap(SortedMap)</code> — constructors.</li>
+              <li>All <code>Map</code> methods — basic operations are typically O(log n) and keys stay sorted.</li>
+              <li><code>firstKey()</code>, <code>lastKey()</code>, <code>firstEntry()</code>, and <code>lastEntry()</code> — boundary keys and entries.</li>
+              <li><code>pollFirstEntry()</code> and <code>pollLastEntry()</code> — remove boundary entries.</li>
+              <li><code>lowerKey</code>/<code>lowerEntry</code>, <code>floorKey</code>/<code>floorEntry</code>, <code>ceilingKey</code>/<code>ceilingEntry</code>, and <code>higherKey</code>/<code>higherEntry</code> — neighboring keys and entries.</li>
+              <li><code>headMap</code>, <code>tailMap</code>, and <code>subMap</code> — backed range views with optional inclusive bounds.</li>
+              <li><code>descendingMap()</code>, <code>navigableKeySet()</code>, and <code>descendingKeySet()</code> — reverse and key-set views.</li>
+              <li><code>comparator()</code> — returns custom ordering or <code>null</code> for natural ordering.</li>
+            </ol>
+
+            <h4 class="notes-subtitle">12. LinkedHashMap&lt;K,V&gt; methods</h4>
+            <ol class="notes-list">
+              <li><code>LinkedHashMap()</code>, <code>LinkedHashMap(int)</code>, <code>LinkedHashMap(int, float)</code>, and <code>LinkedHashMap(int, float, boolean accessOrder)</code> — constructors.</li>
+              <li>All <code>Map</code> methods — predictable insertion-order iteration by default.</li>
+              <li><code>get</code> and access operations can move entries when <code>accessOrder</code> is <code>true</code>.</li>
+              <li><code>removeEldestEntry(Map.Entry)</code> — protected hook commonly overridden for a size-bounded LRU cache.</li>
+              <li>Behavior note: ordering does not provide thread safety, expiration, or complete cache eviction policy.</li>
+            </ol>
+
+            <h4 class="notes-subtitle">13. Iterator&lt;E&gt; methods</h4>
+            <ol class="notes-list">
+              <li><code>hasNext()</code> — checks whether another element is available.</li>
+              <li><code>next()</code> — returns and advances to the next element; throws <code>NoSuchElementException</code> at the end.</li>
+              <li><code>remove()</code> — removes the last element returned by <code>next</code>; call at most once per successful <code>next</code>.</li>
+              <li><code>forEachRemaining(Consumer)</code> — processes all remaining elements.</li>
+              <li><code>ListIterator.hasPrevious()</code>, <code>previous()</code>, <code>nextIndex()</code>, and <code>previousIndex()</code> — backward traversal and position inspection.</li>
+              <li><code>ListIterator.add(E)</code> and <code>ListIterator.set(E)</code> — insert or replace through a list cursor.</li>
+            </ol>
+
+            <h4 class="notes-subtitle">14. Sorting and collection algorithms</h4>
+            <ol class="notes-list">
+              <li><code>List.sort(Comparator)</code> and <code>Collections.sort(List, Comparator)</code> — sort mutable lists.</li>
+              <li><code>Arrays.sort</code> and <code>Arrays.parallelSort</code> — sort arrays.</li>
+              <li><code>Comparator.comparing</code>, <code>comparingInt</code>, <code>comparingLong</code>, <code>comparingDouble</code>, <code>thenComparing</code>, and <code>reversed</code> — build orderings.</li>
+              <li><code>Collections.binarySearch</code> — search a list already sorted with the same ordering.</li>
+              <li><code>Collections.min</code>, <code>max</code>, <code>frequency</code>, and <code>disjoint</code> — extrema, counts and set-style checks.</li>
+              <li><code>Collections.reverse</code>, <code>shuffle</code>, <code>swap</code>, <code>rotate</code>, <code>fill</code>, and <code>copy</code> — rearrange or copy list contents.</li>
+              <li><code>removeIf</code>, <code>removeAll</code>, and <code>retainAll</code> — filter or perform collection-style difference/intersection.</li>
+              <li><code>Map.merge</code>, <code>getOrDefault</code>, <code>computeIfAbsent</code>, and <code>Collectors.groupingBy</code> — frequency counting and grouping.</li>
+              <li>Stream methods: <code>filter</code>, <code>map</code>, <code>flatMap</code>, <code>sorted</code>, <code>limit</code>, <code>skip</code>, <code>anyMatch</code>, <code>allMatch</code>, <code>noneMatch</code>, <code>findFirst</code>, <code>count</code>, <code>reduce</code>, and <code>collect</code>.</li>
+            </ol>
+
+            <div class="notes-callout notes-callout--remember">
+              <h3>Method safety reminders</h3>
+              <ul class="notes-list">
+                <li><code>subList</code>, TreeSet ranges, TreeMap ranges and collection views are backed by their original structure.</li>
+                <li>Hash-based structures require stable <code>equals</code>/<code>hashCode</code>; sorted structures require a consistent comparator or <code>compareTo</code>.</li>
+                <li>Unmodifiable collections prevent structural changes but do not make mutable elements immutable.</li>
+                <li>Fail-fast iterators detect some unsafe changes; they are not a replacement for synchronization.</li>
+              </ul>
+            </div>
+          </article>
 
           <article class="pattern-section" id="ds-js-equivalents">
             <h3 class="pattern-section__title"><span class="pattern-letter">↔</span> Java ↔ JavaScript Data Structures</h3>
@@ -17294,7 +17506,7 @@ while (iterator.hasNext()) {
           </article>
 
           <article class="pattern-section" id="ds-collections">
-            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Java Collections</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Java Collections <span class="notes-tag notes-tag--conditional">Varies by implementation</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: warehouse records</h3>
               <p>
@@ -17360,7 +17572,7 @@ public class CollectionChoice {
           </article>
 
           <article class="pattern-section" id="ds-list">
-            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Java List</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Java List <span class="notes-tag notes-tag--unsafe">Not thread-safe by default</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: a music playlist</h3>
               <p>
@@ -17410,7 +17622,7 @@ public class PlaylistDemo {
           </article>
 
           <article class="pattern-section" id="ds-arraylist">
-            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Java ArrayList</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Java ArrayList <span class="notes-tag notes-tag--unsafe">Not thread-safe</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: a growing order batch</h3>
               <p>
@@ -17467,7 +17679,7 @@ public class OrderBatch {
           </article>
 
           <article class="pattern-section" id="ds-linkedlist">
-            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Java LinkedList</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Java LinkedList <span class="notes-tag notes-tag--unsafe">Not thread-safe</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: a train of tasks</h3>
               <p>
@@ -17516,7 +17728,7 @@ public class SupportQueue {
           </article>
 
           <article class="pattern-section" id="ds-list-sorting">
-            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Java List Sorting</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Java List Sorting <span class="notes-tag notes-tag--conditional">Depends on list and synchronization</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: an order dashboard</h3>
               <p>
@@ -17567,7 +17779,7 @@ public class SortOrders {
           </article>
 
           <article class="pattern-section" id="ds-set">
-            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Java Set</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Java Set <span class="notes-tag notes-tag--unsafe">Not thread-safe by default</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: registered email addresses</h3>
               <p>
@@ -17616,7 +17828,7 @@ public class PermissionSet {
           </article>
 
           <article class="pattern-section" id="ds-hashset">
-            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Java HashSet</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Java HashSet <span class="notes-tag notes-tag--unsafe">Not thread-safe</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: duplicate event protection</h3>
               <p>
@@ -17667,7 +17879,7 @@ public class ProcessedEvents {
           </article>
 
           <article class="pattern-section" id="ds-treeset">
-            <h3 class="pattern-section__title"><span class="pattern-letter">8.</span> Java TreeSet</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">8.</span> Java TreeSet <span class="notes-tag notes-tag--unsafe">Not thread-safe</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: price range search</h3>
               <p>
@@ -17717,7 +17929,7 @@ public class PriceAlerts {
           </article>
 
           <article class="pattern-section" id="ds-linkedhashset">
-            <h3 class="pattern-section__title"><span class="pattern-letter">9.</span> Java LinkedHashSet</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">9.</span> Java LinkedHashSet <span class="notes-tag notes-tag--unsafe">Not thread-safe</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: recent search terms</h3>
               <p>
@@ -17762,7 +17974,7 @@ public class RecentSearches {
           </article>
 
           <article class="pattern-section" id="ds-map">
-            <h3 class="pattern-section__title"><span class="pattern-letter">10.</span> Java Map</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">10.</span> Java Map <span class="notes-tag notes-tag--unsafe">Not thread-safe by default</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: customer lookup</h3>
               <p>
@@ -17811,7 +18023,7 @@ public class CustomerDirectory {
           </article>
 
           <article class="pattern-section" id="ds-hashmap">
-            <h3 class="pattern-section__title"><span class="pattern-letter">11.</span> Java HashMap</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">11.</span> Java HashMap <span class="notes-tag notes-tag--unsafe">Not thread-safe</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: inventory by SKU</h3>
               <p>
@@ -17859,7 +18071,7 @@ public class InventoryCounter {
           </article>
 
           <article class="pattern-section" id="ds-treemap">
-            <h3 class="pattern-section__title"><span class="pattern-letter">12.</span> Java TreeMap</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">12.</span> Java TreeMap <span class="notes-tag notes-tag--unsafe">Not thread-safe</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: appointment schedule</h3>
               <p>
@@ -17908,7 +18120,7 @@ public class AppointmentSchedule {
           </article>
 
           <article class="pattern-section" id="ds-linkedhashmap">
-            <h3 class="pattern-section__title"><span class="pattern-letter">13.</span> Java LinkedHashMap</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">13.</span> Java LinkedHashMap <span class="notes-tag notes-tag--unsafe">Not thread-safe</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: a small browser cache</h3>
               <p>
@@ -17966,7 +18178,7 @@ public class LruCache&lt;K, V&gt; extends LinkedHashMap&lt;K, V&gt; {
           </article>
 
           <article class="pattern-section" id="ds-iterator">
-            <h3 class="pattern-section__title"><span class="pattern-letter">14.</span> Java Iterator</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">14.</span> Java Iterator <span class="notes-tag notes-tag--unsafe">Not thread-safe</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: inspecting a queue of tickets</h3>
               <p>
@@ -18018,7 +18230,7 @@ public class IteratorRemoval {
           </article>
 
           <article class="pattern-section" id="ds-algorithms">
-            <h3 class="pattern-section__title"><span class="pattern-letter">15.</span> Java Algorithms</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">15.</span> Java Algorithms <span class="notes-tag notes-tag--conditional">Depends on structure and usage</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: processing a support report</h3>
               <p>

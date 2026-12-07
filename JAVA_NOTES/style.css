@@ -841,10 +841,22 @@ section p.lead code {
   border-radius: 4px;
 }
 
-.notes-tag--lts {
+.notes-tag--safe {
   color: #3fb950;
   background: rgba(63, 185, 80, 0.15);
   border: 1px solid rgba(63, 185, 80, 0.35);
+}
+
+.notes-tag--unsafe {
+  color: #ff7b72;
+  background: rgba(255, 123, 114, 0.12);
+  border: 1px solid rgba(255, 123, 114, 0.35);
+}
+
+.notes-tag--conditional {
+  color: #ffb86c;
+  background: rgba(248, 152, 32, 0.12);
+  border: 1px solid rgba(248, 152, 32, 0.35);
 }
 
 .notes-version-meta {
