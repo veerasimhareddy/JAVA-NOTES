@@ -24,7 +24,7 @@
   };
 
   function result(approach, complexity, kind = "array") {
-    return { approach, complexity, code: snippets[kind] || snippets.array };
+    return { approach, complexity, kind, code: snippets[kind] || snippets.array };
   }
 
   function solutionFor(title) {
@@ -97,12 +97,126 @@ return false;` },
     })[character]);
   }
 
+  function problemInfoFor(title, context = "") {
+    const name = title.toLowerCase();
+    if (name === "min stack") return {
+      statement: "Design a stack that supports push, pop, and top, plus retrieving the smallest value currently in the stack. Every operation should be O(1).",
+      steps: [
+        "Store each value together with the smallest value in the stack after that value is pushed.",
+        "On push, calculate the new minimum from the incoming value and the previous minimum.",
+        "On pop, remove the pair; the next pair already contains the previous minimum.",
+        "Return the top value or the stored minimum without scanning the stack."
+      ]
+    };
+    if (name === "two sum") return {
+      statement: "Given an integer array and a target number, return the indexes of two different elements whose values add up to the target.",
+      steps: ["Create a map from value to its index.", "For each value, calculate the complement target - value.", "If the complement is already in the map, return its index and the current index.", "Otherwise store the current value and continue scanning."]
+    };
+    if (name === "contains duplicate") return {
+      statement: "Given an integer array, return true if any value appears at least twice. Return false when every value is unique.",
+      steps: ["Create an empty set for values already seen.", "Scan the array from left to right.", "If adding the current value fails, it is a duplicate, so return true.", "If the scan finishes, return false."]
+    };
+    if (name === "valid parentheses") return {
+      statement: "Given a string containing brackets such as (), [], and {}, determine whether every closing bracket matches the most recent unmatched opening bracket.",
+      steps: ["Push every opening bracket onto a stack.", "For a closing bracket, return false if the stack is empty or its top is the wrong opening bracket.", "Pop the matching opening bracket.", "The string is valid only when the stack is empty at the end."]
+    };
+    if (name.includes("binary search") && !name.includes("binary search tree") || name.includes("rotated sorted") || name.includes("first and last") || name.includes("koko") || name.includes("capacity to ship")) return {
+      statement: "Given sorted data or a monotonic true/false condition, find the target or the smallest feasible answer without checking every candidate.",
+      steps: ["Set the low and high boundaries of the search space.", "Inspect the middle candidate.", "Use the sorted order or monotonic predicate to discard half the candidates.", "Return the exact target or the first feasible boundary when the interval is complete."]
+    };
+    if (name.includes("median of two sorted arrays")) return {
+      statement: "Given two sorted arrays, find their combined median without merging all values.",
+      steps: ["Binary-search a partition in the smaller array.", "Choose the partition where every value on the left is at most every value on the right.", "Use the largest left values and smallest right values to calculate the median.", "Move the partition until the ordering condition is valid."]
+    };
+    if (name.includes("longest substring without")) return {
+      statement: "Given a string, find the length of the longest contiguous substring that contains no repeated characters.",
+      steps: ["Maintain a left boundary and the last index of each character.", "Move the right boundary one character at a time.", "When a duplicate appears, move left past its previous index.", "Record the largest valid window length."]
+    };
+    if (name.includes("subarray sum equals")) return {
+      statement: "Given an integer array and a target k, count how many contiguous subarrays have a sum exactly equal to k.",
+      steps: ["Maintain the prefix sum up to the current index.", "Look for earlier prefix sums equal to currentSum - k.", "Add their frequency to the answer.", "Store the current prefix sum for future subarrays."]
+    };
+    if (name.includes("maximum subarray")) return {
+      statement: "Given an integer array containing positive and negative values, find the contiguous subarray with the largest possible sum.",
+      steps: ["Keep the best sum of a subarray ending at the current position.", "Choose whether to extend that subarray or start at the current value.", "Update the global best answer.", "Return the global best sum."]
+    };
+    if (name.includes("best time to buy")) return {
+      statement: "Given daily stock prices, choose one day to buy and a later day to sell so that the profit is as large as possible.",
+      steps: ["Track the lowest price seen before today.", "Calculate today's profit using that lowest price.", "Update the best profit and the lowest price.", "Return zero when no profitable sale exists."]
+    };
+    if (name.includes("merge intervals")) return {
+      statement: "Given intervals with start and end times, merge every pair of overlapping intervals and return the non-overlapping intervals that cover the same ranges.",
+      steps: ["Sort intervals by their start value.", "Keep the last interval in the merged result.", "Extend it when the next interval overlaps; otherwise append a new interval.", "Return the merged list."]
+    };
+    if (name.includes("linked list cycle")) return {
+      statement: "Given the head of a linked list, determine whether following next pointers eventually reaches a node that was already visited instead of null.",
+      steps: ["Start a slow pointer one node at a time and a fast pointer two nodes at a time.", "Move both pointers while fast and fast.next are not null.", "If they meet, the list contains a cycle.", "If fast reaches null, the list is acyclic."]
+    };
+    if (name.includes("linked list") || name.includes("sorted lists") || name.includes("lru cache")) return {
+      statement: `Given one or more linked lists, implement the requested operation for ${title}. Preserve node links, handle an empty list, and return the correct head or value.`,
+      steps: ["Identify which references can change, especially the head and tail.", "Use a sentinel or fast/slow pointers when they simplify boundary cases.", "Update links only after saving the next node.", "Test empty, one-node, and two-node lists before larger inputs."]
+    };
+    if (name.includes("tree") || name.includes("binary tree") || name.includes("bst") || name.includes("lowest common ancestor") || name.includes("kth smallest")) return {
+      statement: `Given a binary tree or binary search tree, solve the requested operation: ${title}. Return the required value, traversal, or modified tree while preserving the tree structure.`,
+      steps: ["Choose DFS for subtree information or BFS for level-by-level information.", "Define the value returned by a recursive call to its parent.", "Handle the null node before reading children.", "Combine child results and verify the answer on a leaf and a skewed tree."]
+    };
+    if (name.includes("graph") || name.includes("island") || name.includes("course schedule") || name.includes("network") || name.includes("word ladder") || name.includes("province") || name.includes("connected component")) return {
+      statement: `Given a graph or grid of connected states, solve ${title} by determining reachability, components, ordering, or shortest distance as required by the input.`,
+      steps: ["Choose an adjacency list or generate neighbors directly from the grid.", "Mark a node visited when it enters the queue or recursion.", "Use BFS for unweighted shortest distance and DFS for exploration or components.", "Check disconnected nodes and directed-edge rules before returning the answer."]
+    };
+    if (name.includes("subsets") || name.includes("permutation") || name.includes("combination") || name.includes("n-queens") || name.includes("word search")) return {
+      statement: `Given the choices described by ${title}, generate or find every valid result without using an invalid partial choice.`,
+      steps: ["Choose the next candidate and add it to the current path.", "Stop and record a result at the required base case.", "Recurse on the remaining choices.", "Undo the choice before trying the next candidate and prune invalid paths early."]
+    };
+    if (name.includes("dynamic") || name.includes("climbing") || name.includes("house robber") || name.includes("coin change") || name.includes("subsequence") || name.includes("edit distance") || name.includes("burst balloons") || name.includes("maximum product")) return {
+      statement: `Given the input for ${title}, compute the best, minimum, maximum, or count result while reusing answers for overlapping smaller states.`,
+      steps: ["Define a state that contains exactly the information needed for the future.", "Write the transition from smaller states and the base cases.", "Fill states in an order where every dependency is already known.", "Return the state that represents the complete input and test the smallest cases."]
+    };
+    if (name.includes("hash") || name.includes("frequent") || name.includes("anagram") || name.includes("consecutive") || name.includes("difference")) return {
+      statement: `Given the input for ${title}, find the requested values, groups, or counts efficiently by remembering information already seen.`,
+      steps: ["Choose a set for membership or a map for counts and associations.", "Scan the input once and update the stored state.", "Use the stored complement, frequency, or prefix state to answer the current position.", "Check empty input and repeated values."]
+    };
+    if (name.includes("sort") || name.includes("meeting rooms") || name.includes("koko") || name.includes("capacity")) return {
+      statement: `Given the input for ${title}, arrange or search the candidates so the required order, boundary, or feasible answer can be returned.`,
+      steps: ["Identify whether sorting or a monotonic predicate is required.", "Sort by the field that makes the next decision safe, or define the binary-search bounds.", "Process candidates while preserving the interval or ordering invariant.", "Test duplicate values, boundary values, and an empty input."]
+    };
+    if (name.includes("heap") || name.includes("kth") || name.includes("median") || name.includes("task scheduler")) return {
+      statement: `Given the input for ${title}, repeatedly choose the smallest, largest, most frequent, or highest-priority remaining item.`,
+      steps: ["Choose a min-heap, max-heap, or two-heap design from the required order.", "Insert each candidate as it becomes available.", "Remove or rebalance the least useful candidate when the heap grows beyond the needed size.", "Read the root or the two roots for the final answer."]
+    };
+    if (name.includes("trie") || name.includes("word squares")) return {
+      statement: `Given words and prefix or wildcard queries for ${title}, store shared prefixes so lookup can follow one character at a time.`,
+      steps: ["Start at the root and create or follow one child per character.", "Mark the node at the end of a complete word.", "For a prefix query, return the subtree below the prefix node.", "For a wildcard, recursively try each possible child."]
+    };
+    if (name.includes("union") || name.includes("redundant") || name.includes("account") || name.includes("spanning") || name.includes("minimum cost to connect") || name.includes("min cost to connect")) return {
+      statement: `Given items connected by relationships for ${title}, determine which items belong to the same component or connect all components at minimum cost.`,
+      steps: ["Create one disjoint component for every item.", "Find the root of each endpoint with path compression.", "Union different roots, or reject an edge that joins the same root.", "For an MST, process edges from lowest weight to highest weight."]
+    };
+    if (name.includes("bit") || name.includes("single number") || name.includes("missing number")) return {
+      statement: `Given integer or bit-pattern input for ${title}, compute the requested result using bit masks, shifts, parity, or XOR identities.`,
+      steps: ["Write the bit identity that removes or tests the information you need.", "Scan values or bit positions while maintaining the result.", "Use parentheses around mixed bitwise and arithmetic expressions.", "Test zero, one, duplicate, and negative values when the input permits them."]
+    };
+    const clue = context.replace(title, "").replace(/^[\s—–:-]+/, "").trim();
+    return {
+      statement: clue ? `Problem: ${title}. In plain language, ${clue}.` : `Problem: ${title}. Read the input, identify the exact output required, and return the correct result for the given constraints.`,
+      steps: ["Read the input and restate the required output in plain language.", "Choose the data structure or algorithm that removes the repeated work.", "Process the input while maintaining a clear invariant.", "Test empty, smallest, duplicate, and maximum-size cases."]
+    };
+  }
+
+  function stepsFor(solution, title) {
+    const info = problemInfoFor(title);
+    if (info.steps) return info.steps;
+    return [solution.approach, "Maintain the stated invariant while processing the input.", "Return the result after checking the important edge cases."];
+  }
+
   function addSolution(node, title) {
     if (node.querySelector(`.${solutionClass}`)) return;
     const solution = solutionFor(title);
+    const info = problemInfoFor(title, node.textContent);
+    const steps = stepsFor(solution, title);
     const details = document.createElement("details");
     details.className = solutionClass;
-    details.innerHTML = `<summary>Java solution</summary><div class="dsa-inline-solution__body"><p><strong>Approach:</strong> ${solution.approach}</p><p><strong>Time and space:</strong> ${solution.complexity}</p><pre class="dsa-inline-solution__code"><code>${escapeHtml(solution.code)}</code></pre></div>`;
+    details.innerHTML = `<summary>Problem statement &amp; Java solution</summary><div class="dsa-inline-solution__body"><p class="dsa-inline-solution__problem"><strong>Problem statement:</strong> ${escapeHtml(info.statement)}</p><p><strong>Approach:</strong> ${escapeHtml(solution.approach)}</p><h4>Approach steps</h4><ol class="dsa-inline-solution__steps">${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol><p><strong>Time and space:</strong> ${escapeHtml(solution.complexity)}</p><pre class="dsa-inline-solution__code"><code>${escapeHtml(solution.code)}</code></pre></div>`;
     node.append(details);
   }
 
