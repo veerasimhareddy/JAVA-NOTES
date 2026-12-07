@@ -301,7 +301,12 @@
               Microservices Architecture
             </a>
           </li>
-        </ol>
+          <li>
+            <a href="#environment-variables">
+              <span class="num">39</span>
+              Environment Variables
+            </a>
+          </li>
     </nav>
 
       <main>
@@ -443,6 +448,17 @@
                     <span class="pattern-index__name">method overloading vs overriding</span>
                     <span class="pattern-index__desc"
                       >Same name with different parameters vs a subclass replacement</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-jdbc-driver">
+                  <span class="pattern-letter">13.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">JDBC driver</span>
+                    <span class="pattern-index__desc"
+                      >Vendor library that lets Java connect to a database</span
                     >
                   </span>
                 </a>
@@ -702,6 +718,62 @@
               term. Say <strong>method overriding</strong>. A
               <code>private</code> or <code>final</code> method cannot be overridden,
               and a <code>static</code> method is hidden rather than overridden.
+            </dd>
+
+            <dt id="term-jdbc-driver">JDBC driver</dt>
+            <dd>
+              <strong>Meaning:</strong> JDBC stands for
+              <strong>Java Database Connectivity</strong>. The JDK provides the
+              standard JDBC API in packages such as <code>java.sql</code> and
+              <code>javax.sql</code>: interfaces including
+              <code>Connection</code>,
+              <code>PreparedStatement</code>, <code>ResultSet</code>,
+              <code>DataSource</code> and <code>Driver</code>. A JDBC driver is
+              the database vendor's implementation of those interfaces. Java
+              knows the common API; the driver knows how to speak PostgreSQL,
+              MySQL, Oracle or another database's wire protocol.<br />
+              <strong>What the driver does:</strong> When your code asks for a
+              URL such as
+              <code>jdbc:postgresql://localhost:5432/orders</code>,
+              <code>DriverManager.getConnection(url, user, password)</code>
+              looks for a registered driver that understands the URL. The driver
+              opens the network connection, sends SQL to the database, converts
+              database responses into JDBC objects and translates vendor errors
+              into <code>SQLException</code>.<br />
+              <strong>How it gets into the application:</strong> Add the vendor
+              driver as a <a class="term-link" href="#term-maven">Maven</a>
+              dependency instead of copying a jar by hand. For PostgreSQL, the
+              coordinates are <code>org.postgresql:postgresql</code>. Maven puts
+              the jar on the compile or runtime classpath. Modern JDBC drivers
+              register themselves automatically when the jar is present, so
+              <code>Class.forName("org.postgresql.Driver")</code> is normally not
+              required in current applications.<br />
+              <strong>Minimal direct-JDBC flow:</strong>
+              <code>Connection connection = DriverManager.getConnection(url, user, password);</code>
+              then create a <code>PreparedStatement</code>, bind values with
+              <code>setString</code> or <code>setInt</code>, execute it, read the
+              <code>ResultSet</code> and close every resource with
+              try-with-resources. Use parameters instead of concatenating user
+              input into SQL; that prevents SQL injection and lets the database
+              reuse query plans.<br />
+              <strong>DriverManager versus DataSource:</strong>
+              <code>DriverManager</code> is useful for small examples and direct
+              connections. Production services normally inject a
+              <code>DataSource</code>, often backed by a connection pool such as
+              HikariCP. The pool reuses a bounded number of physical connections;
+              application code borrows one, performs a short transaction and
+              returns it by closing the logical connection. Do not keep one raw
+              <code>Connection</code> in a global singleton for concurrent work;
+              see the <a class="term-link" href="#pattern-singleton">PostgreSQL
+              connection example</a> for the learning example and its production
+              caveat.<br />
+              <strong>Common errors:</strong> “No suitable driver” usually means
+              the driver jar is missing from the runtime classpath or the JDBC URL
+              is wrong. “Connection refused” usually means the database is down,
+              the host or port is wrong, or a firewall blocks the connection.
+              Authentication errors point to the username, password, database or
+              server authentication configuration. Keep credentials in environment
+              variables or a secret manager, not in source code or logs.
             </dd>
           </dl>
         </section>
@@ -2448,9 +2520,9 @@ javac -version
             classic set for Java is the <strong>23 Gang of Four (GoF)</strong>
             patterns, plus idioms such as <strong>Dependency Injection</strong>
             that you see constantly in Spring. Below:
-            <strong>full list sorted by real-world usage</strong>, then deep
-            dives A–E with runnable examples and a catalog of industry patterns
-            used in backend and distributed systems.
+            <strong>all 23 GoF patterns with a detailed guide</strong>, a usage
+            guide, runnable examples, and a catalog of industry patterns used in
+            backend and distributed systems.
           </p>
 
           <article class="pattern-usage" id="pattern-usage-list">
@@ -2524,9 +2596,361 @@ javac -version
             </p>
           </article>
 
+          <article class="pattern-usage" id="gof-pattern-guide">
+            <h3 class="notes-subtitle">The 23 GoF patterns in detail</h3>
+            <p class="notes-hint">
+              The Gang of Four patterns are design vocabulary, not mandatory
+              classes or frameworks. Choose one when it makes a changing part of
+              the design easier to isolate, compose or extend. Do not add a
+              pattern only to make a small class hierarchy look sophisticated.
+            </p>
+
+            <nav class="pattern-index" aria-label="Gang of Four patterns">
+              <h4 class="pattern-index__heading">Jump to a GoF pattern</h4>
+              <ol class="pattern-index__list">
+                <li><a class="pattern-index__link" href="#gof-abstract-factory"><span class="pattern-letter">C1.</span><span class="pattern-index__body"><span class="pattern-index__name">Abstract Factory</span><span class="pattern-index__desc">Create related objects that belong together</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-builder"><span class="pattern-letter">C2.</span><span class="pattern-index__body"><span class="pattern-index__name">Builder</span><span class="pattern-index__desc">Construct a complex object step by step</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-factory-method"><span class="pattern-letter">C3.</span><span class="pattern-index__body"><span class="pattern-index__name">Factory Method</span><span class="pattern-index__desc">Let a subtype choose which product to create</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-prototype"><span class="pattern-letter">C4.</span><span class="pattern-index__body"><span class="pattern-index__name">Prototype</span><span class="pattern-index__desc">Create objects by copying a configured instance</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-singleton"><span class="pattern-letter">C5.</span><span class="pattern-index__body"><span class="pattern-index__name">Singleton</span><span class="pattern-index__desc">Control access to one shared instance</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-adapter"><span class="pattern-letter">S1.</span><span class="pattern-index__body"><span class="pattern-index__name">Adapter</span><span class="pattern-index__desc">Translate one interface into another</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-bridge"><span class="pattern-letter">S2.</span><span class="pattern-index__body"><span class="pattern-index__name">Bridge</span><span class="pattern-index__desc">Vary an abstraction and implementation independently</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-composite"><span class="pattern-letter">S3.</span><span class="pattern-index__body"><span class="pattern-index__name">Composite</span><span class="pattern-index__desc">Treat tree nodes and groups uniformly</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-decorator"><span class="pattern-letter">S4.</span><span class="pattern-index__body"><span class="pattern-index__name">Decorator</span><span class="pattern-index__desc">Add responsibilities by wrapping an object</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-facade"><span class="pattern-letter">S5.</span><span class="pattern-index__body"><span class="pattern-index__name">Facade</span><span class="pattern-index__desc">Expose one simple API over a subsystem</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-flyweight"><span class="pattern-letter">S6.</span><span class="pattern-index__body"><span class="pattern-index__name">Flyweight</span><span class="pattern-index__desc">Share intrinsic data between many objects</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-proxy"><span class="pattern-letter">S7.</span><span class="pattern-index__body"><span class="pattern-index__name">Proxy</span><span class="pattern-index__desc">Control access to another object</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-chain"><span class="pattern-letter">B1.</span><span class="pattern-index__body"><span class="pattern-index__name">Chain of Responsibility</span><span class="pattern-index__desc">Pass a request through possible handlers</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-command"><span class="pattern-letter">B2.</span><span class="pattern-index__body"><span class="pattern-index__name">Command</span><span class="pattern-index__desc">Represent an action as an object</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-interpreter"><span class="pattern-letter">B3.</span><span class="pattern-index__body"><span class="pattern-index__name">Interpreter</span><span class="pattern-index__desc">Evaluate a small language with expression objects</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-iterator"><span class="pattern-letter">B4.</span><span class="pattern-index__body"><span class="pattern-index__name">Iterator</span><span class="pattern-index__desc">Traverse a collection without exposing its structure</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-mediator"><span class="pattern-letter">B5.</span><span class="pattern-index__body"><span class="pattern-index__name">Mediator</span><span class="pattern-index__desc">Coordinate objects through a central colleague</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-memento"><span class="pattern-letter">B6.</span><span class="pattern-index__body"><span class="pattern-index__name">Memento</span><span class="pattern-index__desc">Save and restore state without exposing internals</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-observer"><span class="pattern-letter">B7.</span><span class="pattern-index__body"><span class="pattern-index__name">Observer</span><span class="pattern-index__desc">Notify subscribers when a subject changes</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-state"><span class="pattern-letter">B8.</span><span class="pattern-index__body"><span class="pattern-index__name">State</span><span class="pattern-index__desc">Change behavior when an object's state changes</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-strategy"><span class="pattern-letter">B9.</span><span class="pattern-index__body"><span class="pattern-index__name">Strategy</span><span class="pattern-index__desc">Swap an algorithm behind a stable interface</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-template-method"><span class="pattern-letter">B10.</span><span class="pattern-index__body"><span class="pattern-index__name">Template Method</span><span class="pattern-index__desc">Fix an algorithm's steps and customize its hooks</span></span></a></li>
+                <li><a class="pattern-index__link" href="#gof-visitor"><span class="pattern-letter">B11.</span><span class="pattern-index__body"><span class="pattern-index__name">Visitor</span><span class="pattern-index__desc">Add operations across a stable object structure</span></span></a></li>
+              </ol>
+            </nav>
+
+            <h4 class="notes-subtitle">Creational patterns</h4>
+            <p class="notes-hint">
+              Creational patterns separate object construction from object use.
+              They help when construction is conditional, expensive, verbose or
+              tied to a family of compatible products.
+            </p>
+            <dl class="notes-defs">
+              <dt id="gof-abstract-factory">Abstract Factory</dt>
+              <dd>
+                <strong>Intent:</strong> Create families of related objects
+                without naming their concrete classes. An abstract factory
+                exposes methods such as <code>createConnection()</code> and
+                <code>createStatement()</code>; a PostgreSQL factory and an H2
+                factory provide compatible implementations. The client selects
+                one factory and uses only product interfaces, so products from
+                different families are not mixed accidentally.<br />
+                <strong>Java example:</strong> A database adapter can create a
+                connection, transaction and query builder for one database
+                vendor. <strong>Trade-off:</strong> Adding a new product type
+                changes every factory, so use it when families are stable and
+                compatibility matters.
+              </dd>
+              <dt id="gof-builder">Builder</dt>
+              <dd>
+                <strong>Intent:</strong> Build an object through named steps while
+                keeping the final object valid and readable. A builder is useful
+                for many optional fields, validation, immutable objects and
+                constructors that would otherwise have too many parameters. Java
+                examples include <code>HttpRequest.newBuilder()</code> and
+                Lombok's <code>@Builder</code>.<br />
+                <strong>Trade-off:</strong> The extra builder type adds code.
+                Use it for complex construction, not for a class with two or
+                three obvious required values.
+              </dd>
+              <dt id="gof-factory-method">Factory Method</dt>
+              <dd>
+                <strong>Intent:</strong> Define an operation for creating a
+                product, but let a subclass or concrete creator decide which
+                product is returned. This keeps the caller dependent on an
+                interface rather than on <code>new ConcreteProduct()</code>.
+                Java's collection and framework APIs often use factory methods;
+                the runnable <a class="term-link" href="#pattern-factory">Factory example</a>
+                shows the same creation decision centralized in one place.<br />
+                <strong>Trade-off:</strong> A class hierarchy may grow because
+                each product choice can require a creator subtype. A simple
+                static factory is often enough when subclassing is unnecessary.
+              </dd>
+              <dt id="gof-prototype">Prototype</dt>
+              <dd>
+                <strong>Intent:</strong> Create a new object by copying an
+                existing configured object instead of rebuilding it from zero.
+                This works well when initialization is expensive or when a
+                registry stores reusable templates. The copy must define whether
+                it is shallow or deep, especially when it contains mutable lists,
+                maps or database handles.<br />
+                <strong>Java example:</strong> A document template registry can
+                return a copy of an invoice template and then customize its
+                customer fields. Prefer an explicit <code>copy()</code> method or
+                copy constructor over the often-confusing legacy
+                <code>Cloneable</code> contract.
+              </dd>
+              <dt id="gof-singleton">Singleton</dt>
+              <dd>
+                <strong>Intent:</strong> Ensure a class has one instance and
+                provide a shared access point. A private constructor, controlled
+                creation and a static accessor enforce the constraint. The
+                <a class="term-link" href="#pattern-singleton">Singleton example</a>
+                demonstrates shared application configuration.<br />
+                <strong>Caution:</strong> A Singleton is global mutable state,
+                which makes tests and concurrency harder. Prefer a dependency
+                injection container with one application-scoped bean when the
+                real requirement is one service instance, and use a pooled
+                <code>DataSource</code> rather than one shared JDBC
+                <code>Connection</code>.
+              </dd>
+            </dl>
+
+            <h4 class="notes-subtitle">Structural patterns</h4>
+            <p class="notes-hint">
+              Structural patterns arrange objects and classes into larger
+              structures while keeping clients focused on stable interfaces.
+            </p>
+            <dl class="notes-defs">
+              <dt id="gof-adapter">Adapter</dt>
+              <dd>
+                <strong>Intent:</strong> Convert the interface of an existing
+                class into the interface the client expects. The adapter owns
+                translation, so a payment service can expose
+                <code>authorize(Payment)</code> even when a legacy gateway needs
+                a different request object and method names.<br />
+                <strong>Trade-off:</strong> It isolates external change, but
+                careless adapters can hide lost information or error semantics.
+                Keep mapping and failure conversion explicit at the boundary.
+              </dd>
+              <dt id="gof-bridge">Bridge</dt>
+              <dd>
+                <strong>Intent:</strong> Split a high-level abstraction from its
+                implementation so both can vary independently. A notification
+                type such as alert or digest can delegate delivery to email,
+                SMS or push implementations without creating one subclass for
+                every combination.<br />
+                <strong>Java example:</strong> JDBC separates the common API from
+                vendor-specific drivers. Use Bridge when two dimensions of
+                variation are both expected to grow; otherwise composition may
+                be simpler.
+              </dd>
+              <dt id="gof-composite">Composite</dt>
+              <dd>
+                <strong>Intent:</strong> Compose objects into tree structures and
+                let clients treat an individual object and a group uniformly. A
+                <code>File</code> and a <code>Directory</code> can both implement
+                <code>Entry.size()</code>; a directory delegates to its children
+                and sums their sizes.<br />
+                <strong>Use it for:</strong> Menus, organization charts,
+                permissions and JSON or syntax trees. Define what leaf behavior
+                means, because some operations are natural for groups but not for
+                individual nodes.
+              </dd>
+              <dt id="gof-decorator">Decorator</dt>
+              <dd>
+                <strong>Intent:</strong> Add responsibilities dynamically by
+                wrapping an object with the same interface. Multiple wrappers
+                can be stacked in different orders, avoiding a subclass for
+                every feature combination. Java's <code>InputStream</code> chain
+                is a familiar example; see the runnable
+                <a class="term-link" href="#pattern-decorator">Decorator example</a>.<br />
+                <strong>Trade-off:</strong> Many small wrappers can make a call
+                stack difficult to trace, and order can affect behavior. Use
+                decorators for independent, composable behavior.
+              </dd>
+              <dt id="gof-facade">Facade</dt>
+              <dd>
+                <strong>Intent:</strong> Provide one coarse-grained entry point
+                over a complicated subsystem. An <code>OrderService</code> might
+                validate a cart, reserve inventory, charge payment and publish
+                an event while callers see one <code>placeOrder()</code> method.
+                The subsystem remains available for advanced clients.<br />
+                <strong>Trade-off:</strong> A facade can become a god class if it
+                owns every rule. Keep orchestration in the facade and keep
+                domain responsibilities in the underlying services.
+              </dd>
+              <dt id="gof-flyweight">Flyweight</dt>
+              <dd>
+                <strong>Intent:</strong> Share immutable intrinsic data across
+                many objects and keep changing extrinsic data outside the shared
+                object. A text editor can share one glyph object for every
+                occurrence of the same character while each position stores its
+                own coordinates.<br />
+                <strong>Java example:</strong> String interning and cached value
+                objects use related sharing ideas. Add a flyweight only after
+                measuring memory pressure, and never share mutable state without
+                a clear ownership rule.
+              </dd>
+              <dt id="gof-proxy">Proxy</dt>
+              <dd>
+                <strong>Intent:</strong> Give the client an object with the same
+                interface while controlling access to the real object. A proxy
+                can delay expensive creation, check authorization, cache a result,
+                log calls or forward a request to another process.<br />
+                <strong>Java example:</strong> Spring AOP proxies add transactions
+                and security; JPA uses proxies for lazy relationships. A proxy
+                must preserve the target contract, including exceptions and
+                timing expectations, or callers will get surprising behavior.
+              </dd>
+            </dl>
+
+            <h4 class="notes-subtitle">Behavioral patterns</h4>
+            <p class="notes-hint">
+              Behavioral patterns organize communication and responsibility.
+              Most reduce large conditional blocks by making a changing behavior
+              explicit as an object, state or collaboration.
+            </p>
+            <dl class="notes-defs">
+              <dt id="gof-chain">Chain of Responsibility</dt>
+              <dd>
+                <strong>Intent:</strong> Pass a request along a linked sequence
+                of handlers until one handles it or the chain ends. Each handler
+                decides whether to process the request and whether to continue.
+                Servlet filters, authentication middleware and logging pipelines
+                use this shape.<br />
+                <strong>Trade-off:</strong> The final handler may be hard to
+                predict, and a request can be silently ignored. Make ordering,
+                termination and “not handled” behavior visible and test the full
+                chain.
+              </dd>
+              <dt id="gof-command">Command</dt>
+              <dd>
+                <strong>Intent:</strong> Encapsulate an action, its parameters and
+                optionally its undo operation in an object. A queue can store
+                commands without knowing the receiver that will execute them;
+                jobs can also be retried or audited by command type.<br />
+                <strong>Java example:</strong> An <code>ApproveInvoiceCommand</code>
+                carries an invoice ID and invokes an invoice service later.
+                Keep commands small and idempotent when they may be delivered
+                more than once.
+              </dd>
+              <dt id="gof-interpreter">Interpreter</dt>
+              <dd>
+                <strong>Intent:</strong> Represent the grammar of a small language
+                as an object structure and evaluate that structure against a
+                context. A rule such as “premium customer AND order total above
+                100” can become composed expression objects.<br />
+                <strong>Use it for:</strong> Small filters, feature rules and
+                configuration expressions. For a large or ambiguous language,
+                use a parser and an AST rather than a long chain of string
+                splitting and conditionals. Validate input and bound evaluation
+                cost when expressions come from users.
+              </dd>
+              <dt id="gof-iterator">Iterator</dt>
+              <dd>
+                <strong>Intent:</strong> Traverse a collection without exposing
+                how it stores its elements. The client asks for the next item
+                and does not need to know whether the collection is an array,
+                tree or remote page. Java's <code>Iterator</code> and enhanced
+                <code>for</code> loop are direct examples.<br />
+                <strong>Trade-off:</strong> An iterator has a defined consistency
+                model. Decide what happens if the collection changes while it is
+                being traversed, and close iterators that hold database or network
+                resources.
+              </dd>
+              <dt id="gof-mediator">Mediator</dt>
+              <dd>
+                <strong>Intent:</strong> Centralize communication between a set of
+                objects so they do not hold many direct references to one another.
+                A chat-room mediator routes messages between participants, and an
+                event coordinator can apply workflow rules in one place.<br />
+                <strong>Trade-off:</strong> The mediator can become a god object.
+                Split it by use case or workflow when its rules grow, and do not
+                use it merely to hide a simple direct call.
+              </dd>
+              <dt id="gof-memento">Memento</dt>
+              <dd>
+                <strong>Intent:</strong> Capture an object's state so it can later
+                restore that state without exposing its private representation.
+                An editor can create a snapshot before an edit; an undo manager
+                stores snapshots and gives them back to the editor.<br />
+                <strong>Trade-off:</strong> Snapshots can consume a lot of memory
+                and become invalid when the model evolves. Use immutable snapshots,
+                bounded history or command-based undo when full copies are costly.
+              </dd>
+              <dt id="gof-observer">Observer</dt>
+              <dd>
+                <strong>Intent:</strong> Let one subject notify a changing set of
+                subscribers when its state or event stream changes. The subject
+                depends on an observer interface, not on every concrete consumer.
+                The <a class="term-link" href="#pattern-observer">Observer example</a>
+                shows a news agency notifying mobile and TV subscribers.<br />
+                <strong>Trade-off:</strong> Notification order, failures and
+                unsubscription need explicit rules. For distributed events, add
+                durable delivery, duplicate handling and schema versioning rather
+                than treating an in-memory list as a message broker.
+              </dd>
+              <dt id="gof-state">State</dt>
+              <dd>
+                <strong>Intent:</strong> Allow an object to change its behavior
+                when its internal state changes, as if its class changed. An
+                order can delegate <code>pay()</code>, <code>ship()</code> and
+                <code>cancel()</code> to New, Paid or Shipped state objects rather
+                than growing one conditional method for every transition.<br />
+                <strong>Trade-off:</strong> Each state becomes a type and
+                transitions must be documented. Use an enum and a transition
+                table when behavior is small; use State objects when behavior is
+                substantial or differs across states.
+              </dd>
+              <dt id="gof-strategy">Strategy</dt>
+              <dd>
+                <strong>Intent:</strong> Define a family of interchangeable
+                algorithms behind one interface and let a context select one at
+                runtime. A checkout can choose tax, shipping or discount
+                strategies without changing its orchestration code.<br />
+                <strong>Difference from State:</strong> The caller usually chooses
+                a Strategy, while an object usually transitions between State
+                objects itself. Use lambdas when the strategy is a small stateless
+                function; use classes when it has configuration or a meaningful
+                name.
+              </dd>
+              <dt id="gof-template-method">Template Method</dt>
+              <dd>
+                <strong>Intent:</strong> Define the fixed skeleton of an algorithm
+                in a base class and let subclasses override selected steps or
+                hooks. A data-import template can validate, read, transform and
+                persist in that order while subclasses provide CSV or JSON input.
+                Framework lifecycle methods and JDBC templates use related ideas.<br />
+                <strong>Trade-off:</strong> Inheritance couples subclasses to the
+                base class. Prefer composition or Strategy when the steps need to
+                vary independently or the hierarchy is likely to change.
+              </dd>
+              <dt id="gof-visitor">Visitor</dt>
+              <dd>
+                <strong>Intent:</strong> Add operations to a stable object
+                structure without changing every element class. Elements expose
+                <code>accept(visitor)</code>, and the visitor has an overloaded
+                method for each concrete element, enabling double dispatch.<br />
+                <strong>Java example:</strong> A compiler AST can accept visitors
+                for type checking, formatting and code generation. Visitor makes
+                new operations easy but makes adding a new element type expensive,
+                so it fits structures whose element classes are stable.
+              </dd>
+            </dl>
+
+            <div class="notes-callout notes-callout--remember">
+              <h3>How to choose a GoF pattern</h3>
+              <p>
+                Identify what changes: object creation suggests Factory Method,
+                Abstract Factory, Builder or Prototype; object structure suggests
+                Adapter, Facade, Decorator or Proxy; an algorithm suggests
+                Strategy or Template Method; a workflow suggests State, Command
+                or Chain of Responsibility; notifications suggest Observer. Then
+                compare the pattern's extra types and indirection with the actual
+                change you need to isolate.
+              </p>
+            </div>
+          </article>
+
           <nav class="pattern-index" aria-label="Patterns in this section">
             <h3 class="pattern-index__heading">
-              Tutorials with code — click to open (A–E)
+              Runnable examples and industry patterns
             </h3>
             <ol class="pattern-index__list">
               <li>
@@ -17993,6 +18417,431 @@ public class ReportThreads {
               <dt>Q. What should code do after catching <code>InterruptedException</code>?</dt>
               <dd>Stop or propagate cancellation when appropriate, and usually call <code>Thread.currentThread().interrupt()</code> before returning or throwing so higher-level code can observe the interruption.</dd>
             </dl>
+
+            <nav class="pattern-index" aria-label="Detailed Java Threads topics">
+              <h4 class="pattern-index__heading">Threads in detail</h4>
+              <ol class="pattern-index__list">
+                <li><a class="pattern-index__link" href="#thread-fundamentals"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Thread fundamentals</span><span class="pattern-index__desc">Lifecycle, start, run, sleep, join and interruption</span></span></a></li>
+                <li><a class="pattern-index__link" href="#thread-tasks"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Runnable, Callable and Future</span><span class="pattern-index__desc">Represent work, return results and observe failures</span></span></a></li>
+                <li><a class="pattern-index__link" href="#thread-executors"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">ExecutorService and thread pools</span><span class="pattern-index__desc">Bound concurrency and manage worker lifecycles</span></span></a></li>
+                <li><a class="pattern-index__link" href="#thread-shared-state"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Shared state and synchronization</span><span class="pattern-index__desc">Make counters, inventory and invariants safe</span></span></a></li>
+                <li><a class="pattern-index__link" href="#thread-coordination"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Coordination tools</span><span class="pattern-index__desc">Queues, latches, semaphores and barriers</span></span></a></li>
+                <li><a class="pattern-index__link" href="#thread-completable-future"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">CompletableFuture</span><span class="pattern-index__desc">Compose independent asynchronous service calls</span></span></a></li>
+                <li><a class="pattern-index__link" href="#thread-virtual"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Virtual threads</span><span class="pattern-index__desc">Handle many blocking tasks with lightweight threads</span></span></a></li>
+                <li><a class="pattern-index__link" href="#thread-failures"><span class="pattern-letter">8.</span><span class="pattern-index__body"><span class="pattern-index__name">Deadlocks and production failures</span><span class="pattern-index__desc">Diagnose stuck, overloaded and leaked threads</span></span></a></li>
+              </ol>
+            </nav>
+
+            <article class="pattern-section" id="thread-fundamentals">
+              <h4 class="pattern-section__title"><span class="pattern-letter">1.</span> Thread fundamentals</h4>
+              <p class="notes-hint">
+                A thread is an independent path of execution inside one JVM.
+                Threads share the heap, while each thread has its own stack and
+                program counter. That sharing makes concurrent work useful, but it
+                also means shared mutable objects need a deliberate safety strategy.
+              </p>
+              <table class="notes-table">
+                <thead><tr><th scope="col">State</th><th scope="col">Meaning</th><th scope="col">Typical reason</th></tr></thead>
+                <tbody>
+                  <tr><td><code>NEW</code></td><td>Created but not started</td><td><code>new Thread(task)</code> before <code>start()</code></td></tr>
+                  <tr><td><code>RUNNABLE</code></td><td>Ready to run or running</td><td>Scheduled by the operating system/JVM</td></tr>
+                  <tr><td><code>BLOCKED</code></td><td>Waiting to enter a synchronized monitor</td><td>Another thread owns the same lock</td></tr>
+                  <tr><td><code>WAITING</code></td><td>Waiting indefinitely for another action</td><td><code>join()</code>, <code>wait()</code> or a coordination utility</td></tr>
+                  <tr><td><code>TIMED_WAITING</code></td><td>Waiting for a bounded time</td><td><code>sleep()</code>, timed <code>join()</code> or timed lock acquisition</td></tr>
+                  <tr><td><code>TERMINATED</code></td><td>Execution has finished</td><td><code>run()</code> returned or failed</td></tr>
+                </tbody>
+              </table>
+              <div class="code-card">
+                <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Start and join a thread</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+                <div class="code-card__body"><pre class="code-block"><code>public class ThreadBasics {
+    public static void main(String[] args) throws InterruptedException {
+        Thread worker = new Thread(() -&gt; {
+            System.out.println("Running on " + Thread.currentThread().getName());
+        }, "report-worker");
+
+        System.out.println(worker.getState()); // NEW
+        worker.start();                         // creates a new execution path
+        worker.join();                          // main waits for completion
+        System.out.println(worker.getState()); // TERMINATED
+    }
+}</code></pre></div>
+              </div>
+              <dl class="notes-defs">
+                <dt><code>start()</code> versus <code>run()</code></dt>
+                <dd>Call <code>start()</code> once to ask the JVM to schedule a new thread. Calling <code>run()</code> directly executes the method on the current thread and provides no concurrency. A terminated <code>Thread</code> cannot be started again.</dd>
+                <dt><code>sleep()</code> and <code>join()</code></dt>
+                <dd><code>sleep</code> pauses the current thread for a duration and does not release locks it owns. <code>join</code> lets one thread wait for another to finish. Use timeouts when an unbounded wait could stop the application.</dd>
+                <dt>Interruption</dt>
+                <dd>Interruption is a cooperative cancellation request. Blocking methods often throw <code>InterruptedException</code>; restore the flag with <code>Thread.currentThread().interrupt()</code> and stop or propagate cancellation rather than silently ignoring it.</dd>
+                <dt>Daemon threads</dt>
+                <dd>A daemon thread does not keep the JVM alive after all non-daemon threads finish. Use daemon threads only for work that can safely disappear at shutdown; application jobs and data writes normally need an explicit lifecycle.</dd>
+              </dl>
+            </article>
+
+            <article class="pattern-section" id="thread-tasks">
+              <h4 class="pattern-section__title"><span class="pattern-letter">2.</span> Runnable, Callable and Future</h4>
+              <p class="notes-hint">
+                A task describes work; a thread or executor decides where and when
+                that work runs. Prefer task interfaces over creating a new
+                <code>Thread</code> for every request.
+              </p>
+              <table class="notes-table">
+                <thead><tr><th scope="col">Type</th><th scope="col">Result</th><th scope="col">Checked exception</th><th scope="col">Common method</th></tr></thead>
+                <tbody>
+                  <tr><td><code>Runnable</code></td><td>No result</td><td>Cannot declare one from <code>run()</code></td><td><code>execute</code> or <code>submit</code></td></tr>
+                  <tr><td><code>Callable&lt;V&gt;</code></td><td>Returns <code>V</code></td><td>Can throw <code>Exception</code></td><td><code>submit</code></td></tr>
+                  <tr><td><code>Future&lt;V&gt;</code></td><td>Handle for a submitted result</td><td><code>get()</code> reports failure as <code>ExecutionException</code></td><td><code>get</code>, <code>cancel</code>, <code>isDone</code></td></tr>
+                </tbody>
+              </table>
+              <div class="notes-callout notes-callout--analogy">
+                <h3>Real-life example: image processing</h3>
+                <p>
+                  A photo service can submit thumbnail generation as a
+                  <code>Callable&lt;Path&gt;</code>. The request thread keeps the
+                  <code>Future&lt;Path&gt;</code>, waits with a timeout, and returns
+                  the generated location or a safe failure. The worker's exception
+                  must be observed; otherwise a failed background task can look
+                  like a successful submission.
+                </p>
+              </div>
+              <div class="code-card">
+                <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Callable result and timeout</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+                <div class="code-card__body"><pre class="code-block"><code>ExecutorService workers = Executors.newFixedThreadPool(4);
+try {
+    Future&lt;String&gt; thumbnail = workers.submit(() -&gt; {
+        // Create the thumbnail and return its storage key.
+        return "thumbs/order-42.jpg";
+    });
+
+    try {
+        String location = thumbnail.get(2, TimeUnit.SECONDS);
+        System.out.println(location);
+    } catch (TimeoutException e) {
+        thumbnail.cancel(true); // task must cooperate with interruption
+        throw new IllegalStateException("Thumbnail timed out", e);
+    } catch (ExecutionException e) {
+        throw new IllegalStateException("Thumbnail failed", e.getCause());
+    }
+} finally {
+    workers.shutdown();
+}</code></pre></div>
+              </div>
+              <dl class="notes-defs">
+                <dt><code>execute</code> versus <code>submit</code></dt>
+                <dd><code>execute(Runnable)</code> is fire-and-forget and sends an uncaught failure to the worker's exception handling. <code>submit</code> returns a <code>Future</code>; exceptions are stored until code calls <code>get</code> or otherwise observes the task result.</dd>
+                <dt>Cancellation</dt>
+                <dd><code>Future.cancel(true)</code> requests interruption. It cannot safely stop code that ignores interruption, is stuck in an uninterruptible operation or has already completed. Design tasks with bounded waits and cancellation checks.</dd>
+              </dl>
+            </article>
+
+            <article class="pattern-section" id="thread-executors">
+              <h4 class="pattern-section__title"><span class="pattern-letter">3.</span> ExecutorService and thread pools</h4>
+              <p class="lead">
+                An executor separates task submission from thread management. It
+                reuses workers, bounds concurrency and provides a lifecycle. A
+                pool is not automatically safe or correctly sized; its queue,
+                rejection behavior, task duration and shutdown policy still need
+                design.
+              </p>
+              <table class="notes-table">
+                <thead><tr><th scope="col">Executor</th><th scope="col">Good fit</th><th scope="col">Caution</th></tr></thead>
+                <tbody>
+                  <tr><td><code>newFixedThreadPool(n)</code></td><td>Bounded workers for a known workload</td><td>Queued tasks can grow if producers outrun consumers</td></tr>
+                  <tr><td><code>newSingleThreadExecutor()</code></td><td>One ordered worker and serialized state changes</td><td>One slow task delays every later task</td></tr>
+                  <tr><td><code>newScheduledThreadPool(n)</code></td><td>Delayed work and periodic jobs</td><td>Cancelled or long-running jobs need explicit policy</td></tr>
+                  <tr><td><code>newWorkStealingPool()</code></td><td>Many independent CPU tasks</td><td>Do not use it as an unexamined replacement for a bounded service pool</td></tr>
+                  <tr><td><code>newVirtualThreadPerTaskExecutor()</code></td><td>Many mostly-blocking I/O tasks on Java 21+</td><td>It is not a CPU speedup or a replacement for database/remote-service limits</td></tr>
+                </tbody>
+              </table>
+              <div class="notes-callout notes-callout--analogy">
+                <h3>Real-life example: order processing</h3>
+                <p>
+                  An order API may submit email, invoice and inventory tasks to
+                  different bounded executors. A slow email provider must not use
+                  every worker needed for inventory. Separate pools or semaphore
+                  limits create a bulkhead, while timeouts and metrics show when a
+                  dependency is consuming capacity.
+                </p>
+              </div>
+              <dl class="notes-defs">
+                <dt>Pool sizing</dt>
+                <dd>CPU-bound tasks usually need a pool near the available processor count. I/O-bound tasks can use more waiting workers, but size from measured latency, memory, downstream limits and queue capacity. More threads do not create more CPU or database capacity.</dd>
+                <dt>Shutdown lifecycle</dt>
+                <dd><code>shutdown()</code> rejects new tasks and lets submitted tasks finish. <code>shutdownNow()</code> requests interruption and returns tasks that never started; it does not guarantee that running tasks stop. Await termination and define what happens during application shutdown.</dd>
+                <dt>Thread names and factories</dt>
+                <dd>Use a custom <code>ThreadFactory</code> or named executor so thread dumps identify <code>payment-worker-1</code> instead of <code>pool-1-thread-1</code>. Install an uncaught-exception handler for failures outside <code>Future</code> results.</dd>
+                <dt>Rejection and backpressure</dt>
+                <dd>When a bounded executor is full, its rejection policy is part of the design. Reject quickly, run in the caller, drop only explicitly disposable work or block through a bounded queue. Do not hide overload with an unbounded queue.</dd>
+              </dl>
+              <div class="code-card">
+                <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Graceful executor shutdown</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+                <div class="code-card__body"><pre class="code-block"><code>static void stop(ExecutorService executor) {
+    executor.shutdown();
+    try {
+        if (!executor.awaitTermination(10, TimeUnit.SECONDS)) {
+            executor.shutdownNow();
+            if (!executor.awaitTermination(10, TimeUnit.SECONDS)) {
+                System.err.println("Executor did not terminate");
+            }
+        }
+    } catch (InterruptedException e) {
+        executor.shutdownNow();
+        Thread.currentThread().interrupt();
+    }
+}</code></pre></div>
+              </div>
+            </article>
+
+            <article class="pattern-section" id="thread-shared-state">
+              <h4 class="pattern-section__title"><span class="pattern-letter">4.</span> Shared state and synchronization</h4>
+              <p class="lead">
+                A race condition occurs when the result depends on timing. The
+                operation <code>stock--</code> is not one indivisible action: it
+                reads, subtracts and writes. Two checkout requests can both see
+                the same stock unless the complete business invariant is protected.
+              </p>
+              <div class="code-card code-card--compare">
+                <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Atomic inventory update</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+                <div class="code-card__body"><pre class="code-block"><code>import java.util.concurrent.atomic.AtomicInteger;
+
+class Inventory {
+    private final AtomicInteger stock;
+
+    Inventory(int initialStock) {
+        stock = new AtomicInteger(initialStock);
+    }
+
+    boolean reserveOne() {
+        while (true) {
+            int current = stock.get();
+            if (current == 0) return false;
+            if (stock.compareAndSet(current, current - 1)) return true;
+        }
+    }
+
+    int remaining() {
+        return stock.get();
+    }
+}</code></pre></div>
+              </div>
+              <dl class="notes-defs">
+                <dt><code>synchronized</code></dt>
+                <dd>A synchronized method or block acquires an object's monitor, permits one holder at a time and creates visibility guarantees when the same monitor is used. Keep the locked region small and never call an unknown slow remote service while holding a lock.</dd>
+                <dt><code>volatile</code></dt>
+                <dd>Volatile reads and writes are visible across threads and have ordering guarantees. It is suitable for a simple status flag, but not for <code>count++</code> or a multi-field invariant because it does not make a compound operation atomic.</dd>
+                <dt>Atomics</dt>
+                <dd><code>AtomicInteger</code>, <code>AtomicLong</code> and <code>AtomicReference</code> provide compare-and-set and update operations without a traditional lock. <code>LongAdder</code> can improve high-contention counters when an exact value during concurrent updates is not required.</dd>
+                <dt>ReentrantLock</dt>
+                <dd><code>ReentrantLock</code> supports <code>tryLock</code>, timed acquisition, interruptible acquisition and optional fairness. Always unlock in a <code>finally</code> block. Use it when those controls matter; otherwise a synchronized block is often clearer.</dd>
+                <dt>Immutable state</dt>
+                <dd>The easiest shared object to protect is one that cannot change. Use records or final fields, replace a whole configuration snapshot atomically and avoid exposing mutable collections.</dd>
+              </dl>
+            </article>
+
+            <article class="pattern-section" id="thread-coordination">
+              <h4 class="pattern-section__title"><span class="pattern-letter">5.</span> Coordination tools</h4>
+              <p class="notes-hint">
+                Use the highest-level utility that expresses the coordination rule.
+                These tools are easier to reason about than hand-written
+                <code>wait</code>/<code>notify</code> loops, but every wait still
+                needs a timeout or a clear shutdown path where appropriate.
+              </p>
+              <table class="notes-table">
+                <thead><tr><th scope="col">Tool</th><th scope="col">Real-time example</th><th scope="col">Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td><code>BlockingQueue</code></td><td>Order events waiting for workers</td><td>Put and take coordinate producers and consumers with backpressure</td></tr>
+                  <tr><td><code>CountDownLatch</code></td><td>Wait for three startup checks</td><td>One or more threads wait until a count reaches zero; one-use gate</td></tr>
+                  <tr><td><code>CyclicBarrier</code></td><td>Simulation workers finish each round together</td><td>A fixed group waits at a reusable barrier</td></tr>
+                  <tr><td><code>Semaphore</code></td><td>Limit concurrent calls to a partner API</td><td>Permits bound access to a scarce resource</td></tr>
+                  <tr><td><code>Phaser</code></td><td>Multi-stage batch processing</td><td>Coordinate phases with a changing number of parties</td></tr>
+                </tbody>
+              </table>
+              <div class="code-card">
+                <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Producer-consumer queue</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+                <div class="code-card__body"><pre class="code-block"><code>BlockingQueue&lt;String&gt; orders = new ArrayBlockingQueue&lt;&gt;(100);
+
+ExecutorService workers = Executors.newFixedThreadPool(4);
+workers.submit(() -&gt; {
+    try {
+        while (!Thread.currentThread().isInterrupted()) {
+            String orderId = orders.take();
+            processOrder(orderId);
+        }
+    } catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
+    }
+});
+
+// Producer blocks or applies backpressure when the queue is full.
+orders.put("ORDER-42");</code></pre></div>
+              </div>
+              <p class="notes-hint">
+                A bounded queue makes overload visible. Decide whether producers
+                should wait, reject new work or return a “try later” response. Do
+                not let an unbounded in-memory queue become an accidental memory
+                leak.
+              </p>
+            </article>
+
+            <article class="pattern-section" id="thread-completable-future">
+              <h4 class="pattern-section__title"><span class="pattern-letter">6.</span> CompletableFuture</h4>
+              <p class="notes-hint">
+                <code>CompletableFuture</code> represents a result that may become
+                available later and lets you compose stages without blocking after
+                every call. Use an explicit executor for application work so an
+                unrelated common pool does not become an invisible bottleneck.
+              </p>
+              <div class="notes-callout notes-callout--analogy">
+                <h3>Real-life example: order details page</h3>
+                <p>
+                  An order page needs order data, delivery status and a loyalty
+                  balance. The three calls can start together. The response is
+                  assembled when the required futures complete, with a timeout and
+                  fallback policy for optional data.
+                </p>
+              </div>
+              <div class="code-card">
+                <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Compose independent calls</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+                <div class="code-card__body"><pre class="code-block"><code>ExecutorService io = Executors.newFixedThreadPool(16);
+try {
+    CompletableFuture&lt;Order&gt; order =
+            CompletableFuture.supplyAsync(() -&gt; orderClient.find("O-42"), io);
+    CompletableFuture&lt;Delivery&gt; delivery =
+            CompletableFuture.supplyAsync(() -&gt; deliveryClient.status("O-42"), io);
+
+    CompletableFuture&lt;OrderPage&gt; page = order.thenCombine(
+            delivery, OrderPage::new)
+        .orTimeout(800, TimeUnit.MILLISECONDS)
+        .exceptionally(error -&gt; OrderPage.degraded("Delivery unavailable"));
+
+    OrderPage result = page.join();
+    System.out.println(result);
+} finally {
+    io.shutdown();
+}</code></pre></div>
+              </div>
+              <dl class="notes-defs">
+                <dt><code>thenApply</code> and <code>thenCompose</code></dt>
+                <dd>Use <code>thenApply</code> for a synchronous transformation from <code>T</code> to <code>U</code>. Use <code>thenCompose</code> when the next function returns another future, so you do not create <code>CompletableFuture&lt;CompletableFuture&lt;U&gt;&gt;</code>.</dd>
+                <dt><code>thenCombine</code> and <code>allOf</code></dt>
+                <dd><code>thenCombine</code> joins two independent results. <code>allOf</code> waits for many futures but returns <code>CompletableFuture&lt;Void&gt;</code>; keep the original futures to collect their typed results afterward.</dd>
+                <dt>Error handling</dt>
+                <dd><code>exceptionally</code> supplies a fallback, <code>handle</code> receives either the result or error, and <code>whenComplete</code> observes both without replacing the result. Choose whether an error is required, optional or retryable.</dd>
+                <dt>Async continuation methods</dt>
+                <dd><code>thenApply</code> may run on the thread that completes the previous stage. <code>thenApplyAsync</code> schedules the continuation, optionally on an executor you provide. Choose explicitly when the continuation is blocking or must be isolated.</dd>
+              </dl>
+            </article>
+
+            <article class="pattern-section" id="thread-virtual">
+              <h4 class="pattern-section__title"><span class="pattern-letter">7.</span> Virtual threads</h4>
+              <p class="lead">
+                Virtual threads are lightweight Java threads designed for tasks
+                that spend much of their time blocked on I/O. Java 21 provides
+                them as a permanent feature. They improve the number of concurrent
+                blocking tasks a service can handle; they do not make CPU-bound
+                work execute faster.
+              </p>
+              <div class="code-card">
+                <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java 21+</span><span class="code-card__compare-label">One virtual thread per task</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+                <div class="code-card__body"><pre class="code-block"><code>try (ExecutorService requests =
+         Executors.newVirtualThreadPerTaskExecutor()) {
+    Future&lt;String&gt; profile = requests.submit(() -&gt; profileClient.find("U-42"));
+    Future&lt;String&gt; orders = requests.submit(() -&gt; orderClient.findRecent("U-42"));
+
+    System.out.println(profile.get());
+    System.out.println(orders.get());
+}</code></pre></div>
+              </div>
+              <dl class="notes-defs">
+                <dt>Platform versus virtual threads</dt>
+                <dd>A platform thread maps more directly to an operating-system thread and is relatively expensive. A virtual thread is managed by the JVM and can be created in large numbers; the JVM mounts it on a smaller set of platform threads while it runs.</dd>
+                <dt>Good fit</dt>
+                <dd>Use virtual threads for many independent tasks that block on network or file I/O and spend most of their lifetime waiting. Straightforward synchronous code can scale without turning every call into a callback chain.</dd>
+                <dt>Limits remain</dt>
+                <dd>Virtual threads do not increase CPU cores, database connections, partner API quotas or memory available for every request. Use connection pools, semaphores, timeouts and rate limits to protect downstream resources.</dd>
+                <dt>Pinning and thread-local state</dt>
+                <dd>Long synchronized or native sections can prevent a virtual thread from unmounting efficiently. Review blocking libraries and avoid assuming that a large virtual-thread count makes unbounded thread-local caches or per-request resources safe.</dd>
+              </dl>
+            </article>
+
+            <article class="pattern-section" id="thread-failures">
+              <h4 class="pattern-section__title"><span class="pattern-letter">8.</span> Deadlocks and production failures</h4>
+              <table class="notes-table">
+                <thead><tr><th scope="col">Failure</th><th scope="col">What happens</th><th scope="col">Prevention or diagnosis</th></tr></thead>
+                <tbody>
+                  <tr><td>Race condition</td><td>Timing changes the result or violates an invariant</td><td>Use immutability, atomic operations, a lock or a concurrent data structure around the whole operation</td></tr>
+                  <tr><td>Deadlock</td><td>Threads wait forever for locks held by one another</td><td>Consistent lock order, short lock scope, timed <code>tryLock</code> and thread dumps</td></tr>
+                  <tr><td>Livelock</td><td>Threads keep reacting to one another but make no progress</td><td>Backoff, randomness and a limit on retries</td></tr>
+                  <tr><td>Starvation</td><td>A thread never gets enough CPU or lock access</td><td>Fairness where needed, bounded work and avoid one long holder</td></tr>
+                  <tr><td>Thread leak</td><td>Executors or threads remain alive after the work ends</td><td>Own the lifecycle, use try/finally or try-with-resources, and inspect thread dumps</td></tr>
+                  <tr><td>Pool exhaustion</td><td>All workers wait on slow I/O or downstream resources</td><td>Timeouts, bounded queues, bulkheads, metrics and separate pools</td></tr>
+                </tbody>
+              </table>
+              <div class="notes-callout notes-callout--remember">
+                <h3>Deadlock example</h3>
+                <p>
+                  Thread A locks account A and waits for account B while thread B
+                  locks account B and waits for account A. Both satisfy the four
+                  deadlock conditions: mutual exclusion, hold-and-wait, no
+                  preemption and circular wait. Always acquire multiple locks in a
+                  single global order, such as ascending account ID, or use a
+                  timed acquisition strategy.
+                </p>
+              </div>
+              <dl class="notes-defs">
+                <dt>How to investigate a stuck service</dt>
+                <dd>Capture a thread dump with tools such as <code>jcmd &lt;pid&gt; Thread.print</code> or <code>jstack</code>. Look for <code>BLOCKED</code>, long waits, repeated stack traces and pool workers stuck in the same dependency. Correlate the dump with executor, queue, latency and downstream metrics.</dd>
+                <dt>Do not block common pools accidentally</dt>
+                <dd>Blocking database or network work submitted to an unrelated common pool can delay other application tasks. Use an explicit executor for blocking work, and bound it according to the downstream capacity.</dd>
+                <dt>Production rule</dt>
+                <dd>Every asynchronous task needs an owner, timeout, cancellation behavior, error observation, capacity limit and shutdown path. “Run it in another thread” is not a failure strategy.</dd>
+              </dl>
+            </article>
+
+            <h4 class="notes-subtitle">Java Threads interview questions and answers</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between a process and a thread?</dt>
+              <dd>A process has its own memory space and operating-system resources. Threads run inside a process, share its heap and resources, and keep separate stacks and execution state. Threads are cheaper to communicate through but can corrupt shared state.</dd>
+              <dt>Q. Can you call <code>start()</code> twice on the same thread?</dt>
+              <dd>No. A <code>Thread</code> can be started only once. Calling <code>start()</code> after it has already started or terminated throws <code>IllegalThreadStateException</code>. Create a new thread or submit a new task instead.</dd>
+              <dt>Q. Why is <code>run()</code> not the same as <code>start()</code>?</dt>
+              <dd><code>run()</code> is an ordinary method call on the current thread. <code>start()</code> asks the JVM to create a new execution path and eventually invoke <code>run</code> there.</dd>
+              <dt>Q. Runnable versus Callable?</dt>
+              <dd><code>Runnable</code> has no return value and cannot declare a checked exception from <code>run</code>. <code>Callable&lt;V&gt;</code> returns a value and can throw an exception, normally observed through a <code>Future&lt;V&gt;</code>.</dd>
+              <dt>Q. What is the difference between <code>execute</code> and <code>submit</code>?</dt>
+              <dd><code>execute</code> accepts a <code>Runnable</code> without returning a result handle. <code>submit</code> returns a <code>Future</code>, which carries completion, cancellation and task failure information.</dd>
+              <dt>Q. What does <code>volatile</code> guarantee?</dt>
+              <dd>It guarantees visibility of reads and writes and establishes ordering rules for that field. It does not make compound operations such as <code>count++</code> atomic and does not protect an invariant involving multiple fields.</dd>
+              <dt>Q. When would you use AtomicInteger instead of synchronized?</dt>
+              <dd>Use an atomic when the state change is a small independent compare-and-set or arithmetic operation. Use a lock when several fields must change together, a condition must be checked with the update or the critical section has more complex behavior.</dd>
+              <dt>Q. Does synchronized guarantee visibility?</dt>
+              <dd>Yes, when the same monitor is used: a successful unlock happens-before a later lock on that monitor. It also provides mutual exclusion, so only one thread enters the protected region at a time.</dd>
+              <dt>Q. What is a deadlock and how do you prevent it?</dt>
+              <dd>A deadlock is a cycle of threads waiting for locks held by one another. Use a consistent global lock order, keep lock scope short, avoid nested locks where possible and use timed <code>tryLock</code> when failure is recoverable.</dd>
+              <dt>Q. What is the difference between <code>shutdown</code> and <code>shutdownNow</code>?</dt>
+              <dd><code>shutdown</code> stops new submissions and lets queued work finish. <code>shutdownNow</code> requests interruption of running tasks and returns tasks that never started. Neither method can forcibly stop code that ignores cancellation.</dd>
+              <dt>Q. How do you choose a thread-pool size?</dt>
+              <dd>Start near the number of available processors for CPU-bound work. I/O-bound work may use more workers, but the limit must reflect latency, memory and downstream capacity. Measure queue length, active workers, task time and rejection rather than using a magic number.</dd>
+              <dt>Q. Why are ordinary HashMap and ArrayList unsafe for concurrent mutation?</dt>
+              <dd>They do not provide the coordination needed for concurrent reads and writes. Use immutable snapshots, external locking or the appropriate concurrent collection such as <code>ConcurrentHashMap</code> or a blocking queue.</dd>
+              <dt>Q. What is a virtual thread?</dt>
+              <dd>A JVM-managed lightweight thread intended for high numbers of mostly-blocking tasks. It is useful for I/O concurrency but does not make CPU work faster or remove limits on databases, network services and memory.</dd>
+              <dt>Q. How should code handle InterruptedException?</dt>
+              <dd>Usually stop the operation, clean up and either propagate the exception or restore the interrupt flag with <code>Thread.currentThread().interrupt()</code>. Swallowing the exception loses the cancellation signal and can prevent graceful shutdown.</dd>
+              <dt>Q. What is the difference between concurrency and parallelism?</dt>
+              <dd>Concurrency means multiple tasks are in progress and their execution can overlap. Parallelism means tasks execute simultaneously on different processors. A single-core machine can be concurrent without running tasks in parallel.</dd>
+            </dl>
+
+            <div class="notes-callout notes-callout--remember">
+              <h3>Threading rule of thumb</h3>
+              <p class="notes-remember-punch">
+                Prefer immutable data and clear task boundaries. Use an executor
+                with bounded capacity, a timeout and an explicit shutdown policy.
+                Protect shared invariants with the smallest correct synchronization
+                mechanism, observe every failure, and measure before increasing
+                thread counts.
+              </p>
+            </div>
           </article>
 
           <article class="pattern-section" id="adv-lambda">
@@ -21040,6 +21889,467 @@ Each step has its own local transaction and an idempotent command.</code></pre><
               <dd>Use a bounded timeout, circuit breaker, fallback or queue according to the operation. Return a truthful status and preserve work when it must complete later.</dd>
               <dt>Q. How do you secure service-to-service calls?</dt>
               <dd>Use authenticated transport, authorization by service identity and least privilege, rotate credentials, validate input at every boundary and avoid trusting network location alone.</dd>
+            </dl>
+          </article>
+        </section>
+
+        <section id="environment-variables">
+          <h2>39. Environment Variables</h2>
+          <p class="lead">
+            An <strong>environment variable</strong> is a name-value pair supplied
+            to a process by its operating system or deployment platform. Java
+            reads it as text through <code>System.getenv()</code>. Environment
+            variables are useful for values that change between machines or
+            deployments, such as database URLs, ports and credentials. They are
+            not the same thing as Java variables, JVM system properties or
+            command-line arguments.
+          </p>
+
+          <article class="notes-callout notes-callout--analogy">
+            <h3>Think in process inputs</h3>
+            <p>
+              Your Java application is a process. Its parent process, shell, IDE,
+              container or platform starts it with inputs. Those inputs can be
+              environment variables, JVM options, command-line arguments and
+              configuration files. Read them at the application boundary, validate
+              them once, then pass typed configuration to the rest of the code.
+            </p>
+          </article>
+
+          <nav class="pattern-index" aria-label="Environment variable topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#env-meaning"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">What an environment variable is</span><span class="pattern-index__desc">Process configuration versus Java variables</span></span></a></li>
+              <li><a class="pattern-index__link" href="#env-shell"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Set variables in a shell</span><span class="pattern-index__desc">Linux, macOS, Windows Command Prompt and PowerShell</span></span></a></li>
+              <li><a class="pattern-index__link" href="#env-java"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Read variables in plain Java</span><span class="pattern-index__desc"><code>System.getenv</code>, defaults and required values</span></span></a></li>
+              <li><a class="pattern-index__link" href="#env-system-properties"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">JVM system properties</span><span class="pattern-index__desc"><code>-D</code> properties are different from environment variables</span></span></a></li>
+              <li><a class="pattern-index__link" href="#env-arguments"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Command-line arguments</span><span class="pattern-index__desc">Per-run values in <code>main(String[] args)</code></span></span></a></li>
+              <li><a class="pattern-index__link" href="#env-ide"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">IDE run configurations</span><span class="pattern-index__desc">Environment fields, VM options and program arguments</span></span></a></li>
+              <li><a class="pattern-index__link" href="#env-build-tools"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Maven and Gradle</span><span class="pattern-index__desc">Build-time properties versus application runtime values</span></span></a></li>
+              <li><a class="pattern-index__link" href="#env-spring"><span class="pattern-letter">8.</span><span class="pattern-index__body"><span class="pattern-index__name">Spring Boot configuration</span><span class="pattern-index__desc">Properties, YAML, profiles and typed binding</span></span></a></li>
+              <li><a class="pattern-index__link" href="#env-containers"><span class="pattern-letter">9.</span><span class="pattern-index__body"><span class="pattern-index__name">Docker and deployment platforms</span><span class="pattern-index__desc">Inject values when the process starts</span></span></a></li>
+              <li><a class="pattern-index__link" href="#env-secrets"><span class="pattern-letter">10.</span><span class="pattern-index__body"><span class="pattern-index__name">Secrets and safe practices</span><span class="pattern-index__desc">Keep credentials out of source, logs and images</span></span></a></li>
+              <li><a class="pattern-index__link" href="#env-comparison"><span class="pattern-letter">11.</span><span class="pattern-index__body"><span class="pattern-index__name">Compare configuration methods</span><span class="pattern-index__desc">Scope, access API, lifetime and typical use</span></span></a></li>
+              <li><a class="pattern-index__link" href="#env-troubleshooting"><span class="pattern-letter">12.</span><span class="pattern-index__body"><span class="pattern-index__name">Troubleshooting and checklist</span><span class="pattern-index__desc">Missing values, quoting, types and precedence</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="env-meaning">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> What an environment variable is</h3>
+            <p class="lead">
+              An environment variable belongs to a running process environment.
+              The operating system stores it as a string and makes it available to
+              the process when the process starts. Child processes usually inherit
+              the parent's environment.
+            </p>
+            <table class="notes-table">
+              <thead>
+                <tr><th scope="col">Thing</th><th scope="col">Where it comes from</th><th scope="col">Java access</th><th scope="col">Typical use</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Environment variable</strong></td><td>Shell, IDE, container or deployment platform</td><td><code>System.getenv("NAME")</code></td><td>Database URL, credentials, deployment mode</td></tr>
+                <tr><td><strong>Java variable</strong></td><td>Your source code</td><td>Local, instance or static field</td><td>Application state and calculated values</td></tr>
+                <tr><td><strong>System property</strong></td><td>JVM option such as <code>-Dname=value</code></td><td><code>System.getProperty("name")</code></td><td>JVM or application option for one launch</td></tr>
+                <tr><td><strong>Program argument</strong></td><td>Text after the main class or jar</td><td><code>main(String[] args)</code></td><td>Explicit command input for one run</td></tr>
+                <tr><td><strong>Configuration file</strong></td><td>File read by the application or framework</td><td>Framework binding or file APIs</td><td>Defaults and grouped application settings</td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt>Values are strings</dt>
+              <dd><code>System.getenv()</code> returns text. Convert and validate values such as ports, timeouts and booleans yourself, or let a configuration framework bind them to typed fields.</dd>
+              <dt>Read-only from the application</dt>
+              <dd>Java can read the environment inherited at startup, but it should not try to change the parent shell's environment. Set a value before starting the process. A child process can receive a deliberately modified environment through <code>ProcessBuilder.environment()</code>.</dd>
+              <dt>Names and portability</dt>
+              <dd>Use clear uppercase names with underscores, such as <code>APP_ENV</code>, <code>DB_URL</code> and <code>PAYMENT_TIMEOUT_MS</code>. Environment-name conventions and case sensitivity vary by operating system, so keep names simple and consistent.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="env-shell">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Set variables in a shell</h3>
+            <p class="notes-hint">
+              A shell assignment affects the process you launch from that shell.
+              An exported variable is inherited by commands started afterward.
+              These examples set <code>APP_ENV</code> only for local development.
+            </p>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Linux / macOS</span><span class="code-card__compare-label">Temporary values</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code># Only this command receives APP_ENV
+APP_ENV=dev java App
+
+# Export it for commands started by this shell
+export APP_ENV=dev
+export DB_URL="jdbc:postgresql://localhost:5432/orders"
+java App
+
+# Check or remove it
+printenv APP_ENV
+unset APP_ENV</code></pre></div>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Windows</span><span class="code-card__compare-label">Command Prompt and PowerShell</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>REM Command Prompt: current window
+set APP_ENV=dev
+java App
+
+REM Command Prompt: persist for future processes
+setx APP_ENV "dev"
+
+# PowerShell: current session
+$env:APP_ENV = "dev"
+java App
+
+# PowerShell: read and remove
+$env:APP_ENV
+Remove-Item Env:APP_ENV</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>Current session versus persistent setting</dt>
+              <dd><code>export</code>, <code>set</code> and PowerShell's <code>$env:</code> update the current shell session. A persistent operating-system setting is managed through the OS or a profile file and usually affects newly opened shells, not already-running processes.</dd>
+              <dt>Quoting matters</dt>
+              <dd>Quote values containing spaces, punctuation or shell metacharacters. The syntax differs between shells. Do not paste secrets into a shell history that is shared or retained.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="env-java">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Read variables in plain Java</h3>
+            <p class="lead">
+              Use <code>System.getenv("NAME")</code> for one value or
+              <code>System.getenv()</code> for the complete inherited map. A
+              missing name returns <code>null</code>, so decide whether a default
+              is safe or whether startup must fail.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Read and validate configuration</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>public class App {
+    public static void main(String[] args) {
+        String mode = System.getenv().getOrDefault("APP_ENV", "dev");
+        String dbUrl = required("DB_URL");
+        int port = integer("PORT", 8080);
+
+        System.out.println("mode=" + mode);
+        System.out.println("port=" + port);
+        // Do not print dbUrl when it may contain credentials.
+    }
+
+    static String required(String name) {
+        String value = System.getenv(name);
+        if (value == null || value.isBlank()) {
+            throw new IllegalStateException("Missing environment variable: " + name);
+        }
+        return value;
+    }
+
+    static int integer(String name, int fallback) {
+        String value = System.getenv(name);
+        if (value == null || value.isBlank()) return fallback;
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            throw new IllegalStateException(name + " must be an integer", e);
+        }
+    }
+}</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              The existing <a href="#term-jdbc-driver">JDBC driver</a> and
+              PostgreSQL example use the same idea for <code>DB_URL</code>,
+              <code>DB_USER</code> and <code>DB_PASSWORD</code>. Read configuration
+              at startup, validate it once and pass it to the component that needs
+              it instead of calling <code>System.getenv</code> throughout the code.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="env-system-properties">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> JVM system properties</h3>
+            <p class="lead">
+              A JVM system property is another startup input, but it is not an
+              environment variable. Set one with <code>-Dname=value</code> before
+              the main class and read it with <code>System.getProperty("name")</code>.
+            </p>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Terminal</span><span class="code-card__compare-label">JVM property</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>java -Dapp.mode=dev -Dfeature.on=true App</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Read a property</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>String mode = System.getProperty("app.mode", "dev");
+boolean enabled = Boolean.parseBoolean(
+        System.getProperty("feature.on", "false"));
+
+System.out.println(mode);
+System.out.println(enabled);</code></pre></div>
+            </div>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Question</th><th scope="col">Environment variable</th><th scope="col">System property</th></tr></thead>
+              <tbody>
+                <tr><td>Set with</td><td><code>export APP_ENV=dev</code></td><td><code>java -Dapp.mode=dev App</code></td></tr>
+                <tr><td>Read with</td><td><code>System.getenv("APP_ENV")</code></td><td><code>System.getProperty("app.mode")</code></td></tr>
+                <tr><td>Scope</td><td>Inherited by the process and its children</td><td>Inside the current JVM</td></tr>
+                <tr><td>Typical owner</td><td>OS, container or deployment platform</td><td>Launcher, IDE or build tool</td></tr>
+              </tbody>
+            </table>
+            <p class="notes-hint">
+              The existing Boolean notes show <code>Boolean.getBoolean</code> with
+              <code>-Dfeature.on=true</code>. That method reads a system property;
+              it does not read an environment variable and it does not parse an
+              arbitrary string passed to it.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="env-arguments">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Command-line arguments</h3>
+            <p class="lead">
+              Program arguments are text placed after the class name or jar name.
+              They are explicit per-run inputs and arrive in
+              <code>main(String[] args)</code>.
+            </p>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Terminal</span><span class="code-card__compare-label">Arguments</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>java App dev --port=8080
+java -jar orders.jar --profile=prod --port=8080</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Read arguments</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>public static void main(String[] args) {
+    for (String arg : args) {
+        System.out.println(arg);
+    }
+
+    // For real applications, use a parser for named options.
+    String mode = args.length &gt; 0 ? args[0] : "dev";
+}</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              Do not confuse <code>java -Dapp.mode=dev App</code> with
+              <code>java App dev</code>. The first sets a JVM property before the
+              class name; the second puts <code>dev</code> in <code>args[0]</code>.
+              Framework launchers may translate command-line options into their
+              own configuration system.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="env-ide">
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> IDE run configurations</h3>
+            <p class="lead">
+              IDEs start Java with a run configuration. Most provide separate
+              fields for environment variables, VM options and program arguments.
+              These settings affect that launch configuration, not every terminal
+              and not the whole operating system.
+            </p>
+            <table class="notes-table">
+              <thead><tr><th scope="col">IDE field</th><th scope="col">Example</th><th scope="col">Java code reads it with</th></tr></thead>
+              <tbody>
+                <tr><td>Environment variables</td><td><code>APP_ENV=dev; PORT=8080</code></td><td><code>System.getenv("APP_ENV")</code></td></tr>
+                <tr><td>VM options</td><td><code>-Dapp.mode=dev</code></td><td><code>System.getProperty("app.mode")</code></td></tr>
+                <tr><td>Program arguments</td><td><code>dev --port=8080</code></td><td><code>args</code></td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt>IntelliJ IDEA or Eclipse</dt>
+              <dd>Open the application's run or debug configuration. Put <code>APP_ENV=dev</code> in the environment-variable field, <code>-Dapp.mode=dev</code> in VM options, and <code>dev</code> or <code>--port=8080</code> in program arguments. The labels vary slightly by IDE and version.</dd>
+              <dt>VS Code</dt>
+              <dd>A Java launch configuration can define <code>env</code> for environment variables, <code>vmArgs</code> for JVM properties and <code>args</code> for program arguments. Keep machine-specific values outside committed workspace settings when they contain secrets.</dd>
+              <dt>Team usage</dt>
+              <dd>Share a safe example configuration or a <code>.env.example</code> template, but do not commit real passwords or tokens. Each developer can fill local values through the IDE, shell or a secret manager.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="env-build-tools">
+            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Maven and Gradle</h3>
+            <p class="lead">
+              Build tools have their own property and process model. A Maven
+              <code>-Dname=value</code> is a Maven user property when passed to
+              Maven, while <code>java -Dname=value</code> is a JVM system property.
+              A build plugin must explicitly pass a value to a forked application
+              or test JVM.
+            </p>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Maven</span><span class="code-card__compare-label">Build and test inputs</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code># Environment variable is inherited by Maven and its child process
+APP_ENV=test mvn test
+
+# Maven user property belongs to Maven
+mvn test -Dapp.mode=test
+
+# Spring Boot Maven plugin can receive application arguments
+mvn spring-boot:run -Dspring-boot.run.arguments="--server.port=8081"</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Gradle</span><span class="code-card__compare-label">Run with a project property</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code># Environment variable
+APP_ENV=test ./gradlew test
+
+# Gradle project property
+./gradlew test -PappMode=test</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              Maven or Gradle properties are available to the build only unless
+              the relevant plugin copies them into the application's JVM or
+              generated configuration. See the existing <a href="#term-maven">Maven</a>
+              terminology note for the role of <code>pom.xml</code> and common
+              commands.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="env-spring">
+            <h3 class="pattern-section__title"><span class="pattern-letter">8.</span> Spring Boot configuration</h3>
+            <p class="lead">
+              Spring Boot combines packaged defaults, external property files,
+              environment variables, system properties and command-line options
+              into its environment. Prefer typed configuration for related values
+              and let deployment inject values that differ by environment.
+            </p>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">application.yml</span><span class="code-card__compare-label">Default plus environment override</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>server:
+  port: ${PORT:8080}
+spring:
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/orders}
+orders:
+  payment-timeout: ${PAYMENT_TIMEOUT:2s}</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Typed configuration</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>@ConfigurationProperties(prefix = "orders")
+@Validated
+public record OrderProperties(
+        @NotNull Duration paymentTimeout) { }
+
+@Service
+class PaymentService {
+    private final OrderProperties properties;
+
+    PaymentService(OrderProperties properties) {
+        this.properties = properties;
+    }
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>Placeholder syntax</dt>
+              <dd><code>${NAME:default}</code> means use the configured value for <code>NAME</code>, or use <code>default</code> when it is absent. Do not use a convenient default for a production password or a required external service.</dd>
+              <dt>Environment-name mapping</dt>
+              <dd>Spring Boot can map names such as <code>SERVER_PORT</code> to the corresponding property. For a custom prefix, use clear uppercase names and verify the exact binding in the target Boot version.</dd>
+              <dt>Profiles</dt>
+              <dd>Use <code>SPRING_PROFILES_ACTIVE=prod</code> or a command-line/property equivalent to select profile-specific configuration. Profiles are for meaningful environment or bean differences; ordinary URLs, timeouts and credentials should remain externalized values.</dd>
+              <dt>Cross-links</dt>
+              <dd>Continue with <a href="#spring-configuration">Spring configuration</a>, <a href="#spring-profiles">Spring Profiles</a> and <a href="#boot-properties">Spring Boot properties and YAML</a>.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="env-containers">
+            <h3 class="pattern-section__title"><span class="pattern-letter">9.</span> Docker and deployment platforms</h3>
+            <p class="lead">
+              In a deployment, inject configuration when the container or service
+              starts. Keep the application image reusable and keep environment-
+              specific values outside the image.
+            </p>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Docker</span><span class="code-card__compare-label">Run-time injection</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></div>
+              <div class="code-card__body"><pre class="code-block"><code>docker run --rm \
+  -e APP_ENV=prod \
+  -e DB_URL="jdbc:postgresql://db:5432/orders" \
+  -e DB_USER=orders_app \
+  orders-service:1.0</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Docker Compose</span><span class="code-card__compare-label">Local development</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>services:
+  orders:
+    image: orders-service:1.0
+    environment:
+      APP_ENV: dev
+      DB_URL: jdbc:postgresql://db:5432/orders
+      DB_USER: orders_app
+    env_file:
+      - local.env</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              Kubernetes, CI systems and cloud platforms provide equivalent
+              environment or secret-injection mechanisms. The exact YAML and
+              commands vary, but Java still reads the result with
+              <code>System.getenv</code> or through Spring Boot configuration.
+              Do not bake production secrets into a Docker image layer.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="env-secrets">
+            <h3 class="pattern-section__title"><span class="pattern-letter">10.</span> Secrets and safe practices</h3>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Do</th><th scope="col">Avoid</th></tr></thead>
+              <tbody>
+                <tr><td>Inject credentials from a secret manager, deployment secret or protected environment variable.</td><td>Hard-code passwords, tokens or private keys in Java source.</td></tr>
+                <tr><td>Commit a safe <code>.env.example</code> containing names and fake values.</td><td>Commit a real <code>.env</code> file unless it is guaranteed to contain no secrets.</td></tr>
+                <tr><td>Redact values in logs and display only safe configuration names.</td><td>Print <code>System.getenv()</code>, startup arguments or all Spring environment values.</td></tr>
+                <tr><td>Validate required values and fail clearly during startup.</td><td>Silently use an unsafe production default for a password or endpoint.</td></tr>
+                <tr><td>Restrict access to the process, CI logs, Actuator and deployment configuration.</td><td>Assume environment variables are automatically encrypted or invisible to every user with process access.</td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt><code>.env</code> files</dt>
+              <dd>The JDK does not automatically read a <code>.env</code> file. A shell, IDE, Docker Compose, deployment platform or third-party library must load it. Treat local <code>.env</code> files as secrets, add them to <code>.gitignore</code> when appropriate, and provide only a safe template to the team.</dd>
+              <dt>Environment variables are not a complete secret manager</dt>
+              <dd>They keep secrets out of source control, but values may still be visible to the process owner, debugging tools, crash reports, CI configuration or accidental logs. Use a managed secret store and least-privilege access for production.</dd>
+              <dt>Database example</dt>
+              <dd>The existing PostgreSQL example reads <code>DB_URL</code>, <code>DB_USER</code> and <code>DB_PASSWORD</code> from the environment. It also warns that a single shared JDBC connection is a teaching example; production services should use a pooled <code>DataSource</code>.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="env-comparison">
+            <h3 class="pattern-section__title"><span class="pattern-letter">11.</span> Compare configuration methods</h3>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Method</th><th scope="col">Set it with</th><th scope="col">Read it with</th><th scope="col">Best fit</th><th scope="col">Secret suitability</th></tr></thead>
+              <tbody>
+                <tr><td>Environment variable</td><td>Shell, IDE, container or platform</td><td><code>System.getenv</code></td><td>Deployment-specific values inherited by a process</td><td>Better than source, but protect access and logs</td></tr>
+                <tr><td>JVM system property</td><td><code>java -Dname=value</code></td><td><code>System.getProperty</code></td><td>One JVM launch, test flags and JVM/application switches</td><td>Usually visible in process launch details; avoid for secrets</td></tr>
+                <tr><td>Program argument</td><td>After the class or jar name</td><td><code>args</code></td><td>Explicit command input and one-off operations</td><td>Often visible in process lists and logs; avoid for secrets</td></tr>
+                <tr><td>Properties/YAML</td><td>Packaged or external file</td><td>File API or framework binding</td><td>Defaults, grouped settings and local configuration</td><td>Do not commit real secrets</td></tr>
+                <tr><td>IDE configuration</td><td>Run/debug profile</td><td>One of the APIs above</td><td>Developer-specific local launches</td><td>Keep local and unshared</td></tr>
+                <tr><td>Secret manager</td><td>Platform identity or secure agent</td><td>SDK, mounted file or injected value</td><td>Rotated production credentials and access control</td><td>Best option for production secrets</td></tr>
+              </tbody>
+            </table>
+            <p class="notes-hint">
+              There is no universal precedence order across plain Java, Maven,
+              Gradle and Spring Boot. The application or framework defines how it
+              combines sources. Document the order your project uses and test it
+              with a non-secret sample value.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="env-troubleshooting">
+            <h3 class="pattern-section__title"><span class="pattern-letter">12.</span> Troubleshooting and checklist</h3>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">Check</th></tr></thead>
+              <tbody>
+                <tr><td><code>System.getenv("NAME")</code> returns <code>null</code></td><td>The variable was not set in the process that launched Java.</td><td>Print only whether the name is present; inspect the same shell, IDE or container launch configuration.</td></tr>
+                <tr><td>Value is present in the terminal but missing in the IDE</td><td>The IDE process was launched with a different environment.</td><td>Add the value to the IDE run configuration or start the IDE from the configured shell.</td></tr>
+                <tr><td><code>System.getProperty</code> returns <code>null</code></td><td>You set an environment variable but read a system property, or omitted <code>-D</code>.</td><td>Use <code>export NAME=value</code> with <code>System.getenv</code>, or <code>java -Dname=value</code> with <code>System.getProperty</code>.</td></tr>
+                <tr><td>Boolean or number parsing fails</td><td>All environment values arrive as strings and may contain whitespace or unexpected text.</td><td>Trim where appropriate, validate allowed values and fail with the variable name, not the secret value.</td></tr>
+                <tr><td>Spring value does not change</td><td>A different property source has higher precedence or the variable name does not map to the property.</td><td>Check the active profile, exact property name, command-line options and deployment configuration.</td></tr>
+                <tr><td>Works locally but fails in Docker or CI</td><td>The value exists only in the developer's shell or IDE.</td><td>Declare it in the service/deployment configuration and confirm the runtime identity can access the secret.</td></tr>
+              </tbody>
+            </table>
+            <h4 class="notes-subtitle">Startup checklist</h4>
+            <ol class="notes-steps">
+              <li>Name each required value and decide whether a safe default exists.</li>
+              <li>Choose the source: environment, system property, argument, file or secret manager.</li>
+              <li>Set it in the same process launch path that starts Java.</li>
+              <li>Read it once at the boundary and convert it to a validated type.</li>
+              <li>Do not print the value if it may be sensitive.</li>
+              <li>Document a safe local setup and test the real deployment configuration.</li>
+            </ol>
+            <h4 class="notes-subtitle">Interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between an environment variable and a system property?</dt>
+              <dd>An environment variable is supplied by the operating system or launcher environment and is read with <code>System.getenv</code>. A system property belongs to the current JVM and is commonly set with <code>-D</code> and read with <code>System.getProperty</code>.</dd>
+              <dt>Q. How do you set an environment variable for one Java command?</dt>
+              <dd>On Linux or macOS, use <code>NAME=value java App</code>. On PowerShell, set <code>$env:NAME</code> before running Java. In an IDE or container, add the variable to that launch configuration.</dd>
+              <dt>Q. Does Java automatically read a <code>.env</code> file?</dt>
+              <dd>No. The JDK does not define automatic <code>.env</code> loading. A shell, IDE, container tool, platform or library must load the file and place the values in the process environment or application configuration.</dd>
+              <dt>Q. Why should configuration be typed and validated?</dt>
+              <dd>Environment values are untrusted strings. Typed validation catches missing ports, invalid durations and unsupported modes at startup instead of allowing a confusing failure deep inside a request.</dd>
             </dl>
           </article>
         </section>
