@@ -307,6 +307,12 @@
               Environment Variables
             </a>
           </li>
+          <li>
+            <a href="#java-threads">
+              <span class="num">40</span>
+              Java Threads
+            </a>
+          </li>
     </nav>
 
       <main>
@@ -22352,6 +22358,384 @@ class PaymentService {
               <dd>Environment values are untrusted strings. Typed validation catches missing ports, invalid durations and unsupported modes at startup instead of allowing a confusing failure deep inside a request.</dd>
             </dl>
           </article>
+        </section>
+
+        <section id="java-threads">
+          <h2>40. Java Threads</h2>
+          <p class="lead">
+            A <strong>thread</strong> is an independent path of execution inside a
+            Java process. Threads let a service handle multiple requests, run
+            background jobs and overlap independent I/O. They also share the JVM
+            heap, so concurrency requires clear ownership, safe publication and a
+            deliberate strategy for every shared mutable object.
+          </p>
+
+          <div class="notes-callout notes-callout--analogy">
+            <h3>Real-life example: an online order</h3>
+            <p>
+              One order request may validate payment, reserve inventory, calculate
+              delivery and send a notification. Independent work can overlap, but
+              the application must bound the number of workers, protect inventory
+              updates, time out slow services and stop cleanly during shutdown.
+              Threads provide execution; they do not provide correctness by
+              themselves.
+            </p>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java Threads topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#java-thread-model"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Thread model and lifecycle</span><span class="pattern-index__desc">Stacks, heap sharing, states and happens-before</span></span></a></li>
+              <li><a class="pattern-index__link" href="#java-thread-creation"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Create and control threads</span><span class="pattern-index__desc">Thread, Runnable, start, join, sleep and interruption</span></span></a></li>
+              <li><a class="pattern-index__link" href="#java-thread-tasks"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Tasks and results</span><span class="pattern-index__desc">Runnable, Callable, Future and cancellation</span></span></a></li>
+              <li><a class="pattern-index__link" href="#java-thread-executors"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Executors and thread pools</span><span class="pattern-index__desc">Bound work, queues, sizing and shutdown</span></span></a></li>
+              <li><a class="pattern-index__link" href="#java-thread-safety"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Thread safety</span><span class="pattern-index__desc">Race conditions, synchronized, volatile, locks and atomics</span></span></a></li>
+              <li><a class="pattern-index__link" href="#java-thread-coordination"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Coordination and async composition</span><span class="pattern-index__desc">Queues, latches, semaphores and CompletableFuture</span></span></a></li>
+              <li><a class="pattern-index__link" href="#java-thread-virtual"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Virtual threads</span><span class="pattern-index__desc">Java 21+ concurrency for blocking I/O</span></span></a></li>
+              <li><a class="pattern-index__link" href="#java-thread-production"><span class="pattern-letter">8.</span><span class="pattern-index__body"><span class="pattern-index__name">Real-world design and failures</span><span class="pattern-index__desc">Deadlocks, overload, diagnostics and service examples</span></span></a></li>
+              <li><a class="pattern-index__link" href="#java-thread-interview"><span class="pattern-letter">9.</span><span class="pattern-index__body"><span class="pattern-index__name">Interview questions and answers</span><span class="pattern-index__desc">Frequently asked Java concurrency questions</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="java-thread-model">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Thread model and lifecycle</h3>
+            <p class="notes-hint">
+              Every platform thread has a private stack for method frames and local
+              variables. Threads in one JVM share the heap, class metadata and
+              other process resources. A local variable is private to its thread;
+              an object referenced by several threads is not automatically safe.
+            </p>
+            <table class="notes-table">
+              <thead><tr><th scope="col">State</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+              <tbody>
+                <tr><td><code>NEW</code></td><td>Thread exists but has not started</td><td><code>new Thread(task)</code></td></tr>
+                <tr><td><code>RUNNABLE</code></td><td>Ready to run or currently running</td><td>After <code>start()</code></td></tr>
+                <tr><td><code>BLOCKED</code></td><td>Waiting to enter a monitor lock</td><td>Another thread owns a synchronized lock</td></tr>
+                <tr><td><code>WAITING</code></td><td>Waiting without a time limit</td><td><code>join()</code>, <code>wait()</code> or a latch</td></tr>
+                <tr><td><code>TIMED_WAITING</code></td><td>Waiting for a bounded duration</td><td><code>sleep()</code> or timed <code>get()</code></td></tr>
+                <tr><td><code>TERMINATED</code></td><td>Execution has ended</td><td><code>run()</code> returned or failed</td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt>Concurrency versus parallelism</dt>
+              <dd><strong>Concurrency</strong> means multiple tasks are in progress and their execution can overlap. <strong>Parallelism</strong> means tasks execute at the same time on different processors. A single-core machine can be concurrent without doing work in parallel.</dd>
+              <dt>Happens-before</dt>
+              <dd>The Java Memory Model defines when one thread's writes become visible to another. Lock release followed by a later acquisition of the same lock, a volatile write followed by a read, and starting or joining a thread create important happens-before relationships.</dd>
+              <dt>Thread names</dt>
+              <dd>Name workers according to their job, such as <code>payment-worker-1</code>. Useful names make thread dumps, logs and metrics actionable during an incident.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="java-thread-creation">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Create and control threads</h3>
+            <p class="lead">
+              Prefer implementing <code>Runnable</code> or submitting a task to an
+              executor. Extending <code>Thread</code> couples the work to the
+              execution mechanism and makes reuse harder.
+            </p>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Runnable, start and join</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>public class ThreadDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Runnable job = () -&gt; {
+            System.out.println("Work on " + Thread.currentThread().getName());
+        };
+
+        Thread worker = new Thread(job, "report-worker");
+        worker.start();       // creates a new execution path
+        worker.join(1_000);   // main waits at most one second
+
+        if (worker.isAlive()) {
+            worker.interrupt();
+        }
+    }
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt><code>start()</code> versus <code>run()</code></dt>
+              <dd><code>start()</code> asks the JVM to schedule a new thread and then invokes <code>run</code> on that thread. Calling <code>run()</code> directly is an ordinary method call on the current thread. A thread can be started only once.</dd>
+              <dt><code>sleep()</code></dt>
+              <dd><code>Thread.sleep</code> pauses the current thread. It does not release a monitor or lock held by that thread. It is not a reliable coordination mechanism; use a queue, latch, condition or future when waiting for an event.</dd>
+              <dt><code>join()</code></dt>
+              <dd><code>join</code> waits for another thread to finish. Prefer a timeout in production code so a stuck worker cannot block shutdown forever.</dd>
+              <dt>Interruption</dt>
+              <dd>Interruption is a cooperative cancellation signal. When catching <code>InterruptedException</code>, clean up, restore the flag with <code>Thread.currentThread().interrupt()</code> and return or propagate cancellation.</dd>
+              <dt>Daemon threads</dt>
+              <dd>Daemon threads do not keep the JVM alive after all non-daemon threads finish. Use them only for disposable background work. Important writes and business jobs need an explicit shutdown policy.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="java-thread-tasks">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Tasks and results</h3>
+            <table class="notes-table">
+              <thead><tr><th scope="col">API</th><th scope="col">Use</th><th scope="col">Failure/result behavior</th></tr></thead>
+              <tbody>
+                <tr><td><code>Runnable</code></td><td>Work with no return value</td><td>Failure is observed by the executor or uncaught-exception handler</td></tr>
+                <tr><td><code>Callable&lt;V&gt;</code></td><td>Work that returns a value</td><td>Can throw; result and failure are observed through <code>Future&lt;V&gt;</code></td></tr>
+                <tr><td><code>Future&lt;V&gt;</code></td><td>Handle for a submitted task</td><td><code>get</code>, timeout, cancellation and completion status</td></tr>
+                <tr><td><code>CompletableFuture&lt;V&gt;</code></td><td>Compose asynchronous stages</td><td>Transform, combine, recover and time out results</td></tr>
+              </tbody>
+            </table>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: customer profile page</h3>
+              <p>
+                A profile page may request customer details, recent orders and
+                reward points. These independent calls can start together. The
+                page is returned after the required results arrive, while optional
+                points can use a fallback if that service times out.
+              </p>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Callable with a timeout</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>ExecutorService pool = Executors.newFixedThreadPool(8);
+try {
+    Future&lt;String&gt; profile = pool.submit(() -&gt; profileClient.find("U-42"));
+    try {
+        String result = profile.get(500, TimeUnit.MILLISECONDS);
+        System.out.println(result);
+    } catch (TimeoutException e) {
+        profile.cancel(true);
+        throw new IllegalStateException("Profile service timed out", e);
+    } catch (ExecutionException e) {
+        throw new IllegalStateException("Profile service failed", e.getCause());
+    }
+} finally {
+    pool.shutdown();
+}</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              <code>execute</code> is fire-and-forget. <code>submit</code> returns a
+              <code>Future</code>; task exceptions remain there until they are
+              observed. Cancellation requests interruption, so task code must
+              cooperate rather than assuming it can be forcibly stopped.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="java-thread-executors">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Executors and thread pools</h3>
+            <p class="lead">
+              An executor owns a policy for accepting work, running it and
+              shutting down. It prevents each request from creating an unlimited
+              number of threads.
+            </p>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Executor</th><th scope="col">Typical use</th><th scope="col">Main risk</th></tr></thead>
+              <tbody>
+                <tr><td><code>newFixedThreadPool(n)</code></td><td>Bounded workers for a service workload</td><td>Queue growth when producers are faster</td></tr>
+                <tr><td><code>newSingleThreadExecutor()</code></td><td>Ordered background work</td><td>One slow task delays everything</td></tr>
+                <tr><td><code>newScheduledThreadPool(n)</code></td><td>Delayed and periodic tasks</td><td>Overlapping or never-ending jobs</td></tr>
+                <tr><td><code>newVirtualThreadPerTaskExecutor()</code></td><td>Many blocking I/O tasks on Java 21+</td><td>Overloading the database or remote service</td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt>CPU-bound versus I/O-bound</dt>
+              <dd>CPU-bound work generally needs a pool near the available processor count. I/O-bound work can use more waiting workers, but the limit must respect memory, latency and downstream capacity. There is no universally correct pool size.</dd>
+              <dt>Backpressure</dt>
+              <dd>Use bounded queues, rejection policies or semaphores to make overload visible. An unbounded queue can hide a traffic problem until memory is exhausted.</dd>
+              <dt>Shutdown</dt>
+              <dd><code>shutdown()</code> rejects new tasks and lets accepted tasks finish. <code>shutdownNow()</code> requests interruption and returns tasks that never started. Neither can stop code that ignores interruption.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Graceful shutdown</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>static void stop(ExecutorService executor) {
+    executor.shutdown();
+    try {
+        if (!executor.awaitTermination(10, TimeUnit.SECONDS)) {
+            executor.shutdownNow();
+        }
+    } catch (InterruptedException e) {
+        executor.shutdownNow();
+        Thread.currentThread().interrupt();
+    }
+}</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="java-thread-safety">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Thread safety</h3>
+            <p class="notes-hint">
+              Thread-safe code stays correct when multiple threads call it at the
+              same time. The goal is not to lock everything; the goal is to protect
+              each shared invariant with the smallest mechanism that is correct and
+              observable.
+            </p>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Atomic inventory reservation</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class Inventory {
+    private final AtomicInteger stock;
+
+    Inventory(int initialStock) {
+        stock = new AtomicInteger(initialStock);
+    }
+
+    boolean reserveOne() {
+        while (true) {
+            int current = stock.get();
+            if (current == 0) return false;
+            if (stock.compareAndSet(current, current - 1)) return true;
+        }
+    }
+}</code></pre></div>
+            </div>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Tool</th><th scope="col">Guarantee</th><th scope="col">Use when</th></tr></thead>
+              <tbody>
+                <tr><td><code>synchronized</code></td><td>Mutual exclusion and visibility through the same monitor</td><td>Several fields or steps must change together</td></tr>
+                <tr><td><code>volatile</code></td><td>Visibility and ordering for one field</td><td>A status flag is read and written independently</td></tr>
+                <tr><td>Atomic classes</td><td>Compare-and-set and atomic updates</td><td>A small independent counter or reference changes</td></tr>
+                <tr><td><code>ReentrantLock</code></td><td>Locking with timed, interruptible or fair acquisition</td><td>You need controls beyond synchronized blocks</td></tr>
+                <tr><td>Immutable object</td><td>No mutation after publication</td><td>Configuration, value objects and snapshots</td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt>Race condition</dt>
+              <dd>A race occurs when timing changes a result. <code>count++</code> is a read, increment and write, so two threads can lose an update. Protect the whole operation with synchronization or use an appropriate atomic method.</dd>
+              <dt>Lock scope</dt>
+              <dd>Keep critical sections short. Do not call an unknown remote service, wait indefinitely or perform expensive I/O while holding a lock. Consistent lock ordering prevents many deadlocks.</dd>
+              <dt>Concurrent collections</dt>
+              <dd>Use <code>ConcurrentHashMap</code>, <code>BlockingQueue</code> or another concurrent collection when its operations match the access pattern. A synchronized wrapper protects individual calls, not every multi-step check-then-act workflow.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="java-thread-coordination">
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Coordination and async composition</h3>
+            <table class="notes-table">
+              <thead><tr><th scope="col">API</th><th scope="col">Real-life use</th><th scope="col">Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>BlockingQueue</code></td><td>Orders waiting for consumers</td><td>Coordinates producers and consumers with capacity</td></tr>
+                <tr><td><code>CountDownLatch</code></td><td>Wait for health checks at startup</td><td>One-use gate that opens when a count reaches zero</td></tr>
+                <tr><td><code>Semaphore</code></td><td>Limit partner API calls</td><td>Bounds access to a scarce resource</td></tr>
+                <tr><td><code>CompletableFuture</code></td><td>Combine independent remote calls</td><td>Compose results and failure policies</td></tr>
+              </tbody>
+            </table>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Compose order-page calls</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>ExecutorService io = Executors.newFixedThreadPool(16);
+try {
+    CompletableFuture&lt;Order&gt; order = CompletableFuture.supplyAsync(
+            () -&gt; orderClient.find("O-42"), io);
+    CompletableFuture&lt;Delivery&gt; delivery = CompletableFuture.supplyAsync(
+            () -&gt; deliveryClient.status("O-42"), io);
+
+    OrderPage page = order.thenCombine(delivery, OrderPage::new)
+            .orTimeout(800, TimeUnit.MILLISECONDS)
+            .exceptionally(error -&gt; OrderPage.degraded())
+            .join();
+    System.out.println(page);
+} finally {
+    io.shutdown();
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt><code>thenApply</code>, <code>thenCompose</code> and <code>thenCombine</code></dt>
+              <dd>Use <code>thenApply</code> to transform a completed value, <code>thenCompose</code> to flatten a next asynchronous call and <code>thenCombine</code> to join independent futures. Give blocking work an explicit executor.</dd>
+              <dt>Failure and timeout</dt>
+              <dd>Use <code>exceptionally</code> for a fallback, <code>handle</code> to inspect success or failure and <code>whenComplete</code> for observation. A future does not remove the need for timeouts, cancellation and downstream limits.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="java-thread-virtual">
+            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Virtual threads</h3>
+            <p class="lead">
+              Java 21 virtual threads are lightweight JVM-managed threads intended
+              for large numbers of mostly-blocking tasks. They make synchronous
+              blocking I/O easier to scale; they do not make CPU-bound calculations
+              faster and do not remove database or network limits.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java 21+</span><span class="code-card__compare-label">Virtual-thread-per-task executor</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>try (ExecutorService requests =
+         Executors.newVirtualThreadPerTaskExecutor()) {
+    Future&lt;String&gt; profile = requests.submit(() -&gt; profileClient.find("U-42"));
+    Future&lt;String&gt; orders = requests.submit(() -&gt; orderClient.recent("U-42"));
+
+    System.out.println(profile.get());
+    System.out.println(orders.get());
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>When to use them</dt>
+              <dd>They fit independent tasks that spend most of their time waiting on HTTP, JDBC or file I/O. They are especially useful when a callback-heavy design would make ordinary request code difficult to read.</dd>
+              <dt>What they do not solve</dt>
+              <dd>Virtual threads do not create more CPU cores, database connections or partner-service quota. Keep connection pools, semaphores, timeouts, rate limits and memory budgets.</dd>
+              <dt>Migration rule</dt>
+              <dd>Measure before and after. Check libraries for blocking behavior, monitor pinning and avoid unbounded per-thread resources. A virtual thread is cheap, but its task's memory, connection and remote work still cost resources.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="java-thread-production">
+            <h3 class="pattern-section__title"><span class="pattern-letter">8.</span> Real-world design and failures</h3>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Failure</th><th scope="col">Real-world symptom</th><th scope="col">Prevention</th></tr></thead>
+              <tbody>
+                <tr><td>Deadlock</td><td>Requests stop while threads wait for each other's locks</td><td>Global lock order, short lock scope and timed <code>tryLock</code></td></tr>
+                <tr><td>Pool exhaustion</td><td>Latency rises because every worker waits on one dependency</td><td>Timeouts, bounded queues, bulkheads, metrics and separate pools</td></tr>
+                <tr><td>Thread leak</td><td>Old executors remain alive after a reload or test</td><td>Make ownership explicit and shut down in <code>finally</code></td></tr>
+                <tr><td>Starvation</td><td>One task never receives enough CPU or lock access</td><td>Avoid long holders and use fairness only where it solves a measured problem</td></tr>
+                <tr><td>Silent task failure</td><td>Background work disappears without an alert</td><td>Observe <code>Future</code> failures, log context and expose task metrics</td></tr>
+              </tbody>
+            </table>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Production checklist</h3>
+              <ul class="notes-list">
+                <li>Give every executor a name, capacity limit, owner and shutdown path.</li>
+                <li>Set timeouts for network, queue and future waits.</li>
+                <li>Use immutable data or protect shared invariants explicitly.</li>
+                <li>Do not hold a lock while calling an external service.</li>
+                <li>Capture thread dumps with <code>jcmd &lt;pid&gt; Thread.print</code> when a service is stuck.</li>
+                <li>Track active workers, queue depth, task duration, rejection and cancellation.</li>
+              </ul>
+            </div>
+            <p class="notes-hint">
+              For the longer topic-by-topic reference, see the existing
+              <a href="#adv-threads">Java Threads material in Java Advanced</a>,
+              including detailed coordination, CompletableFuture and failure
+              examples.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="java-thread-interview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">9.</span> Most asked interview questions and answers</h3>
+            <dl class="notes-defs">
+              <dt>Q. What is the difference between a process and a thread?</dt>
+              <dd>A process has its own memory space and operating-system resources. Threads run inside a process, share its heap and resources, and keep separate stacks and execution state.</dd>
+              <dt>Q. What is the difference between <code>start()</code> and <code>run()</code>?</dt>
+              <dd><code>start()</code> creates a new execution path and eventually calls <code>run</code> there. Calling <code>run()</code> directly stays on the current thread and is not concurrent.</dd>
+              <dt>Q. Runnable versus Callable?</dt>
+              <dd><code>Runnable</code> returns no result and cannot declare a checked exception from <code>run</code>. <code>Callable&lt;V&gt;</code> returns a value, can throw and normally produces a <code>Future&lt;V&gt;</code>.</dd>
+              <dt>Q. What does <code>volatile</code> guarantee?</dt>
+              <dd>Visibility and ordering for reads and writes of that field. It does not make <code>count++</code> atomic or protect an invariant involving multiple fields.</dd>
+              <dt>Q. When do you use AtomicInteger instead of synchronized?</dt>
+              <dd>Use an atomic for a small independent compare-and-set or arithmetic update. Use a lock when several fields or steps must change together.</dd>
+              <dt>Q. Does synchronized guarantee visibility?</dt>
+              <dd>Yes. An unlock on a monitor happens-before a later lock on the same monitor, in addition to providing mutual exclusion.</dd>
+              <dt>Q. What is a deadlock?</dt>
+              <dd>A cycle of threads waiting for locks held by one another. Prevent it with a consistent global lock order, short critical sections and timed lock acquisition where appropriate.</dd>
+              <dt>Q. What is the difference between execute and submit?</dt>
+              <dd><code>execute</code> accepts work without returning a result handle. <code>submit</code> returns a <code>Future</code> that carries completion, cancellation and failure information.</dd>
+              <dt>Q. How do you size a thread pool?</dt>
+              <dd>Start near available processors for CPU-bound work. I/O-bound work may use more workers, but the limit must reflect latency, memory and downstream capacity. Measure queue depth and task time.</dd>
+              <dt>Q. What is the difference between shutdown and shutdownNow?</dt>
+              <dd><code>shutdown</code> rejects new tasks and finishes accepted work. <code>shutdownNow</code> requests interruption and returns tasks that did not start; it cannot forcibly stop code that ignores interruption.</dd>
+              <dt>Q. Why are HashMap and ArrayList unsafe for concurrent mutation?</dt>
+              <dd>They do not coordinate concurrent reads and writes. Use immutable snapshots, external locking or a matching concurrent collection such as <code>ConcurrentHashMap</code> or <code>BlockingQueue</code>.</dd>
+              <dt>Q. What is a virtual thread?</dt>
+              <dd>A lightweight JVM-managed thread for high numbers of mostly-blocking tasks. It improves I/O concurrency, not CPU speed, and does not remove database or remote-service limits.</dd>
+              <dt>Q. How should InterruptedException be handled?</dt>
+              <dd>Stop or propagate cancellation, clean up and usually restore the interrupt flag with <code>Thread.currentThread().interrupt()</code>. Never silently swallow the cancellation signal.</dd>
+              <dt>Q. What is the difference between concurrency and parallelism?</dt>
+              <dd>Concurrency means multiple tasks are in progress and may overlap. Parallelism means tasks execute simultaneously on different processors.</dd>
+            </dl>
+          </article>
+
+          <div class="notes-callout notes-callout--remember">
+            <h3>Remember</h3>
+            <p class="notes-remember-punch">
+              Use threads to isolate independent work, executors to control
+              capacity, synchronization to protect shared invariants, timeouts to
+              bound waiting, and metrics to prove that the design works under load.
+            </p>
+          </div>
         </section>
 
       </main>
