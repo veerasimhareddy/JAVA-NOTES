@@ -653,6 +653,14 @@ section p.lead code {
   }
 }
 
+@media (max-width: 767px) {
+  /* Avoid laying out the entire long notes document at first paint. */
+  main > section {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 900px;
+  }
+}
+
 .pattern-section {
   margin-top: 1.75rem;
   padding-top: 1.5rem;
