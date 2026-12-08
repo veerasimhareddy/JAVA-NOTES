@@ -360,8 +360,53 @@
                 </a>
               </li>
               <li>
-                <a class="pattern-index__link" href="#term-compiler">
+                <a class="pattern-index__link" href="#term-class">
                   <span class="pattern-letter">4.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">class</span>
+                    <span class="pattern-index__desc"
+                      >Blueprint that defines an object's state and behavior</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-abstract-class">
+                  <span class="pattern-letter">5.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">abstract class</span>
+                    <span class="pattern-index__desc"
+                      >Partially implemented base class that cannot be instantiated</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-inheritance-composition">
+                  <span class="pattern-letter">6.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">inheritance vs composition</span>
+                    <span class="pattern-index__desc"
+                      >Reuse through an is-a relationship vs a has-a collaborator</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-polymorphism">
+                  <span class="pattern-letter">7.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">polymorphism</span>
+                    <span class="pattern-index__desc"
+                      >One contract with different implementations</span
+                    >
+                  </span>
+                </a>
+              </li>
+
+              <li>
+                <a class="pattern-index__link" href="#term-compiler">
+                  <span class="pattern-letter">8.</span>
                   <span class="pattern-index__body">
                     <span class="pattern-index__name">compiler</span>
                     <span class="pattern-index__desc"
@@ -372,7 +417,7 @@
               </li>
               <li>
                 <a class="pattern-index__link" href="#term-interpreter">
-                  <span class="pattern-letter">5.</span>
+                  <span class="pattern-letter">9.</span>
                   <span class="pattern-index__body">
                     <span class="pattern-index__name">interpreter</span>
                     <span class="pattern-index__desc"
@@ -383,7 +428,7 @@
               </li>
               <li>
                 <a class="pattern-index__link" href="#term-ddl">
-                  <span class="pattern-letter">6.</span>
+                  <span class="pattern-letter">10.</span>
                   <span class="pattern-index__body">
                     <span class="pattern-index__name">DDL</span>
                     <span class="pattern-index__desc"
@@ -394,7 +439,7 @@
               </li>
               <li>
                 <a class="pattern-index__link" href="#term-dml">
-                  <span class="pattern-letter">7.</span>
+                  <span class="pattern-letter">11.</span>
                   <span class="pattern-index__body">
                     <span class="pattern-index__name">DML</span>
                     <span class="pattern-index__desc"
@@ -405,7 +450,7 @@
               </li>
               <li>
                 <a class="pattern-index__link" href="#term-dao">
-                  <span class="pattern-letter">8.</span>
+                  <span class="pattern-letter">12.</span>
                   <span class="pattern-index__body">
                     <span class="pattern-index__name">DAO</span>
                     <span class="pattern-index__desc"
@@ -416,7 +461,7 @@
               </li>
               <li>
                 <a class="pattern-index__link" href="#term-maven">
-                  <span class="pattern-letter">9.</span>
+                  <span class="pattern-letter">13.</span>
                   <span class="pattern-index__body">
                     <span class="pattern-index__name">Maven</span>
                     <span class="pattern-index__desc"
@@ -427,7 +472,7 @@
               </li>
               <li>
                 <a class="pattern-index__link" href="#term-garbage-collector">
-                  <span class="pattern-letter">10.</span>
+                  <span class="pattern-letter">14.</span>
                   <span class="pattern-index__body">
                     <span class="pattern-index__name">garbage collector</span>
                     <span class="pattern-index__desc"
@@ -438,7 +483,7 @@
               </li>
               <li>
                 <a class="pattern-index__link" href="#term-compile-run-time">
-                  <span class="pattern-letter">11.</span>
+                  <span class="pattern-letter">15.</span>
                   <span class="pattern-index__body">
                     <span class="pattern-index__name">compile time vs run time</span>
                     <span class="pattern-index__desc"
@@ -449,7 +494,7 @@
               </li>
               <li>
                 <a class="pattern-index__link" href="#term-overloading-overriding">
-                  <span class="pattern-letter">12.</span>
+                  <span class="pattern-letter">16.</span>
                   <span class="pattern-index__body">
                     <span class="pattern-index__name">method overloading vs overriding</span>
                     <span class="pattern-index__desc"
@@ -460,7 +505,7 @@
               </li>
               <li>
                 <a class="pattern-index__link" href="#term-jdbc-driver">
-                  <span class="pattern-letter">13.</span>
+                  <span class="pattern-letter">17.</span>
                   <span class="pattern-index__body">
                     <span class="pattern-index__name">JDBC driver</span>
                     <span class="pattern-index__desc"
@@ -524,6 +569,86 @@
               <code>public static final</code> by default (constants).<br />
               <strong>JDK examples:</strong> <code>List</code>,
               <code>Runnable</code>, <code>Comparable</code>.
+            </dd>
+
+            <dt id="term-class">class</dt>
+            <dd>
+              <strong>Meaning:</strong> A <strong>class</strong> is a blueprint
+              that defines an object's state and behavior. It can declare fields,
+              constructors, concrete methods, abstract methods, nested types and
+              access rules. A concrete class can be instantiated with
+              <code>new</code>.<br />
+              <strong>Class versus interface:</strong>
+              <table class="notes-table">
+                <thead>
+                  <tr><th scope="col">Point</th><th scope="col">Class</th><th scope="col">Interface</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Purpose</td><td>Defines an object with state and implementation</td><td>Defines a capability or contract</td></tr>
+                  <tr><td>Instantiation</td><td>A concrete class can be created with <code>new</code></td><td>Cannot be instantiated directly</td></tr>
+                  <tr><td>Fields</td><td>Can have mutable or immutable instance fields</td><td>Fields are implicitly <code>public static final</code> constants</td></tr>
+                  <tr><td>Constructors</td><td>Can declare constructors</td><td>Has no constructors</td></tr>
+                  <tr><td>Methods</td><td>Can provide concrete and abstract methods</td><td>Can declare abstract, default, static and private methods</td></tr>
+                  <tr><td>Reuse</td><td>Extends one class</td><td>A class can implement many interfaces</td></tr>
+                  <tr><td>Relationship</td><td>Usually represents “is a kind of” object</td><td>Represents “can do” behavior</td></tr>
+                </tbody>
+              </table>
+              <strong>Example:</strong>
+              <code>class EmailService implements NotificationService { ... }</code>
+              uses a class for implementation and an interface for the contract.
+              Program to the interface when callers need replaceable behavior;
+              use a class when you need shared state, constructors or a concrete
+              implementation.
+            </dd>
+
+            <dt id="term-abstract-class">abstract class</dt>
+            <dd>
+              A class marked <code>abstract</code> that cannot be instantiated
+              directly. It may contain fields, constructors, concrete methods and
+              abstract methods. A subclass must implement its abstract methods
+              before it can be concrete.<br />
+              <strong>Use it when:</strong> closely related subclasses share
+              state or workflow. Choose an interface when you mainly need a
+              capability that unrelated classes can implement. A class can extend
+              only one abstract or concrete class but can implement many
+              interfaces.<br />
+              <strong>Example:</strong>
+              <code>abstract class Payment { abstract void charge(); }</code>
+              defines shared payment behavior while card and UPI subclasses
+              provide their own charging operation.
+            </dd>
+
+            <dt id="term-inheritance-composition">inheritance vs composition</dt>
+            <dd>
+              <strong>Inheritance</strong> models an “is-a” relationship:
+              <code>class Dog extends Animal</code>. The subclass receives an
+              inherited contract and can override behavior, but it becomes coupled
+              to the parent class.<br />
+              <strong>Composition</strong> models a “has-a” relationship: a class
+              stores another object and delegates work to it, such as an
+              <code>OrderService</code> having a <code>PaymentGateway</code>.
+              Composition lets you replace behavior at runtime and usually keeps
+              dependencies more flexible.<br />
+              <strong>Rule of thumb:</strong> Use inheritance for a genuine,
+              stable subtype relationship. Prefer composition for reusable services,
+              policies and behavior that may change independently.
+            </dd>
+
+            <dt id="term-polymorphism">polymorphism</dt>
+            <dd>
+              <strong>Meaning:</strong> One reference type can point to objects of
+              different concrete types, and the correct overridden method runs at
+              runtime. For example,
+              <code>Notification n = new EmailNotification();</code> and
+              <code>Notification n = new SmsNotification();</code> can both call
+              <code>n.send()</code> through the same interface.<br />
+              <strong>Two common forms:</strong> Method overloading is selected at
+              compile time from the parameter list. Method overriding is selected
+              at runtime from the actual object. See
+              <a class="term-link" href="#term-overloading-overriding">method overloading vs overriding</a>.<br />
+              <strong>Why:</strong> Callers depend on a stable interface while
+              implementations can vary, which supports testing, extension and
+              dependency injection.
             </dd>
 
             <dt id="term-compiler">compiler</dt>
