@@ -536,6 +536,28 @@
                   </span>
                 </a>
               </li>
+              <li>
+                <a class="pattern-index__link" href="#term-extends-implements">
+                  <span class="pattern-letter">18.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">extends vs implements</span>
+                    <span class="pattern-index__desc"
+                      >Class inheritance versus fulfilling an interface contract</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-interface-types">
+                  <span class="pattern-letter">19.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">types of interfaces</span>
+                    <span class="pattern-index__desc"
+                      >Regular, functional, marker and sealed interfaces</span
+                    >
+                  </span>
+                </a>
+              </li>
             </ol>
           </nav>
 
@@ -927,6 +949,65 @@
               Authentication errors point to the username, password, database or
               server authentication configuration. Keep credentials in environment
               variables or a secret manager, not in source code or logs.
+            </dd>
+
+            <dt id="term-extends-implements">extends vs implements</dt>
+            <dd>
+              <strong><code>extends</code>:</strong> Defines an inheritance
+              relationship. A class uses <code>extends</code> to inherit from one
+              other class, such as
+              <code>class Dog extends Animal</code>. An interface can also extend
+              one or more interfaces and inherit their contracts.<br />
+              <strong><code>implements</code>:</strong> Defines a contract a class
+              agrees to fulfill. A class uses <code>implements</code> to provide
+              the methods required by one or more interfaces, such as
+              <code>class EmailService implements NotificationService</code>.<br />
+              <strong>Key rule:</strong> A class can extend only one class but can
+              implement multiple interfaces. In one declaration, it can do both:
+              <code>class EmailService extends BaseService implements NotificationService, Auditable</code>.
+              Use <code>extends</code> for an “is-a” parent-child relationship and
+              <code>implements</code> when the class promises a capability or
+              contract.
+            </dd>
+
+            <dt id="term-interface-types">types of interfaces</dt>
+            <dd>
+              Java interfaces can be grouped by the kind of contract they provide:
+              <ul class="notes-list">
+                <li>
+                  <strong>Regular interface:</strong> Defines one or more related
+                  capabilities. It may contain abstract methods and, in modern
+                  Java, <code>default</code>, <code>static</code> and private
+                  methods. Examples include <code>List</code> and
+                  <code>Collection</code>.
+                </li>
+                <li>
+                  <strong>Functional interface:</strong> Has exactly one abstract
+                  method, so it can be implemented with a lambda expression or a
+                  method reference. Use <code>@FunctionalInterface</code> to let
+                  the compiler check the rule. For example,
+                  <code>Predicate&lt;String&gt;</code> has the abstract method
+                  <code>test</code>.
+                </li>
+                <li>
+                  <strong>Marker interface:</strong> Has no abstract methods and
+                  marks a class with a capability or special meaning understood by
+                  Java or a library. Examples include <code>Serializable</code>
+                  and <code>Cloneable</code>.
+                </li>
+                <li>
+                  <strong>Sealed interface:</strong> Restricts which classes or
+                  interfaces may directly implement or extend it. Declare the
+                  permitted types with <code>permits</code>, for example
+                  <code>sealed interface Payment permits CardPayment, CashPayment</code>.
+                  Sealed hierarchies make the allowed type set explicit and work
+                  well with exhaustive pattern matching.
+                </li>
+              </ul>
+              <strong>Important:</strong> These categories can overlap. A sealed
+              interface can also be functional, and a regular interface can extend
+              another interface. Choose the category from the contract you need,
+              not from the interface name alone.
             </dd>
           </dl>
         </section>
@@ -17184,6 +17265,24 @@ public class CopyBinaryFile {
             <code>HashMap</code>. Choose a structure from the operations your
             application performs most often, not from habit.
           </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=vVL6NFzr0Rg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Data Structures explained (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
           <div class="notes-callout notes-callout--analogy">
             <h3>Real-life example: an online shop</h3>
             <p>
