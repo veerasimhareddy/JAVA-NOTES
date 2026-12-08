@@ -24,7 +24,23 @@
         >
         <!-- Live Site Link DO NOT CHANGE THIS LINK-->
       </h1>
-      <span class="badge">Basics</span>
+      <div class="page-header__actions">
+        <span class="badge">Basics</span>
+        <button
+          class="scroll-top"
+          id="scroll-top"
+          type="button"
+          aria-label="Scroll to top"
+          title="Scroll to top"
+          disabled
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m6 11 6-6 6 6" />
+          </svg>
+          <span>Top</span>
+        </button>
+      </div>
     </header>
 
     <a class="notes-file-link" href="https://roadmap.sh/java" target="_blank" rel="noopener noreferrer" aria-label="Open Java Road Map on roadmap.sh">
@@ -23097,5 +23113,6 @@ try {
     <script src="copy.js" defer></script>
     <script src="toc-search.js" defer></script>
     <script src="toc-active.js" defer></script>
+    <script src="scroll-top.js" defer></script>
   </body>
 </html>
