@@ -558,6 +558,17 @@
                   </span>
                 </a>
               </li>
+              <li>
+                <a class="pattern-index__link" href="#term-functional-interface">
+                  <span class="pattern-letter">20.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">functional interface</span>
+                    <span class="pattern-index__desc"
+                      >One abstract method that can be implemented with a lambda</span
+                    >
+                  </span>
+                </a>
+              </li>
             </ol>
           </nav>
 
@@ -1008,6 +1019,29 @@
               interface can also be functional, and a regular interface can extend
               another interface. Choose the category from the contract you need,
               not from the interface name alone.
+            </dd>
+
+            <dt id="term-functional-interface">functional interface</dt>
+            <dd>
+              <strong>Meaning:</strong> An interface with exactly one abstract
+              method. That single method represents one unit of behavior, so the
+              interface can be implemented with a lambda expression or a method
+              reference.<br />
+              <strong>Compiler check:</strong> Add
+              <code>@FunctionalInterface</code> to ask the compiler to verify that
+              the interface has one abstract method. Its <code>default</code>,
+              <code>static</code> and private methods do not count as abstract
+              methods. Methods that match public methods from <code>Object</code>
+              also do not add another abstract-method requirement.<br />
+              <strong>Example:</strong>
+              <code>@FunctionalInterface interface Formatter { String format(String value); }</code>
+              can be used as
+              <code>Formatter upper = value -&gt; value.toUpperCase();</code>.<br />
+              <strong>Common JDK examples:</strong>
+              <code>Predicate&lt;T&gt;</code> returns a boolean,
+              <code>Function&lt;T, R&gt;</code> transforms a value,
+              <code>Consumer&lt;T&gt;</code> performs an action, and
+              <code>Supplier&lt;T&gt;</code> provides a value.
             </dd>
           </dl>
         </section>
