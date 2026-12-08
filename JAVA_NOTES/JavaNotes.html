@@ -329,6 +329,12 @@
               Java Threads
             </a>
           </li>
+          <li>
+            <a href="#solid-principles">
+              <span class="num">41</span>
+              SOLID Principles
+            </a>
+          </li>
     </nav>
 
       <main>
@@ -3212,7 +3218,7 @@ javac -version
             </p>
             <a
               class="notes-file-link"
-              href="../design-patterns/FactoryDemo.java"
+              href="./design-patterns/FactoryDemo.java"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -3287,7 +3293,7 @@ javac -version
               compare <code>AppConfigWithoutSingleton</code> vs
               <code>AppConfigSingleton</code> in <code>main</code>.
             </p>
-            <a class="notes-file-link" href="../design-patterns/SingletonDemo.java" target="_blank" rel="noopener noreferrer">
+            <a class="notes-file-link" href="./design-patterns/SingletonDemo.java" target="_blank" rel="noopener noreferrer">
               <svg class="notes-file-link__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M10 13h4M10 17h4M10 9h1" /></svg>
               SingletonDemo.java
               <svg class="notes-file-link__external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><path d="M15 3h6v6M10 14 21 3" /></svg>
@@ -3479,7 +3485,7 @@ public class PostgresSingletonDemo {
               <code>NewsAgencyWithoutObserver</code> then
               <code>NewsAgency</code> with a subscribe list.
             </p>
-            <a class="notes-file-link" href="../design-patterns/ObserverDemo.java" target="_blank" rel="noopener noreferrer">
+            <a class="notes-file-link" href="./design-patterns/ObserverDemo.java" target="_blank" rel="noopener noreferrer">
               <svg class="notes-file-link__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M10 13h4M10 17h4M10 9h1" /></svg>
               ObserverDemo.java
               <svg class="notes-file-link__external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><path d="M15 3h6v6M10 14 21 3" /></svg>
@@ -3548,7 +3554,7 @@ public class PostgresSingletonDemo {
               fixed combo class first, then stackable
               <code>MilkDecorator</code> / <code>SugarDecorator</code>.
             </p>
-            <a class="notes-file-link" href="../design-patterns/DecoratorDemo.java" target="_blank" rel="noopener noreferrer">
+            <a class="notes-file-link" href="./design-patterns/DecoratorDemo.java" target="_blank" rel="noopener noreferrer">
               <svg class="notes-file-link__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M10 13h4M10 17h4M10 9h1" /></svg>
               DecoratorDemo.java
               <svg class="notes-file-link__external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><path d="M15 3h6v6M10 14 21 3" /></svg>
@@ -23104,6 +23110,415 @@ try {
               Use threads to isolate independent work, executors to control
               capacity, synchronization to protect shared invariants, timeouts to
               bound waiting, and metrics to prove that the design works under load.
+            </p>
+          </div>
+        </section>
+
+        <section id="solid-principles">
+          <h2>41. SOLID Principles</h2>
+          <p class="lead">
+            <strong>SOLID</strong> is a group of five object-oriented design
+            principles. They help Java code stay easier to change, test and extend
+            as requirements grow. SOLID is guidance, not a rule that every class
+            must follow mechanically. Apply the principle when it reduces coupling
+            or makes a responsibility clearer.
+          </p>
+
+          <div class="notes-callout notes-callout--analogy">
+            <h3>Real-life example: an order platform</h3>
+            <p>
+              An order platform calculates totals, charges payments, saves data,
+              sends notifications and exposes HTTP responses. If one class owns
+              every concern, a small change becomes risky. SOLID helps separate
+              those reasons to change, define small contracts and inject the
+              collaborators that each use case needs.
+            </p>
+          </div>
+
+          <nav class="pattern-index" aria-label="SOLID Principles topics">
+            <h3 class="pattern-index__heading">Jump to a principle</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#solid-overview"><span class="pattern-letter">0.</span><span class="pattern-index__body"><span class="pattern-index__name">SOLID overview</span><span class="pattern-index__desc">What the five principles solve together</span></span></a></li>
+              <li><a class="pattern-index__link" href="#solid-srp"><span class="pattern-letter">S.</span><span class="pattern-index__body"><span class="pattern-index__name">Single Responsibility Principle</span><span class="pattern-index__desc">One reason for a class to change</span></span></a></li>
+              <li><a class="pattern-index__link" href="#solid-ocp"><span class="pattern-letter">O.</span><span class="pattern-index__body"><span class="pattern-index__name">Open/Closed Principle</span><span class="pattern-index__desc">Extend behavior without rewriting stable code</span></span></a></li>
+              <li><a class="pattern-index__link" href="#solid-lsp"><span class="pattern-letter">L.</span><span class="pattern-index__body"><span class="pattern-index__name">Liskov Substitution Principle</span><span class="pattern-index__desc">Subtypes must honor the parent contract</span></span></a></li>
+              <li><a class="pattern-index__link" href="#solid-isp"><span class="pattern-letter">I.</span><span class="pattern-index__body"><span class="pattern-index__name">Interface Segregation Principle</span><span class="pattern-index__desc">Prefer small client-specific interfaces</span></span></a></li>
+              <li><a class="pattern-index__link" href="#solid-dip"><span class="pattern-letter">D.</span><span class="pattern-index__body"><span class="pattern-index__name">Dependency Inversion Principle</span><span class="pattern-index__desc">High-level policy depends on abstractions</span></span></a></li>
+              <li><a class="pattern-index__link" href="#solid-practices"><span class="pattern-letter">✓</span><span class="pattern-index__body"><span class="pattern-index__name">Applying SOLID together</span><span class="pattern-index__desc">Trade-offs, code smells and review checklist</span></span></a></li>
+              <li><a class="pattern-index__link" href="#solid-interview"><span class="pattern-letter">?</span><span class="pattern-index__body"><span class="pattern-index__name">Interview questions and answers</span><span class="pattern-index__desc">Frequently asked SOLID questions</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="solid-overview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">0.</span> SOLID overview</h3>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Letter</th><th scope="col">Principle</th><th scope="col">Main question</th><th scope="col">Useful result</th></tr></thead>
+              <tbody>
+                <tr><td><strong>S</strong></td><td>Single Responsibility</td><td>Does this class have one clear reason to change?</td><td>Smaller, focused classes</td></tr>
+                <tr><td><strong>O</strong></td><td>Open/Closed</td><td>Can new behavior be added without editing stable behavior?</td><td>Safer extension points</td></tr>
+                <tr><td><strong>L</strong></td><td>Liskov Substitution</td><td>Can every subtype be used wherever its parent is expected?</td><td>Reliable polymorphism</td></tr>
+                <tr><td><strong>I</strong></td><td>Interface Segregation</td><td>Are clients forced to depend on methods they do not use?</td><td>Small, meaningful contracts</td></tr>
+                <tr><td><strong>D</strong></td><td>Dependency Inversion</td><td>Does policy depend on replaceable abstractions rather than details?</td><td>Testable and adaptable architecture</td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt>SOLID is about coupling</dt>
+              <dd>The principles reduce the number of reasons one change forces edits elsewhere. They encourage boundaries where business policy can remain stable while databases, gateways, formats and frameworks change.</dd>
+              <dt>SOLID is not a class-count target</dt>
+              <dd>Creating an interface and class for every method can make a small application harder to understand. Start with a clear responsibility and introduce an abstraction when a real variation, test seam or integration boundary exists.</dd>
+              <dt>Related Java concepts</dt>
+              <dd>SOLID uses classes, interfaces, composition, polymorphism, dependency injection and design patterns. Review <a href="#term-class">class versus interface</a>, <a href="#term-inheritance-composition">inheritance versus composition</a> and <a href="#spring-ioc">Spring dependency injection</a> alongside this section.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="solid-srp">
+            <h3 class="pattern-section__title"><span class="pattern-letter">S.</span> Single Responsibility Principle</h3>
+            <p class="lead">
+              A class should have one responsibility and one primary reason to
+              change. “Responsibility” means a cohesive business or technical
+              concern, not simply one method. A class can have several methods if
+              those methods belong to the same concern.
+            </p>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: invoice processing</h3>
+              <p>
+                An invoice service that calculates totals, formats PDF output,
+                writes to a database and emails the customer changes for four
+                unrelated reasons. Split those concerns so a tax-rule change does
+                not require testing PDF rendering and SMTP code.
+              </p>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Before: multiple responsibilities</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class InvoiceService {
+    void createInvoice(Order order) {
+        BigDecimal total = calculateTotal(order); // business rule
+        saveToDatabase(order, total);             // persistence
+        renderPdf(order, total);                  // presentation
+        sendEmail(order.customerEmail());         // notification
+    }
+}</code></pre></div>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">After: focused responsibilities</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class InvoiceCalculator {
+    BigDecimal total(Order order) { /* business rules */ }
+}
+
+class InvoiceRepository {
+    void save(Invoice invoice) { /* persistence */ }
+}
+
+class InvoicePdfRenderer {
+    byte[] render(Invoice invoice) { /* presentation */ return new byte[0]; }
+}
+
+class InvoiceNotification {
+    void send(Invoice invoice) { /* delivery */ }
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>Signs of an SRP violation</dt>
+              <dd>A class has unrelated imports, long methods with unrelated phases, many reasons to edit, or a name such as <code>OrderManager</code>, <code>Utils</code> or <code>ApplicationHelper</code> that hides several responsibilities.</dd>
+              <dt>SRP and services</dt>
+              <dd>A service can coordinate a use case and still have one responsibility: application orchestration. SRP does not require every method to become a separate class; keep operations that change for the same reason together.</dd>
+              <dt>Benefit</dt>
+              <dd>Focused classes are easier to test, reuse and replace. They also reduce merge conflicts because unrelated changes do not meet in one large file.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="solid-ocp">
+            <h3 class="pattern-section__title"><span class="pattern-letter">O.</span> Open/Closed Principle</h3>
+            <p class="lead">
+              Software entities should be open for extension but closed for
+              modification. Stable code should expose an extension point so a new
+              behavior can be added through a new implementation instead of a
+              growing chain of conditionals.
+            </p>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: payment methods</h3>
+              <p>
+                A checkout initially supports cards and later adds UPI and wallet
+                payments. If every new option requires editing a large
+                <code>if/else</code> method, the checkout is fragile. A payment
+                interface lets each new gateway be added independently.
+              </p>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Strategy extension point</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface PaymentGateway {
+    PaymentResult charge(Money amount);
+}
+
+final class CardGateway implements PaymentGateway {
+    public PaymentResult charge(Money amount) { return PaymentResult.success(); }
+}
+
+final class WalletGateway implements PaymentGateway {
+    public PaymentResult charge(Money amount) { return PaymentResult.success(); }
+}
+
+final class Checkout {
+    private final PaymentGateway gateway;
+
+    Checkout(PaymentGateway gateway) {
+        this.gateway = gateway;
+    }
+
+    PaymentResult pay(Money amount) {
+        return gateway.charge(amount);
+    }
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>Where the extension lives</dt>
+              <dd>Common extension points are interfaces, abstract classes, composition, configuration and registries. The existing <a href="#gof-strategy">Strategy pattern</a> is a direct way to select interchangeable behavior.</dd>
+              <dt>Do not force OCP too early</dt>
+              <dd>Predict every variation incorrectly and the abstraction becomes harder than the original code. First identify a repeated change or a real product boundary, then stabilize the interface around it.</dd>
+              <dt>Closed does not mean frozen</dt>
+              <dd>Bug fixes and changes to a well-designed abstraction are still allowed. The principle means common extensions should not require risky edits to proven core logic.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="solid-lsp">
+            <h3 class="pattern-section__title"><span class="pattern-letter">L.</span> Liskov Substitution Principle</h3>
+            <p class="lead">
+              Objects of a subtype must be usable anywhere the parent type is
+              expected without breaking the caller's assumptions. A subtype must
+              honor the parent's preconditions, postconditions and behavioral
+              promises, not merely match the method signatures.
+            </p>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: storage providers</h3>
+              <p>
+                A <code>FileStore</code> and an <code>S3Store</code> can implement
+                a storage contract. If the contract says <code>save</code> returns
+                only after the object can be read, an implementation that returns
+                before the data is durable violates the caller's expectation even
+                if the Java method compiles.
+              </p>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Violation: subtype changes the contract</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface WritableFile {
+    void write(byte[] data);
+}
+
+final class ReadOnlyFile implements WritableFile {
+    public void write(byte[] data) {
+        throw new UnsupportedOperationException();
+    }
+}</code></pre></div>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Better: model separate capabilities</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface ReadableFile {
+    byte[] read();
+}
+
+interface WritableFile extends ReadableFile {
+    void write(byte[] data);
+}
+
+final class ReadOnlyFile implements ReadableFile {
+    public byte[] read() { return new byte[0]; }
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>Common violations</dt>
+              <dd>A subtype throws “not supported” for a valid parent operation, strengthens input requirements, returns weaker guarantees, changes expected exception behavior or violates important invariants.</dd>
+              <dt>Inheritance is not the only issue</dt>
+              <dd>LSP applies to interface implementations and dependency substitutions too. A fake repository that behaves unlike the real repository can violate the same contract in tests.</dd>
+              <dt>How to fix a violation</dt>
+              <dd>Redesign the parent contract, split capabilities into smaller interfaces, use composition or choose a more accurate abstraction. Do not force unrelated types into one hierarchy.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="solid-isp">
+            <h3 class="pattern-section__title"><span class="pattern-letter">I.</span> Interface Segregation Principle</h3>
+            <p class="lead">
+              Clients should not be forced to depend on methods they do not use.
+              Prefer several small, focused interfaces over one large interface
+              that every implementation must carry.
+            </p>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: office devices</h3>
+              <p>
+                A simple receipt printer can print but cannot scan or fax. A large
+                <code>OfficeMachine</code> interface forces fake or unsupported
+                methods on it. Split the capabilities so each device implements
+                only what it actually provides.
+              </p>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Before: fat interface</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface OfficeMachine {
+    void print(Document document);
+    void scan(Document document);
+    void fax(Document document);
+}
+
+final class ReceiptPrinter implements OfficeMachine {
+    public void print(Document document) { /* works */ }
+    public void scan(Document document) { throw new UnsupportedOperationException(); }
+    public void fax(Document document) { throw new UnsupportedOperationException(); }
+}</code></pre></div>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">After: focused interfaces</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface Printer {
+    void print(Document document);
+}
+
+interface Scanner {
+    Document scan();
+}
+
+interface Fax {
+    void fax(Document document);
+}
+
+final class ReceiptPrinter implements Printer {
+    public void print(Document document) { /* works */ }
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>Signs of a fat interface</dt>
+              <dd>Implementations contain empty methods, throw <code>UnsupportedOperationException</code>, depend on unrelated modules or receive a large interface when they use only one method.</dd>
+              <dt>Benefits</dt>
+              <dd>Small interfaces reduce coupling, make mocks simpler and make the required dependency visible. They also support more precise permissions and adapters.</dd>
+              <dt>Do not split every method automatically</dt>
+              <dd>Methods that always change together can remain together. Split an interface when clients or implementations have different capabilities or change independently.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="solid-dip">
+            <h3 class="pattern-section__title"><span class="pattern-letter">D.</span> Dependency Inversion Principle</h3>
+            <p class="lead">
+              High-level business policy should not depend directly on low-level
+              implementation details. Both should depend on abstractions, and
+              details should implement the abstraction required by the policy.
+            </p>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: order notifications</h3>
+              <p>
+                The order use case should not construct an SMTP client or depend
+                on a specific email vendor. It should depend on a notification
+                contract. Production wiring can provide email, while a unit test
+                provides an in-memory fake.
+              </p>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Before: high-level code creates details</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class OrderService {
+    private final SmtpEmailClient email = new SmtpEmailClient();
+
+    void place(Order order) {
+        // business rules...
+        email.send(order.customerEmail(), "Order placed");
+    }
+}</code></pre></div>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">After: constructor injection</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface NotificationSender {
+    void send(String recipient, String message);
+}
+
+class OrderService {
+    private final NotificationSender notifications;
+
+    OrderService(NotificationSender notifications) {
+        this.notifications = notifications;
+    }
+
+    void place(Order order) {
+        // business rules...
+        notifications.send(order.customerEmail(), "Order placed");
+    }
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>What is inverted?</dt>
+              <dd>Without DIP, high-level policy controls which concrete database, email or HTTP class gets created. With DIP, the stable policy defines the interface it needs, and infrastructure details implement that interface.</dd>
+              <dt>DIP and dependency injection</dt>
+              <dd>Dependency inversion is a design principle. Dependency injection is a technique for supplying the implementation from outside. Spring constructor injection is one practical way to apply DIP.</dd>
+              <dt>Abstractions should belong to the consumer</dt>
+              <dd>Define an interface around the operations the use case needs, not around every method offered by a third-party SDK. An adapter can translate that small port to the external detail.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="solid-practices">
+            <h3 class="pattern-section__title"><span class="pattern-letter">✓</span> Applying SOLID together</h3>
+            <p class="notes-hint">
+              The principles reinforce one another. A focused service (SRP) can
+              depend on a small gateway interface (ISP and DIP), select a new
+              implementation through composition (OCP), and rely on every gateway
+              implementation honoring the same behavior (LSP).
+            </p>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Code smell</th><th scope="col">Possible principle</th><th scope="col">Useful response</th></tr></thead>
+              <tbody>
+                <tr><td>One class calculates, saves, logs and sends email</td><td>SRP</td><td>Separate responsibilities and let an application service coordinate them.</td></tr>
+                <tr><td>Every new type requires editing a long switch</td><td>OCP</td><td>Introduce a strategy, factory, registry or polymorphic implementation.</td></tr>
+                <tr><td>Subclass throws for a valid parent method</td><td>LSP</td><td>Split the contract or redesign the hierarchy.</td></tr>
+                <tr><td>Implementations contain unused methods</td><td>ISP</td><td>Split the interface by client capability.</td></tr>
+                <tr><td>Business code calls <code>new</code> for database or vendor clients</td><td>DIP</td><td>Inject a small application-owned abstraction.</td></tr>
+              </tbody>
+            </table>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Code-review checklist</h3>
+              <ol class="notes-list">
+                <li>Can I name the class's main responsibility in one sentence?</li>
+                <li>What kinds of change would force this class to be edited?</li>
+                <li>Can new behavior be added without modifying stable policy code?</li>
+                <li>Does every implementation honor the interface's behavioral contract?</li>
+                <li>Are clients depending on methods and details they do not need?</li>
+                <li>Can a unit test supply a fake dependency without starting infrastructure?</li>
+              </ol>
+            </div>
+            <p class="notes-hint">
+              SOLID works best with cohesion, composition and clear boundaries. It
+              does not justify abstractions that have no second implementation or
+              no meaningful variation. Prefer the simplest design that keeps the
+              next likely change local.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="solid-interview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">?</span> SOLID interview questions and answers</h3>
+            <dl class="notes-defs">
+              <dt>Q. What does SOLID stand for?</dt>
+              <dd>Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation and Dependency Inversion.</dd>
+              <dt>Q. Is Single Responsibility the same as one method per class?</dt>
+              <dd>No. It means the class has one cohesive responsibility and one primary reason to change. Several methods can belong together when they support the same responsibility.</dd>
+              <dt>Q. How do you apply Open/Closed in Java?</dt>
+              <dd>Define a stable abstraction and add new implementations, strategies, handlers or adapters instead of modifying a large conditional each time a supported behavior grows.</dd>
+              <dt>Q. What is a practical Liskov violation?</dt>
+              <dd>A subtype that throws <code>UnsupportedOperationException</code> for a valid parent operation, strengthens input requirements or changes promised behavior cannot safely replace the parent.</dd>
+              <dt>Q. What is the difference between ISP and SRP?</dt>
+              <dd>SRP focuses on reasons a class changes. ISP focuses on the clients of an interface and prevents them from depending on methods they do not use. A large interface can cause several classes to violate both.</dd>
+              <dt>Q. What is the difference between DIP and dependency injection?</dt>
+              <dd>DIP is the design principle that policy depends on abstractions rather than details. Dependency injection is a construction technique that supplies those abstractions from outside the class.</dd>
+              <dt>Q. Does every class need an interface?</dt>
+              <dd>No. Add an interface when there is meaningful substitution, a boundary to isolate, a testing seam or multiple implementations. An interface with no useful abstraction can add noise.</dd>
+              <dt>Q. Is composition always better than inheritance?</dt>
+              <dd>No, but composition is often less coupled. Use inheritance for a genuine stable subtype relationship with substitutable behavior. Use composition when behavior should vary independently or be replaced at runtime.</dd>
+              <dt>Q. Can SOLID make a project over-engineered?</dt>
+              <dd>Yes. Applying every principle before the design has a real change or variation can create unnecessary interfaces and indirection. Use the principles to localize actual change, not to maximize abstraction.</dd>
+              <dt>Q. How does SOLID improve testing?</dt>
+              <dd>Focused classes need smaller test setups, interfaces allow fakes or mocks, dependency inversion removes hard-coded infrastructure, and LSP makes substitute implementations behave predictably.</dd>
+              <dt>Q. Which SOLID principle is most important?</dt>
+              <dd>There is no universal winner. Cohesive responsibilities and clear dependencies are a useful starting point, then apply the other principles where extension, substitution or client coupling creates a real problem.</dd>
+            </dl>
+          </article>
+
+          <div class="notes-callout notes-callout--remember">
+            <h3>SOLID mental model</h3>
+            <p class="notes-remember-punch">
+              Keep responsibilities cohesive, extend through stable contracts,
+              preserve subtype behavior, expose only needed interfaces and inject
+              replaceable details into business policy.
             </p>
           </div>
         </section>
