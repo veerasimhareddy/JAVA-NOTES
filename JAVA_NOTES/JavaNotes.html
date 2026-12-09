@@ -350,6 +350,12 @@
               Java Interfaces
             </a>
           </li>
+          <li>
+            <a href="#java-this-keyword">
+              <span class="num">43</span>
+              Java this Keyword
+            </a>
+          </li>
     </nav>
 
       <main>
@@ -606,6 +612,17 @@
                   </span>
                 </a>
               </li>
+              <li>
+                <a class="pattern-index__link" href="#term-string-constant-pool">
+                  <span class="pattern-letter">23.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">String constant pool</span>
+                    <span class="pattern-index__desc"
+                      >Shared storage for string literals and interned strings</span
+                    >
+                  </span>
+                </a>
+              </li>
             </ol>
           </nav>
 
@@ -615,15 +632,69 @@
               <strong>Meaning:</strong> Belongs to the
               <strong>class</strong>, not to a single object. There is one shared
               copy for all instances (or even when no object exists).<br />
-              <strong>Why:</strong> Lets the JVM call
-              <code>main</code> without doing <code>new MyApp()</code> first;
-              lets you share counters, constants, or utility methods on the
-              class.<br />
+              <strong>Static variable:</strong> A class-level field with one
+              shared value for the class. Every object sees the same variable, so
+              changing it through one reference changes what other objects see.
+              Access it through the class name, such as
+              <code>Counter.total</code>. Use mutable static state carefully
+              because it behaves like shared global state.<br />
+              <strong>Static method:</strong> A class-level method that can be
+              called through the class name without creating an object, such as
+              <code>Math.max(...)</code> or <code>MyApp.start()</code>. It has no
+              <code>this</code> reference and cannot directly access instance
+              fields or instance methods. It can directly use static members.<br />
+              <strong>Static block:</strong>A block written as
+              <code>static { ... }</code> that runs once when the JVM initializes
+              the class, before the class is used to create objects or access
+              static members. Static fields and static blocks run from top to
+              bottom in the order they appear. Use a static block for one-time
+              class setup, but avoid slow or failure-prone work when a normal
+              method or explicit initialization is clearer.<br />
               <strong>Examples:</strong>
-              <code>public static void main(...)</code>,
-              <code>Math.max(...)</code>, <code>static final</code> constants.<br />
+              <code>public static void main(...)</code> and
+              <code>static final</code> constants.<br />
               <strong>Rule of thumb:</strong> Non-static methods need an object
-              (<code>this</code>); static methods do not.
+              (<code>this</code>); static methods do not. Use static members for
+              behavior or data that belongs to the class as a whole, not to one
+              object's state.
+              <div class="notes-videos">
+                <h3 class="notes-subtitle">Supporting videos</h3>
+                <ul class="notes-videos__list">
+                  <li>
+                    <a
+                      class="notes-videos__link"
+                      href="https://www.youtube.com/watch?v=7HYaQOyvw7Q&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=39"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                      <span>Static variable reference (YouTube)</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      class="notes-videos__link"
+                      href="https://www.youtube.com/watch?v=zySudOTN05I&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=40"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                      <span>Static methods reference (YouTube)</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      class="notes-videos__link"
+                      href="https://www.youtube.com/watch?v=_7q4kMfJPDw&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=41"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                      <span>Static block reference (YouTube)</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </dd>
 
             <dt id="term-bean">bean</dt>
@@ -1136,6 +1207,42 @@
               behavior, native libraries, file paths, environment variables and
               external dependencies can still affect an application. Write
               portable code and test it on every platform you support.
+            </dd>
+
+            <dt id="term-string-constant-pool">String constant pool</dt>
+            <dd>
+              <strong>Meaning:</strong> The String constant pool is a shared area
+              managed by the JVM for string literals and strings that are
+              explicitly interned. Equal literals can refer to one pooled
+              <code>String</code> object, which avoids creating duplicate objects
+              for the same text.<br />
+              <strong>Example:</strong>
+              <code>String a = "hello";</code> and
+              <code>String b = "hello";</code> normally refer to the same pooled
+              object, so <code>a == b</code> is <code>true</code>. By contrast,
+              <code>new String("hello")</code> creates a separate object, so use
+              <code>a.equals(b)</code> to compare string content rather than
+              <code>==</code>.<br />
+              <strong><code>intern()</code>:</strong> Returns the canonical pooled
+              representation of a string. Use it deliberately; ordinary string
+              literals are already handled by the pool, and unnecessary
+              interning can increase memory pressure.<br />
+              <div class="notes-videos">
+                <h3 class="notes-subtitle">Supporting video</h3>
+                <ul class="notes-videos__list">
+                  <li>
+                    <a
+                      class="notes-videos__link"
+                      href="https://www.youtube.com/watch?v=JjIewPuyexA&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=37"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                      <span>String Constant Pool reference (YouTube)</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </dd>
           </dl>
         </section>
@@ -7299,6 +7406,23 @@ jmap -dump:live,format=b,file=heap.hprof &lt;pid&gt;   # heap dump</pre>
             has methods for searching, comparing, slicing and converting text.
           </p>
 
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=JjIewPuyexA&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=37"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Strings reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
           <h3 class="notes-subtitle">Key facts</h3>
           <dl class="notes-defs">
             <dt>Immutable</dt>
@@ -8068,6 +8192,32 @@ public class StringExtractDemo {
             <h3 class="pattern-section__title">
               <span class="pattern-letter">6.</span> StringBuilder and StringBuffer
             </h3>
+            <div class="notes-videos">
+              <h3 class="notes-subtitle">Supporting video</h3>
+              <ul class="notes-videos__list">
+                <li>
+                  <a
+                    class="notes-videos__link"
+                    href="https://www.youtube.com/watch?v=WQ4aA4-MESE&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=38"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                    <span>StringBuilder and StringBuffer reference (YouTube)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Which one should you use?</h3>
+              <p>
+                Use immutable <code>String</code> for text that does not need to
+                change. Use <code>StringBuilder</code> for repeated changes such
+                as building text in a loop; it is the usual fast, non-thread-safe
+                choice. Use <code>StringBuffer</code> only when its synchronized
+                methods are specifically required for shared mutable text.
+              </p>
+            </div>
             <dl class="notes-defs">
               <dt>Why they exist</dt>
               <dd>
@@ -9845,6 +9995,23 @@ public class WhileDemo {
             an array or collection without an index.
           </p>
 
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=KcJX6XGmB-o&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=35"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java For Loop reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
           <h3 class="notes-subtitle">Order of execution</h3>
           <ol class="notes-list">
             <li><strong>init</strong> runs once at the start.</li>
@@ -10225,6 +10392,23 @@ public class ForDemo {
             <code>0</code>. The array itself is an <strong>object</strong> on
             the heap, and the size is set when it is created and never changes.
           </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=82z4XJx6y3M&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=33"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Arrays reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
 
           <h3 class="notes-subtitle">Java arrays vs JavaScript arrays</h3>
           <table class="notes-table">
@@ -15970,6 +16154,71 @@ public class AccountDemo {
     }
 }</code></pre></div>
             </div>
+            <h4 class="notes-subtitle">Getters and setters</h4>
+            <p>
+              A <strong>getter</strong> returns a controlled view of a private
+              field. A <strong>setter</strong> changes that field through a method
+              that can validate the new value. They preserve encapsulation because
+              callers do not access the field directly, but a setter should exist
+              only when changing the value is valid for the object's design.
+            </p>
+            <div class="notes-videos">
+              <h3 class="notes-subtitle">Supporting video</h3>
+              <ul class="notes-videos__list">
+                <li>
+                  <a
+                    class="notes-videos__link"
+                    href="https://www.youtube.com/watch?v=VCHq1FEbZ3I&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=43"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                    <span>Encapsulation, getters and setters (YouTube)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class UserProfile {
+    private String email;
+    private int age;
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        if (email == null || !email.contains("@")) {
+            throw new IllegalArgumentException("invalid email");
+        }
+        this.email = email;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        if (age &lt; 0) {
+            throw new IllegalArgumentException("age cannot be negative");
+        }
+        this.age = age;
+    }
+}
+
+UserProfile profile = new UserProfile();
+profile.setEmail("person@example.com");
+profile.setAge(25);
+System.out.println(profile.getEmail());</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              A getter does not have to expose mutable internal state directly.
+              For a mutable list, return an unmodifiable view or a defensive copy.
+              An immutable field may have a getter and no setter, while a balance
+              often needs operations such as <code>deposit</code> and
+              <code>withdraw</code> instead of a public <code>setBalance</code>.
+            </p>
             <h4 class="notes-subtitle">Interview questions</h4>
             <dl class="notes-defs">
               <dt>Q. Is encapsulation the same as data hiding?</dt>
@@ -24180,6 +24429,177 @@ public record Cancelled(String reason) implements DeliveryStatus {}</code></pre>
                 or a common implementation.</strong>
               </p>
             </div>
+          </article>
+        </section>
+        <section id="java-this-keyword">
+          <h2>43. Java <code>this</code> Keyword</h2>
+          <p class="lead">
+            The <code>this</code> keyword refers to the current object inside an
+            instance constructor or instance method. It helps Java distinguish
+            object fields from parameters, chain constructors, pass the current
+            object to another method and return the current object for fluent
+            calls.
+          </p>
+
+          <nav class="pattern-index" aria-label="Java this keyword topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#this-current-object"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Current object reference</span><span class="pattern-index__desc">Access the object that received the call</span></span></a></li>
+              <li><a class="pattern-index__link" href="#this-shadowing"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Field and parameter shadowing</span><span class="pattern-index__desc">Use this.field when names are the same</span></span></a></li>
+              <li><a class="pattern-index__link" href="#this-constructor-chaining"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Constructor chaining</span><span class="pattern-index__desc">Call another constructor with this()</span></span></a></li>
+              <li><a class="pattern-index__link" href="#this-passing-returning"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Passing and returning this</span><span class="pattern-index__desc">Share the current object and build fluent APIs</span></span></a></li>
+              <li><a class="pattern-index__link" href="#this-interview"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Interview questions</span><span class="pattern-index__desc">Rules and common mistakes</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="this-current-object">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Current object reference</h3>
+            <p>
+              When an instance method is called, Java supplies the object before
+              the dot as the current object. Inside that method,
+              <code>this</code> refers to that object. It is an implicit reference
+              in ordinary instance calls, so you usually write
+              <code>name</code> instead of <code>this.name</code> when there is no
+              ambiguity.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class Lamp {
+    private boolean on;
+
+    void turnOn() {
+        this.on = true;
+    }
+
+    void printState() {
+        System.out.println(this.on);
+    }
+}
+
+Lamp lamp = new Lamp();
+lamp.turnOn(); // inside turnOn(), this refers to lamp</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="this-shadowing">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Field and parameter shadowing</h3>
+            <p>
+              A constructor or method parameter can have the same name as an
+              instance field. The parameter is the nearest name in that scope, so
+              <code>this.field</code> clearly means the field belonging to the
+              current object.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class User {
+    private String name;
+
+    User(String name) {
+        this.name = name; // field = parameter
+    }
+
+    void rename(String name) {
+        this.name = name;
+    }
+
+    String getName() {
+        return this.name;
+    }
+}</code></pre></div>
+            </div>
+            <p>
+              Without <code>this</code>, <code>name = name</code> assigns the
+              parameter to itself and leaves the field unchanged. Using a
+              consistent field-and-parameter naming convention plus
+              <code>this.field = field</code> makes constructors easier to read.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="this-constructor-chaining">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Constructor chaining with <code>this()</code></h3>
+            <p>
+              Inside a constructor, <code>this(...)</code> calls another
+              constructor in the same class. It must be the first statement, and
+              one constructor can call only one other constructor. Constructor
+              chaining keeps initialization rules in one place.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class Product {
+    private final String name;
+    private final int quantity;
+
+    Product(String name) {
+        this(name, 1); // must be the first statement
+    }
+
+    Product(String name, int quantity) {
+        this.name = name;
+        this.quantity = quantity;
+    }
+}</code></pre></div>
+            </div>
+            <p>
+              A constructor cannot use both <code>this(...)</code> and
+              <code>super(...)</code> as its first statement. Java also rejects
+              direct or indirect constructor cycles such as
+              <code>A() { this(1); }</code> and <code>A(int n) { this(); }</code>.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="this-passing-returning">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Passing and returning <code>this</code></h3>
+            <p>
+              You can pass <code>this</code> when another method needs the current
+              object. You can also return <code>this</code> from an instance method
+              to support method chaining. Do not let an object escape from its
+              constructor before it is fully initialized.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class SearchRequest {
+    private String query;
+    private int limit;
+
+    SearchRequest query(String query) {
+        this.query = query;
+        return this;
+    }
+
+    SearchRequest limit(int limit) {
+        this.limit = limit;
+        return this;
+    }
+
+    void sendTo(Logger logger) {
+        logger.log(this); // pass the current request
+    }
+}
+
+SearchRequest request = new SearchRequest()
+    .query("java")
+    .limit(10);</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="this-interview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Interview questions</h3>
+            <dl class="notes-defs">
+              <dt>What does <code>this</code> refer to?</dt>
+              <dd>It refers to the current object inside an instance constructor or instance method. In <code>account.deposit()</code>, <code>this</code> inside <code>deposit</code> refers to <code>account</code>.</dd>
+              <dt>Why write <code>this.name = name</code>?</dt>
+              <dd>The left side selects the current object's field, while the right side selects the parameter. It resolves name shadowing.</dd>
+              <dt>Can a static method use <code>this</code>?</dt>
+              <dd>No. A static method belongs to the class and can run without an object, so there is no current object and no <code>this</code> reference.</dd>
+              <dt>What is the difference between <code>this()</code> and <code>this</code>?</dt>
+              <dd><code>this</code> refers to the current object. <code>this()</code> calls another constructor in the same class and must be the first statement of a constructor.</dd>
+              <dt>Can <code>this()</code> and <code>super()</code> be used together?</dt>
+              <dd>Not directly. Both must be the first constructor statement, so choose one. A constructor called with <code>this()</code> can eventually delegate to a superclass constructor through <code>super()</code>.</dd>
+              <dt>Can you reassign <code>this</code>?</dt>
+              <dd>No. <code>this</code> is a final reference to the current object. You can change the object's mutable fields, but you cannot make <code>this</code> refer to another object.</dd>
+              <dt>Is <code>this</code> required for every instance field access?</dt>
+              <dd>No. Use it when names are ambiguous, when passing or returning the current object, or when explicitness improves readability. Java can resolve an unshadowed field name without it.</dd>
+            </dl>
           </article>
         </section>
 
