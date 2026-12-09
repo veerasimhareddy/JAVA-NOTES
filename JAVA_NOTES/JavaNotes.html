@@ -584,6 +584,28 @@
                   </span>
                 </a>
               </li>
+              <li>
+                <a class="pattern-index__link" href="#term-jshell">
+                  <span class="pattern-letter">21.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">jshell</span>
+                    <span class="pattern-index__desc"
+                      >Java's interactive shell for trying code snippets</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-platform-independent">
+                  <span class="pattern-letter">22.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">platform independent</span>
+                    <span class="pattern-index__desc"
+                      >Compile once to bytecode and run with a suitable JVM</span
+                    >
+                  </span>
+                </a>
+              </li>
             </ol>
           </nav>
 
@@ -686,6 +708,22 @@
               <code>abstract class Payment { abstract void charge(); }</code>
               defines shared payment behavior while card and UPI subclasses
               provide their own charging operation.
+              <div class="notes-videos">
+                <h3 class="notes-subtitle">Supporting video</h3>
+                <ul class="notes-videos__list">
+                  <li>
+                    <a
+                      class="notes-videos__link"
+                      href="https://www.youtube.com/watch?v=VJh2u7NLLDg&amp;t=377s"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                      <span>Abstract Class explained (YouTube)</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </dd>
 
             <dt id="term-inheritance-composition">inheritance vs composition</dt>
@@ -1058,6 +1096,47 @@
               <code>Consumer&lt;T&gt;</code> performs an action, and
               <code>Supplier&lt;T&gt;</code> provides a value.
             </dd>
+
+            <dt id="term-jshell">jshell</dt>
+            <dd>
+              <strong>Meaning:</strong> <code>jshell</code> is the Java Read-Eval-Print
+              Loop (REPL), included with the JDK since Java 9. It lets you enter
+              expressions, statements, methods and class declarations interactively
+              without creating a complete source file or writing a
+              <code>main</code> method first.<br />
+              <strong>Start it:</strong> Run <code>jshell</code> in a terminal. For
+              example, enter <code>int total = 10 + 20;</code> and then
+              <code>total</code> to evaluate the stored variable. Snippets remain
+              available in the current session and are compiled as you enter them.<br />
+              <strong>Useful commands:</strong> Use <code>/help</code> for help,
+              <code>/vars</code> to list variables, <code>/methods</code> to list
+              methods, <code>/list</code> to show entered snippets,
+              <code>/reset</code> to clear the session and <code>/exit</code> to
+              leave JShell. Commands start with <code>/</code>; Java code does not.<br />
+              <strong>Use it for:</strong> learning Java syntax, checking an API,
+              testing a small expression and exploring an idea quickly. Use a
+              normal source file and build tool for production code, tests and
+              repeatable application builds.
+            </dd>
+
+            <dt id="term-platform-independent">platform independent</dt>
+            <dd>
+              <strong>Meaning:</strong> Java source code is compiled into
+              platform-neutral <strong>bytecode</strong> in a <code>.class</code>
+              file. A suitable Java Virtual Machine (JVM) on Windows, macOS,
+              Linux or another supported platform reads that bytecode and executes
+              it using the platform's runtime services. This is the idea behind
+              “write once, run anywhere.”<br />
+              <strong>How it works:</strong>
+              <code>javac Hello.java</code> produces <code>Hello.class</code>.
+              The same class file can run with <code>java Hello</code> on another
+              operating system when a compatible JRE or JDK is installed.<br />
+              <strong>Important limit:</strong> Java is not completely independent
+              of its environment. The installed Java version, operating-system
+              behavior, native libraries, file paths, environment variables and
+              external dependencies can still affect an application. Write
+              portable code and test it on every platform you support.
+            </dd>
           </dl>
         </section>
 
@@ -1105,6 +1184,42 @@
             Every Java program starts with a class and a
             <code>main</code> method — the entry point the JVM runs.
           </p>
+
+          <div class="notes-callout notes-callout--analogy">
+            <h3>Why Hello World has a class and a <code>main</code> method</h3>
+            <p>
+              The JVM looks for the <code>main</code> method as the starting point
+              of a traditional console application. Java is an object-oriented
+              language: objects are created from classes, and classes group the
+              state and behavior of those objects. That is why the first program
+              places its <code>main</code> method inside a class such as
+              <code>HelloWorld</code>.
+            </p>
+            <p>
+              The JVM can call <code>main</code> without creating a
+              <code>HelloWorld</code> object because <code>main</code> is
+              <code>static</code>. The class provides the structure, and the
+              static method provides the entry point.
+            </p>
+          </div>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=NHrsLjhjmi4&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>JVM and JDK reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
           <div class="code-card">
             <div class="code-card__header">
               <div class="code-card__title">
@@ -2212,6 +2327,17 @@ public class FolderClassLoader extends ClassLoader {
                 >
                   <span class="notes-videos__icon" aria-hidden="true">▶</span>
                   <span>Video 2: Supporting example (YouTube Short)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=NHrsLjhjmi4&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>JVM and JDK reference (YouTube)</span>
                 </a>
               </li>
             </ul>
@@ -3993,6 +4119,17 @@ final class SimpleCircuitBreaker {
                   <span>Java Variables explained (YouTube)</span>
                 </a>
               </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=9RCuKrze_-k&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=5"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Variables reference (YouTube)</span>
+                </a>
+              </li>
             </ul>
           </div>
           <p class="lead">
@@ -4527,6 +4664,34 @@ public class FinalDemo {
             named place, and the data type is what it can store.
           </p>
 
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting videos</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=Le25I331_yU&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Data Types reference 1 (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=iZXLCM5bzRI&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Data Types reference 2 (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
           <h3 class="notes-subtitle">The 8 primitive types</h3>
           <table class="notes-table">
             <thead>
@@ -5014,6 +5179,23 @@ public class VarDemo {
             <code>Dog</code>). Casting never changes the object itself. It
             only changes how the compiler (and the value) is treated.
           </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=CPk8pffKV64&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Type Casting reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
 
           <h3 class="notes-subtitle">Quick comparison</h3>
           <table class="notes-table">
@@ -6398,6 +6580,23 @@ jmap -dump:live,format=b,file=heap.hprof &lt;pid&gt;   # heap dump</pre>
             <code>+</code> is the operator and <code>a</code> and
             <code>b</code> are the operands.
           </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=flWjzwzgybI&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Operators reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
 
           <h3 class="notes-subtitle">Quick comparison</h3>
           <table class="notes-table">
@@ -9073,6 +9272,23 @@ public class StringExtractDemo {
             expressions</strong> (arrow form that returns a value), and
             <strong>pattern matching</strong>.
           </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=AZb1wLIQ1R4&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=17"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Modern Java Switch reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
 
           <h3 class="notes-subtitle">Allowed types and version history</h3>
           <dl class="notes-defs">
@@ -14378,6 +14594,23 @@ public class ReturnLambda {
             domain, keep related data and behavior together, and create many
             consistent objects without repeating code.
           </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=Znmz_WxMxp4&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=23"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Classes reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
 
           <nav class="pattern-index" aria-label="Java Classes topics">
             <h3 class="pattern-index__heading">Jump to a topic</h3>
