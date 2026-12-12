@@ -368,6 +368,18 @@
               Java Anonymous Objects
             </a>
           </li>
+          <li>
+            <a href="#java-access-modifiers">
+              <span class="num">46</span>
+              Java Access Modifiers
+            </a>
+          </li>
+          <li>
+            <a href="#java-final-keyword">
+              <span class="num">47</span>
+              Java final Keyword
+            </a>
+          </li>
     </nav>
 
       <main>
@@ -11357,6 +11369,121 @@ for (...) {           // the labeled statement
             </tbody>
           </table>
 
+          <h3 class="notes-subtitle">Wildcard imports do not include sub-packages</h3>
+          <p class="notes-hint">
+            <code>import java.util.*;</code> imports types directly inside
+            <code>java.util</code>. It does not import types from
+            <code>java.util.concurrent</code>, so those classes need their own
+            import statements.
+          </p>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"><code>import java.util.*;                       // List, ArrayList, etc.
+import java.util.concurrent.ExecutorService; // sub-package: import separately
+import java.util.concurrent.Executors;
+
+public class ImportExample {
+    public static void main(String[] args) {
+        List&lt;String&gt; names = new ArrayList&lt;&gt;();
+        names.add("Asha");
+
+        ExecutorService pool = Executors.newSingleThreadExecutor();
+        pool.shutdown();
+
+        System.out.println(names);
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Common package import questions</h3>
+          <dl class="notes-defs">
+            <dt>Why cannot we use <code>import java.*;</code> to import every Java package?</dt>
+            <dd>
+              Wildcard imports are not recursive. <code>import java.*;</code>
+              would refer only to types directly inside the top-level
+              <code>java</code> package; it does not include
+              <code>java.util</code>, <code>java.io</code>,
+              <code>java.time</code> or any other sub-package. Import the package
+              you need, such as <code>import java.util.*;</code>, and remember
+              that this still does not import <code>java.util.concurrent</code>.
+              Java's package tree is a namespace structure, not one package that
+              can be imported recursively.
+            </dd>
+            <dt>Why is <code>System</code> not imported manually in every Java file?</dt>
+            <dd>
+              <code>System</code> is the class <code>java.lang.System</code>, and
+              Java automatically makes every type in <code>java.lang</code>
+              available to every compilation unit. That is why code can use
+              <code>System.out</code>, <code>String</code>, <code>Math</code>,
+              <code>Object</code> and <code>Integer</code> without writing an
+              import. You may write <code>import java.lang.System;</code>, but it
+              is redundant. This automatic import applies to
+              <code>java.lang</code>, not to every package under
+              <code>java</code>.
+            </dd>
+          </dl>
+
+          <h3 class="notes-subtitle">Where to find and add Java libraries</h3>
+          <p>
+            Java has two common library sources. The <strong>JDK API</strong>
+            provides standard packages such as <code>java.lang</code>,
+            <code>java.util</code>, <code>java.io</code> and
+            <code>java.time</code>. Refer to the official Java API documentation
+            to find their packages and classes. These libraries come with the
+            JDK, so you do not add a Maven dependency for them.
+          </p>
+          <p>
+            <strong>Third-party libraries</strong> are published in repositories.
+            <a href="https://central.sonatype.com/" target="_blank" rel="noopener noreferrer">Maven Central</a>
+            is a common repository for Java and JVM libraries. Search for a
+            library by its <code>groupId</code>, <code>artifactId</code> and
+            version. Add the dependency to <code>pom.xml</code>; Maven downloads
+            the jar and its transitive dependencies, then puts them on the
+            compile and runtime classpaths.
+          </p>
+          <div class="notes-callout notes-callout--remember">
+            <h3>Import versus dependency</h3>
+            <p>
+              An <code>import</code> only lets source code use a class by its
+              simple name. It does not download a library. First declare the
+              dependency in the build, then import the package or class in Java
+              source code.
+            </p>
+          </div>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="code-card__lang">Maven</span>
+              </div>
+              <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.apache.commons&lt;/groupId&gt;
+    &lt;artifactId&gt;commons-lang3&lt;/artifactId&gt;
+    &lt;version&gt;VERSION_FROM_MAVEN_CENTRAL&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+            </div>
+          </div>
+          <p class="notes-hint">
+            In a real project, copy the coordinates and a current version from
+            the library's documentation or Maven Central rather than guessing
+            them. Run <code>mvn dependency:tree</code> to inspect the resolved
+            dependency graph and <code>mvn compile</code> to verify that the
+            compiler can find the imported classes. Modular applications may also
+            need a matching <code>requires</code> entry in
+            <code>module-info.java</code>.
+          </p>
+
           <h3 class="notes-subtitle">Example 1: using built-in packages</h3>
           <div class="code-card">
             <div class="code-card__header">
@@ -16417,6 +16544,22 @@ class FullTimeEmployee extends Employee {
 
           <article class="pattern-section" id="oop-polymorphism">
             <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Polymorphism</h3>
+            <div class="notes-videos">
+              <h3 class="notes-subtitle">Supporting video</h3>
+              <ul class="notes-videos__list">
+                <li>
+                  <a
+                    class="notes-videos__link"
+                    href="https://www.youtube.com/watch?v=6U-0aUBiO5A&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=57"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                    <span>Java Polymorphism reference (YouTube)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: paying at a store</h3>
               <p>
@@ -16426,14 +16569,102 @@ class FullTimeEmployee extends Employee {
                 its own operation. One interface, many forms, is polymorphism.
               </p>
             </div>
+            <h4 class="notes-subtitle">Types of polymorphism</h4>
+            <table class="notes-table">
+              <thead>
+                <tr><th scope="col">Type</th><th scope="col">Also called</th><th scope="col">Resolved when</th><th scope="col">Main mechanism</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Compile-time polymorphism</td><td>Static polymorphism</td><td>Compile time</td><td>Method overloading</td></tr>
+                <tr><td>Runtime polymorphism</td><td>Dynamic polymorphism</td><td>Runtime</td><td>Method overriding through inheritance or interfaces</td></tr>
+              </tbody>
+            </table>
             <dl class="notes-defs">
-              <dt>Runtime polymorphism</dt>
-              <dd>A parent or interface reference points to a child object, and an overridden instance method is selected using the real object at runtime. This is also called dynamic method dispatch.</dd>
-              <dt>Compile-time polymorphism</dt>
-              <dd>Method overloading gives one name several parameter lists. The compiler selects the overload from the declared argument types before the program runs.</dd>
-              <dt>Why it is required</dt>
-              <dd>Client code depends on a stable contract instead of every concrete class. You can add a new payment implementation without changing the checkout service, reducing conditional logic and making testing easier.</dd>
+              <dt>Compile-time polymorphism: method overloading</dt>
+              <dd>
+                Multiple methods have the same name but different parameter lists
+                in one class or hierarchy. The compiler selects an overload from
+                the number, types and declared types of the arguments before the
+                program runs. Changing only the return type does not create a
+                valid overload. This gives one readable operation name to several
+                related input forms.
+              </dd>
+              <dt>Runtime polymorphism: method overriding</dt>
+              <dd>
+                A subclass or interface implementation provides a method with the
+                same signature as an inherited instance method. A parent or
+                interface reference can point to different objects, and the JVM
+                selects the implementation from the actual object at runtime.
+                This runtime selection is called <strong>dynamic method
+                dispatch</strong>. Use <code>@Override</code> so the compiler
+                verifies the intended relationship. This lets client code depend
+                on a stable contract while implementations vary.
+                For example, <code>Animal animal = new Dog();
+                animal.speak();</code> runs <code>Dog.speak()</code>, even though
+                the reference type is <code>Animal</code>.
+              </dd>
+              <dt>What is not runtime polymorphism?</dt>
+              <dd>
+                Fields are hidden rather than overridden, and static methods are
+                hidden rather than dynamically dispatched. Private and final
+                methods cannot be overridden. Runtime polymorphism applies to
+                eligible instance methods.
+              </dd>
             </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: compile-time polymorphism</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class Printer {
+    void print(int value) {
+        System.out.println("number: " + value);
+    }
+
+    void print(String value) {
+        System.out.println("text: " + value);
+    }
+}
+
+Printer printer = new Printer();
+printer.print(10);       // compiler chooses print(int)
+printer.print("Java");  // compiler chooses print(String)</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Dynamic method dispatch example</h4>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: runtime polymorphism</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class Animal {
+    void speak() {
+        System.out.println("some animal sound");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void speak() {
+        System.out.println("woof");
+    }
+}
+
+class Cat extends Animal {
+    @Override
+    void speak() {
+        System.out.println("meow");
+    }
+}
+
+Animal animal = new Dog();
+animal.speak(); // woof: JVM dispatches to Dog.speak()
+
+animal = new Cat();
+animal.speak(); // meow: JVM dispatches to Cat.speak()</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              In the dynamic-dispatch example above, the compiler checks that
+              <code>speak()</code> exists on the <code>Animal</code> reference.
+              At runtime, the JVM sees whether the object is a
+              <code>Dog</code> or <code>Cat</code> and dispatches to that object's
+              overridden method. The payment example shows the same rule through
+              an interface reference.
+            </p>
+            <h4 class="notes-subtitle">Interface-based dynamic dispatch example</h4>
             <div class="code-card">
               <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
               <div class="code-card__body"><pre class="code-block"><code>interface Payment {
@@ -25017,6 +25248,359 @@ task.run();</code></pre></div>
               <dd>No. It is still an ordinary object created by <code>new</code>. When no reachable reference remains, it may later be collected by the garbage collector.</dd>
               <dt>When should you avoid an anonymous object?</dt>
               <dd>Avoid it when the object has meaningful state, must be reused, needs debugging or logging later, or should be passed to multiple operations. A named variable communicates those intentions better.</dd>
+            </dl>
+          </article>
+        </section>
+        <section id="java-access-modifiers">
+          <h2>46. Java Access Modifiers</h2>
+          <p class="lead">
+            Access modifiers control where a class, field, constructor or method
+            can be used. They define the visibility boundary of a type and help
+            encapsulate implementation details. Java has four member access
+            levels: <code>private</code>, package-private, <code>protected</code>
+            and <code>public</code>.
+          </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=mlVYooy93sE&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=56"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Access Modifiers reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java Access Modifiers topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#access-levels"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">The four access levels</span><span class="pattern-index__desc">Private, package-private, protected and public</span></span></a></li>
+              <li><a class="pattern-index__link" href="#access-comparison"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Visibility comparison</span><span class="pattern-index__desc">What each caller can access</span></span></a></li>
+              <li><a class="pattern-index__link" href="#access-examples"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Examples</span><span class="pattern-index__desc">Encapsulation and package boundaries</span></span></a></li>
+              <li><a class="pattern-index__link" href="#access-interview"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Interview questions</span><span class="pattern-index__desc">Rules and common mistakes</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="access-levels">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> The four access levels</h3>
+            <dl class="notes-defs">
+              <dt><code>private</code></dt>
+              <dd>Visible only inside the class that declares it. Use it for internal fields, helper methods and implementation details that callers should not access directly.</dd>
+              <dt>Package-private</dt>
+              <dd>
+                No modifier is written. For example,
+                <code>void validate() { ... }</code> is a package-private method.
+                The method can be called by any class in the same package, but it
+                cannot be called by a class in a different package. This is useful
+                for helper methods that are shared by package classes but should
+                not be part of the public API. It is also called default access,
+                although it is not the same as the <code>default</code> keyword on
+                an interface method.
+              </dd>
+              <dt><code>protected</code></dt>
+              <dd>Visible in the declaring package and in subclasses outside that package. Cross-package subclass access follows inheritance rules; unrelated classes in another package cannot access it just because it is protected.</dd>
+              <dt><code>public</code></dt>
+              <dd>Visible wherever the declaring type is accessible. A public top-level class must be in a file with the same name as the class.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>// File: com/example/billing/ValidationRules.java
+package com.example.billing;
+
+class ValidationRules {
+    static boolean validAmount(int cents) {
+        return cents &gt; 0; // package-private method
+    }
+}
+
+// File: com/example/billing/InvoiceService.java
+package com.example.billing;
+
+public class InvoiceService {
+    public boolean canCreateInvoice(int cents) {
+        return ValidationRules.validAmount(cents); // same package: allowed
+    }
+}
+
+// A class in com.example.web cannot call
+// ValidationRules.validAmount(cents) directly.</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="access-comparison">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Visibility comparison</h3>
+            <table class="notes-table">
+              <thead>
+                <tr><th scope="col">Modifier</th><th scope="col">Same class</th><th scope="col">Same package</th><th scope="col">Subclass in another package</th><th scope="col">Unrelated class in another package</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>private</code></td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+                <tr><td>Package-private</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+                <tr><td><code>protected</code></td><td>Yes</td><td>Yes</td><td>Yes, through inheritance</td><td>No</td></tr>
+                <tr><td><code>public</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes, if the type is accessible</td></tr>
+              </tbody>
+            </table>
+            <p>
+              For top-level classes, Java permits only <code>public</code> or
+              package-private access. A top-level class cannot be declared
+              <code>private</code> or <code>protected</code>; those modifiers are
+              available for nested classes and members.
+            </p>
+            <h4 class="notes-subtitle">Detailed access matrix</h4>
+            <table class="notes-table">
+              <thead>
+                <tr>
+                  <th scope="col">Access location</th>
+                  <th scope="col"><code>public</code></th>
+                  <th scope="col"><code>protected</code></th>
+                  <th scope="col">Package-private / default</th>
+                  <th scope="col"><code>private</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Same class</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td>Same package subclass</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+                <tr><td>Same package non-subclass</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+                <tr><td>Different package subclass</td><td>Yes</td><td>Yes, through inheritance</td><td>No</td><td>No</td></tr>
+                <tr><td>Different package non-subclass</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+              </tbody>
+            </table>
+            <p class="notes-hint">
+              The <code>protected</code> entry for a subclass in another package
+              means access through inheritance, such as a subclass using
+              <code>this.protectedField</code>. It does not give every unrelated
+              class in that package unrestricted access to the member.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="access-examples">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Examples</h3>
+            <p>
+              Keep state private and expose a small public API. A method can
+              validate input before changing a field, while package-private
+              helpers can support collaboration inside one package.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>package com.example.accounts;
+
+public class Account {
+    private final String id;       // only Account can access directly
+    private int cents;
+    static final int MAX_CENTS = 1_000_000; // package-private constant
+
+    public Account(String id) {
+        this.id = id;
+    }
+
+    public int getCents() {
+        return cents;
+    }
+
+    public void deposit(int amount) {
+        if (amount &lt;= 0 || cents + amount &gt; MAX_CENTS) {
+            throw new IllegalArgumentException("invalid amount");
+        }
+        cents += amount;
+    }
+
+    protected String internalId() {
+        return id; // available to package code and subclasses
+    }
+}
+
+// Another class in com.example.accounts can use MAX_CENTS,
+// but an unrelated class cannot read account.id directly.</code></pre></div>
+            </div>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Least visibility first</h3>
+              <p class="notes-remember-punch">
+                <strong>Start with <code>private</code>, expose a method only when
+                callers need it, use package-private for package internals, and
+                make an API <code>public</code> deliberately.</strong>
+              </p>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="access-interview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Interview questions</h3>
+            <dl class="notes-defs">
+              <dt>What is the default access modifier in Java?</dt>
+              <dd>Java has no <code>default</code> modifier keyword for package-private members. If no access modifier is written, the member is visible only within its package.</dd>
+              <dt>Can a top-level class be private?</dt>
+              <dd>No. A top-level class can be public or package-private. Private and protected classes are allowed only as nested classes.</dd>
+              <dt>Can a private method be overridden?</dt>
+              <dd>No. A private method is not visible to subclasses, so a same-named method in a subclass is a new method, not an override.</dd>
+              <dt>Can a protected member be accessed from any subclass?</dt>
+              <dd>Yes, but a subclass in another package accesses it through inheritance, not as an unrestricted member of any unrelated object.</dd>
+              <dt>Why should fields usually be private?</dt>
+              <dd>Private fields prevent uncontrolled changes. Public methods can validate values, preserve invariants and let the implementation change without breaking callers.</dd>
+              <dt>Does <code>public</code> mean every code path can use a class?</dt>
+              <dd>No. The class itself must be accessible, and modules, packages, constructors and runtime security or dependency configuration can still limit actual use.</dd>
+            </dl>
+          </article>
+        </section>
+        <section id="java-final-keyword">
+          <h2>47. Java <code>final</code> Keyword</h2>
+          <p class="lead">
+            The <code>final</code> keyword prevents a declaration from changing in
+            a specific way. A final variable cannot be assigned again, a final
+            method cannot be overridden, and a final class cannot be extended.
+            These are separate rules; <code>final</code> does not automatically
+            make every object or field immutable.
+          </p>
+
+          <nav class="pattern-index" aria-label="Java final keyword topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#final-variable"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Final variables</span><span class="pattern-index__desc">Assign once and do not reassign</span></span></a></li>
+              <li><a class="pattern-index__link" href="#final-method"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Final methods</span><span class="pattern-index__desc">Prevent overriding in subclasses</span></span></a></li>
+              <li><a class="pattern-index__link" href="#final-class"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Final classes</span><span class="pattern-index__desc">Prevent inheritance</span></span></a></li>
+              <li><a class="pattern-index__link" href="#final-interview"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Interview questions</span><span class="pattern-index__desc">References, constants and inheritance rules</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="final-variable">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Final variables</h3>
+            <p>
+              A final variable can be assigned only once. The assignment can
+              happen at the declaration, in an instance initializer, in a static
+              initializer or in every constructor path for a blank final field.
+              After assignment, Java rejects another assignment to that variable.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class User {
+    private final String id; // blank final field
+    private final int createdYear = 2026;
+
+    User(String id) {
+        this.id = id; // assigned once in the constructor
+    }
+
+    String getId() {
+        return id;
+    }
+}
+
+final int maxRetries = 3;
+// maxRetries = 4; // compile-time error</code></pre></div>
+            </div>
+            <p>
+              A final reference cannot point to a different object, but the object
+              it references may still be mutable. For example,
+              <code>final List&lt;String&gt; names</code> cannot refer to a new list,
+              but the existing list can still change unless it is made
+              unmodifiable or the class protects it.
+            </p>
+            <div class="notes-callout notes-callout--remember">
+              <h3><code>final</code> reference is not the same as immutable object</h3>
+              <p>
+                <code>final User user</code> prevents reassigning
+                <code>user</code>. It does not prevent a non-final field inside
+                that <code>User</code> object from changing.
+              </p>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="final-method">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Final methods</h3>
+            <p>
+              A final instance method can be inherited, but a subclass cannot
+              override it. Use a final method when a class must preserve a piece
+              of behavior or an invariant while still allowing the class itself to
+              be extended.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class ReportService {
+    public final void generateReport() {
+        loadData();
+        formatReport();
+        saveReport();
+    }
+
+    protected void formatReport() {
+        // subclasses may customize this step
+    }
+
+    private void loadData() { }
+    private void saveReport() { }
+}
+
+class AuditedReportService extends ReportService {
+    // Cannot override generateReport(), but can override formatReport().
+    @Override
+    protected void formatReport() {
+        System.out.println("audited format");
+    }
+}</code></pre></div>
+            </div>
+            <p>
+              A final method may be overloaded with a different parameter list,
+              but that is a new method, not an override. A private method is not
+              visible to subclasses and a static method is hidden rather than
+              overridden, so those methods do not need <code>final</code> for the
+              same dynamic-dispatch rule.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="final-class">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Final classes</h3>
+            <p>
+              A final class cannot be extended. No subclass can change its
+              inherited behavior because no subclass can exist. Use a final class
+              when the type's design, security boundary or invariants must not be
+              changed through inheritance.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>final class IdGenerator {
+    private static long nextId = 1;
+
+    private IdGenerator() {
+        // prevent creating generator objects
+    }
+
+    static synchronized long next() {
+        return nextId++;
+    }
+}
+
+// class CustomGenerator extends IdGenerator {} // compile-time error</code></pre></div>
+            </div>
+            <p>
+              Common JDK final classes include <code>String</code> and wrapper
+              classes such as <code>Integer</code>. A final class can still have
+              mutable fields unless its own design prevents mutation. If you need
+              controlled extension, consider a sealed class instead of final.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="final-interview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Interview questions</h3>
+            <dl class="notes-defs">
+              <dt>What does <code>final</code> mean for a variable?</dt>
+              <dd>The variable can be assigned only once. For a reference, the reference cannot change, but the referenced object may still be mutable.</dd>
+              <dt>What is a blank final variable?</dt>
+              <dd>A final field declared without an initial value. It must be assigned exactly once before the constructor finishes, on every valid constructor path.</dd>
+              <dt>Can a final method be overloaded?</dt>
+              <dd>Yes. A method with the same name but a different parameter list is an overload, not an override, so it is allowed.</dd>
+              <dt>Can a final method be overridden?</dt>
+              <dd>No. The compiler rejects an override in a subclass. The method can still be inherited and called.</dd>
+              <dt>Can a final class have subclasses?</dt>
+              <dd>No. Declaring a class final prevents every form of class inheritance from it.</dd>
+              <dt>Does final make a class immutable?</dt>
+              <dd>No. Final prevents reassignment or inheritance depending on where it is used. Immutability also requires private state, no exposing mutators, safe construction and appropriate handling of mutable fields.</dd>
+              <dt>What is the difference between final and finally?</dt>
+              <dd><code>final</code> restricts reassignment, overriding or inheritance. <code>finally</code> is a block used with exception handling that normally runs after a <code>try</code> or <code>catch</code> block.</dd>
             </dl>
           </article>
         </section>
