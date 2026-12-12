@@ -416,6 +416,7 @@
               Java Annotations
             </a>
           </li>
+          // User input in Java
         </ol>
     </nav>
 
@@ -16924,6 +16925,50 @@ public class OopTogetherDemo {
                   <span>Multiple catch blocks in Java (YouTube)</span>
                 </a>
               </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=IBttEEFkH_Y&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=81"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Exception hierarchy in Java (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=kAOYeVYtukY&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=82"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>throw keyword in Java (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=V_jVp6WdW0Y&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=83"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Custom exceptions in Java (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=y7C2dRC9C44&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=84"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Ducking exceptions with throws in Java (YouTube)</span>
+                </a>
+              </li>
             </ul>
           </div>
           <p class="lead">
@@ -16951,10 +16996,13 @@ public class OopTogetherDemo {
             <ol class="pattern-index__list">
               <li><a class="pattern-index__link" href="#error-debugging"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Java debugging</span><span class="pattern-index__desc">Find the cause instead of guessing</span></span></a></li>
               <li><a class="pattern-index__link" href="#error-types"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Java errors and exceptions</span><span class="pattern-index__desc">Understand compile-time, runtime and logical failures</span></span></a></li>
-              <li><a class="pattern-index__link" href="#error-handling"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">try, catch, finally, throw and throws</span><span class="pattern-index__desc">Handle and communicate failures</span></span></a></li>
-              <li><a class="pattern-index__link" href="#error-multiple"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Multiple exceptions</span><span class="pattern-index__desc">Catch alternatives without hiding defects</span></span></a></li>
-              <li><a class="pattern-index__link" href="#error-resources"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">try-with-resources</span><span class="pattern-index__desc">Close files, streams and database resources safely</span></span></a></li>
-              <li><a class="pattern-index__link" href="#error-custom"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Custom exceptions and best practices</span><span class="pattern-index__desc">Model meaningful failures</span></span></a></li>
+              <li><a class="pattern-index__link" href="#error-hierarchy"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Exception hierarchy</span><span class="pattern-index__desc">Throwable, Error, Exception and runtime branches</span></span></a></li>
+              <li><a class="pattern-index__link" href="#error-handling"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">try, catch, finally, throw and throws</span><span class="pattern-index__desc">Handle and communicate failures</span></span></a></li>
+              <li><a class="pattern-index__link" href="#error-throw"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">The throw keyword</span><span class="pattern-index__desc">Raise an exception deliberately with a message</span></span></a></li>
+              <li><a class="pattern-index__link" href="#error-multiple"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Multiple exceptions</span><span class="pattern-index__desc">Catch alternatives without hiding defects</span></span></a></li>
+              <li><a class="pattern-index__link" href="#error-resources"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">try-with-resources</span><span class="pattern-index__desc">Close files, streams and database resources safely</span></span></a></li>
+              <li><a class="pattern-index__link" href="#error-custom"><span class="pattern-letter">8.</span><span class="pattern-index__body"><span class="pattern-index__name">Custom exceptions and best practices</span><span class="pattern-index__desc">Model meaningful failures</span></span></a></li>
+              <li><a class="pattern-index__link" href="#error-ducking"><span class="pattern-letter">9.</span><span class="pattern-index__body"><span class="pattern-index__name">Ducking exceptions with throws</span><span class="pattern-index__desc">Pass checked exceptions to the caller</span></span></a></li>
             </ol>
           </nav>
 
@@ -17103,8 +17151,58 @@ public class ExceptionCategoryDemo {
             </dl>
           </article>
 
+          <article class="pattern-section" id="error-hierarchy">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Exception hierarchy in Java</h3>
+            <p>
+              Java exceptions and errors are objects in one inheritance tree. The
+              root is <code>Object</code>, followed by <code>Throwable</code>.
+              <code>Throwable</code> has two important direct branches:
+              <code>Error</code> for serious JVM or environment problems and
+              <code>Exception</code> for conditions an application may handle.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Hierarchy tree</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>Object
+└── Throwable
+    ├── Error                         serious JVM or environment problem
+    │   ├── ThreadDeath
+    │   ├── VirtualMachineError
+    │   │   ├── OutOfMemoryError
+    │   │   └── StackOverflowError
+    │   └── AssertionError
+    │
+    └── Exception                     application-level failure
+        ├── RuntimeException          unchecked exception
+        │   ├── ArithmeticException
+        │   ├── ArrayIndexOutOfBoundsException
+        │   └── NullPointerException
+        │
+        └── Other Exception types     checked exceptions
+            ├── IOException
+            ├── SQLException
+            └── ClassNotFoundException</code></pre></div>
+            </div>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Branch</th><th scope="col">Meaning</th><th scope="col">Compiler rule</th></tr></thead>
+              <tbody>
+                <tr><td><code>Error</code></td><td>Serious problem such as memory exhaustion or a broken JVM assumption</td><td>No catch-or-declare requirement; usually do not catch for ordinary recovery</td></tr>
+                <tr><td><code>RuntimeException</code></td><td>Unchecked exception often caused by invalid input, invalid state or a programming defect</td><td>May be caught, but the compiler does not require catch or <code>throws</code></td></tr>
+                <tr><td>Other <code>Exception</code></td><td>Checked condition such as an unavailable file or database failure</td><td>Must be caught or declared with <code>throws</code></td></tr>
+              </tbody>
+            </table>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Do not treat every Throwable as the same</h3>
+              <p>
+                Catch an exception only when the current layer can recover, add
+                useful context or translate it. Catching <code>Throwable</code>
+                also catches serious <code>Error</code> values and can leave an
+                application running in an unsafe state.
+              </p>
+            </div>
+          </article>
+
           <article class="pattern-section" id="error-handling">
-            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> <code>try</code>, <code>catch</code>, <code>finally</code>, <code>throw</code> and <code>throws</code></h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> <code>try</code>, <code>catch</code>, <code>finally</code>, <code>throw</code> and <code>throws</code></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: handling a payment failure</h3>
               <p>
@@ -17216,8 +17314,57 @@ static String loadReport(Path path) {
             </dl>
           </article>
 
+          <article class="pattern-section" id="error-throw">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> The <code>throw</code> keyword in Java</h3>
+            <p>
+              Use <code>throw</code> when the current code detects a condition
+              that should be reported as an exception. It creates or rethrows one
+              exception object and transfers control to the nearest compatible
+              <code>catch</code> block. A message passed to the exception
+              constructor explains what went wrong.
+            </p>
+            <dl class="notes-defs">
+              <dt><code>throw</code> versus <code>throws</code></dt>
+              <dd><code>throw</code> is an executable statement that raises one exception object. <code>throws</code> is part of a method signature and tells callers that an exception may escape. <code>throws</code> does not raise an exception by itself.</dd>
+              <dt>Throwing from an <code>if</code> block</dt>
+              <dd>Use an <code>if</code> condition to validate an input or business rule. If the rule fails, throw deliberately so the surrounding catch logic handles the failure instead of continuing with invalid state.</dd>
+              <dt>Passing a message</dt>
+              <dd>Pass a safe, useful message to the exception constructor. The catch block can print it with <code>e.getMessage()</code>. Do not include passwords, tokens or other secrets in exception messages.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>static void validateAge(int age) {
+    if (age &lt; 18) {
+        throw new IllegalArgumentException(
+            "Age must be at least 18, but received: " + age
+        );
+    }
+    System.out.println("Age accepted");
+}
+
+try {
+    validateAge(15);
+} catch (IllegalArgumentException e) {
+    System.out.println("Validation failed: " + e.getMessage());
+}
+
+// Output:
+// Validation failed: Age must be at least 18, but received: 15</code></pre></div>
+            </div>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Force the catch path intentionally</h3>
+              <p>
+                Throwing inside an <code>if</code> block is the normal way to
+                force a catch path for a known invalid condition. The catch block
+                should then recover, show a safe message, record the event or
+                rethrow a more meaningful exception. Do not throw merely to hide a
+                normal branch that could be handled with ordinary control flow.
+              </p>
+            </div>
+          </article>
+
           <article class="pattern-section" id="error-multiple">
-            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Handling multiple exceptions</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Handling multiple exceptions</h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: importing a customer record</h3>
               <p>
@@ -17256,6 +17403,9 @@ static String loadReport(Path path) {
         int[] nums = { 10, 20, 30 };
 
         try {
+            if (i == 0) {
+                throw new ArithmeticException("i cannot be zero");
+            }
             int result = 18 / i;
             System.out.println(result);
             System.out.println(nums[5]);
@@ -17319,7 +17469,7 @@ public class MultipleCatchDemo {
           </article>
 
           <article class="pattern-section" id="error-resources">
-            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Try-with-resources</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Try-with-resources</h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: borrowing a library book</h3>
               <p>
@@ -17391,7 +17541,7 @@ try (reader; writer) {              // Java 9+: existing effectively final varia
           </article>
 
           <article class="pattern-section" id="error-custom">
-            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Custom exceptions and error-handling practices</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">8.</span> Custom exceptions and error-handling practices</h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: a rejected withdrawal</h3>
               <p>
@@ -17412,8 +17562,84 @@ try (reader; writer) {              // Java 9+: existing effectively final varia
               <dt>Do not lose the cause</dt>
               <dd>When wrapping an exception, pass the original exception as the cause. This preserves the stack trace and lets logs reveal the underlying problem.</dd>
             </dl>
+            <h4 class="notes-subtitle">Custom exception: <code>Exception</code> or <code>RuntimeException</code>?</h4>
+            <p>
+              Extend <code>Exception</code> when the failure is a recoverable
+              condition and callers should be forced to catch it or declare it.
+              Extend <code>RuntimeException</code> when the failure usually means
+              invalid input, invalid state or a programming defect that callers
+              should prevent or handle at a wider boundary. Neither choice is
+              automatically better; choose the contract your callers need.
+            </p>
             <div class="code-card">
-              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: custom checked exception</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class NavinException extends Exception {
+    public NavinException(String message) {
+        super(message);
+    }
+}
+
+public class CustomExceptionDemo {
+    static void checkValue(int value) throws NavinException {
+        if (value &lt; 18) {
+            throw new NavinException("Value must be at least 18: " + value);
+        }
+    }
+
+    public static void main(String[] args) {
+        try {
+            checkValue(10);
+        } catch (NavinException e) {
+            System.out.println("Custom exception: " + e.getMessage());
+        }
+    }
+}</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: custom unchecked exception</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class InvalidBalanceException extends RuntimeException {
+    InvalidBalanceException(String message) {
+        super(message);
+    }
+}
+
+static void withdraw(double balance, double amount) {
+    if (amount &gt; balance) {
+        throw new InvalidBalanceException(
+            "Insufficient balance for withdrawal: " + amount
+        );
+    }
+}
+
+try {
+    withdraw(100.0, 250.0);
+} catch (InvalidBalanceException e) {
+    System.out.println(e.getMessage());
+}</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              Use <code>e.getMessage()</code> for a concise user-safe or log-safe
+              message. Use <code>e.printStackTrace()</code> during diagnosis when
+              you need the complete call path; do not expose a raw stack trace as
+              the normal response to an end user.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: domain exception</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class InsufficientFundsException extends Exception {
+    InsufficientFundsException(String message) {
+        super(message);
+    }
+}
+
+try {
+    throw new InsufficientFundsException("Balance is too low");
+} catch (InsufficientFundsException e) {
+    System.out.println("Withdrawal failed: " + e.getMessage());
+    // e.printStackTrace(); // useful while diagnosing the call path
+}</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: existing account example</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
               <div class="code-card__body"><pre class="code-block"><code>class InsufficientFundsException extends Exception {
     private final double available;
     private final double requested;
@@ -17465,8 +17691,89 @@ class AccountService {
             </dl>
           </article>
 
+          <article class="pattern-section" id="error-ducking">
+            <h3 class="pattern-section__title"><span class="pattern-letter">9.</span> Ducking exceptions with <code>throws</code></h3>
+            <p>
+              <strong>Ducking an exception</strong> means allowing a method to
+              pass an exception to its caller instead of handling it in that
+              method. The method declares the checked exception with
+              <code>throws</code>, and the caller must either catch it or declare
+              it again. The exception is eventually handled at a layer that knows
+              how to recover or report the failure.
+            </p>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Think of passing a responsibility upward</h3>
+              <p>
+                A lower-level file method knows that reading failed, but it may
+                not know whether the application should retry, show a message or
+                stop a request. It ducks the exception to the service or controller
+                that has enough context to choose the response. Ducking is not
+                ignoring the exception; it is moving responsibility to the caller.
+              </p>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: ducking with throws</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+class FileLoader {
+    static String load(Path path) throws IOException {
+        return Files.readString(path);
+    }
+}
+
+class ReportService {
+    static String loadReport(Path path) throws IOException {
+        // Duck the checked exception to the caller.
+        return FileLoader.load(path);
+    }
+}
+
+public class DuckingDemo {
+    public static void main(String[] args) {
+        try {
+            String report = ReportService.loadReport(Path.of("report.txt"));
+            System.out.println(report);
+        } catch (IOException e) {
+            System.out.println("Report could not be loaded");
+            e.printStackTrace();
+        }
+    }
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>What does <code>throws</code> do?</dt>
+              <dd>It declares that a method may let a checked exception escape. The declaration documents the method contract and moves the catch-or-declare responsibility to the caller.</dd>
+              <dt>What is the difference between ducking and handling?</dt>
+              <dd>Handling uses <code>try-catch</code> in the current method. Ducking uses <code>throws</code> and lets a caller decide what to do. A method should duck when it cannot add useful recovery or context at its level.</dd>
+              <dt>Can unchecked exceptions be ducked?</dt>
+              <dd>Yes, any exception can escape a method, but <code>RuntimeException</code> subclasses do not need to be declared. Declaring unchecked exceptions can still document an important API behavior, but it is optional.</dd>
+              <dt>Why is <code>printStackTrace()</code> helpful?</dt>
+              <dd>It prints the exception type, message and the stack frames that show the call path through the methods that ducked the exception. That makes the original failure location easier to find. In production, prefer a structured logger and avoid exposing the raw trace to users because it can reveal internal details.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: class loading example</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class A {
+    void show() throws ClassNotFoundException {
+        Class.forName("com.example.Calculator");
+    }
+}
+
+public class DuckingClassDemo {
+    public static void main(String[] args) {
+        try {
+            new A().show();
+        } catch (ClassNotFoundException e) {
+            System.out.println("Class was not found: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}</code></pre></div>
+            </div>
+          </article>
+
           <div class="notes-callout notes-callout--remember">
-            <h3>Java Errors: quick mental model</h3>
             <p class="notes-remember-punch"><strong>Find the cause, validate at boundaries, handle only what you can recover from, preserve the cause, and close every resource.</strong></p>
           </div>
         </section>
