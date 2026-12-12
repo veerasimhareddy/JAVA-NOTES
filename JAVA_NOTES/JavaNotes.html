@@ -404,6 +404,19 @@
               Java Upcasting and Downcasting
             </a>
           </li>
+          <li>
+            <a href="#java-enums">
+              <span class="num">52</span>
+              Java Enums
+            </a>
+          </li>
+          <li>
+            <a href="#java-annotations">
+              <span class="num">53</span>
+              Java Annotations
+            </a>
+          </li>
+        </ol>
     </nav>
 
       <main>
@@ -26156,7 +26169,7 @@ service.notifyUser("maya@example.com", "Payment received");</code></pre></div>
           </p>
 
           <div class="notes-videos">
-            <h3 class="notes-subtitle">Reference video</h3>
+            <h3 class="notes-subtitle">Reference videos</h3>
             <ul class="notes-videos__list">
               <li>
                 <a
@@ -26169,6 +26182,72 @@ service.notifyUser("maya@example.com", "Payment received");</code></pre></div>
                   <span>Java Interfaces reference (YouTube)</span>
                 </a>
               </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=AG_7wWFBquQ&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=68"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Need for Interface in Java reference (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=NYuoR06Fyy4&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=69"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Class Implementing Multiple Interfaces reference (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=gTn48ZpeWOs&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=74"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Types of interfaces in Java (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=Gs8ZPKCFlTc&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=75"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Functional interface and @FunctionalInterface annotation (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=aecXHkZ-kJY&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=76"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Lambda expressions in Java (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=IvXf2pDCr5s&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=77"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Lambda expressions with return values (YouTube)</span>
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -26176,12 +26255,16 @@ service.notifyUser("maya@example.com", "Payment received");</code></pre></div>
             <h3 class="pattern-index__heading">Jump to a topic</h3>
             <ol class="pattern-index__list">
               <li><a class="pattern-index__link" href="#interfaces-overview"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Interface overview</span><span class="pattern-index__desc">Contracts, references and implementations</span></span></a></li>
-              <li><a class="pattern-index__link" href="#interfaces-declaration"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Declaring an interface</span><span class="pattern-index__desc">Methods, constants and interface syntax</span></span></a></li>
-              <li><a class="pattern-index__link" href="#interfaces-implementation"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Implementing interfaces</span><span class="pattern-index__desc">One class, multiple contracts and polymorphism</span></span></a></li>
-              <li><a class="pattern-index__link" href="#interfaces-methods"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Interface methods</span><span class="pattern-index__desc">Abstract, default, static and private methods</span></span></a></li>
-              <li><a class="pattern-index__link" href="#interfaces-functional"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Functional interfaces</span><span class="pattern-index__desc">Lambdas and method references</span></span></a></li>
-              <li><a class="pattern-index__link" href="#interfaces-marker-sealed"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Marker and sealed interfaces</span><span class="pattern-index__desc">Metadata contracts and controlled hierarchies</span></span></a></li>
-              <li><a class="pattern-index__link" href="#interfaces-vs-abstract"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Interface versus abstract class</span><span class="pattern-index__desc">Choose the right abstraction</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-need"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Need for interfaces</span><span class="pattern-index__desc">Loose coupling, polymorphism and testability</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-declaration"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Declaring an interface</span><span class="pattern-index__desc">Methods, constants and interface syntax</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-implementation"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Implementing interfaces</span><span class="pattern-index__desc">One class, multiple contracts and polymorphism</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-multiple"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Multiple interfaces</span><span class="pattern-index__desc">Give one class several focused capabilities</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-extending"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Interfaces extending interfaces</span><span class="pattern-index__desc">Combine parent contracts with extends</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-methods"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Interface methods</span><span class="pattern-index__desc">Abstract, default, static and private methods</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-types"><span class="pattern-letter">8.</span><span class="pattern-index__body"><span class="pattern-index__name">Three types of interfaces</span><span class="pattern-index__desc">Normal, functional (SAM) and marker interfaces</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-functional"><span class="pattern-letter">9.</span><span class="pattern-index__body"><span class="pattern-index__name">Functional interfaces and lambdas</span><span class="pattern-index__desc">@FunctionalInterface, lambda expressions and returns</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-marker-sealed"><span class="pattern-letter">10.</span><span class="pattern-index__body"><span class="pattern-index__name">Marker and sealed interfaces</span><span class="pattern-index__desc">Metadata contracts and controlled hierarchies</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-vs-abstract"><span class="pattern-letter">11.</span><span class="pattern-index__body"><span class="pattern-index__name">Interface versus abstract class</span><span class="pattern-index__desc">Choose the right abstraction</span></span></a></li>
             </ol>
           </nav>
 
@@ -26207,8 +26290,71 @@ service.notifyUser("maya@example.com", "Payment received");</code></pre></div>
             </div>
           </article>
 
+          <article class="pattern-section" id="interfaces-need">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Need for interfaces in Java</h3>
+            <p>
+              Interfaces are needed when different classes should follow the same
+              contract without sharing one implementation. They let a caller depend
+              on a capability instead of a concrete class, which keeps code loosely
+              coupled and makes implementations replaceable.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface NotificationSender {
+    void send(String message);
+}
+
+class EmailSender implements NotificationSender {
+    @Override
+    public void send(String message) {
+        System.out.println("Email: " + message);
+    }
+}
+
+class SmsSender implements NotificationSender {
+    @Override
+    public void send(String message) {
+        System.out.println("SMS: " + message);
+    }
+}
+
+class AlertService {
+    private final NotificationSender sender;
+
+    AlertService(NotificationSender sender) {
+        this.sender = sender;
+    }
+
+    void alert(String message) {
+        sender.send(message);
+    }
+}
+
+AlertService service = new AlertService(new EmailSender());
+service.alert("Payment received");</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>Loose coupling</dt>
+              <dd><code>AlertService</code> depends on <code>NotificationSender</code>, not on <code>EmailSender</code> or <code>SmsSender</code>. The sender can change without changing the service.</dd>
+              <dt>Polymorphism</dt>
+              <dd>The same interface reference can point to different implementations. Java selects the implementation at runtime.</dd>
+              <dt>Testability</dt>
+              <dd>A test can pass a fake or mock <code>NotificationSender</code> instead of sending a real email or SMS.</dd>
+              <dt>Multiple capabilities</dt>
+              <dd>A class can implement several interfaces, so it can provide multiple capabilities without inheriting from multiple classes.</dd>
+            </dl>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Core idea</h3>
+              <p>
+                Program to an interface when the caller needs a behavior but should
+                not know which concrete class performs it. Use an abstract class
+                instead when related classes must share state or implementation.
+              </p>
+            </div>
+          </article>
+
           <article class="pattern-section" id="interfaces-declaration">
-            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Declaring an interface</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Declaring an interface</h3>
             <p>
               An interface commonly declares operations that implementing classes
               must provide. Interface fields are implicitly
@@ -26282,7 +26428,7 @@ class StripeGateway implements PaymentGateway {
           </article>
 
           <article class="pattern-section" id="interfaces-implementation">
-            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Implementing interfaces</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Implementing interfaces</h3>
             <p>
               A class uses <code>implements</code> and must provide every abstract
               method in the contract, unless the class is itself abstract. A class
@@ -26324,8 +26470,157 @@ gateway.charge(new BigDecimal("19.99"));</code></pre>
             </p>
           </article>
 
+          <article class="pattern-section" id="interfaces-multiple">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Class implementing multiple interfaces</h3>
+            <p>
+              Java allows one class to implement multiple interfaces by listing
+              them after a single <code>implements</code> keyword and separating
+              their names with commas. The class must implement every inherited
+              abstract method from all of those interfaces, unless the class is
+              abstract. This gives a class several capabilities without multiple
+              class inheritance.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface Printable {
+    void print();
+}
+
+interface Scannable {
+    void scan();
+}
+
+class MultiFunctionPrinter implements Printable, Scannable {
+    @Override
+    public void print() {
+        System.out.println("Printing document");
+    }
+
+    @Override
+    public void scan() {
+        System.out.println("Scanning document");
+    }
+}
+
+MultiFunctionPrinter printer = new MultiFunctionPrinter();
+printer.print();
+printer.scan();</code></pre></div>
+            </div>
+            <p>
+              <code>MultiFunctionPrinter</code> is one class with two independent
+              capabilities. The same object can also be viewed through either
+              interface when a method needs only one capability.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>Printable printable = new MultiFunctionPrinter();
+Scannable scannable = new MultiFunctionPrinter();
+
+printDocument(printable);
+scanDocument(scannable);
+
+static void printDocument(Printable device) {
+    device.print();
+}
+
+static void scanDocument(Scannable device) {
+    device.scan();
+}</code></pre></div>
+            </div>
+            <div class="notes-callout notes-callout--warning">
+              <h3>Resolve conflicting default methods</h3>
+              <p>
+                If two interfaces provide default methods with the same signature,
+                the implementing class must override that method and choose the
+                behavior explicitly. An abstract method in a child interface also
+                requires the class to provide an implementation.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Syntax</dt>
+              <dd>Write <code>class Type implements First, Second</code>. A class can extend one superclass and implement many interfaces.</dd>
+              <dt>Required methods</dt>
+              <dd>A concrete class must implement every inherited abstract method from every interface. An abstract class may leave some methods unfinished.</dd>
+              <dt>Design benefit</dt>
+              <dd>Small interfaces describe focused capabilities, and a class can combine those capabilities without inheriting unrelated implementation.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="interfaces-extending">
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Interface extending interfaces</h3>
+            <p>
+              An interface can extend one or more other interfaces. Use
+              <code>extends</code> for interface-to-interface inheritance, not
+              <code>implements</code>. The child interface combines the contracts
+              of its parent interfaces and can add more methods of its own. A
+              class that implements the child interface must satisfy the complete
+              inherited contract.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface Camera {
+    void takePhoto();
+}
+
+interface MusicPlayer {
+    void playMusic();
+}
+
+interface SmartDevice extends Camera, MusicPlayer {
+    void connectToWifi();
+}
+
+class SmartPhone implements SmartDevice {
+    @Override
+    public void takePhoto() {
+        System.out.println("Taking photo");
+    }
+
+    @Override
+    public void playMusic() {
+        System.out.println("Playing music");
+    }
+
+    @Override
+    public void connectToWifi() {
+        System.out.println("Connected to Wi-Fi");
+    }
+}
+
+SmartDevice device = new SmartPhone();
+device.takePhoto();
+device.playMusic();
+device.connectToWifi();</code></pre></div>
+            </div>
+            <p>
+              <code>SmartDevice</code> inherits the abstract methods from both
+              <code>Camera</code> and <code>MusicPlayer</code>, then adds
+              <code>connectToWifi()</code>. <code>SmartPhone</code> implements the
+              combined contract, so one object can be used through the parent
+              interfaces or through the child interface.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>Camera camera = new SmartPhone();
+MusicPlayer player = new SmartPhone();
+SmartDevice smartDevice = new SmartPhone();
+
+camera.takePhoto();
+player.playMusic();
+smartDevice.connectToWifi();</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>Multiple interface inheritance</dt>
+              <dd>An interface may extend multiple interfaces, such as <code>interface SmartDevice extends Camera, MusicPlayer</code>. This is allowed because interfaces define contracts rather than inheriting class state.</dd>
+              <dt>Interface versus class syntax</dt>
+              <dd>An interface extends another interface. A class implements an interface. A class may extend one class and implement many interfaces.</dd>
+              <dt>Default methods</dt>
+              <dd>A child interface can inherit default methods and can override them. If inherited defaults conflict, the child interface or implementing class must resolve the conflict.</dd>
+            </dl>
+          </article>
+
           <article class="pattern-section" id="interfaces-methods">
-            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Interface methods</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Interface methods</h3>
             <p>
               Modern Java interfaces can contain more than abstract method
               declarations. Each method kind has a different purpose. The simple
@@ -26352,40 +26647,268 @@ gateway.charge(new BigDecimal("19.99"));</code></pre>
             </p>
           </article>
 
-          <article class="pattern-section" id="interfaces-functional">
-            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Functional interfaces</h3>
+          <article class="pattern-section" id="interfaces-types">
+            <h3 class="pattern-section__title"><span class="pattern-letter">8.</span> Three types of interfaces</h3>
             <p>
-              A functional interface has exactly one abstract method. It can be the
-              target type of a lambda expression or method reference. Methods that
-              are <code>default</code>, <code>static</code>, private or inherited
+              Java interfaces are often grouped by the kind of contract they
+              provide. <strong>Normal</strong> or <strong>regular</strong> is an
+              informal description, not a Java keyword. The three commonly
+              discussed types are normal interfaces, functional interfaces and
+              marker interfaces.
+            </p>
+            <table class="notes-table">
+              <thead>
+                <tr><th scope="col">Type</th><th scope="col">Abstract methods</th><th scope="col">Main purpose</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Normal / regular</strong></td><td>One or more</td><td>Defines a broader contract with several related capabilities</td></tr>
+                <tr><td><strong>Functional / SAM</strong></td><td>Exactly one</td><td>Represents one operation and can be the target of a lambda or method reference</td></tr>
+                <tr><td><strong>Marker</strong></td><td>Zero</td><td>Marks a class with a capability or meaning recognized by Java or a library</td></tr>
+              </tbody>
+            </table>
+            <div class="notes-grid">
+              <article class="notes-callout">
+                <h3>1. Normal or regular interface</h3>
+                <p>
+                  A normal interface describes one or more related operations.
+                  Different classes can implement the same contract in different
+                  ways. It can also contain default, static and private methods,
+                  but it is not limited to one abstract method.
+                </p>
+              </article>
+              <article class="notes-callout">
+                <h3>2. Functional or SAM interface</h3>
+                <p>
+                  A functional interface has exactly one abstract method. SAM
+                  means <strong>Single Abstract Method</strong>. Its single
+                  operation gives a lambda expression a clear target type.
+                </p>
+              </article>
+              <article class="notes-callout">
+                <h3>3. Marker interface</h3>
+                <p>
+                  A marker interface has no abstract methods. The type relationship
+                  itself is the message. <code>Serializable</code> and
+                  <code>Cloneable</code> are classic examples. Use an annotation
+                  instead when you need metadata without a type capability.
+                </p>
+              </article>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>// Normal interface: several related operations.
+interface Printer {
+    void print(String document);
+    void cancel();
+}
+
+// Functional interface: exactly one abstract method.
+@FunctionalInterface
+interface Operation {
+    int apply(int left, int right);
+}
+
+// Marker interface: no abstract methods.
+interface Auditable {
+}
+
+class Invoice implements Printer, Auditable {
+    @Override
+    public void print(String document) {
+        System.out.println(document);
+    }
+
+    @Override
+    public void cancel() {
+        System.out.println("Invoice cancelled");
+    }
+}
+
+Operation add = (left, right) -&gt; left + right;
+System.out.println(add.apply(2, 3)); // 5</code></pre></div>
+            </div>
+            <div class="notes-callout notes-callout--remember">
+              <h3>These categories can overlap</h3>
+              <p>
+                The categories describe different properties and are not always
+                mutually exclusive. A functional interface can also be sealed,
+                and a normal interface can extend another interface. Choose the
+                label from the interface's contract and intended use.
+              </p>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="interfaces-functional">
+            <h3 class="pattern-section__title"><span class="pattern-letter">9.</span> Functional interfaces, SAM and lambda expressions</h3>
+            <p>
+              A functional interface has exactly one abstract method. This is
+              called a <strong>SAM</strong> interface, meaning
+              <strong>Single Abstract Method</strong>. The single abstract method
+              describes one unit of behavior, so Java can use a lambda expression
+              or method reference as its implementation. Default, static and
+              private methods do not count, and methods matching public methods
               from <code>Object</code> do not create another abstract-method
               requirement.
             </p>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>A functional interface is the lambda's target type</h3>
+              <p>
+                A lambda is not an object with a standalone class type. Java needs
+                a target functional-interface type to know how many parameters it
+                accepts, their types, and whether it returns a value. The interface
+                supplies that contract; the lambda supplies the short behavior.
+              </p>
+            </div>
+            <div class="notes-callout notes-callout--remember">
+              <h3>What does <code>@FunctionalInterface</code> do?</h3>
+              <p>
+                <code>@FunctionalInterface</code> is a compiler-checking annotation.
+                It does not create a functional interface and it does not make a
+                lambda possible by itself. It asks the compiler to reject the
+                interface if a future edit adds a second abstract method. A valid
+                functional interface can exist without the annotation, but the
+                annotation protects the design from accidental changes.
+              </p>
+            </div>
+            <h4 class="notes-subtitle">Before and after: anonymous class to lambda</h4>
+            <p>
+              Before Java 8, a one-method interface was commonly implemented with
+              an anonymous class. Java 8 lets the same behavior be written as a
+              lambda, removing boilerplate such as the class declaration and
+              <code>@Override</code> method wrapper.
+            </p>
             <div class="code-card">
-              <div class="code-card__header">
-                <div class="code-card__title"><span class="code-card__lang">Java</span></div>
-              </div>
-              <div class="code-card__body">
-                <pre class="code-block"><code>@FunctionalInterface
-public interface PriceRule {
-    BigDecimal apply(BigDecimal price);
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Before Java 8</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface Printer {
+    void print(String message);
 }
 
-PriceRule discount = price -&gt; price.multiply(new BigDecimal("0.90"));
-BigDecimal finalPrice = discount.apply(new BigDecimal("100.00"));</code></pre>
-              </div>
+Printer printer = new Printer() {
+    @Override
+    public void print(String message) {
+        System.out.println("Message: " + message);
+    }
+};
+
+printer.print("Hello");</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java 8+</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface Printer {
+    void print(String message);
+}
+
+Printer printer = message -&gt; System.out.println("Message: " + message);
+
+printer.print("Hello");</code></pre></div>
             </div>
             <p>
-              Add <code>@FunctionalInterface</code> so the compiler reports an error
-              if a future edit adds a second abstract method. Common JDK functional
-              interfaces include <code>Predicate&lt;T&gt;</code>,
-              <code>Function&lt;T, R&gt;</code>, <code>Consumer&lt;T&gt;</code>,
-              <code>Supplier&lt;T&gt;</code> and <code>Runnable</code>.
+              The lambda is shorter, but it still implements the same
+              <code>Printer.print(String)</code> contract. The target type can be
+              explicit, as in <code>Printer printer</code>, or inferred from a
+              method argument whose type is a functional interface.
             </p>
+            <h4 class="notes-subtitle">Why functional interfaces are important</h4>
+            <ul class="notes-list notes-list--compact">
+              <li>They give a lambda a compile-time contract for parameter types, return type and checked exceptions.</li>
+              <li>They let methods receive behavior as a parameter instead of forcing callers to create named classes.</li>
+              <li>They support reusable operations in the Stream API, collections, event handlers, callbacks and asynchronous code.</li>
+              <li>They keep interfaces focused: one abstract method represents one clear operation.</li>
+              <li>They allow method references such as <code>String::trim</code> when an existing method already matches the functional contract.</li>
+            </ul>
+            <h4 class="notes-subtitle">Java version</h4>
+            <p>
+              Lambda expressions, method references, the
+              <code>java.util.function</code> package, and default and static
+              interface methods were introduced in <strong>Java 8</strong> in
+              2014. The <code>@FunctionalInterface</code> annotation was also
+              introduced in Java 8. The idea of a one-method interface existed
+              earlier, for example <code>Runnable</code>, but Java 8 made those
+              interfaces concise lambda targets.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java 8+</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.function.Predicate;
+
+@FunctionalInterface
+interface PriceRule {
+    double apply(double price);
+}
+
+PriceRule discount = price -&gt; price * 0.90;
+Predicate&lt;String&gt; isLong = text -&gt; text.length() &gt; 10;
+
+System.out.println(discount.apply(100.0)); // 90.0
+System.out.println(isLong.test("functional interface")); // true</code></pre></div>
+            </div>
+            <p>
+              Common JDK functional interfaces include
+              <code>Predicate&lt;T&gt;</code> for a boolean test,
+              <code>Function&lt;T, R&gt;</code> for transforming a value,
+              <code>Consumer&lt;T&gt;</code> for an action,
+              <code>Supplier&lt;T&gt;</code> for producing a value,
+              <code>UnaryOperator&lt;T&gt;</code> for transforming one value of the
+              same type, and <code>Runnable</code> for an action with no result.
+            </p>
+            <h4 class="notes-subtitle">Lambda expressions with return values</h4>
+            <p>
+              A lambda can return a value in two forms. An expression lambda
+              returns its expression implicitly. A block lambda uses braces and
+              must write an explicit <code>return</code> for a non-void functional
+              interface. Do not write <code>return</code> in an expression lambda.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Implicit return</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.function.IntUnaryOperator;
+
+IntUnaryOperator doubleValue = number -&gt; number * 2;
+int result = doubleValue.applyAsInt(7);
+System.out.println(result); // 14
+
+// Equivalent expression lambda with parentheses:
+IntUnaryOperator triple = (number) -&gt; number * 3;</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Explicit return</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>IntUnaryOperator calculate = number -&gt; {
+    int adjusted = number + 10;
+    return adjusted * 2;
+};
+
+System.out.println(calculate.applyAsInt(5)); // 30</code></pre></div>
+            </div>
+            <p>
+              A block lambda with a return value must return a compatible value on
+              every possible path. A lambda whose functional method returns
+              <code>void</code> can use a block without a return value for multiple
+              statements.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Returning a lambda</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.function.IntUnaryOperator;
+
+static IntUnaryOperator multiplier(int factor) {
+    return number -&gt; number * factor;
+}
+
+IntUnaryOperator triple = multiplier(3);
+System.out.println(triple.applyAsInt(7)); // 21
+System.out.println(multiplier(10).applyAsInt(4)); // 40</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>Why can Java infer the lambda parameter type?</dt>
+              <dd>The target functional-interface type supplies the method signature. From <code>IntUnaryOperator</code>, Java knows the parameter and return types are <code>int</code>. You can write <code>number -&gt; number * 2</code> instead of declaring the type again.</dd>
+              <dt>Can a lambda have multiple statements?</dt>
+              <dd>Yes. Put the statements inside braces. If the functional method returns a value, use an explicit <code>return</code>; if it returns <code>void</code>, the block can perform several actions without returning a value.</dd>
+              <dt>Can every interface use a lambda?</dt>
+              <dd>No. A lambda needs a functional interface with exactly one abstract method. A normal interface with several abstract methods cannot be used as a lambda target.</dd>
+              <dt>What does <code>@FunctionalInterface</code> protect?</dt>
+              <dd>It protects the one-abstract-method rule at compile time. If a second abstract method is added, the compiler reports an error at the annotation instead of allowing a future lambda assignment to break unexpectedly.</dd>
+            </dl>
           </article>
 
           <article class="pattern-section" id="interfaces-marker-sealed">
-            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Marker and sealed interfaces</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">10.</span> Marker and sealed interfaces</h3>
             <p>
               A <strong>marker interface</strong> has no abstract methods. It marks
               a class with metadata that Java or a library recognizes. Examples
@@ -26422,7 +26945,7 @@ public record Cancelled(String reason) implements DeliveryStatus {}</code></pre>
           </article>
 
           <article class="pattern-section" id="interfaces-vs-abstract">
-            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Interface versus abstract class</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">11.</span> Interface versus abstract class</h3>
             <p>
               Interfaces and abstract classes both let Java describe incomplete
               behavior without creating an incomplete object directly. An
@@ -26853,7 +27376,1194 @@ Animal anotherAnimal = new Animal();
             </dl>
           </article>
         </section>
+        <section id="java-enums">
+          <h2>52. Java Enums</h2>
+          <p class="lead">
+            An <strong>enum</strong> is a special Java type for a fixed set of
+            named constants. Use it when a value must be one of a known closed
+            set, such as an order status, a day of the week, a role or a
+            laptop model. An enum gives those choices names, type safety and
+            behavior instead of making the program pass unrelated strings or
+            numbers around.
+          </p>
 
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting videos</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=ibSxjGKVU1E&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=71"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java enum basics, methods and switch statements (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=3iyKhywOZeg&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=72"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Enum constructors and instance variables (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java Enums topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#enum-introduction"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Why enums were introduced</span><span class="pattern-index__desc">A type-safe replacement for magic strings and numbers</span></span></a></li>
+              <li><a class="pattern-index__link" href="#enum-constants-objects"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Constants are objects</span><span class="pattern-index__desc">Enum instances, identity and the Java class hierarchy</span></span></a></li>
+              <li><a class="pattern-index__link" href="#enum-syntax-methods"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Syntax and built-in methods</span><span class="pattern-index__desc">Declare constants and use values, ordinal, name and valueOf</span></span></a></li>
+              <li><a class="pattern-index__link" href="#enum-control-flow"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">if/else and switch</span><span class="pattern-index__desc">Compare enum values and write readable switch logic</span></span></a></li>
+              <li><a class="pattern-index__link" href="#enum-customized-constructor"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Constructors and instance variables</span><span class="pattern-index__desc">Attach data and behavior to every constant</span></span></a></li>
+              <li><a class="pattern-index__link" href="#enum-inheritance"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Inheritance rules</span><span class="pattern-index__desc">Why an enum cannot extend another class but can implement interfaces</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="enum-introduction">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Why enums were introduced</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Real-life example: an order status</h3>
+              <p>
+                An order can be <code>PENDING</code>, <code>PAID</code> or
+                <code>SHIPPED</code>. It cannot have every possible word as a
+                status. If an application represents the status with a
+                <code>String</code>, a typo such as <code>"SHIPPED"</code> or
+                a difference in capitalization can travel a long way before it
+                causes a bug. An enum defines the allowed values once and lets
+                the compiler reject names that are not part of the set.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Which Java version introduced enums?</dt>
+              <dd>Enums were introduced in Java 5, also called JDK 5 or Java 1.5, released in 2004. Java 5 also introduced features such as generics, annotations, enhanced <code>for</code> loops and autoboxing.</dd>
+              <dt>Why were they needed?</dt>
+              <dd>Before enums, developers commonly represented a fixed choice with integer constants or strings. Integers were not self-explanatory and allowed invalid numbers. Strings were readable but allowed spelling mistakes, inconsistent capitalization and values that the program never intended to accept.</dd>
+              <dt>Advantages of an enum</dt>
+              <dd>Enums provide compile-time type checking, readable names, a finite set of values, safe identity comparison with <code>==</code>, natural integration with <code>switch</code>, and a place to keep related fields and methods.</dd>
+              <dt>When should you not use one?</dt>
+              <dd>Do not use an enum when the set of values is changed by users or administrators without deploying code. A database table or configuration model is usually better for a dynamic set.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java 5+</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>enum OrderStatus {
+    PENDING,
+    PAID,
+    SHIPPED,
+    DELIVERED
+}
+
+OrderStatus status = OrderStatus.PAID;
+
+// The compiler rejects values that are not declared in OrderStatus.
+// status = OrderStatus.UNKNOWN; // compile error
+
+if (status == OrderStatus.PAID) {
+    System.out.println("Payment received");
+}</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="enum-constants-objects">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Enum constants are objects</h3>
+            <p>
+              The declarations inside an enum are not ordinary text labels.
+              Each constant is a public static final instance of the enum type,
+              created by Java when the enum class is initialized. That is why
+              <code>Status.PAID</code> has a class, can be passed to a method,
+              can have methods called on it and can be compared by identity.
+              You cannot create another value with <code>new Status()</code>.
+            </p>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Think of the enum declaration as a class with pre-created objects</h3>
+              <p>
+                In <code>Status { PENDING, PAID, SHIPPED }</code>, Java creates
+                one object for each constant. The names are references to those
+                fixed objects. The constructor runs once for each constant, not
+                every time a variable receives that constant.
+              </p>
+              <p class="notes-remember-punch">
+                <strong>Important:</strong> an enum variable stores a reference
+                to one of the already-created enum objects. It does not store a
+                new string or create a new enum object.
+              </p>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>enum Status {
+    PENDING,
+    PAID,
+    SHIPPED
+}
+
+public class EnumObjectDemo {
+    public static void main(String[] args) {
+        Status first = Status.PAID;
+        Status second = Status.valueOf("PAID");
+
+        System.out.println(first == second);             // true
+        System.out.println(first.getClass());            // class Status
+        System.out.println(first.getClass().getName());  // Status
+        System.out.println(first.getClass().getSuperclass());
+        // class java.lang.Enum
+    }
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>What is the superclass of an enum?</dt>
+              <dd>Every enum implicitly extends <code>java.lang.Enum&lt;E&gt;</code>, where <code>E</code> is the enum type. For example, <code>Status</code> is an indirect subclass of <code>java.lang.Enum&lt;Status&gt;</code> and ultimately of <code>java.lang.Object</code>.</dd>
+              <dt>What does <code>getClass()</code> show?</dt>
+              <dd>For <code>Status.PAID</code>, <code>getClass()</code> returns <code>class Status</code>. The exact output includes the package name when the enum is declared in a package. <code>getSuperclass()</code> returns <code>java.lang.Enum</code>.</dd>
+              <dt>Can an enum constant have a different class?</dt>
+              <dd>A constant-specific class body can create an anonymous subclass for that constant. That is an advanced form of enum behavior. For the normal declaration, every constant has the same enum type and uses the enum's shared methods.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="enum-syntax-methods">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Enum syntax and built-in methods</h3>
+            <p>
+              The simplest syntax is a comma-separated list of constants. An
+              enum can also contain fields, constructors, methods and interfaces.
+              If declarations follow the constant list, terminate the list with
+              a semicolon. The semicolon is optional when the constants are the
+              entire enum body, but it is required before fields, constructors or
+              methods.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>// Syntax 1: the compact form
+enum Direction { NORTH, EAST, SOUTH, WEST }
+
+// Syntax 2: one constant per line
+enum Season {
+    SPRING,
+    SUMMER,
+    AUTUMN,
+    WINTER
+}
+
+// Syntax 3: an enum with fields and methods
+enum Priority {
+    LOW(1),
+    MEDIUM(2),
+    HIGH(3);
+
+    private final int level;
+
+    Priority(int level) {
+        this.level = level;
+    }
+
+    public int level() {
+        return level;
+    }
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt><code>values()</code></dt>
+              <dd>A compiler-provided static method returns an array containing every constant in declaration order. It is useful for displaying choices or iterating through all values. The returned array is a copy, so changing the array does not add or remove enum constants.</dd>
+              <dt><code>ordinal()</code></dt>
+              <dd>Returns the zero-based position of a constant in the declaration. The first constant has ordinal <code>0</code>. Treat it as presentation or temporary information only. Do not store it as a database ID because inserting or reordering a constant changes later ordinals.</dd>
+              <dt><code>name()</code> and <code>toString()</code></dt>
+              <dd><code>name()</code> returns the exact declared name, such as <code>HIGH</code>. The default <code>toString()</code> returns the same text, but it can be overridden for display text. Use <code>name()</code> when you need the stable declared identifier.</dd>
+              <dt><code>valueOf(String)</code></dt>
+              <dd>Returns the constant whose declared name exactly matches the supplied string. It is case-sensitive and throws <code>IllegalArgumentException</code> for an unknown name. Validate or normalize external input before calling it.</dd>
+              <dt><code>compareTo()</code></dt>
+              <dd>Enum constants implement <code>Comparable</code>; their natural order follows declaration order. Prefer meaningful fields or explicit methods for business ordering. The inherited <code>compareTo</code> method is not a replacement for a business priority.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>enum Size {
+    SMALL,
+    MEDIUM,
+    LARGE
+}
+
+public class EnumMethodsDemo {
+    public static void main(String[] args) {
+        Size selected = Size.MEDIUM;
+
+        System.out.println(selected.name());       // MEDIUM
+        System.out.println(selected.toString());   // MEDIUM
+        System.out.println(selected.ordinal());    // 1
+        System.out.println(selected.getDeclaringClass()); // class Size
+
+        System.out.println("All sizes:");
+        for (Size size : Size.values()) {
+            System.out.println(size + " at index " + size.ordinal());
+        }
+
+        Size parsed = Size.valueOf("LARGE");
+        System.out.println(parsed == Size.LARGE);  // true
+
+        // valueOf is exact and case-sensitive.
+        // Size.valueOf("large"); // IllegalArgumentException
+    }
+}</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="enum-control-flow">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Enum behavior in if/else and switch</h3>
+            <p>
+              Use <code>==</code> to compare enum constants. Each constant is a
+              unique object, and identity comparison directly expresses the
+              question being asked. Put the known constant on the left when a
+              value may be <code>null</code>, because <code>status ==
+              Status.PAID</code> is safe while <code>status.equals(...)</code>
+              would throw if <code>status</code> is null.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>enum TrafficLight {
+    RED,
+    YELLOW,
+    GREEN
+}
+
+TrafficLight light = TrafficLight.YELLOW;
+
+if (light == TrafficLight.RED) {
+    System.out.println("Stop");
+} else if (light == TrafficLight.YELLOW) {
+    System.out.println("Prepare to stop");
+} else {
+    System.out.println("Go");
+}
+
+// A switch uses the enum constants without the enum type prefix.
+switch (light) {
+    case RED:
+        System.out.println("Stop");
+        break;
+    case YELLOW:
+        System.out.println("Prepare to stop");
+        break;
+    case GREEN:
+        System.out.println("Go");
+        break;
+}</code></pre></div>
+            </div>
+            <p>
+              Enum switch syntax is shorter than comparing strings and makes the
+              legal cases visible. In the classic statement form, write the
+              constant name without <code>TrafficLight.</code> inside each
+              <code>case</code>. Modern Java also supports arrow labels and
+              switch expressions, which remove accidental fall-through and can
+              return a value.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java 14+</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>enum OrderStatus {
+    PENDING,
+    PAID,
+    SHIPPED,
+    DELIVERED,
+    CANCELLED
+}
+
+OrderStatus status = OrderStatus.SHIPPED;
+
+String message = switch (status) {
+    case PENDING -&gt; "Waiting for payment";
+    case PAID -&gt; "Preparing the order";
+    case SHIPPED -&gt; "Track the delivery";
+    case DELIVERED -&gt; "Ask for a review";
+    case CANCELLED -&gt; "Refund the customer";
+};
+
+System.out.println(message);</code></pre></div>
+            </div>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Keep switch cases complete</h3>
+              <p>
+                A switch statement should account for every meaningful enum
+                value. A switch expression must be exhaustive, so adding a new
+                constant later can reveal every location that needs a decision.
+                Do not silently use <code>ordinal()</code> to make a decision.
+              </p>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="enum-customized-constructor">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Customized constructors and instance variables</h3>
+            <p>
+              An enum can have instance variables, a constructor and methods,
+              just like a class. The difference is that the enum declares the
+              complete set of objects itself. Each constant passes its arguments
+              to the constructor when the enum class is initialized. The
+              constructor is implicitly private, so application code cannot use
+              <code>new</code> to create another laptop or status.
+            </p>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Use case: a laptop catalog</h3>
+              <p>
+                The enum represents a small, fixed catalog of laptop models.
+                Every model has a price. Models with a special price pass it to
+                the customized constructor; models without one use a private
+                no-argument constructor and receive a default price. This is the
+                same pattern shown in the attached Laptop example.
+              </p>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>enum Laptop {
+    MACBOOK(2000),
+    XPS(2200),
+    SURFACE,
+    THINKPAD(1800);
+
+    private int price;
+
+    // Used by constants without an explicit price.
+    private Laptop() {
+        this.price = 500;
+    }
+
+    // Used by MACBOOK, XPS and THINKPAD.
+    private Laptop(int price) {
+        this.price = price;
+        System.out.println("Created " + this.name());
+    }
+
+    public int getPrice() {
+        return price;
+    }
+
+    public void setPrice(int price) {
+        if (price &lt; 0) {
+            throw new IllegalArgumentException("price cannot be negative");
+        }
+        this.price = price;
+    }
+}
+
+public class LaptopDemo {
+    public static void main(String[] args) {
+        for (Laptop laptop : Laptop.values()) {
+            System.out.println(laptop.name() + " : " + laptop.getPrice());
+        }
+
+        Laptop selected = Laptop.MACBOOK;
+        System.out.println(selected.getPrice());
+        selected.setPrice(2100);
+        System.out.println(selected.getPrice());
+    }
+}
+
+// Possible output:
+// Created MACBOOK
+// Created XPS
+// Created THINKPAD
+// MACBOOK : 2000
+// XPS : 2200
+// SURFACE : 500
+// THINKPAD : 1800
+// 2000
+// 2100</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>Why are the constructors private?</dt>
+              <dd>Allowing callers to use <code>new Laptop(...)</code> would let them create values outside the fixed set. Java controls construction and creates exactly one object for each declared constant.</dd>
+              <dt>When do the constructors run?</dt>
+              <dd>They run when the enum class is initialized, generally the first time the enum is actively used. They run once per constant in declaration order, not once per call to <code>values()</code>.</dd>
+              <dt>Should the instance variable be mutable?</dt>
+              <dd>Usually make enum data <code>private final</code> and set it only in the constructor. A setter is shown above to match the example, but mutable enum state is shared globally by every caller and should be used only when that behavior is intentional.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>enum PaymentMethod {
+    CARD("Card payment", true),
+    CASH("Cash payment", false),
+    BANK_TRANSFER("Bank transfer", true);
+
+    private final String label;
+    private final boolean needsAuthorization;
+
+    PaymentMethod(String label, boolean needsAuthorization) {
+        this.label = label;
+        this.needsAuthorization = needsAuthorization;
+    }
+
+    public String label() {
+        return label;
+    }
+
+    public boolean needsAuthorization() {
+        return needsAuthorization;
+    }
+}
+
+PaymentMethod method = PaymentMethod.CARD;
+System.out.println(method.label());               // Card payment
+System.out.println(method.needsAuthorization()); // true</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="enum-inheritance">
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Why an enum cannot extend another class</h3>
+            <p>
+              Java classes have one direct superclass. Every enum already has
+              the superclass <code>java.lang.Enum</code>, so an enum cannot also
+              extend a custom class. This is part of the language definition,
+              not a limitation caused by the constructor syntax.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class Auditable {
+    void audit() {
+        System.out.println("audited");
+    }
+}
+
+// Not allowed: an enum already extends java.lang.Enum.
+// enum Status extends Auditable { PENDING, PAID }
+
+interface Describable {
+    String description();
+}
+
+// Allowed: an enum can implement one or more interfaces.
+enum Status implements Describable {
+    PENDING,
+    PAID;
+
+    @Override
+    public String description() {
+        return name().toLowerCase();
+    }
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>What does <code>Enum&lt;E&gt;</code> provide?</dt>
+              <dd>The base enum class provides behavior such as <code>name()</code>, <code>ordinal()</code>, <code>compareTo</code>, <code>getDeclaringClass()</code> and the standard <code>toString()</code> implementation.</dd>
+              <dt>Can an enum implement an interface?</dt>
+              <dd>Yes. An enum can implement one or more interfaces and can provide a shared implementation or constant-specific behavior. Interfaces are the normal way to give enum values an additional contract.</dd>
+              <dt>Can enum constants override a method?</dt>
+              <dd>Yes. A constant can have a class body and override an enum method. Use that form only when each constant genuinely has different behavior; a field and a shared method are easier to maintain for simple data.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface Operation {
+    int apply(int left, int right);
+}
+
+enum CalculatorOperation implements Operation {
+    ADD {
+        @Override
+        public int apply(int left, int right) {
+            return left + right;
+        }
+    },
+    MULTIPLY {
+        @Override
+        public int apply(int left, int right) {
+            return left * right;
+        }
+    };
+}
+
+System.out.println(CalculatorOperation.ADD.apply(2, 3));      // 5
+System.out.println(CalculatorOperation.MULTIPLY.apply(2, 3)); // 6</code></pre></div>
+            </div>
+          </article>
+
+          <h4 class="notes-subtitle">Enum best practices</h4>
+          <ul class="notes-list notes-list--compact">
+            <li>Use an enum for a closed set controlled by the application, such as roles, states, days or payment types.</li>
+            <li>Use descriptive constant names, normally in uppercase with underscores between words.</li>
+            <li>Compare enum constants with <code>==</code>, and use a constant on the left when the other value may be null.</li>
+            <li>Do not use <code>ordinal()</code> as a database identifier or external API value. Add an explicit field such as <code>code</code> when a stable value is required.</li>
+            <li>Do not call <code>valueOf</code> directly on untrusted input without normalizing and handling invalid names.</li>
+            <li>Keep enum constructors private and prefer immutable <code>final</code> fields for constant metadata.</li>
+          </ul>
+
+          <h4 class="notes-subtitle">Quick interview answers</h4>
+          <dl class="notes-defs">
+            <dt>Why are enum constants objects?</dt>
+            <dd>Each declared constant is a singleton instance of the enum type. The enum class creates those instances during class initialization, so constants can have fields, methods and constructors.</dd>
+            <dt>What is the class and superclass of an enum variable?</dt>
+            <dd>For <code>Status.PAID</code>, <code>getClass()</code> returns the concrete enum class, such as <code>Status</code>. Its superclass is <code>java.lang.Enum</code>, and <code>java.lang.Enum</code> extends <code>Object</code>.</dd>
+            <dt>Why is switch easier with enums?</dt>
+            <dd>The compiler knows the finite set of legal constants, cases use short names such as <code>PAID</code>, and a switch expression can require every value to be handled.</dd>
+            <dt>Can an enum extend another class?</dt>
+            <dd>No. It already extends <code>java.lang.Enum</code>. It can implement interfaces and can provide different behavior for individual constants.</dd>
+          </dl>
+        </section>
+
+        <section id="java-annotations">
+          <h2>53. Java Annotations</h2>
+          <p class="lead">
+            An annotation is metadata attached to Java code. It begins with
+            <code>@</code> and gives information to the compiler, development
+            tools, frameworks or a runtime program without changing the main
+            algorithm directly. Annotations make intent visible and allow a
+            tool to check, generate or configure code consistently.
+          </p>
+
+          <nav class="pattern-index" aria-label="Java Annotations topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#annotation-benefits"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Why annotations are helpful</span><span class="pattern-index__desc">Use @Override to make the compiler check your intention</span></span></a></li>
+              <li><a class="pattern-index__link" href="#annotation-anatomy"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">What an annotation is</span><span class="pattern-index__desc">Metadata, elements, retention and processing</span></span></a></li>
+              <li><a class="pattern-index__link" href="#annotation-types"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Types of annotations</span><span class="pattern-index__desc">Group annotations by source, purpose and syntax</span></span></a></li>
+              <li><a class="pattern-index__link" href="#annotation-targets"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Where annotations can be used</span><span class="pattern-index__desc">Class, method, field, parameter, local variable and type use</span></span></a></li>
+              <li><a class="pattern-index__link" href="#annotation-class-level"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Class-level annotations</span><span class="pattern-index__desc">Describe classes, interfaces, enums and records</span></span></a></li>
+              <li><a class="pattern-index__link" href="#annotation-method-level"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Method-level annotations</span><span class="pattern-index__desc">Verify overrides, deprecate APIs and guide tools</span></span></a></li>
+              <li><a class="pattern-index__link" href="#annotation-variable-level"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Variable-level annotations</span><span class="pattern-index__desc">Annotate fields, parameters, local variables and types</span></span></a></li>
+              <li><a class="pattern-index__link" href="#annotation-custom"><span class="pattern-letter">8.</span><span class="pattern-index__body"><span class="pattern-index__name">Creating custom annotations</span><span class="pattern-index__desc">Define metadata with @Target and @Retention</span></span></a></li>
+              <li><a class="pattern-index__link" href="#annotation-processing-levels"><span class="pattern-letter">9.</span><span class="pattern-index__body"><span class="pattern-index__name">Annotation processing levels</span><span class="pattern-index__desc">Compile-time, class-file and runtime processing</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="annotation-benefits">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Why annotations are helpful</h3>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Annotations are instructions attached to code</h3>
+              <p>
+                Think of an annotation like a label on a package. The label is
+                not the package's contents, but a compiler, tool or framework can
+                read it and handle the package correctly. The annotation keeps
+                the instruction next to the class, method or variable it
+                describes, so the intent is easy to find.
+              </p>
+            </div>
+            <p>
+              The screenshot shows <code>@Override</code> above a method in a
+              subclass. The annotation tells the compiler, "this method is
+              intended to replace an inherited method." If the method name,
+              parameters or return type do not match the parent method, the
+              compiler reports the mistake immediately instead of treating the
+              method as a new overload.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class A {
+    public void showTheDataWhichBelongsToThisClass() {
+        System.out.println("in A show");
+    }
+}
+
+class B extends A {
+    @Override
+    public void showTheDataWhichBelongsToThisClas() {
+        // Compile error: this method does not override a method in A.
+        // The method name has a spelling mistake: Clas instead of Class.
+        System.out.println("in B show");
+    }
+}</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Corrected Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class B extends A {
+    @Override
+    public void showTheDataWhichBelongsToThisClass() {
+        System.out.println("in B show");
+    }
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>What would happen without <code>@Override</code>?</dt>
+              <dd>The method with the spelling mistake would compile as a separate method in <code>B</code>. A call through an <code>A</code> reference would still use the method in <code>A</code>, so the bug could remain hidden. <code>@Override</code> turns the intended relationship into a compiler-checked rule.</dd>
+              <dt>What benefits do annotations provide?</dt>
+              <dd>They make intent visible, catch mistakes early, reduce repeated configuration, connect code to tools and frameworks, support code generation, and provide metadata that can be inspected through reflection when the retention policy allows it.</dd>
+              <dt>Do annotations execute code by themselves?</dt>
+              <dd>No. An annotation is metadata. The compiler, an annotation processor, an IDE, a framework or your own reflection code must read it and decide what to do.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="annotation-anatomy">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> What an annotation is</h3>
+            <p>
+              Java defines an annotation type with the <code>@interface</code>
+              syntax. An annotation type can declare elements, which look like
+              methods but have no method body. The elements provide values when
+              the annotation is used. An element named <code>value</code> can be
+              supplied without writing its name.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>// A marker annotation has no elements.
+@interface Immutable {
+}
+
+// A custom annotation can have elements and default values.
+@interface Owner {
+    String value();
+    String team() default "platform";
+}
+
+@Immutable
+@Owner(value = "orders", team = "payments")
+class OrderService {
+}</code></pre></div>
+            </div>
+            <div class="notes-grid">
+              <article class="notes-callout">
+                <h3>Compiler checks</h3>
+                <p><code>@Override</code>, <code>@FunctionalInterface</code> and <code>@SuppressWarnings</code> communicate with the Java compiler. They can produce errors, warnings or warning suppression during compilation.</p>
+              </article>
+              <article class="notes-callout">
+                <h3>Tool and processor input</h3>
+                <p>Annotation processors can inspect source and generate files during compilation. IDEs can use annotations for navigation, warnings, code completion and documentation.</p>
+              </article>
+              <article class="notes-callout">
+                <h3>Runtime metadata</h3>
+                <p>An annotation with <code>RetentionPolicy.RUNTIME</code> remains available to reflection. Frameworks use this information for routing, dependency injection, validation, serialization and testing.</p>
+              </article>
+              <article class="notes-callout">
+                <h3>Configuration near the code</h3>
+                <p>Annotations can replace scattered configuration files for rules that belong to one class or method. Keep the annotation small and understandable; it should not hide important business logic.</p>
+              </article>
+            </div>
+            <dl class="notes-defs">
+              <dt><code>SOURCE</code> retention</dt>
+              <dd>The annotation is available to the compiler and source tools, then discarded. It cannot be read from the compiled class at runtime.</dd>
+              <dt><code>CLASS</code> retention</dt>
+              <dd>The annotation is stored in the class file. This is the default retention policy, but it is not required to be available through runtime reflection.</dd>
+              <dt><code>RUNTIME</code> retention</dt>
+              <dd>The annotation is stored in the class file and made available through reflection while the program runs. Runtime visibility has a cost, so use it when a runtime consumer needs the metadata.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="annotation-types">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Types of annotations in Java</h3>
+            <p>
+              There is no finite list of all annotations in the Java ecosystem.
+              Java SE defines a set of standard annotations, and libraries such
+              as Spring, JUnit and Jakarta add their own. The complete way to
+              group annotations is by their source, purpose, syntax and target.
+            </p>
+            <h4 class="notes-subtitle">Group 1: by source or ownership</h4>
+            <dl class="notes-defs">
+              <dt>Standard Java annotations</dt>
+              <dd>Annotations supplied by the JDK. Common examples include <code>@Override</code>, <code>@Deprecated</code>, <code>@SuppressWarnings</code>, <code>@SafeVarargs</code>, <code>@FunctionalInterface</code>, <code>@Native</code> and <code>@Serial</code>.</dd>
+              <dt>Meta-annotations</dt>
+              <dd>Annotations from <code>java.lang.annotation</code> that describe annotation types themselves: <code>@Target</code>, <code>@Retention</code>, <code>@Documented</code>, <code>@Inherited</code> and <code>@Repeatable</code>.</dd>
+              <dt>Custom application annotations</dt>
+              <dd>Annotation types created by your team for application rules, such as <code>@Audited</code>, <code>@RequiresRole</code> or <code>@ValidatedInput</code>.</dd>
+              <dt>Framework and library annotations</dt>
+              <dd>Annotations owned by another library, such as Spring's <code>@Component</code>, JUnit's <code>@Test</code> or Jakarta Persistence's <code>@Entity</code>. Their meaning comes from that library, not from the Java language itself.</dd>
+            </dl>
+            <h4 class="notes-subtitle">Group 2: by syntax</h4>
+            <div class="notes-grid">
+              <article class="notes-callout">
+                <h3>Marker annotation</h3>
+                <p>Has no elements. Its presence is the message. Examples: <code>@Override</code>, <code>@FunctionalInterface</code> and a custom <code>@Immutable</code>.</p>
+              </article>
+              <article class="notes-callout">
+                <h3>Single-element annotation</h3>
+                <p>Usually declares one element named <code>value</code>, so the element name can be omitted. Example: <code>@SuppressWarnings("unchecked")</code>.</p>
+              </article>
+              <article class="notes-callout">
+                <h3>Multi-element annotation</h3>
+                <p>Declares two or more named elements, often with defaults. Example: <code>@Deprecated(since = "2.0", forRemoval = true)</code>.</p>
+              </article>
+              <article class="notes-callout">
+                <h3>Repeatable annotation</h3>
+                <p>Can appear more than once on the same declaration when its type is marked with <code>@Repeatable</code>. Each occurrence can carry different values.</p>
+              </article>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Standard Java annotations</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>@Override
+public String toString() {
+    return "Order";
+}
+
+@Deprecated(since = "2.0", forRemoval = true)
+public void oldMethod() {
+}
+
+@SuppressWarnings("unchecked")
+public void readLegacyCollection() {
+}
+
+@SafeVarargs
+private static void printAll(String... values) {
+}
+
+@FunctionalInterface
+interface Formatter {
+    String format(String value);
+}</code></pre></div>
+            </div>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Do not confuse categories</h3>
+              <p>
+                An annotation can belong to several groups at once. For
+                example, <code>@Override</code> is a standard, marker, method-level
+                annotation. A custom <code>@Audit</code> can be multi-element,
+                repeatable and usable on both classes and methods.
+              </p>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="annotation-targets">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Where annotations can be used</h3>
+            <p>
+              The <code>@Target</code> meta-annotation restricts the locations
+              where an annotation is legal. A declaration annotation describes
+              the declaration itself. A type-use annotation describes a use of a
+              type, such as the type of a field, a parameter or a cast.
+            </p>
+            <dl class="notes-defs">
+              <dt><code>TYPE</code></dt>
+              <dd>Class, interface, enum or record declarations. This is the usual target for a class-level annotation.</dd>
+              <dt><code>ANNOTATION_TYPE</code></dt>
+              <dd>An annotation type declaration. Meta-annotations commonly use this target.</dd>
+              <dt><code>METHOD</code></dt>
+              <dd>Method declarations. <code>@Override</code>, <code>@Deprecated</code> and <code>@SafeVarargs</code> are common examples.</dd>
+              <dt><code>CONSTRUCTOR</code></dt>
+              <dd>Constructor declarations.</dd>
+              <dt><code>FIELD</code></dt>
+              <dd>Fields declared in a class, including static fields.</dd>
+              <dt><code>PARAMETER</code></dt>
+              <dd>Formal method or constructor parameters.</dd>
+              <dt><code>LOCAL_VARIABLE</code></dt>
+              <dd>Variables declared inside a method or block.</dd>
+              <dt><code>PACKAGE</code> and <code>MODULE</code></dt>
+              <dd>Package and module declarations. These are useful for metadata that applies to a larger unit.</dd>
+              <dt><code>TYPE_PARAMETER</code></dt>
+              <dd>A type parameter declaration, such as the <code>T</code> in a generic class or method.</dd>
+              <dt><code>TYPE_USE</code></dt>
+              <dd>Almost any use of a type, including a field type, parameter type, return type, generic type argument, array component, cast or <code>throws</code> type.</dd>
+              <dt><code>RECORD_COMPONENT</code></dt>
+              <dd>A record component declaration, available for record-specific metadata in modern Java.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.lang.annotation.ElementType;
+import java.lang.annotation.Target;
+
+@Target({ElementType.FIELD, ElementType.PARAMETER, ElementType.LOCAL_VARIABLE})
+@interface NotBlank {
+}
+
+class LoginRequest {
+    @NotBlank
+    private String username;       // field declaration
+
+    LoginRequest(@NotBlank String username) { // parameter declaration
+        @NotBlank String normalized = username.trim(); // local variable
+    }
+}
+
+@Target(ElementType.TYPE_USE)
+@interface NonNull {
+}
+
+class Report {
+    private @NonNull String title; // annotation on the type use
+}</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="annotation-class-level">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Class-level annotations</h3>
+            <p>
+              A class-level annotation applies to a class, interface, enum or
+              record declaration. It can describe the type, register it with a
+              framework, control code generation or mark a design rule. The
+              annotation must include <code>ElementType.TYPE</code> in its
+              target when it is custom.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.TYPE)
+@interface Audited {
+    String owner();
+}
+
+@Audited(owner = "orders-team")
+public class OrderService {
+    public void createOrder() {
+        // A framework or reflection-based tool can discover @Audited here.
+    }
+}
+
+@FunctionalInterface
+interface PriceCalculator {
+    double calculate(double price);
+}
+
+@Deprecated(since = "1.5")
+class LegacyOrderService {
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt><code>@FunctionalInterface</code></dt>
+              <dd>Marks an interface intended to have exactly one abstract method. The compiler reports an error if another abstract method is added. Default and static methods do not count as abstract methods.</dd>
+              <dt><code>@Deprecated</code></dt>
+              <dd>Marks a type or member that should no longer be used. Add a reason in documentation and, when appropriate, use the <code>since</code> and <code>forRemoval</code> elements.</dd>
+              <dt>Framework class annotations</dt>
+              <dd>Annotations such as Spring's <code>@Component</code> or Jakarta Persistence's <code>@Entity</code> are class-level examples. They only have meaning when the corresponding framework scans and processes them.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="annotation-method-level">
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Method-level annotations</h3>
+            <p>
+              Method-level annotations describe a method declaration or tell a
+              tool how to handle it. They can verify inheritance, mark an API
+              as obsolete, suppress a known warning or identify a method for a
+              test, route, transaction or scheduled task in a framework.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class BaseController {
+    public void handle() {
+    }
+}
+
+class OrderController extends BaseController {
+    @Override
+    public void handle() {
+        System.out.println("Handle the order");
+    }
+
+    @Deprecated(since = "2.0")
+    public void oldHandle() {
+    }
+
+    @SuppressWarnings("deprecation")
+    public void useLegacyIntegration() {
+        oldHandle();
+    }
+
+    @SafeVarargs
+    private static &lt;T&gt; void logAll(T... values) {
+        for (T value : values) {
+            System.out.println(value);
+        }
+    }
+}</code></pre></div>
+            </div>
+            <div class="notes-callout notes-callout--remember">
+              <h3><code>@SafeVarargs</code> has a restricted use</h3>
+              <p>
+                It suppresses unchecked warnings for a method whose variable
+                arity parameter is safe to use. Java allows it only on final,
+                static or private instance methods because those methods cannot
+                be overridden in an unsafe way. It does not make unsafe generic
+                code safe automatically.
+              </p>
+            </div>
+            <dl class="notes-defs">
+              <dt>Testing annotations</dt>
+              <dd>A test library may use a method annotation such as JUnit's <code>@Test</code> to find and run test methods. The annotation is not part of core Java; JUnit supplies the annotation and the test engine supplies its behavior.</dd>
+              <dt>Web and framework annotations</dt>
+              <dd>A framework may use method annotations to map a URL, start a transaction, schedule work or validate a request. The framework must scan the annotation and invoke the method according to its rules.</dd>
+              <dt>Can a method have more than one annotation?</dt>
+              <dd>Yes. A method can have several compatible annotations, such as <code>@Override</code> and <code>@Deprecated</code>. Each annotation must allow the method target, and their processors must not define conflicting behavior.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="annotation-variable-level">
+            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Variable-level annotations</h3>
+            <p>
+              Variable-level annotations cover three declaration locations: a
+              field, a method or constructor parameter, and a local variable.
+              They commonly express validation, serialization, injection,
+              suppression or nullability rules. A type-use annotation is related
+              but describes the type itself, not necessarily the variable name.
+            </p>
+            <div class="notes-grid">
+              <article class="notes-callout">
+                <h3>Field annotation</h3>
+                <p>Applies to a member stored in an object or class. Examples include a persistence mapping, an injected dependency, <code>@Deprecated</code> or Java's <code>@Serial</code> field marker.</p>
+              </article>
+              <article class="notes-callout">
+                <h3>Parameter annotation</h3>
+                <p>Applies to an input accepted by a method or constructor. Frameworks use parameter annotations for validation, binding and dependency resolution.</p>
+              </article>
+              <article class="notes-callout">
+                <h3>Local-variable annotation</h3>
+                <p>Applies to a variable inside a method or block. It is useful to source tools and static analysis, but runtime reflection does not generally expose local variables like fields and methods.</p>
+              </article>
+              <article class="notes-callout">
+                <h3>Type-use annotation</h3>
+                <p>Applies to a type wherever it appears. Nullness checkers use this form to distinguish <code>@NonNull String</code> from <code>@Nullable String</code>.</p>
+              </article>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.io.Serial;
+
+class UserAccount implements java.io.Serializable {
+    @Deprecated(since = "3.0")
+    private String oldUsername;          // field
+
+    private String username;
+
+    public UserAccount(@NotBlank String username) { // parameter
+        @NotBlank String cleaned = username.trim(); // local variable
+        this.username = cleaned;
+    }
+
+    @SuppressWarnings("unused")
+    private void migrationHelper() {
+    }
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+}
+
+@interface NotBlank {
+}</code></pre></div>
+            </div>
+            <div class="notes-callout notes-callout--analogy">
+              <h3>Declaration target versus type-use target</h3>
+              <p>
+                In <code>@NotBlank String username</code>, the annotation can
+                describe the variable declaration if its target includes
+                <code>FIELD</code>, <code>PARAMETER</code> or
+                <code>LOCAL_VARIABLE</code>. In <code>String @NonNull [] names</code>,
+                the annotation describes a type use and must include
+                <code>TYPE_USE</code>. Always check the annotation's
+                <code>@Target</code> before placing it.
+              </p>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="annotation-custom">
+            <h3 class="pattern-section__title"><span class="pattern-letter">8.</span> Creating custom annotations</h3>
+            <p>
+              Create a custom annotation when the same piece of metadata is
+              needed in many places and a compiler, processor, framework or
+              runtime component will consume it. Define its allowed locations
+              with <code>@Target</code> and its lifetime with
+              <code>@Retention</code>. Add <code>@Documented</code> when the
+              annotation should appear in generated API documentation.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.lang.annotation.Documented;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Documented
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.TYPE, ElementType.METHOD})
+@interface Audit {
+    String owner();
+    String[] tags() default {};
+}
+
+@Audit(owner = "orders", tags = {"create", "write"})
+class OrderService {
+    @Audit(owner = "orders", tags = {"read"})
+    public void findOrder() {
+    }
+}</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java reflection</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.lang.reflect.Method;
+
+Audit classAudit = OrderService.class.getAnnotation(Audit.class);
+System.out.println(classAudit.owner()); // orders
+
+Method method = OrderService.class.getDeclaredMethod("findOrder");
+Audit methodAudit = method.getAnnotation(Audit.class);
+System.out.println(methodAudit.tags()[0]); // read</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt><code>@Target</code></dt>
+              <dd>Controls where the custom annotation may appear. Use a narrow target when possible so incorrect placement becomes a compile-time error.</dd>
+              <dt><code>@Retention</code></dt>
+              <dd>Controls whether the annotation is kept in source only, stored in the class file, or available through runtime reflection.</dd>
+              <dt><code>@Documented</code></dt>
+              <dd>Requests that the annotation appear in generated Javadoc for the annotated declaration.</dd>
+              <dt><code>@Inherited</code></dt>
+              <dd>Allows a type annotation to be inherited by subclasses when the subclass does not declare its own annotation. It applies to class inheritance, not to methods or fields.</dd>
+              <dt><code>@Repeatable</code></dt>
+              <dd>Allows multiple instances of an annotation on the same declaration. Java stores them through a generated or specified container annotation.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="annotation-processing-levels">
+            <h3 class="pattern-section__title"><span class="pattern-letter">9.</span> Annotation processing levels</h3>
+            <p>
+              Annotation levels describe <strong>when</strong> an annotation is
+              read and what can use it. In everyday Java discussions, the main
+              levels are compile time and runtime. There is also an important
+              middle case: the annotation can remain in the compiled class file
+              for bytecode tools even when ordinary runtime reflection cannot
+              see it.
+            </p>
+            <div class="notes-grid">
+              <article class="notes-callout">
+                <h3>Compile-time level</h3>
+                <p>The compiler or an annotation processor reads the annotation while source code is compiled. It can report an error, produce a warning, generate source files or generate other build output.</p>
+              </article>
+              <article class="notes-callout">
+                <h3>Class-file level</h3>
+                <p>The annotation is stored in the <code>.class</code> file. Build tools, bytecode analyzers and other class-file consumers can read it after compilation, but normal reflection cannot read a <code>CLASS</code>-retained annotation at runtime.</p>
+              </article>
+              <article class="notes-callout">
+                <h3>Runtime level</h3>
+                <p>The annotation is kept in the class file and made available while the application runs. Frameworks and application code can find it through reflection and make runtime decisions.</p>
+              </article>
+            </div>
+            <h4 class="notes-subtitle">Compile-time annotations</h4>
+            <p>
+              Compile-time annotations help prevent mistakes before a program is
+              packaged or executed. The compiler understands annotations such
+              as <code>@Override</code> and <code>@FunctionalInterface</code>.
+              Annotation processors can also inspect custom annotations and
+              generate additional Java source or build files. These annotations
+              do not need to survive into the running application.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Compile time</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class Parent {
+    void save() {
+    }
+}
+
+class Child extends Parent {
+    @Override
+    void save() {
+    }
+}
+
+@FunctionalInterface
+interface Converter {
+    String convert(String value);
+}
+
+// The compiler rejects this if another abstract method is added.
+// @Override also produces a compile-time error when save() has a typo.</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Source retention</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+@Retention(RetentionPolicy.SOURCE)
+@interface GenerateBuilder {
+}
+
+@GenerateBuilder
+class Order {
+    private String id;
+}
+
+// An annotation processor can see @GenerateBuilder during compilation
+// and generate an OrderBuilder.java file. The annotation can then disappear
+// from the compiled class because its retention is SOURCE.</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Class-file level annotations</h4>
+            <p>
+              <code>RetentionPolicy.CLASS</code> is the default retention policy.
+              It stores annotation metadata in the bytecode, but the Java
+              reflection API does not make that annotation available after the
+              application starts. A bytecode inspection tool, optimizer,
+              weaver or other build step can still read it from the class file.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Class file</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+@Retention(RetentionPolicy.CLASS)
+@interface BytecodeHint {
+    String value();
+}
+
+@BytecodeHint("inspect during the build")
+class PaymentProcessor {
+}
+
+// The annotation is written into PaymentProcessor.class.
+// PaymentProcessor.class.isAnnotationPresent(BytecodeHint.class)
+// returns false because BytecodeHint is not retained for reflection.</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Runtime-level annotations</h4>
+            <p>
+              Use <code>RetentionPolicy.RUNTIME</code> when a framework or your
+              own program must inspect the annotation while the application is
+              running. Reflection can then find the annotation on a class,
+              method or field and use its values to configure behavior.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Runtime reflection</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+import java.lang.reflect.Method;
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+@interface Timed {
+    String value();
+}
+
+class ReportService {
+    @Timed("report generation")
+    public void generate() {
+        System.out.println("Generating report");
+    }
+}
+
+Method method = ReportService.class.getDeclaredMethod("generate");
+Timed timed = method.getAnnotation(Timed.class);
+System.out.println(timed.value()); // report generation</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>Compile-time level versus runtime level</dt>
+              <dd>Compile-time processing can reject invalid code or generate files before the program runs. Runtime processing cannot prevent compilation errors, but it can inspect metadata and choose behavior while the application is running.</dd>
+              <dt>Which retention should I choose?</dt>
+              <dd>Choose <code>SOURCE</code> when only the compiler or source processor needs the annotation, <code>CLASS</code> when a class-file tool needs it, and <code>RUNTIME</code> when reflection or a runtime framework needs it.</dd>
+              <dt>Is retention the same as processing level?</dt>
+              <dd>They are related but different. Retention says how long metadata is kept. Processing level says which consumer reads it. A compiler can read an annotation before it is discarded, while a runtime consumer requires <code>RUNTIME</code> retention.</dd>
+              <dt>Does <code>RUNTIME</code> mean the annotation runs code?</dt>
+              <dd>No. Runtime retention only makes metadata available. A framework or application code must explicitly read the annotation and perform an action.</dd>
+            </dl>
+          </article>
+
+          <h4 class="notes-subtitle">Annotation best practices</h4>
+          <ul class="notes-list notes-list--compact">
+            <li>Use <code>@Override</code> whenever a method is intended to override or implement inherited behavior.</li>
+            <li>Keep annotation names and elements precise. An annotation should describe metadata, not hide a large business operation.</li>
+            <li>Use <code>@Target</code> to prevent an annotation from being placed on unrelated declarations.</li>
+            <li>Choose <code>RUNTIME</code> retention only when a runtime consumer needs reflection. Use the shortest lifetime that satisfies the requirement.</li>
+            <li>Document framework annotations with the framework that gives them meaning. Core Java does not know what a library annotation should do.</li>
+            <li>Use <code>@SuppressWarnings</code> narrowly and explain why the warning is safe instead of suppressing all warnings for a class.</li>
+            <li>Remember that annotation categories overlap: one annotation can be standard or custom, marker or multi-element, repeatable or non-repeatable, and usable at one or more target locations.</li>
+          </ul>
+
+          <h4 class="notes-subtitle">Quick interview answers</h4>
+          <dl class="notes-defs">
+            <dt>What is an annotation?</dt>
+            <dd>An annotation is metadata attached to source code. A compiler, tool, annotation processor, framework or runtime reflection code can read it and apply a rule.</dd>
+            <dt>Why is <code>@Override</code> useful?</dt>
+            <dd>It asks the compiler to verify that a method really overrides an inherited method. A spelling or signature mistake becomes a compile-time error instead of a silent overload.</dd>
+            <dt>What are the main annotation types?</dt>
+            <dd>Group them as standard Java, meta, custom and framework annotations; as marker, single-element, multi-element and repeatable syntax; and by target such as type, method, field, parameter, local variable and type use.</dd>
+            <dt>What is the difference between <code>FIELD</code> and <code>TYPE_USE</code>?</dt>
+            <dd><code>FIELD</code> targets the field declaration. <code>TYPE_USE</code> targets a use of the field's type. A custom annotation can support both, but they express different metadata locations.</dd>
+            <dt>What does retention mean?</dt>
+            <dd>Retention controls how long annotation metadata remains available: during source processing, in the class file, or through runtime reflection.</dd>
+          </dl>
+        </section>
       </main>
     </div>
     <script src="copy.js" defer></script>
