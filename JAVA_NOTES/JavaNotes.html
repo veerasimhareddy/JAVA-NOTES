@@ -380,6 +380,30 @@
               Java final Keyword
             </a>
           </li>
+          <li>
+            <a href="#java-abstract-keyword">
+              <span class="num">48</span>
+              Java Abstract Keyword
+            </a>
+          </li>
+          <li>
+            <a href="#java-inner-class">
+              <span class="num">49</span>
+              Java Inner Class (Class Inside Class)
+            </a>
+          </li>
+          <li>
+            <a href="#java-object-methods">
+              <span class="num">50</span>
+              Java Object Methods
+            </a>
+          </li>
+          <li>
+            <a href="#java-upcasting-downcasting">
+              <span class="num">51</span>
+              Java Upcasting and Downcasting
+            </a>
+          </li>
     </nav>
 
       <main>
@@ -799,10 +823,19 @@
               capability that unrelated classes can implement. A class can extend
               only one abstract or concrete class but can implement many
               interfaces.<br />
+              <strong>Rules:</strong>
+              A concrete class that extends an abstract class must implement
+              every inherited abstract method. An abstract subclass may leave
+              those methods for a later concrete subclass. You cannot create an
+              object directly from an abstract class with <code>new</code>; create
+              an object from a concrete subclass instead.<br />
               <strong>Example:</strong>
               <code>abstract class Payment { abstract void charge(); }</code>
-              defines shared payment behavior while card and UPI subclasses
-              provide their own charging operation.
+              declares <code>charge()</code> without defining its body. A concrete
+              card or UPI subclass must provide the method implementation. In
+              everyday Java teaching, a <strong>declaration</strong> states a
+              method's name, return type and parameters, while a
+              <strong>definition</strong> (or implementation) supplies the body.
               <div class="notes-videos">
                 <h3 class="notes-subtitle">Supporting video</h3>
                 <ul class="notes-videos__list">
@@ -5132,7 +5165,22 @@ public class FinalDemo {
                 <tr><td><code>boolean</code></td><td>JVM-dependent</td><td><code>false</code></td><td>Flags and conditions</td></tr>
               </tbody>
             </table>
-
+            <div class="notes-videos">
+              <h3 class="notes-subtitle">Supporting video</h3>
+              <ul class="notes-videos__list">
+                <li>
+                  <a
+                    class="notes-videos__link"
+                    href="https://www.youtube.com/watch?v=Fyc86kVIePE&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=620"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                    <span>Autoboxing and Unboxing reference (YouTube)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
             <div class="code-card">
               <div class="code-card__header">
                 <div class="code-card__title">
@@ -11852,6 +11900,37 @@ public class NameClash {
     The JVM calls <code>public static void main(String[] args)</code>. Everything else runs because <code>main</code> calls it, directly or indirectly.
   </dd>
 </dl>
+<h4 class="notes-subtitle">Declaring and defining a method</h4>
+<p>A <strong>method declaration</strong> tells Java that a method exists and describes its signature: the method name and parameter types. A <strong>method definition</strong>, also called its implementation, supplies the method body—the statements that run when the method is called.</p>
+<p>In Java, a normal concrete method usually has its declaration and definition together. An abstract method has only a declaration, so it ends with a semicolon and has no body. A concrete subclass then defines or implements that method by providing the body.</p>
+<div class="code-card">
+  <div class="code-card__header">
+    <div class="code-card__title">
+      <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="code-card__lang">Java</span>
+    </div>
+    <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+  </div>
+  <div class="code-card__body">
+    <pre class="code-block"><code>abstract class Payment {
+    abstract void charge(double amount); // declaration only: no body
+}
+
+class CardPayment extends Payment {
+    @Override
+    void charge(double amount) {         // definition/implementation: body
+        System.out.println("Charging card: " + amount);
+    }
+}
+
+class Calculator {
+    int add(int a, int b) {              // declaration and definition together
+        return a + b;                    // method body
+    }
+}</code></pre>
+  </div>
+</div>
+<p>In the example, <code>charge(double)</code> is declared in <code>Payment</code> but defined in <code>CardPayment</code>. The <code>add(int, int)</code> method is both declared and defined in the same place because it is a concrete method. Java does not normally use separate declaration and definition files as C or C++ often do.</p>
 <h4 class="notes-subtitle">Anatomy of a method</h4>
 <div class="code-card">
   <div class="code-card__header">
@@ -19467,6 +19546,22 @@ public class ReportAlgorithms {
 
           <article class="pattern-section" id="adv-wrapper-classes">
             <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Java Wrapper Classes</h3>
+            <div class="notes-videos">
+              <h3 class="notes-subtitle">Supporting video</h3>
+              <ul class="notes-videos__list">
+                <li>
+                  <a
+                    class="notes-videos__link"
+                    href="https://www.youtube.com/watch?v=Fyc86kVIePE&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=62"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                    <span>Java Wrapper Classes reference (YouTube)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: an optional order quantity</h3>
               <p>
@@ -25601,6 +25696,955 @@ class AuditedReportService extends ReportService {
               <dd>No. Final prevents reassignment or inheritance depending on where it is used. Immutability also requires private state, no exposing mutators, safe construction and appropriate handling of mutable fields.</dd>
               <dt>What is the difference between final and finally?</dt>
               <dd><code>final</code> restricts reassignment, overriding or inheritance. <code>finally</code> is a block used with exception handling that normally runs after a <code>try</code> or <code>catch</code> block.</dd>
+            </dl>
+          </article>
+        </section>
+        <section id="java-abstract-keyword">
+          <h2>48. Java <code>abstract</code> Keyword</h2>
+          <p class="lead">
+            The <code>abstract</code> keyword describes an incomplete class or
+            method. An abstract class provides a common base for related classes,
+            while an abstract method declares behavior that a concrete subclass
+            must provide. Abstract types support a shared design without allowing
+            incomplete objects to be created directly.
+          </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Reference video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=VJh2u7NLLDg&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=63"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Abstract Keyword reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java abstract keyword topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#abstract-overview"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Abstract keyword basics</span><span class="pattern-index__desc">Mark incomplete classes and methods</span></span></a></li>
+              <li><a class="pattern-index__link" href="#abstract-method"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Abstract methods</span><span class="pattern-index__desc">Declare behavior for subclasses to implement</span></span></a></li>
+              <li><a class="pattern-index__link" href="#abstract-class"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Abstract classes</span><span class="pattern-index__desc">Share state, constructors and workflow</span></span></a></li>
+              <li><a class="pattern-index__link" href="#abstract-vs-interface"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Abstract class versus interface</span><span class="pattern-index__desc">Choose shared implementation or capability</span></span></a></li>
+              <li><a class="pattern-index__link" href="#abstract-interview"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Interview questions</span><span class="pattern-index__desc">Rules, restrictions and common comparisons</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="abstract-overview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Abstract keyword basics</h3>
+            <p>
+              <code>abstract</code> can be applied to a class or an instance
+              method. An abstract class is an incomplete base type, so Java does
+              not allow code to create it directly. An abstract method has a
+              declaration but no implementation body; it describes an operation
+              that a concrete subclass must implement.
+            </p>
+            <dl class="notes-defs">
+              <dt>What does <code>abstract</code> mean on a class?</dt>
+              <dd>The class is intended to be extended. It may contain fields, constructors, concrete methods, static methods and abstract methods, but it cannot be instantiated directly.</dd>
+              <dt>What does <code>abstract</code> mean on a method?</dt>
+              <dd>The method declares its name, return type and parameters but has no body. A concrete subclass must provide the implementation, unless it inherits an implementation from another concrete parent.</dd>
+              <dt>Can an abstract class have no abstract methods?</dt>
+              <dd>Yes. A class may be declared abstract only to prevent direct instantiation or to reserve it as a base class for future subclasses.</dd>
+            </dl>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Remember</h3>
+              <p>
+                An abstract class is a type that can be used as a reference, but
+                it is not a complete type that can be created with <code>new</code>.
+                For example, <code>Payment payment = new CardPayment();</code> is
+                valid when <code>CardPayment</code> is concrete.
+              </p>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="abstract-method">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Abstract methods</h3>
+            <p>
+              An abstract method ends with a semicolon instead of a method body.
+              It can appear only in an abstract class or an interface. A concrete
+              subclass must implement every abstract method it inherits. If it
+              does not, the subclass must also be declared <code>abstract</code>.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></div>
+              <div class="code-card__body"><pre class="code-block"><code>abstract class Payment {
+    // Declaration only: there is no method body.
+    abstract void charge(double amount);
+}
+
+class CardPayment extends Payment {
+    @Override
+    void charge(double amount) {
+        System.out.println("Charging card: " + amount);
+    }
+}
+
+class UpiPayment extends Payment {
+    @Override
+    void charge(double amount) {
+        System.out.println("Charging through UPI: " + amount);
+    }
+}
+
+Payment payment = new CardPayment(); // abstract reference, concrete object
+payment.charge(499.00);</code></pre></div>
+            </div>
+            <p>
+              Both subclasses honor the same <code>Payment</code> contract, but
+              each supplies a different implementation. The reference type can be
+              <code>Payment</code> because the object is a valid subtype. The
+              method that runs is selected from the actual object at runtime.
+            </p>
+            <div class="notes-callout notes-callout--warning">
+              <h3>Do not add a body to an abstract method</h3>
+              <p>
+                <code>abstract void charge() { }</code> is invalid. Remove the
+                braces and end the declaration with <code>;</code>. A method with
+                a body is a concrete method, not an abstract method.
+              </p>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="abstract-class">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Abstract classes</h3>
+            <p>
+              An abstract class is useful when related classes share state,
+              constructors or part of an algorithm. It can combine completed
+              behavior with required behavior. This is different from an ordinary
+              class only in that it cannot be instantiated directly and may contain
+              abstract methods.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></div>
+              <div class="code-card__body"><pre class="code-block"><code>abstract class Vehicle {
+    private final String registrationNumber;
+
+    Vehicle(String registrationNumber) {
+        this.registrationNumber = registrationNumber;
+    }
+
+    public final void start() {
+        System.out.println(registrationNumber + " is starting");
+        move();                         // subclass-specific step
+    }
+
+    protected abstract void move();     // required implementation
+}
+
+class Car extends Vehicle {
+    Car(String registrationNumber) {
+        super(registrationNumber);       // abstract classes can have constructors
+    }
+
+    @Override
+    protected void move() {
+        System.out.println("Car is moving");
+    }
+}
+
+Vehicle vehicle = new Car("CAR-101");
+vehicle.start();
+// Vehicle v = new Vehicle("CAR-101"); // compile-time error</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>Object creation</dt>
+              <dd>You cannot write <code>new Vehicle(...)</code> when <code>Vehicle</code> is abstract. You can create <code>new Car(...)</code> and store it in a <code>Vehicle</code> reference.</dd>
+              <dt>Constructors</dt>
+              <dd>An abstract class can have constructors. The constructor runs when a concrete subclass object is created and initializes the inherited part of that object.</dd>
+              <dt>Concrete methods</dt>
+              <dd>An abstract class can provide reusable methods, including a template workflow that calls an abstract step implemented by each subclass.</dd>
+              <dt>Inheritance rule</dt>
+              <dd>A concrete child must implement all inherited abstract methods. An abstract child may leave some methods unimplemented and pass the responsibility to its child.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="abstract-vs-interface">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Abstract class versus interface</h3>
+            <p>
+              Choose an abstract class when closely related classes need shared
+              instance state, constructors or a common implementation. Choose an
+              interface when the main idea is a capability that can be implemented
+              by unrelated classes. A class can extend only one class but can
+              implement multiple interfaces.
+            </p>
+            <table class="notes-table">
+              <thead>
+                <tr><th scope="col">Point</th><th scope="col">Abstract class</th><th scope="col">Interface</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Inheritance</td><td>A class extends one abstract class</td><td>A class can implement many interfaces</td></tr>
+                <tr><td>State</td><td>Can have instance fields and shared state</td><td>Fields are constants: <code>public static final</code></td></tr>
+                <tr><td>Constructors</td><td>Can declare constructors</td><td>Cannot declare constructors</td></tr>
+                <tr><td>Implementation</td><td>Can mix abstract and concrete methods</td><td>Can declare abstract, default, static and private methods</td></tr>
+                <tr><td>Best fit</td><td>Shared base behavior for related types</td><td>Capability or contract for potentially unrelated types</td></tr>
+              </tbody>
+            </table>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></div>
+              <div class="code-card__body"><pre class="code-block"><code>abstract class Employee {
+    protected final String name;
+
+    Employee(String name) {
+        this.name = name;
+    }
+
+    abstract double calculatePay();
+}
+
+interface Reportable {
+    String report();
+}
+
+class Developer extends Employee implements Reportable {
+    Developer(String name) {
+        super(name);
+    }
+
+    @Override
+    double calculatePay() {
+        return 8_000;
+    }
+
+    @Override
+    public String report() {
+        return name + " is a developer";
+    }
+}</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="abstract-interview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Interview questions</h3>
+            <dl class="notes-defs">
+              <dt>Can we create an object of an abstract class?</dt>
+              <dd>No. Java rejects direct construction with <code>new</code>. You can create an object of a concrete subclass and store it in an abstract-class reference.</dd>
+              <dt>Must every subclass implement an abstract method?</dt>
+              <dd>Every concrete subclass must implement all inherited abstract methods. An abstract subclass may defer implementation to a later concrete subclass.</dd>
+              <dt>Can an abstract class have a constructor?</dt>
+              <dd>Yes. Its constructor runs during construction of a concrete subclass and initializes shared fields.</dd>
+              <dt>Can an abstract class contain concrete methods?</dt>
+              <dd>Yes. It can contain both concrete methods with bodies and abstract methods without bodies.</dd>
+              <dt>Can an abstract class be final?</dt>
+              <dd>No. An abstract class needs a subclass to complete it, while <code>final</code> prevents inheritance. These requirements conflict.</dd>
+              <dt>Can an abstract method be private, static or final?</dt>
+              <dd>No. Abstract methods must be implemented through overriding, but private, static and final methods cannot be overridden. An abstract method also cannot have a body.</dd>
+              <dt>Can an abstract class implement an interface?</dt>
+              <dd>Yes. It may implement some interface methods and leave the remaining methods abstract. Its first concrete subclass must complete every inherited abstract method.</dd>
+              <dt>Can an abstract class have no abstract methods?</dt>
+              <dd>Yes. It can be declared abstract to prevent direct instantiation and to communicate that the class is intended only as a base type.</dd>
+              <dt>When should you choose an abstract class instead of an interface?</dt>
+              <dd>Choose an abstract class when related subclasses need shared state, constructors or reusable implementation. Choose an interface for a capability that different and unrelated classes can provide.</dd>
+            </dl>
+          </article>
+        </section>
+        <section id="java-inner-class">
+          <h2>49. Java Inner Class (Class Inside Class)</h2>
+          <p class="lead">
+            An <strong>inner class</strong> is a class declared inside another
+            class. The enclosing class groups related behavior, while the nested
+            class keeps a helper type close to the code that uses it. Java has
+            member inner classes, static nested classes, local classes and
+            anonymous classes. A non-static inner class also keeps a reference to
+            its enclosing object.
+          </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Reference video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=UVOztdkD7WE&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=64"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Inner Class reference (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=LNpUj80JLGI&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=65"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Anonymous Inner Class in Java reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java inner class topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#inner-class-basics"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Inner class basics</span><span class="pattern-index__desc">Put a related class inside an enclosing class</span></span></a></li>
+              <li><a class="pattern-index__link" href="#member-inner-class"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Member inner classes</span><span class="pattern-index__desc">Access the enclosing object and its private members</span></span></a></li>
+              <li><a class="pattern-index__link" href="#static-nested-class"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Static nested classes</span><span class="pattern-index__desc">Nest a type without an enclosing object</span></span></a></li>
+              <li><a class="pattern-index__link" href="#local-anonymous-class"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Local and anonymous classes</span><span class="pattern-index__desc">Define one-use implementations near their call site</span></span></a></li>
+              <li><a class="pattern-index__link" href="#anonymous-inner-class"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Anonymous inner classes</span><span class="pattern-index__desc">Create an unnamed one-time implementation</span></span></a></li>
+              <li><a class="pattern-index__link" href="#inner-class-example"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Complete example</span><span class="pattern-index__desc">Build a notification service with a private helper</span></span></a></li>
+              <li><a class="pattern-index__link" href="#inner-class-interview"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Interview questions</span><span class="pattern-index__desc">Instantiation, access, memory and design rules</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="inner-class-basics">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Inner class basics</h3>
+            <p>
+              A class declared inside another class is called a <strong>nested
+              class</strong>. A non-static nested class is specifically called an
+              <strong>inner class</strong>. The enclosing class can hide the
+              helper's implementation and expose only the operations callers need.
+              This is useful for iterators, event handlers, builders and small
+              components that do not make sense as standalone public types.
+            </p>
+            <dl class="notes-defs">
+              <dt>Enclosing class</dt>
+              <dd>The outer class that contains the nested class declaration.</dd>
+              <dt>Member inner class</dt>
+              <dd>A non-static class declared directly inside another class. Each instance belongs to an enclosing object.</dd>
+              <dt>Static nested class</dt>
+              <dd>A class declared with <code>static</code> inside another class. It belongs to the enclosing type, not to an enclosing object.</dd>
+              <dt>Local class</dt>
+              <dd>A class declared inside a method, constructor or block. Its scope is limited to that code block.</dd>
+              <dt>Anonymous class</dt>
+              <dd>An unnamed class declared and instantiated in one expression, usually for a one-use implementation.</dd>
+            </dl>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Remember</h3>
+              <p>
+                Every inner class is nested, but a static nested class is not an
+                inner class in the strict Java terminology. Use <code>Outer.Inner</code>
+                for the type name and choose the construction syntax based on
+                whether the nested class is static.
+              </p>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="member-inner-class">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Member inner classes</h3>
+            <p>
+              A member inner class is a non-static class declared directly inside
+              an outer class. It can access the outer object's private fields and
+              methods, even though those members are not visible to unrelated
+              classes. Because it belongs to an outer object, create it with an
+              outer instance followed by <code>new</code>.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class BankAccount {
+    private final String owner;
+    private int balance;
+
+    BankAccount(String owner, int balance) {
+        this.owner = owner;
+        this.balance = balance;
+    }
+
+    class Statement {
+        void print() {
+            // The inner class can read private outer members.
+            System.out.println(owner + " has balance " + balance);
+        }
+    }
+}
+
+BankAccount account = new BankAccount("Maya", 5000);
+BankAccount.Statement statement = account.new Statement();
+statement.print(); // Maya has balance 5000</code></pre></div>
+            </div>
+            <p>
+              The expression <code>account.new Statement()</code> connects the new
+              <code>Statement</code> object to the existing <code>account</code>
+              object. Modern Java permits static members in an inner class when
+              the language rules allow them, but a static nested class is usually
+              clearer when the nested type does not need an outer object.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="static-nested-class">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Static nested classes</h3>
+            <p>
+              A static nested class does not need an instance of the enclosing
+              class. It can directly access only the enclosing class's static
+              members. Use it when the nested type belongs conceptually to the
+              outer type but does not need an outer object's state.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class Temperature {
+    private final double celsius;
+
+    private Temperature(double celsius) {
+        this.celsius = celsius;
+    }
+
+    static class Factory {
+        static Temperature fromCelsius(double value) {
+            return new Temperature(value);
+        }
+    }
+
+    double value() {
+        return celsius;
+    }
+}
+
+Temperature temperature = Temperature.Factory.fromCelsius(25.0);
+System.out.println(temperature.value()); // 25.0</code></pre></div>
+            </div>
+            <p>
+              The type name is <code>Temperature.Factory</code>, and construction
+              does not require <code>new Temperature()</code>. This makes a static
+              nested class a good choice for a closely related factory, builder,
+              key type or helper that has no reason to retain an outer instance.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="local-anonymous-class">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Local and anonymous classes</h3>
+            <p>
+              A local class is named but visible only inside the method or block
+              where it is declared. A local or anonymous class can use local
+              variables only when those variables are final or effectively final.
+              An anonymous class has no class name and is useful when one object
+              must implement an interface or extend a class once.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></div>
+              <div class="code-card__body"><pre class="code-block"><code>class ReportService {
+    void printReport(String title) {
+        final String prefix = "REPORT: ";
+
+        class Formatter {
+            String format(String text) {
+                return prefix + title + " - " + text;
+            }
+        }
+
+        System.out.println(new Formatter().format("Ready"));
+    }
+}
+
+interface Printer {
+    void print(String text);
+}
+
+Printer printer = new Printer() {
+    @Override
+    public void print(String text) {
+        System.out.println(text);
+    }
+};
+printer.print("Printed once");</code></pre></div>
+            </div>
+            <p>
+              Lambdas are often shorter when the target is a functional interface,
+              but anonymous classes remain useful when you need a class body with
+              multiple methods, an initializer or a custom superclass.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="anonymous-inner-class">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Anonymous Inner Class in Java</h3>
+            <p>
+              An <strong>anonymous inner class</strong> is an unnamed class that
+              is declared and instantiated in one expression. It can extend one
+              class or implement one interface, then provide a custom
+              implementation for that particular object. Use it when the behavior
+              is needed once and giving the class a separate name would add more
+              structure than value.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface PaymentProcessor {
+    void process(double amount);
+}
+
+PaymentProcessor processor = new PaymentProcessor() {
+    @Override
+    public void process(double amount) {
+        System.out.println("Processing payment: " + amount);
+    }
+};
+
+processor.process(499.00); // Processing payment: 499.0</code></pre></div>
+            </div>
+            <p>
+              The expression after <code>new PaymentProcessor()</code> is the body
+              of the anonymous class. The variable type is the interface, while
+              the object contains the implementation supplied in that expression.
+              The same pattern works with an abstract class.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>abstract class Greeting {
+    abstract void sayHello();
+}
+
+Greeting greeting = new Greeting() {
+    @Override
+    void sayHello() {
+        System.out.println("Hello from an anonymous class");
+    }
+};
+
+greeting.sayHello();</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt>No class name</dt>
+              <dd>The class has no declared name, so Java creates a compiler-generated name for the resulting type.</dd>
+              <dt>No constructor declaration</dt>
+              <dd>An anonymous class cannot declare a named constructor. Use an instance initializer or a surrounding factory when setup is required.</dd>
+              <dt>One superclass or interface</dt>
+              <dd>It can extend one class or implement one interface. It cannot extend a class and implement an interface in the same anonymous-class expression.</dd>
+              <dt>Anonymous class versus lambda</dt>
+              <dd>Use a lambda for a short implementation of a functional interface. Use an anonymous class when you need multiple methods, instance initialization, extra fields or an abstract-class implementation.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="inner-class-example">
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Complete example</h3>
+            <p>
+              This example keeps the delivery mechanism private to the service.
+              Callers work with <code>NotificationService</code> and do not need to
+              know how the internal channel is implemented.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class NotificationService {
+    private final String applicationName;
+
+    NotificationService(String applicationName) {
+        this.applicationName = applicationName;
+    }
+
+    private class EmailChannel {
+        void send(String recipient, String message) {
+            System.out.println(applicationName + " -> "
+                    + recipient + ": " + message);
+        }
+    }
+
+    void notifyUser(String recipient, String message) {
+        EmailChannel channel = new EmailChannel();
+        channel.send(recipient, message);
+    }
+}
+
+NotificationService service = new NotificationService("Billing App");
+service.notifyUser("maya@example.com", "Payment received");</code></pre></div>
+            </div>
+            <div class="notes-callout notes-callout--warning">
+              <h3>Do not use an inner class automatically</h3>
+              <p>
+                Use a top-level class when the type has an independent purpose or
+                must be reused widely. A non-static inner class holds an outer
+                instance reference, so a static nested class or top-level class is
+                usually better when outer state is unnecessary.
+              </p>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="inner-class-interview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Interview questions</h3>
+            <dl class="notes-defs">
+              <dt>What is an inner class in Java?</dt>
+              <dd>It is a non-static class declared inside another class. It can access the enclosing object's members and is created in association with an enclosing object.</dd>
+              <dt>What is the difference between a nested class and an inner class?</dt>
+              <dd>Nested class is the general term for any class declared inside another class. Inner class usually means a non-static nested class; static nested classes are not inner classes in the strict terminology.</dd>
+              <dt>How do you create a member inner-class object?</dt>
+              <dd>First create or obtain the outer object, then use <code>Outer.Inner inner = outer.new Inner()</code>.</dd>
+              <dt>Can an inner class access private members of the outer class?</dt>
+              <dd>Yes. Java allows the inner class to access the enclosing class's private fields and methods because both declarations belong to the same enclosing type.</dd>
+              <dt>Can a static nested class access non-static members of the outer class directly?</dt>
+              <dd>No. A static nested class has no implicit outer-object reference. It needs an explicit outer object to access non-static members.</dd>
+              <dt>Why use a static nested class?</dt>
+              <dd>Use it when a helper type belongs conceptually to the outer type but does not need an enclosing object. It avoids the extra outer-instance relationship.</dd>
+              <dt>Can an inner class have a static method?</dt>
+              <dd>A non-static inner class cannot declare ordinary static members in the usual way. Modern Java allows static members in an inner class when the declaration is permitted by the language level, but the class still has an enclosing-instance relationship. A static nested class is the clearer choice for static behavior.</dd>
+              <dt>What is a local class?</dt>
+              <dd>A local class is declared inside a method, constructor or block. Its name and use are limited to that declaration's scope.</dd>
+              <dt>What is an anonymous class?</dt>
+              <dd>It is an unnamed class declared and instantiated in one expression. It can extend one class or implement one interface and is useful for a one-use customization.</dd>
+              <dt>Can an anonymous class have a constructor?</dt>
+              <dd>It cannot declare a named constructor because it has no class name. Use an instance initializer, constructor arguments of the parent type, or a factory method for setup.</dd>
+              <dt>Can an anonymous class implement more than one interface?</dt>
+              <dd>No. One anonymous-class expression can extend one class or implement one interface. If a type needs several contracts, create a named class or use an interface that combines the required contracts.</dd>
+              <dt>When should you use an anonymous class instead of a lambda?</dt>
+              <dd>Use an anonymous class when you need more than one method, extra instance state, an initializer, or an abstract-class implementation. Use a lambda for a concise implementation of a functional interface.</dd>
+              <dt>Can an inner class access a local variable from a method?</dt>
+              <dd>Yes, when the variable is final or effectively final. The inner object may outlive the method call, so Java captures the variable's value rather than allowing arbitrary later mutation.</dd>
+              <dt>When should you avoid a non-static inner class?</dt>
+              <dd>Avoid it when the nested type does not need outer state, when it should be reused independently, or when retaining the outer reference could keep a large object alive longer than intended.</dd>
+            </dl>
+          </article>
+        </section>
+        <section id="java-object-methods">
+          <h2>50. Java Object Methods</h2>
+          <p class="lead">
+            Every Java class extends <code>java.lang.Object</code> directly or
+            indirectly. That means every object inherits common methods such as
+            <code>toString()</code>, <code>equals(Object)</code> and
+            <code>hashCode()</code>. These are ordinary methods declared by
+            <code>Object</code>, not interface default methods, and a class can
+            override them to describe its own value and identity rules.
+          </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=dCt9sfZV8Sg&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=60"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Object methods reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java Object methods topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#object-tostring"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">toString()</span><span class="pattern-index__desc">Create useful text for logs and debugging</span></span></a></li>
+              <li><a class="pattern-index__link" href="#object-equals"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">equals()</span><span class="pattern-index__desc">Define logical equality</span></span></a></li>
+              <li><a class="pattern-index__link" href="#object-hashcode"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">hashCode()</span><span class="pattern-index__desc">Support hash-based collections</span></span></a></li>
+              <li><a class="pattern-index__link" href="#object-example"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Complete example</span><span class="pattern-index__desc">Override all three methods consistently</span></span></a></li>
+              <li><a class="pattern-index__link" href="#object-ide"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Generate methods in an IDE</span><span class="pattern-index__desc">Use source actions and review the generated code</span></span></a></li>
+              <li><a class="pattern-index__link" href="#object-interview"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Interview questions</span><span class="pattern-index__desc">Contracts and common mistakes</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="object-tostring">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> <code>toString()</code></h3>
+            <p>
+              <code>Object.toString()</code> returns a technical representation
+              containing the class name and a hash-like value. It is rarely useful
+              for domain objects. Override it with the fields that help a person
+              understand the object in a log, debugger or error message. Never put
+              passwords, tokens or other secrets in the result.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>final class User {
+    private final long id;
+    private final String name;
+
+    User(long id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    @Override
+    public String toString() {
+        return "User{id=" + id + ", name='" + name + "'}";
+    }
+}
+
+System.out.println(new User(7, "Asha"));
+// User{id=7, name='Asha'}</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="object-equals">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> <code>equals()</code></h3>
+            <p>
+              The default <code>Object.equals()</code> behaves like identity
+              comparison: two references are equal only when they point to the
+              same object. Override it when two separate objects should represent
+              the same logical value, such as two users with the same stable ID.
+            </p>
+            <p>
+              A correct equality method is reflexive, symmetric, transitive,
+              consistent and false for <code>null</code>. Choose identity fields
+              carefully. Mutable fields used for equality can cause problems when
+              an object is already inside a <code>HashSet</code> or used as a
+              <code>HashMap</code> key.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="object-hashcode">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> <code>hashCode()</code></h3>
+            <p>
+              A hash code is an integer used by hash-based collections to locate a
+              likely bucket quickly. If two objects are equal according to
+              <code>equals()</code>, they must return the same hash code. Unequal
+              objects may share a hash code, so a hash match is not proof of
+              equality. Whenever you override <code>equals()</code>, override
+              <code>hashCode()</code> using the same identity fields.
+            </p>
+            <div class="notes-callout notes-callout--remember">
+              <h3>The equality and hash-code rule</h3>
+              <p class="notes-remember-punch">
+                <strong>If <code>a.equals(b)</code> is true, then
+                <code>a.hashCode() == b.hashCode()</code> must also be true.</strong>
+              </p>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="object-example">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Complete example</h3>
+            <p>
+              This class treats the ISBN as the stable identity of a book. The
+              same field is used by <code>equals()</code> and
+              <code>hashCode()</code>, while <code>toString()</code> includes
+              readable display information.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.Objects;
+
+final class Book {
+    private final String isbn;
+    private final String title;
+
+    Book(String isbn, String title) {
+        this.isbn = isbn;
+        this.title = title;
+    }
+
+    @Override
+    public String toString() {
+        return "Book{isbn='" + isbn + "', title='" + title + "'}";
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof Book)) return false;
+        Book book = (Book) other;
+        return Objects.equals(isbn, book.isbn);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(isbn);
+    }
+}
+
+Book first = new Book("978-1", "Java Notes");
+Book second = new Book("978-1", "Java Notes");
+System.out.println(first.equals(second)); // true
+System.out.println(first.hashCode() == second.hashCode()); // normally true</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              If the title changes but the ISBN remains the same, the objects are
+              still equal in this design. If the identity field changes while an
+              object is stored in a hash collection, lookup behavior can break;
+              immutable identity fields are safer.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="object-ide">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Generate methods in an IDE</h3>
+            <p>
+              Java IDEs can generate <code>toString()</code>,
+              <code>equals()</code> and <code>hashCode()</code> from selected
+              fields. This avoids repetitive boilerplate, but generated code is
+              only a starting point. Review which fields represent identity and
+              remove secrets or mutable fields that should not be included.
+            </p>
+            <ul class="notes-list">
+              <li>
+                <strong>IntelliJ IDEA:</strong> place the cursor inside the class,
+                choose <strong>Generate</strong> or press <code>Alt+Insert</code>,
+                then select <code>equals()</code> and <code>hashCode()</code> or
+                <code>toString()</code>.
+              </li>
+              <li>
+                <strong>Eclipse:</strong> open the <strong>Source</strong> menu and
+                choose the generate action for <code>equals()</code> and
+                <code>hashCode()</code> or <code>toString()</code>.
+              </li>
+              <li>
+                <strong>VS Code with Java extensions:</strong> use the Java source
+                action or command palette generation action when available. The
+                exact command depends on the installed Java extension.
+              </li>
+            </ul>
+            <p class="notes-hint">
+              After generation, check null handling, the selected identity fields,
+              superclass behavior and whether future field changes require the
+              methods to be regenerated. IDE-generated code does not replace
+              deciding what equality means for the domain.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="object-interview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Interview questions</h3>
+            <dl class="notes-defs">
+              <dt>What is the default behavior of <code>equals()</code>?</dt>
+              <dd><code>Object.equals()</code> compares object identity, so it returns true when both references point to the same object. Domain classes can override it for logical equality.</dd>
+              <dt>Why override <code>hashCode()</code> when overriding <code>equals()</code>?</dt>
+              <dd>Hash-based collections use the hash code before equality checks. Equal objects must land in the same possible bucket, so equal objects must have equal hash codes.</dd>
+              <dt>Can unequal objects have the same hash code?</dt>
+              <dd>Yes. A collision is allowed. The collection calls <code>equals()</code> to distinguish objects that share a hash code.</dd>
+              <dt>What happens if a hash key changes after insertion?</dt>
+              <dd>The object may be in a bucket based on its old hash code, so a later lookup can fail. Use immutable identity fields for keys or do not mutate them while stored.</dd>
+              <dt>Why use <code>Objects.equals()</code>?</dt>
+              <dd>It compares values safely when either reference may be <code>null</code>. It avoids calling <code>equals()</code> on a null reference.</dd>
+              <dt>Is <code>toString()</code> used for equality?</dt>
+              <dd>No. <code>toString()</code> is for readable representation. Equality must be defined by <code>equals()</code> and its matching <code>hashCode()</code>.</dd>
+            </dl>
+          </article>
+        </section>
+        <section id="java-upcasting-downcasting">
+          <h2>51. Java Upcasting and Downcasting</h2>
+          <p class="lead">
+            Casting a reference changes the type through which Java views an
+            object. <strong>Upcasting</strong> treats a child object as a parent
+            type and is automatic. <strong>Downcasting</strong> treats a parent
+            reference as a more specific child type and requires an explicit cast
+            with a runtime type check.
+          </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=Q8cTydJSawQ&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=61"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Upcasting and Downcasting reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java Upcasting and Downcasting topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#casting-reference-object"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Reference type and object type</span><span class="pattern-index__desc">What a cast changes and what it does not</span></span></a></li>
+              <li><a class="pattern-index__link" href="#casting-upcasting"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Upcasting</span><span class="pattern-index__desc">Child object viewed through a parent type</span></span></a></li>
+              <li><a class="pattern-index__link" href="#casting-downcasting"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Downcasting</span><span class="pattern-index__desc">Recover a child view safely</span></span></a></li>
+              <li><a class="pattern-index__link" href="#casting-interview"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Interview questions</span><span class="pattern-index__desc">ClassCastException, instanceof and limitations</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="casting-reference-object">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Reference type and object type</h3>
+            <p>
+              A variable has a <strong>reference type</strong>, while the object
+              created by <code>new</code> has an actual runtime type. The reference
+              type controls which members the compiler lets you call. The actual
+              object controls which eligible overridden instance method runs.
+              Casting changes the reference view; it does not change the object or
+              convert it into another class.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class Animal {
+    void eat() {
+        System.out.println("eating");
+    }
+}
+
+class Dog extends Animal {
+    void fetch() {
+        System.out.println("fetching");
+    }
+}
+
+Animal reference = new Dog();
+// reference.fetch(); // compile error: Animal does not declare fetch()
+reference.eat();      // allowed through the Animal reference</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="casting-upcasting">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Upcasting</h3>
+            <p>
+              Upcasting assigns a child object to a parent-class or interface
+              reference. It is safe because every child is also an instance of its
+              parent. Java performs the conversion implicitly. Upcasting supports
+              polymorphism because client code can depend on a general contract
+              instead of a concrete class.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>Dog dog = new Dog();
+Animal animal = dog; // implicit upcasting: Dog -> Animal
+
+animal.eat();       // parent behavior is visible
+// animal.fetch();  // child-only method is hidden by the reference type
+
+interface Payment {
+    void pay();
+}
+
+class CardPayment implements Payment {
+    public void pay() { System.out.println("card"); }
+}
+
+Payment payment = new CardPayment(); // upcasting to an interface
+payment.pay();</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="casting-downcasting">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Downcasting</h3>
+            <p>
+              Downcasting converts a parent or interface reference to a child
+              reference. It is explicit because the reference might point to a
+              different child object. The cast is valid only when the actual object
+              really is an instance of the target child type. Otherwise the JVM
+              throws <code>ClassCastException</code>.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>Animal animal = new Dog();
+
+if (animal instanceof Dog) {
+    Dog dog = (Dog) animal; // safe downcasting after the check
+    dog.fetch();
+}
+
+Animal anotherAnimal = new Animal();
+// Dog wrong = (Dog) anotherAnimal; // ClassCastException at runtime</code></pre></div>
+            </div>
+            <p>
+              With modern Java, pattern matching can combine the check and the
+              cast:
+              <code>if (animal instanceof Dog dog) { dog.fetch(); }</code>.
+              Prefer polymorphism and an overridden parent method when the behavior
+              belongs to every subtype. Downcast only when the child-specific
+              operation is genuinely required.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="casting-interview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Interview questions</h3>
+            <dl class="notes-defs">
+              <dt>What is upcasting?</dt>
+              <dd>Assigning a child object to a parent or interface reference. It is implicit and safe because the child satisfies the parent contract.</dd>
+              <dt>What is downcasting?</dt>
+              <dd>Explicitly treating a parent or interface reference as a specific child type. It is safe only when the actual object has that child type.</dd>
+              <dt>Does casting change the object?</dt>
+              <dd>No. It changes only the reference type used to view the same object. The object remains the type created at runtime.</dd>
+              <dt>Why can downcasting throw <code>ClassCastException</code>?</dt>
+              <dd>The reference may point to a sibling subtype or a plain parent object. The JVM rejects a cast when the actual object is not an instance of the target type.</dd>
+              <dt>How can you avoid an unsafe downcast?</dt>
+              <dd>Use <code>instanceof</code> before casting, use pattern matching, or redesign the parent contract so callers do not need child-specific knowledge.</dd>
+              <dt>Can you downcast any interface reference?</dt>
+              <dd>Only if the actual object implements the target interface or is an instance of the target class. The compiler may allow the cast, but the JVM checks it at runtime.</dd>
             </dl>
           </article>
         </section>
