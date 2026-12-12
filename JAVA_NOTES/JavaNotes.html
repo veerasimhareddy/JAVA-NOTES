@@ -345,51 +345,51 @@
             </a>
           </li>
           <li>
-            <a href="#java-interfaces">
-              <span class="num">42</span>
-              Java Interfaces
-            </a>
-          </li>
-          <li>
             <a href="#java-this-keyword">
-              <span class="num">43</span>
+              <span class="num">42</span>
               Java this Keyword
             </a>
           </li>
           <li>
             <a href="#java-constructors">
-              <span class="num">44</span>
+              <span class="num">43</span>
               Java Constructors
             </a>
           </li>
           <li>
             <a href="#java-anonymous-objects">
-              <span class="num">45</span>
+              <span class="num">44</span>
               Java Anonymous Objects
             </a>
           </li>
           <li>
             <a href="#java-access-modifiers">
-              <span class="num">46</span>
+              <span class="num">45</span>
               Java Access Modifiers
             </a>
           </li>
           <li>
             <a href="#java-final-keyword">
-              <span class="num">47</span>
+              <span class="num">46</span>
               Java final Keyword
             </a>
           </li>
           <li>
             <a href="#java-abstract-keyword">
-              <span class="num">48</span>
+              <span class="num">47</span>
               Java Abstract Keyword
             </a>
           </li>
           <li>
             <a href="#java-inner-class">
-              <span class="num">49</span>
+              <span class="num">48</span>
               Java Inner Class (Class Inside Class)
+            </a>
+          </li>
+          <li>
+            <a href="#java-interfaces">
+              <span class="num">49</span>
+              Java Interfaces
             </a>
           </li>
           <li>
@@ -24592,241 +24592,9 @@ class OrderService {
           </div>
         </section>
 
-        <section id="java-interfaces">
-          <h2>42. Java Interfaces</h2>
-          <p class="lead">
-            An interface defines a contract that a class agrees to provide. It
-            describes capabilities without requiring callers to depend on one
-            concrete implementation. Interfaces are central to polymorphism,
-            testing, dependency injection and loosely coupled Java design.
-          </p>
 
-          <nav class="pattern-index" aria-label="Java Interfaces topics">
-            <h3 class="pattern-index__heading">Jump to a topic</h3>
-            <ol class="pattern-index__list">
-              <li><a class="pattern-index__link" href="#interfaces-overview"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Interface overview</span><span class="pattern-index__desc">Contracts, references and implementations</span></span></a></li>
-              <li><a class="pattern-index__link" href="#interfaces-declaration"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Declaring an interface</span><span class="pattern-index__desc">Methods, constants and interface syntax</span></span></a></li>
-              <li><a class="pattern-index__link" href="#interfaces-implementation"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Implementing interfaces</span><span class="pattern-index__desc">One class, multiple contracts and polymorphism</span></span></a></li>
-              <li><a class="pattern-index__link" href="#interfaces-methods"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Interface methods</span><span class="pattern-index__desc">Abstract, default, static and private methods</span></span></a></li>
-              <li><a class="pattern-index__link" href="#interfaces-functional"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Functional interfaces</span><span class="pattern-index__desc">Lambdas and method references</span></span></a></li>
-              <li><a class="pattern-index__link" href="#interfaces-marker-sealed"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Marker and sealed interfaces</span><span class="pattern-index__desc">Metadata contracts and controlled hierarchies</span></span></a></li>
-              <li><a class="pattern-index__link" href="#interfaces-vs-abstract"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Interface versus abstract class</span><span class="pattern-index__desc">Choose the right abstraction</span></span></a></li>
-            </ol>
-          </nav>
-
-          <article class="pattern-section" id="interfaces-overview">
-            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Interface overview</h3>
-            <p>
-              An interface is a reference type. You cannot instantiate it with
-              <code>new</code>, but a variable whose type is an interface can refer
-              to any object whose class implements that interface. The caller uses
-              the contract while the implementing class supplies the behavior.
-            </p>
-            <div class="notes-callout notes-callout--remember">
-              <h3>Program to the interface</h3>
-              <p class="notes-remember-punch">
-                <strong>Depend on what an object can do, not on the concrete class
-                that happens to do it.</strong>
-              </p>
-              <p>
-                For example, a service can depend on <code>PaymentGateway</code>
-                instead of <code>StripePaymentGateway</code>. Production code can
-                use Stripe while a test uses a small fake implementation.
-              </p>
-            </div>
-          </article>
-
-          <article class="pattern-section" id="interfaces-declaration">
-            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Declaring an interface</h3>
-            <p>
-              An interface commonly declares operations that implementing classes
-              must provide. Interface fields are implicitly
-              <code>public static final</code>, so they are constants. Abstract
-              interface methods are implicitly <code>public</code>.
-            </p>
-            <div class="code-card">
-              <div class="code-card__header">
-                <div class="code-card__title"><span class="code-card__lang">Java</span></div>
-              </div>
-              <div class="code-card__body">
-                <pre class="code-block"><code>public interface PaymentGateway {
-    int MAX_RETRIES = 3;
-
-    PaymentReceipt charge(BigDecimal amount);
-    void refund(String paymentId);
-}</code></pre>
-              </div>
-            </div>
-            <p>
-              The declarations describe the required behavior. The interface does
-              not decide whether the implementation calls Stripe, a bank API, a
-              local test double or another payment provider.
-            </p>
-          </article>
-
-          <article class="pattern-section" id="interfaces-implementation">
-            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Implementing interfaces</h3>
-            <p>
-              A class uses <code>implements</code> and must provide every abstract
-              method in the contract, unless the class is itself abstract. A class
-              can implement multiple interfaces, which gives Java a safe form of
-              multiple capability inheritance.
-            </p>
-            <div class="code-card">
-              <div class="code-card__header">
-                <div class="code-card__title"><span class="code-card__lang">Java</span></div>
-              </div>
-              <div class="code-card__body">
-                <pre class="code-block"><code>public final class StripePaymentGateway implements PaymentGateway {
-    @Override
-    public PaymentReceipt charge(BigDecimal amount) {
-        return stripeClient.charge(amount);
-    }
-
-    @Override
-    public void refund(String paymentId) {
-        stripeClient.refund(paymentId);
-    }
-}
-
-PaymentGateway gateway = new StripePaymentGateway();
-gateway.charge(new BigDecimal("19.99"));</code></pre>
-              </div>
-            </div>
-            <p>
-              The variable is typed as <code>PaymentGateway</code>, so callers remain
-              independent of Stripe. Java chooses the overridden implementation at
-              runtime. This is interface-based polymorphism.
-            </p>
-            <p>
-              A class can extend one class and implement several interfaces:
-              <code>class Service extends BaseService implements Auditable, Closeable</code>.
-              An interface can extend one or more interfaces with
-              <code>extends</code>; it does not use <code>implements</code> to extend
-              another interface.
-            </p>
-          </article>
-
-          <article class="pattern-section" id="interfaces-methods">
-            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Interface methods</h3>
-            <p>
-              Modern Java interfaces can contain more than abstract method
-              declarations. Each method kind has a different purpose.
-            </p>
-            <table class="notes-table">
-              <thead>
-                <tr><th scope="col">Method kind</th><th scope="col">Purpose</th><th scope="col">Key rule</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Abstract</td><td>Declares behavior for implementations</td><td>Implemented by a concrete class</td></tr>
-                <tr><td>Default</td><td>Provides reusable behavior in the interface</td><td>Can be inherited or overridden</td></tr>
-                <tr><td>Static</td><td>Provides a utility related to the interface</td><td>Called through the interface name, not an instance</td></tr>
-                <tr><td>Private</td><td>Shares helper logic between interface methods</td><td>Only callable inside the interface</td></tr>
-              </tbody>
-            </table>
-            <p>
-              Use a default method when adding behavior that should be available to
-              existing implementations without forcing every implementation to
-              change. Keep default methods small and cohesive so the interface does
-              not become a hidden base class.
-            </p>
-          </article>
-
-          <article class="pattern-section" id="interfaces-functional">
-            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Functional interfaces</h3>
-            <p>
-              A functional interface has exactly one abstract method. It can be the
-              target type of a lambda expression or method reference. Methods that
-              are <code>default</code>, <code>static</code>, private or inherited
-              from <code>Object</code> do not create another abstract-method
-              requirement.
-            </p>
-            <div class="code-card">
-              <div class="code-card__header">
-                <div class="code-card__title"><span class="code-card__lang">Java</span></div>
-              </div>
-              <div class="code-card__body">
-                <pre class="code-block"><code>@FunctionalInterface
-public interface PriceRule {
-    BigDecimal apply(BigDecimal price);
-}
-
-PriceRule discount = price -&gt; price.multiply(new BigDecimal("0.90"));
-BigDecimal finalPrice = discount.apply(new BigDecimal("100.00"));</code></pre>
-              </div>
-            </div>
-            <p>
-              Add <code>@FunctionalInterface</code> so the compiler reports an error
-              if a future edit adds a second abstract method. Common JDK functional
-              interfaces include <code>Predicate&lt;T&gt;</code>,
-              <code>Function&lt;T, R&gt;</code>, <code>Consumer&lt;T&gt;</code>,
-              <code>Supplier&lt;T&gt;</code> and <code>Runnable</code>.
-            </p>
-          </article>
-
-          <article class="pattern-section" id="interfaces-marker-sealed">
-            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Marker and sealed interfaces</h3>
-            <p>
-              A <strong>marker interface</strong> has no abstract methods. It marks
-              a class with metadata that Java or a library recognizes. Examples
-              include <code>Serializable</code> and <code>Cloneable</code>. Use a
-              marker interface only when the type relationship itself is useful;
-              an annotation is often better for metadata that does not describe a
-              capability.
-            </p>
-            <p>
-              A <strong>sealed interface</strong> limits its direct implementors to
-              the types named by <code>permits</code>. Every permitted type must
-              declare whether it is <code>final</code>, <code>sealed</code> or
-              <code>non-sealed</code>.
-            </p>
-            <div class="code-card">
-              <div class="code-card__header">
-                <div class="code-card__title"><span class="code-card__lang">Java 17+</span></div>
-              </div>
-              <div class="code-card__body">
-                <pre class="code-block"><code>public sealed interface DeliveryStatus
-    permits Pending, Shipped, Cancelled {
-}
-
-public record Pending() implements DeliveryStatus {}
-public record Shipped(String trackingId) implements DeliveryStatus {}
-public record Cancelled(String reason) implements DeliveryStatus {}</code></pre>
-              </div>
-            </div>
-            <p>
-              Sealed hierarchies make the allowed type set explicit and can help
-              the compiler verify exhaustive pattern matching. They are useful when
-              a domain has a deliberately closed set of states or events.
-            </p>
-          </article>
-
-          <article class="pattern-section" id="interfaces-vs-abstract">
-            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Interface versus abstract class</h3>
-            <table class="notes-table">
-              <thead>
-                <tr><th scope="col">Question</th><th scope="col">Interface</th><th scope="col">Abstract class</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Primary role</td><td>Defines a capability or contract</td><td>Shares a base type, state or workflow</td></tr>
-                <tr><td>Inheritance</td><td>A class can implement many interfaces</td><td>A class can extend only one class</td></tr>
-                <tr><td>State</td><td>Fields are constants</td><td>Can own instance fields and mutable state</td></tr>
-                <tr><td>Constructor</td><td>Cannot declare an instance constructor</td><td>Can declare constructors</td></tr>
-                <tr><td>Best fit</td><td>Replaceable implementations and multiple capabilities</td><td>Closely related classes sharing implementation</td></tr>
-              </tbody>
-            </table>
-            <div class="notes-callout notes-callout--remember">
-              <h3>Practical rule</h3>
-              <p class="notes-remember-punch">
-                <strong>Use an interface for a capability that different types can
-                provide. Use an abstract class when related types must share state
-                or a common implementation.</strong>
-              </p>
-            </div>
-          </article>
-        </section>
         <section id="java-this-keyword">
-          <h2>43. Java <code>this</code> Keyword</h2>
+          <h2>42. Java <code>this</code> Keyword</h2>
           <p class="lead">
             The <code>this</code> keyword refers to the current object inside an
             instance constructor or instance method. It helps Java distinguish
@@ -24997,7 +24765,7 @@ SearchRequest request = new SearchRequest()
           </article>
         </section>
         <section id="java-constructors">
-          <h2>44. Java Constructors</h2>
+          <h2>43. Java Constructors</h2>
           <p class="lead">
             A constructor is a special member used to initialize a new object.
             Its name matches the class name, it has no return type and Java calls
@@ -25196,7 +24964,7 @@ class Manager extends Employee {
           </article>
         </section>
         <section id="java-anonymous-objects">
-          <h2>45. Java Anonymous Objects</h2>
+          <h2>44. Java Anonymous Objects</h2>
           <p class="lead">
             An anonymous object is an object created without storing its reference
             in a named variable. It is useful when an object is needed for one
@@ -25347,7 +25115,7 @@ task.run();</code></pre></div>
           </article>
         </section>
         <section id="java-access-modifiers">
-          <h2>46. Java Access Modifiers</h2>
+          <h2>45. Java Access Modifiers</h2>
           <p class="lead">
             Access modifiers control where a class, field, constructor or method
             can be used. They define the visibility boundary of a type and help
@@ -25543,7 +25311,7 @@ public class Account {
           </article>
         </section>
         <section id="java-final-keyword">
-          <h2>47. Java <code>final</code> Keyword</h2>
+          <h2>46. Java <code>final</code> Keyword</h2>
           <p class="lead">
             The <code>final</code> keyword prevents a declaration from changing in
             a specific way. A final variable cannot be assigned again, a final
@@ -25700,7 +25468,7 @@ class AuditedReportService extends ReportService {
           </article>
         </section>
         <section id="java-abstract-keyword">
-          <h2>48. Java <code>abstract</code> Keyword</h2>
+          <h2>47. Java <code>abstract</code> Keyword</h2>
           <p class="lead">
             The <code>abstract</code> keyword describes an incomplete class or
             method. An abstract class provides a common base for related classes,
@@ -25946,7 +25714,7 @@ class Developer extends Employee implements Reportable {
           </article>
         </section>
         <section id="java-inner-class">
-          <h2>49. Java Inner Class (Class Inside Class)</h2>
+          <h2>48. Java Inner Class (Class Inside Class)</h2>
           <p class="lead">
             An <strong>inner class</strong> is a class declared inside another
             class. The enclosing class groups related behavior, while the nested
@@ -25981,6 +25749,17 @@ class Developer extends Employee implements Reportable {
                   <span>Anonymous Inner Class in Java reference (YouTube)</span>
                 </a>
               </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=4YnGBOyA2Q4&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=66"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Abstract and Anonymous Inner Classes reference (YouTube)</span>
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -25992,8 +25771,9 @@ class Developer extends Employee implements Reportable {
               <li><a class="pattern-index__link" href="#static-nested-class"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Static nested classes</span><span class="pattern-index__desc">Nest a type without an enclosing object</span></span></a></li>
               <li><a class="pattern-index__link" href="#local-anonymous-class"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Local and anonymous classes</span><span class="pattern-index__desc">Define one-use implementations near their call site</span></span></a></li>
               <li><a class="pattern-index__link" href="#anonymous-inner-class"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Anonymous inner classes</span><span class="pattern-index__desc">Create an unnamed one-time implementation</span></span></a></li>
-              <li><a class="pattern-index__link" href="#inner-class-example"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Complete example</span><span class="pattern-index__desc">Build a notification service with a private helper</span></span></a></li>
-              <li><a class="pattern-index__link" href="#inner-class-interview"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Interview questions</span><span class="pattern-index__desc">Instantiation, access, memory and design rules</span></span></a></li>
+              <li><a class="pattern-index__link" href="#abstract-anonymous-inner-class"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Abstract and anonymous inner classes</span><span class="pattern-index__desc">Implement an abstract template without a named subclass</span></span></a></li>
+              <li><a class="pattern-index__link" href="#inner-class-example"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Complete example</span><span class="pattern-index__desc">Build a notification service with a private helper</span></span></a></li>
+              <li><a class="pattern-index__link" href="#inner-class-interview"><span class="pattern-letter">8.</span><span class="pattern-index__body"><span class="pattern-index__name">Interview questions</span><span class="pattern-index__desc">Instantiation, access, memory and design rules</span></span></a></li>
             </ol>
           </nav>
 
@@ -26212,8 +25992,83 @@ greeting.sayHello();</code></pre></div>
             </dl>
           </article>
 
+          <article class="pattern-section" id="abstract-anonymous-inner-class">
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Abstract and Anonymous Inner Classes Working Together</h3>
+            <p>
+              An abstract class defines shared state and a required method, while
+              an anonymous inner class supplies the missing implementation without
+              creating a separate named subclass. This combines the reusable
+              structure of an abstract class with the one-time behavior of an
+              anonymous class.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>abstract class Report {
+    private final String title;
+
+    Report(String title) {
+        this.title = title;
+    }
+
+    protected abstract void printBody();
+
+    final void print() {
+        System.out.println("=== " + title + " ===");
+        printBody();
+    }
+}
+
+Report dailyReport = new Report("Daily Sales") {
+    @Override
+    protected void printBody() {
+        System.out.println("Orders: 42");
+        System.out.println("Revenue: 12500.00");
+    }
+};
+
+dailyReport.print();</code></pre></div>
+            </div>
+            <p>
+              The anonymous class calls the inherited <code>print()</code> method,
+              which runs the shared workflow from <code>Report</code>. It only
+              implements <code>printBody()</code>, the abstract step. The
+              constructor argument <code>"Daily Sales"</code> is passed to the
+              abstract superclass constructor.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>abstract class MessageSender {
+    protected final String sender;
+
+    MessageSender(String sender) {
+        this.sender = sender;
+    }
+
+    abstract void send(String message);
+}
+
+MessageSender emailSender = new MessageSender("Billing App") {
+    @Override
+    void send(String message) {
+        System.out.println(sender + " email: " + message);
+    }
+};
+
+emailSender.send("Payment received");</code></pre></div>
+            </div>
+            <div class="notes-callout notes-callout--remember">
+              <h3>When this combination is useful</h3>
+              <p>
+                Use an abstract class with an anonymous subclass when you need a
+                shared template, constructor or protected state for one short-lived
+                implementation. Create a named subclass when the behavior will be
+                reused, tested independently or expanded with several methods.
+              </p>
+            </div>
+          </article>
+
           <article class="pattern-section" id="inner-class-example">
-            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Complete example</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Complete example</h3>
             <p>
               This example keeps the delivery mechanism private to the service.
               Callers work with <code>NotificationService</code> and do not need to
@@ -26256,7 +26111,7 @@ service.notifyUser("maya@example.com", "Payment received");</code></pre></div>
           </article>
 
           <article class="pattern-section" id="inner-class-interview">
-            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Interview questions</h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">8.</span> Interview questions</h3>
             <dl class="notes-defs">
               <dt>What is an inner class in Java?</dt>
               <dd>It is a non-static class declared inside another class. It can access the enclosing object's members and is created in association with an enclosing object.</dd>
@@ -26282,11 +26137,361 @@ service.notifyUser("maya@example.com", "Payment received");</code></pre></div>
               <dd>No. One anonymous-class expression can extend one class or implement one interface. If a type needs several contracts, create a named class or use an interface that combines the required contracts.</dd>
               <dt>When should you use an anonymous class instead of a lambda?</dt>
               <dd>Use an anonymous class when you need more than one method, extra instance state, an initializer, or an abstract-class implementation. Use a lambda for a concise implementation of a functional interface.</dd>
+              <dt>How do abstract and anonymous inner classes work together?</dt>
+              <dd>The abstract class supplies shared fields, constructors and concrete workflow, while the anonymous subclass implements the abstract methods for one object. This avoids creating a separate named subclass when the implementation is needed only once.</dd>
               <dt>Can an inner class access a local variable from a method?</dt>
               <dd>Yes, when the variable is final or effectively final. The inner object may outlive the method call, so Java captures the variable's value rather than allowing arbitrary later mutation.</dd>
               <dt>When should you avoid a non-static inner class?</dt>
               <dd>Avoid it when the nested type does not need outer state, when it should be reused independently, or when retaining the outer reference could keep a large object alive longer than intended.</dd>
             </dl>
+          </article>
+        </section>
+        <section id="java-interfaces">
+          <h2>49. Java Interfaces</h2>
+          <p class="lead">
+            An interface defines a contract that a class agrees to provide. It
+            describes capabilities without requiring callers to depend on one
+            concrete implementation. Interfaces are central to polymorphism,
+            testing, dependency injection and loosely coupled Java design.
+          </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Reference video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=A1uqgEz3hB0&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=67"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Interfaces reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java Interfaces topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#interfaces-overview"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Interface overview</span><span class="pattern-index__desc">Contracts, references and implementations</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-declaration"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Declaring an interface</span><span class="pattern-index__desc">Methods, constants and interface syntax</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-implementation"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Implementing interfaces</span><span class="pattern-index__desc">One class, multiple contracts and polymorphism</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-methods"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Interface methods</span><span class="pattern-index__desc">Abstract, default, static and private methods</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-functional"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Functional interfaces</span><span class="pattern-index__desc">Lambdas and method references</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-marker-sealed"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Marker and sealed interfaces</span><span class="pattern-index__desc">Metadata contracts and controlled hierarchies</span></span></a></li>
+              <li><a class="pattern-index__link" href="#interfaces-vs-abstract"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Interface versus abstract class</span><span class="pattern-index__desc">Choose the right abstraction</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="interfaces-overview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Interface overview</h3>
+            <p>
+              An interface is a reference type. You cannot instantiate it with
+              <code>new</code>, but a variable whose type is an interface can refer
+              to any object whose class implements that interface. The caller uses
+              the contract while the implementing class supplies the behavior.
+            </p>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Program to the interface</h3>
+              <p class="notes-remember-punch">
+                <strong>Depend on what an object can do, not on the concrete class
+                that happens to do it.</strong>
+              </p>
+              <p>
+                For example, a service can depend on <code>PaymentGateway</code>
+                instead of <code>StripePaymentGateway</code>. Production code can
+                use Stripe while a test uses a small fake implementation.
+              </p>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="interfaces-declaration">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Declaring an interface</h3>
+            <p>
+              An interface commonly declares operations that implementing classes
+              must provide. Interface fields are implicitly
+              <code>public static final</code>, so they are constants. A method
+              declared without a special modifier is implicitly
+              <code>public abstract</code>. This is the default form of an
+              interface method when it has no body.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title"><span class="code-card__lang">Java</span></div>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public interface PaymentGateway {
+    int MAX_RETRIES = 3; // public static final
+
+    PaymentReceipt charge(BigDecimal amount);
+    // public abstract PaymentReceipt charge(BigDecimal amount);
+
+    void refund(String paymentId);
+    // public abstract void refund(String paymentId);
+}</code></pre>
+              </div>
+            </div>
+            <p>
+              Every field declared in an interface is implicitly
+              <code>public static final</code>. The modifiers are not optional
+              behavior that implementors can change; they are part of the
+              interface-field rule.
+            </p>
+            <dl class="notes-defs">
+              <dt>Why is an interface field <code>static</code>?</dt>
+              <dd>An interface is a contract, not an object with per-instance state. Interfaces cannot be instantiated, so a field belongs to the interface type itself and is shared by every implementing class. Access it as <code>PaymentGateway.MAX_RETRIES</code>.</dd>
+              <dt>Why is an interface field <code>final</code>?</dt>
+              <dd>A contract constant should not be replaced by one implementation or changed through an object. <code>final</code> allows the field to be assigned once and prevents reassignment.</dd>
+              <dt>Why must the field be initialized?</dt>
+              <dd>Because it is both <code>static</code> and <code>final</code>, Java needs its value when the interface is initialized. An interface has no constructor or instance-initialization phase where an implementing class could assign the field.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>interface PaymentGateway {
+    int MAX_RETRIES = 3;
+    // public static final int MAX_RETRIES = 3;
+
+    // int TIMEOUT_SECONDS; // compile-time error: must be initialized
+}
+
+class StripeGateway implements PaymentGateway {
+    void printLimit() {
+        System.out.println(PaymentGateway.MAX_RETRIES);
+        // MAX_RETRIES = 5; // compile-time error: final field
+    }
+}</code></pre></div>
+            </div>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Why methods can omit an implementation</h3>
+              <p>
+                An ordinary interface method is a required operation, so its
+                implementation is intentionally supplied later by a concrete class.
+                An interface field is a shared contract value, so Java requires one
+                fixed value immediately. An abstract class can have instance fields
+                initialized by its constructor, but an interface has no instance
+                object or constructor.
+              </p>
+            </div>
+            <p>
+              The declarations describe the required behavior. The interface does
+              not decide whether the implementation calls Stripe, a bank API, a
+              local test double or another payment provider.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="interfaces-implementation">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Implementing interfaces</h3>
+            <p>
+              A class uses <code>implements</code> and must provide every abstract
+              method in the contract, unless the class is itself abstract. A class
+              can implement multiple interfaces, which gives Java a safe form of
+              multiple capability inheritance.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title"><span class="code-card__lang">Java</span></div>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public final class StripePaymentGateway implements PaymentGateway {
+    @Override
+    public PaymentReceipt charge(BigDecimal amount) {
+        return stripeClient.charge(amount);
+    }
+
+    @Override
+    public void refund(String paymentId) {
+        stripeClient.refund(paymentId);
+    }
+}
+
+PaymentGateway gateway = new StripePaymentGateway();
+gateway.charge(new BigDecimal("19.99"));</code></pre>
+              </div>
+            </div>
+            <p>
+              The variable is typed as <code>PaymentGateway</code>, so callers remain
+              independent of Stripe. Java chooses the overridden implementation at
+              runtime. This is interface-based polymorphism.
+            </p>
+            <p>
+              A class can extend one class and implement several interfaces:
+              <code>class Service extends BaseService implements Auditable, Closeable</code>.
+              An interface can extend one or more interfaces with
+              <code>extends</code>; it does not use <code>implements</code> to extend
+              another interface.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="interfaces-methods">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Interface methods</h3>
+            <p>
+              Modern Java interfaces can contain more than abstract method
+              declarations. Each method kind has a different purpose. The simple
+              interface method form is <code>public abstract</code> by default;
+              <code>default</code>, <code>static</code> and <code>private</code>
+              methods are special forms with different rules.
+            </p>
+            <table class="notes-table">
+              <thead>
+                <tr><th scope="col">Method kind</th><th scope="col">Purpose</th><th scope="col">Key rule</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Abstract</td><td>Declares behavior for implementations</td><td>Implicitly <code>public abstract</code>; implemented by a concrete class</td></tr>
+                <tr><td>Default</td><td>Provides reusable behavior in the interface</td><td>Has a body and can be inherited or overridden</td></tr>
+                <tr><td>Static</td><td>Provides a utility related to the interface</td><td>Has a body and is called through the interface name, not an instance</td></tr>
+                <tr><td>Private</td><td>Shares helper logic between interface methods</td><td>Has a body and is callable only inside the interface</td></tr>
+              </tbody>
+            </table>
+            <p>
+              Use a default method when adding behavior that should be available to
+              existing implementations without forcing every implementation to
+              change. Keep default methods small and cohesive so the interface does
+              not become a hidden base class.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="interfaces-functional">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Functional interfaces</h3>
+            <p>
+              A functional interface has exactly one abstract method. It can be the
+              target type of a lambda expression or method reference. Methods that
+              are <code>default</code>, <code>static</code>, private or inherited
+              from <code>Object</code> do not create another abstract-method
+              requirement.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title"><span class="code-card__lang">Java</span></div>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>@FunctionalInterface
+public interface PriceRule {
+    BigDecimal apply(BigDecimal price);
+}
+
+PriceRule discount = price -&gt; price.multiply(new BigDecimal("0.90"));
+BigDecimal finalPrice = discount.apply(new BigDecimal("100.00"));</code></pre>
+              </div>
+            </div>
+            <p>
+              Add <code>@FunctionalInterface</code> so the compiler reports an error
+              if a future edit adds a second abstract method. Common JDK functional
+              interfaces include <code>Predicate&lt;T&gt;</code>,
+              <code>Function&lt;T, R&gt;</code>, <code>Consumer&lt;T&gt;</code>,
+              <code>Supplier&lt;T&gt;</code> and <code>Runnable</code>.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="interfaces-marker-sealed">
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Marker and sealed interfaces</h3>
+            <p>
+              A <strong>marker interface</strong> has no abstract methods. It marks
+              a class with metadata that Java or a library recognizes. Examples
+              include <code>Serializable</code> and <code>Cloneable</code>. Use a
+              marker interface only when the type relationship itself is useful;
+              an annotation is often better for metadata that does not describe a
+              capability.
+            </p>
+            <p>
+              A <strong>sealed interface</strong> limits its direct implementors to
+              the types named by <code>permits</code>. Every permitted type must
+              declare whether it is <code>final</code>, <code>sealed</code> or
+              <code>non-sealed</code>.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header">
+                <div class="code-card__title"><span class="code-card__lang">Java 17+</span></div>
+              </div>
+              <div class="code-card__body">
+                <pre class="code-block"><code>public sealed interface DeliveryStatus
+    permits Pending, Shipped, Cancelled {
+}
+
+public record Pending() implements DeliveryStatus {}
+public record Shipped(String trackingId) implements DeliveryStatus {}
+public record Cancelled(String reason) implements DeliveryStatus {}</code></pre>
+              </div>
+            </div>
+            <p>
+              Sealed hierarchies make the allowed type set explicit and can help
+              the compiler verify exhaustive pattern matching. They are useful when
+              a domain has a deliberately closed set of states or events.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="interfaces-vs-abstract">
+            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Interface versus abstract class</h3>
+            <p>
+              Interfaces and abstract classes both let Java describe incomplete
+              behavior without creating an incomplete object directly. An
+              interface is usually a capability that unrelated classes can provide,
+              while an abstract class is a shared base with state, constructors and
+              reusable workflow. An abstract class can also implement an interface
+              and leave some interface methods abstract for its concrete subclasses.
+            </p>
+            <table class="notes-table">
+              <thead>
+                <tr><th scope="col">Question</th><th scope="col">Interface</th><th scope="col">Abstract class</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Primary role</td><td>Defines a capability or contract</td><td>Shares a base type, state or workflow</td></tr>
+                <tr><td>Inheritance</td><td>A class can implement many interfaces</td><td>A class can extend only one class</td></tr>
+                <tr><td>State</td><td>Fields are constants</td><td>Can own instance fields and mutable state</td></tr>
+                <tr><td>Constructor</td><td>Cannot declare an instance constructor</td><td>Can declare constructors</td></tr>
+                <tr><td>Methods</td><td>Ordinary methods are public abstract by default; default, static and private methods are special forms</td><td>Can mix abstract and concrete methods with normal class access rules</td></tr>
+                <tr><td>Best fit</td><td>Replaceable implementations and multiple capabilities</td><td>Closely related classes sharing implementation</td></tr>
+              </tbody>
+            </table>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>abstract class Employee {
+    protected final String name;
+
+    Employee(String name) {
+        this.name = name;
+    }
+
+    abstract double calculatePay();
+}
+
+interface Reportable {
+    String report(); // public abstract by default
+}
+
+class Developer extends Employee implements Reportable {
+    Developer(String name) {
+        super(name);
+    }
+
+    @Override
+    double calculatePay() {
+        return 8_000;
+    }
+
+    @Override
+    public String report() {
+        return name + " is a developer";
+    }
+}</code></pre></div>
+            </div>
+            <p>
+              In this example, <code>Employee</code> supplies shared state and a
+              constructor, while <code>Reportable</code> supplies a contract. The
+              concrete <code>Developer</code> class completes both abstract
+              methods. The same object can be referenced as an
+              <code>Employee</code> or a <code>Reportable</code>, depending on the
+              behavior the caller needs.
+            </p>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Practical rule</h3>
+              <p class="notes-remember-punch">
+                <strong>Use an interface for a capability that different types can
+                provide. Use an abstract class when related types must share state
+                or a common implementation.</strong>
+              </p>
+            </div>
           </article>
         </section>
         <section id="java-object-methods">
