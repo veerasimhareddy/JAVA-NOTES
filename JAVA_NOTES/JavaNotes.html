@@ -356,6 +356,18 @@
               Java this Keyword
             </a>
           </li>
+          <li>
+            <a href="#java-constructors">
+              <span class="num">44</span>
+              Java Constructors
+            </a>
+          </li>
+          <li>
+            <a href="#java-anonymous-objects">
+              <span class="num">45</span>
+              Java Anonymous Objects
+            </a>
+          </li>
     </nav>
 
       <main>
@@ -13312,6 +13324,46 @@ class Dog extends Animal { }
 // dog</code></pre>
   </div>
 </div>
+<h4 class="notes-subtitle">Example: method overriding</h4>
+<p class="notes-hint">Method overriding happens when a subclass provides a new implementation with the same method signature as an inherited instance method. The actual object decides which implementation runs at runtime.</p>
+<div class="notes-videos">
+<h3 class="notes-subtitle">Supporting video</h3>
+<ul class="notes-videos__list">
+<li>
+<a class="notes-videos__link" href="https://www.youtube.com/watch?v=CLzgS08equQ&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=54" target="_blank" rel="noopener noreferrer">
+<span class="notes-videos__icon" aria-hidden="true">▶</span>
+<span>Method Overriding reference (YouTube)</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="code-card">
+  <div class="code-card__header">
+    <div class="code-card__title">
+      <span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="code-card__lang">Java</span>
+    </div>
+    <button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button>
+  </div>
+  <div class="code-card__body">
+    <pre class="code-block"><code>class Animal {
+    String sound() {
+        return "generic sound";
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    String sound() {
+        return "woof";
+    }
+}
+
+Animal animal = new Dog();
+System.out.println(animal.sound()); // woof
+// The Animal reference calls Dog's overridden method at runtime.</code></pre>
+  </div>
+</div>
 <h4 class="notes-subtitle">Overloading vs overriding</h4>
 <table class="notes-table">
 <thead>
@@ -16289,6 +16341,22 @@ public class AbstractionDemo {
 
           <article class="pattern-section" id="oop-inheritance">
             <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Inheritance</h3>
+            <div class="notes-videos">
+              <h3 class="notes-subtitle">Supporting video</h3>
+              <ul class="notes-videos__list">
+                <li>
+                  <a
+                    class="notes-videos__link"
+                    href="https://www.youtube.com/watch?v=dFuVh_Bzy9c&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=50"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                    <span>Java Inheritance reference (YouTube)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: employees</h3>
               <p>
@@ -24599,6 +24667,356 @@ SearchRequest request = new SearchRequest()
               <dd>No. <code>this</code> is a final reference to the current object. You can change the object's mutable fields, but you cannot make <code>this</code> refer to another object.</dd>
               <dt>Is <code>this</code> required for every instance field access?</dt>
               <dd>No. Use it when names are ambiguous, when passing or returning the current object, or when explicitness improves readability. Java can resolve an unshadowed field name without it.</dd>
+            </dl>
+          </article>
+        </section>
+        <section id="java-constructors">
+          <h2>44. Java Constructors</h2>
+          <p class="lead">
+            A constructor is a special member used to initialize a new object.
+            Its name matches the class name, it has no return type and Java calls
+            it when code uses <code>new</code>. A good constructor establishes the
+            object's required state before the object is used.
+          </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=49ptL_q7sxU&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=46"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Constructors reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java Constructors topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#constructors-basics"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Constructor basics</span><span class="pattern-index__desc">Create and initialize an object</span></span></a></li>
+              <li><a class="pattern-index__link" href="#constructors-types"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Types of constructors</span><span class="pattern-index__desc">Default, no-argument and parameterized forms</span></span></a></li>
+              <li><a class="pattern-index__link" href="#constructors-overloading"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Constructor overloading</span><span class="pattern-index__desc">Multiple initialization choices</span></span></a></li>
+              <li><a class="pattern-index__link" href="#constructors-chaining"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">this() and super()</span><span class="pattern-index__desc">Delegate initialization safely</span></span></a></li>
+              <li><a class="pattern-index__link" href="#constructors-rules"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Rules and interview questions</span><span class="pattern-index__desc">Common constructor mistakes and answers</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="constructors-basics">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Constructor basics</h3>
+            <p>
+              A constructor has the same name as its class and does not declare a
+              return type, not even <code>void</code>. It runs once for each new
+              object. Java initializes fields first, then runs the constructor body
+              to apply the class's initialization rules.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class Account {
+    private final String owner;
+    private int balance;
+
+    Account(String owner, int openingBalance) {
+        if (owner == null || owner.isBlank()) {
+            throw new IllegalArgumentException("owner is required");
+        }
+        if (openingBalance &lt; 0) {
+            throw new IllegalArgumentException("balance cannot be negative");
+        }
+        this.owner = owner;
+        this.balance = openingBalance;
+    }
+}
+
+Account account = new Account("Ravi", 1_000);</code></pre></div>
+            </div>
+            <p>
+              The constructor validates the required values and leaves the object
+              ready for use. A constructor should not silently create an invalid
+              object when the class can reject bad input at the boundary.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="constructors-types">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Types of constructors</h3>
+            <dl class="notes-defs">
+              <dt>Compiler-provided default constructor</dt>
+              <dd>If a class declares no constructor at all, the compiler supplies a no-argument constructor that calls the superclass constructor. As soon as you declare any constructor, Java stops supplying this constructor.</dd>
+              <dt>Explicit no-argument constructor</dt>
+              <dd>A constructor you write with no parameters. It can apply meaningful defaults or perform validation instead of relying on field defaults.</dd>
+              <dt>Parameterized constructor</dt>
+              <dd>A constructor that receives values needed to initialize the object, such as an account owner and opening balance.</dd>
+              <dt>Copy constructor</dt>
+              <dd>Java does not provide a special copy-constructor keyword. A normal constructor that accepts an object of the same type can copy selected state, validate it and decide whether nested data should be copied deeply.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class Point {
+    private final int x;
+    private final int y;
+
+    Point() {
+        this(0, 0);
+    }
+
+    Point(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    Point(Point other) {
+        this(other.x, other.y);
+    }
+}</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="constructors-overloading">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Constructor overloading</h3>
+            <p>
+              A class can have multiple constructors as long as their parameter
+              lists differ. This gives callers clear initialization choices. Keep
+              one constructor as the source of truth and delegate to it instead of
+              duplicating validation.
+            </p>
+            <div class="notes-callout notes-callout--remember">
+              <h3>Prefer meaningful overloads</h3>
+              <p>
+                Avoid several constructors with many values of the same type in
+                different orders. A builder, a parameter object or named factory
+                methods can make complicated construction easier to read.
+              </p>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="constructors-chaining">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> <code>this()</code> and <code>super()</code></h3>
+            <p>
+              <code>this(...)</code> calls another constructor in the same class.
+              <code>super(...)</code> calls a constructor in the direct superclass.
+              Either call must be the first statement in a constructor, so a
+              constructor cannot directly use both.
+            </p>
+            <div class="notes-videos">
+              <h3 class="notes-subtitle">Supporting video</h3>
+              <ul class="notes-videos__list">
+                <li>
+                  <a
+                    class="notes-videos__link"
+                    href="https://www.youtube.com/watch?v=u2oT-qogaFI&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=53"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                    <span><code>this()</code> and <code>super()</code> reference (YouTube)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class Employee {
+    protected final String name;
+
+    Employee(String name) {
+        this.name = name;
+    }
+}
+
+class Manager extends Employee {
+    private final int teamSize;
+
+    Manager(String name) {
+        this(name, 0); // delegate within Manager
+    }
+
+    Manager(String name, int teamSize) {
+        super(name);   // initialize the Employee part first
+        this.teamSize = teamSize;
+    }
+}</code></pre></div>
+            </div>
+            <p>
+              If a constructor does not start with <code>this(...)</code> or
+              <code>super(...)</code>, Java inserts <code>super()</code>
+              automatically when the superclass has an accessible no-argument
+              constructor.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="constructors-rules">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Rules and interview questions</h3>
+            <dl class="notes-defs">
+              <dt>Can a constructor be inherited or overridden?</dt>
+              <dd>No. Constructors initialize the class that declares them, so they are not inherited and cannot be overridden. A subclass can call a superclass constructor with <code>super(...)</code>.</dd>
+              <dt>Can a constructor be private?</dt>
+              <dd>Yes. A private constructor prevents outside code from calling <code>new</code>. It is useful for utility classes, controlled factories and some singleton implementations.</dd>
+              <dt>Can a constructor be static, final or abstract?</dt>
+              <dd>No. Constructors belong to object creation, not inheritance or class-level dispatch, so Java does not allow <code>static</code>, <code>final</code> or <code>abstract</code> constructors.</dd>
+              <dt>What happens when no constructor is declared?</dt>
+              <dd>The compiler supplies a no-argument default constructor. If you declare even one constructor, you must declare a no-argument constructor yourself if callers still need one.</dd>
+              <dt>Why should constructors validate input?</dt>
+              <dd>They establish the object's invariant at creation time. Rejecting invalid state early prevents every later method from having to defend against an object that was never valid.</dd>
+              <dt>What is the order of constructor execution?</dt>
+              <dd>Java initializes the superclass first, then the subclass. Within each class, instance field initializers and instance initializer blocks run in source order before that class's constructor body.</dd>
+              <dt>Can a constructor return a value?</dt>
+              <dd>No. A constructor has no return type and does not return the new object explicitly. The <code>new</code> expression produces the reference after construction completes.</dd>
+            </dl>
+          </article>
+        </section>
+        <section id="java-anonymous-objects">
+          <h2>45. Java Anonymous Objects</h2>
+          <p class="lead">
+            An anonymous object is an object created without storing its reference
+            in a named variable. It is useful when an object is needed for one
+            immediate operation, such as calling a method, passing an argument or
+            chaining a short expression. The object is still a normal object with
+            a class, fields, methods and constructor behavior.
+          </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=49ptL_q7sxU&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=46"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Anonymous Objects reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java Anonymous Objects topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#anonymous-object-basics"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Anonymous object basics</span><span class="pattern-index__desc">Create an object without a named reference</span></span></a></li>
+              <li><a class="pattern-index__link" href="#anonymous-object-examples"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Common examples</span><span class="pattern-index__desc">One-time calls, arguments and chaining</span></span></a></li>
+              <li><a class="pattern-index__link" href="#anonymous-object-vs-class"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Anonymous object versus anonymous class</span><span class="pattern-index__desc">Do not confuse an object with a class body</span></span></a></li>
+              <li><a class="pattern-index__link" href="#anonymous-object-interview"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Interview questions</span><span class="pattern-index__desc">Use cases, references and lifetime</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="anonymous-object-basics">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Anonymous object basics</h3>
+            <p>
+              A named object keeps a reference in a variable:
+              <code>Printer printer = new Printer();</code>. An anonymous object
+              creates the object and uses it immediately:
+              <code>new Printer().print();</code>. Because no variable stores the
+              reference, the caller cannot use that same object again through a
+              name after the expression finishes.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class Printer {
+    void print() {
+        System.out.println("printed once");
+    }
+}
+
+new Printer().print(); // create, call and discard the reference</code></pre></div>
+            </div>
+            <p>
+              The object is eligible for garbage collection after it becomes
+              unreachable, but garbage collection does not happen at a guaranteed
+              immediate time. Anonymous objects are about reference usage, not a
+              special kind of memory allocation.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="anonymous-object-examples">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Common examples</h3>
+            <p>
+              Use an anonymous object when the result is needed once. You can call
+              a method immediately, pass a new object directly to another method,
+              or chain methods that return an object.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>class OrderService {
+    void save(Order order) {
+        System.out.println("saved " + order);
+    }
+}
+
+class Report {
+    String format() {
+        return "daily report";
+    }
+}
+
+OrderService service = new OrderService();
+service.save(new Order("A-101")); // pass an anonymous object
+System.out.println(new Report().format()); // use it once
+
+String text = new StringBuilder("Java")
+    .append(" notes")
+    .toString();</code></pre></div>
+            </div>
+            <p>
+              Do not use an anonymous object when the object must be reused,
+              inspected later, passed to several methods or retained as state.
+              Give it a meaningful variable in those cases. A named reference
+              makes the object's purpose and lifetime clearer.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="anonymous-object-vs-class">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Anonymous object versus anonymous class</h3>
+            <p>
+              An anonymous object has no named reference. An anonymous class is an
+              unnamed class body created in an expression. The expression below
+              creates an anonymous class that implements <code>Runnable</code> and
+              also creates an object of that class.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>// Anonymous object: existing class, no named reference
+new Printer().print();
+
+// Anonymous class: unnamed implementation body
+Runnable task = new Runnable() {
+    @Override
+    public void run() {
+        System.out.println("running once");
+    }
+};
+task.run();</code></pre></div>
+            </div>
+            <p>
+              A lambda is often shorter when the target is a functional interface:
+              <code>Runnable task = () -&gt; System.out.println("running once");</code>.
+              The anonymous class and lambda are alternatives for providing
+              behavior; an anonymous object simply describes how a reference is
+              stored or omitted.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="anonymous-object-interview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Interview questions</h3>
+            <dl class="notes-defs">
+              <dt>What is an anonymous object?</dt>
+              <dd>An object created without assigning its reference to a named variable, such as <code>new Printer().print()</code>. It is normally used for one immediate operation.</dd>
+              <dt>Can an anonymous object call methods?</dt>
+              <dd>Yes. Call the method directly after construction, pass the object to another method, or use a method that returns another value.</dd>
+              <dt>Can you access an anonymous object later?</dt>
+              <dd>Not through a name if no reference was stored. Create a named reference when the object must be reused or inspected later.</dd>
+              <dt>Is an anonymous object the same as an anonymous class?</dt>
+              <dd>No. An anonymous object omits a named reference. An anonymous class omits a class name and supplies a class body in an expression. One expression can create an object of an anonymous class.</dd>
+              <dt>Does an anonymous object avoid heap allocation?</dt>
+              <dd>No. It is still an ordinary object created by <code>new</code>. When no reachable reference remains, it may later be collected by the garbage collector.</dd>
+              <dt>When should you avoid an anonymous object?</dt>
+              <dd>Avoid it when the object has meaningful state, must be reused, needs debugging or logging later, or should be passed to multiple operations. A named variable communicates those intentions better.</dd>
             </dl>
           </article>
         </section>
