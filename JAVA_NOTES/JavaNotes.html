@@ -255,7 +255,7 @@
           <li>
             <a href="#java-errors">
               <span class="num">27</span>
-              Java Errors
+              Java Errors and Exceptions
             </a>
           </li>
           <li>
@@ -16887,7 +16887,45 @@ public class OopTogetherDemo {
         </section>
 
         <section id="java-errors">
-          <h2>27. Java Errors</h2>
+          <h2>27. Java Errors and Exceptions</h2>
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Reference videos</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=5r_ERSm7NKE&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=78"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>What is Exception in Java (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=osEjmECD8bI&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=79"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>try-catch in Java (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=Ky8P70QlKNU&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=80"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Multiple catch blocks in Java (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
           <p class="lead">
             Java errors are problems that prevent a program from compiling, make
             it fail while running, or produce an unexpected result. Good error
@@ -17089,8 +17127,30 @@ public class ExceptionCategoryDemo {
               <dt><code>throws</code></dt>
               <dd>Declares that a method may let one or more exceptions escape: <code>void load() throws IOException</code>. It informs callers and satisfies the checked-exception compiler rule; it does not throw an exception by itself.</dd>
             </dl>
+            <h4 class="notes-subtitle">Basic try-catch example</h4>
+            <p>
+              Put only the operation that may fail inside <code>try</code>. If an
+              arithmetic operation throws <code>ArithmeticException</code>, Java
+              transfers control to the matching <code>catch</code> block instead
+              of terminating the method immediately.
+            </p>
             <div class="code-card">
-              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>public class BasicTryCatchDemo {
+    public static void main(String[] args) {
+        try {
+            int result = 10 / 0;
+            System.out.println(result);
+        } catch (ArithmeticException e) {
+            System.out.println("Cannot divide by zero");
+        }
+
+        System.out.println("The program continues after handling the exception");
+    }
+}</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: try-catch-finally</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
               <div class="code-card__body"><pre class="code-block"><code>class PaymentException extends Exception {
     PaymentException(String message) {
         super(message);
@@ -17179,8 +17239,38 @@ static String loadReport(Path path) {
               <dt>Do not catch unrelated failures together by default</dt>
               <dd>Shared code is useful only when the response is genuinely the same. If one exception means “ask the user again” and another means “stop the service,” use separate catches.</dd>
             </dl>
+            <h4 class="notes-subtitle">Try with multiple catch blocks</h4>
+            <p>
+              Each <code>catch</code> is checked from top to bottom. Put the more
+              specific exceptions first and use a final general
+              <code>Exception</code> catch only when you have a meaningful
+              last-resort action. This example follows the screenshot: division
+              by zero, an invalid array index and a final fallback are handled by
+              different blocks.
+            </p>
             <div class="code-card">
-              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: multiple catch</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>public class MultipleCatchBlocksDemo {
+    public static void main(String[] args) {
+        int i = 0;
+        int[] nums = { 10, 20, 30 };
+
+        try {
+            int result = 18 / i;
+            System.out.println(result);
+            System.out.println(nums[5]);
+        } catch (ArithmeticException e) {
+            System.out.println("Cannot divide by zero");
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Stay within the array limits");
+        } catch (Exception e) {
+            System.out.println("Something unexpected happened");
+        }
+    }
+}</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java: multi-catch</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
               <div class="code-card__body"><pre class="code-block"><code>import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
