@@ -4175,7 +4175,7 @@ public class CopyBinaryFile {
             <ol class="pattern-index__list">
               <li><a class="pattern-index__link" href="#ds-method-reference"><span class="pattern-letter">0.</span><span class="pattern-index__body"><span class="pattern-index__name">Numbered method reference</span><span class="pattern-index__desc">Core methods for every structure in this section</span></span></a></li>
               <li><a class="pattern-index__link" href="#ds-js-equivalents"><span class="pattern-letter">↔</span><span class="pattern-index__body"><span class="pattern-index__name">Java ↔ JavaScript equivalents</span><span class="pattern-index__desc">Compare Java collections with familiar JavaScript structures</span></span></a></li>
-              <li><a class="pattern-index__link" href="#ds-collections"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Collections</span><span class="pattern-index__desc">Framework interfaces, generics and choosing a type</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-collections"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Collection interface, Collections class and Collection API</span><span class="pattern-index__desc">Framework interfaces, utility methods, generics and choosing a type</span></span></a></li>
               <li><a class="pattern-index__link" href="#ds-list"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Java List</span><span class="pattern-index__desc">Ordered, index-based values that may contain duplicates</span></span></a></li>
               <li><a class="pattern-index__link" href="#ds-arraylist"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Java ArrayList</span><span class="pattern-index__desc">The usual resizable-array implementation</span></span></a></li>
               <li><a class="pattern-index__link" href="#ds-linkedlist"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Java LinkedList</span><span class="pattern-index__desc">A linked sequence and deque implementation</span></span></a></li>
@@ -4613,7 +4613,7 @@ while (iterator.hasNext()) {
           </article>
 
           <article class="pattern-section" id="ds-collections">
-            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Java Collections <span class="notes-tag notes-tag--conditional">Varies by implementation</span></h3>
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Collection interface, Collections class and Collection API <span class="notes-tag notes-tag--conditional">Varies by implementation</span></h3>
             <div class="notes-callout notes-callout--analogy">
               <h3>Real-life example: warehouse records</h3>
               <p>
@@ -4633,6 +4633,79 @@ while (iterator.hasNext()) {
                 <tr><td><code>Map&lt;K,V&gt;</code></td><td>Keys associated with values</td><td>Keys unique</td><td><code>HashMap</code></td></tr>
               </tbody>
             </table>
+            <h4 class="notes-subtitle">Collection interface, Collections class and Collection API</h4>
+            <p>
+              These names are related but they are not the same thing. The
+              <code>Collection&lt;E&gt;</code> interface defines common operations
+              for a group of elements. The <code>Collections</code> class provides
+              static helper methods for working with collections. The
+              <strong>Collection API</strong> means the wider set of interfaces,
+              classes, methods and contracts in the Java Collections Framework.
+            </p>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Term</th><th scope="col">What it is</th><th scope="col">Example</th></tr></thead>
+              <tbody>
+                <tr><td><code>Collection&lt;E&gt;</code></td><td>Root interface for groups of elements</td><td><code>Collection&lt;String&gt; names</code></td></tr>
+                <tr><td><code>Collections</code></td><td>Utility class with static helper methods</td><td><code>Collections.sort(names)</code></td></tr>
+                <tr><td>Collection API</td><td>The complete collection programming contract</td><td><code>List</code>, <code>Set</code>, <code>Queue</code>, implementations and their methods</td></tr>
+                <tr><td>Collections Framework</td><td>The overall design of interfaces, implementations, algorithms and supporting types</td><td><code>ArrayList</code>, <code>HashSet</code>, <code>HashMap</code>, <code>Iterator</code></td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt>The <code>Collection&lt;E&gt;</code> interface</dt>
+              <dd><code>Collection</code> is a general contract for a group of elements. Its main child interfaces are <code>List</code>, <code>Set</code>, <code>Queue</code> and <code>Deque</code>. It provides operations such as <code>size</code>, <code>isEmpty</code>, <code>contains</code>, <code>add</code>, <code>remove</code>, <code>clear</code>, <code>iterator</code>, <code>toArray</code> and bulk operations such as <code>addAll</code> and <code>removeAll</code>.</dd>
+              <dt>The <code>Collections</code> utility class</dt>
+              <dd><code>Collections</code> is a utility class in <code>java.util</code>. Its methods are static, so you call them through the class name. Common methods include <code>sort</code>, <code>reverse</code>, <code>shuffle</code>, <code>min</code>, <code>max</code>, <code>binarySearch</code>, <code>frequency</code>, <code>unmodifiableList</code> and <code>synchronizedList</code>.</dd>
+              <dt>Collection API and <code>Map</code></dt>
+              <dd>The API includes interfaces such as <code>Collection</code>, <code>List</code>, <code>Set</code>, <code>Queue</code> and <code>Deque</code>, plus implementations such as <code>ArrayList</code>, <code>LinkedList</code>, <code>HashSet</code>, <code>TreeSet</code> and <code>ArrayDeque</code>. <code>Map</code> belongs to the Collections Framework, but it does not extend <code>Collection</code> because it stores key-value pairs instead of individual elements.</dd>
+              <dt>Optional operations and mutability</dt>
+              <dd>Some collection methods are optional. An unmodifiable collection can throw <code>UnsupportedOperationException</code> when code calls a mutating method such as <code>add</code> or <code>remove</code>. <code>Collections.unmodifiableList(list)</code> creates a read-only view, while <code>List.of</code> and <code>List.copyOf</code> create unmodifiable list results.</dd>
+            </dl>
+            <h4 class="notes-subtitle">Common Collection API method groups</h4>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Method group</th><th scope="col">Methods</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><td>Inspect</td><td><code>size</code>, <code>isEmpty</code>, <code>contains</code></td><td>Check the current contents without changing them</td></tr>
+                <tr><td>Modify</td><td><code>add</code>, <code>remove</code>, <code>clear</code>, <code>removeIf</code></td><td>Add, remove or filter elements when supported</td></tr>
+                <tr><td>Bulk operations</td><td><code>addAll</code>, <code>removeAll</code>, <code>retainAll</code>, <code>containsAll</code></td><td>Compare or update one collection using another</td></tr>
+                <tr><td>Traverse</td><td><code>iterator</code>, <code>forEach</code>, <code>spliterator</code></td><td>Visit elements or create a traversal pipeline</td></tr>
+                <tr><td>Convert and process</td><td><code>toArray</code>, <code>stream</code>, <code>parallelStream</code></td><td>Convert values or process them with stream operations</td></tr>
+              </tbody>
+            </table>
+            <h4 class="notes-subtitle">Example: use the interface and utility class</h4>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java: Collection API and Collections utilities</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+
+public class CollectionApiDemo {
+    public static void main(String[] args) {
+        List&lt;String&gt; mutableList = new ArrayList&lt;&gt;(
+                List.of("Java", "Spring", "SQL"));
+
+        Collection&lt;String&gt; values = mutableList; // interface reference
+        values.add("Docker");                    // Collection API method
+        values.removeIf(value -&gt; value.length() &lt; 4);
+
+        Collections.sort(mutableList);            // utility class method
+        Collections.reverse(mutableList);
+
+        List&lt;String&gt; readOnlyView =
+                Collections.unmodifiableList(mutableList);
+        System.out.println(values);
+        System.out.println(readOnlyView);
+        // readOnlyView.add("Kubernetes");       // UnsupportedOperationException
+    }
+}</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              Declare variables with the narrowest interface that expresses the
+              required behavior, choose an implementation for its performance
+              and ordering properties, and use <code>Collections</code> for
+              reusable algorithms or wrappers.
+            </p>
             <dl class="notes-defs">
               <dt>Interface versus implementation</dt>
               <dd>Declare the variable with the narrow interface that describes what callers need, such as <code>List&lt;Order&gt; orders = new ArrayList&lt;&gt;();</code>. The implementation can then change without changing callers.</dd>
@@ -4717,6 +4790,23 @@ public class PlaylistDemo {
     }
 }</code></pre></div>
             </div>
+            <h4 class="notes-subtitle">Useful <code>List</code> methods</h4>
+            <ul class="notes-list">
+              <li><code>add</code>, <code>addAll</code>, <code>get</code>, <code>set</code>, <code>remove</code>, <code>contains</code> and <code>size</code> — build and inspect an ordered sequence.</li>
+              <li><code>indexOf</code>, <code>lastIndexOf</code>, <code>subList</code>, <code>replaceAll</code>, <code>sort</code> and <code>listIterator</code> — search, view, transform, order and traverse values.</li>
+            </ul>
+            <h4 class="notes-subtitle">Iterate and print every <code>List</code> value</h4>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: List iteration</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>List&lt;String&gt; values = List.of("Java", "Spring", "SQL");
+
+for (String value : values) {
+    System.out.println(value);
+}
+
+// Or use the Collection API:
+values.forEach(System.out::println);</code></pre></div>
+            </div>
             <h4 class="notes-subtitle">List interview questions</h4>
             <dl class="notes-defs">
               <dt>Q. Can a <code>List</code> contain duplicates and <code>null</code>?</dt>
@@ -4739,6 +4829,22 @@ public class PlaylistDemo {
                 fast indexed reads. Adding at the end is normally cheap; adding
                 in the middle moves later elements.
               </p>
+            </div>
+            <div class="notes-videos">
+              <h4 class="notes-subtitle">Supporting video</h4>
+              <ul class="notes-videos__list">
+                <li>
+                  <a
+                    class="notes-videos__link"
+                    href="https://www.youtube.com/watch?v=BqQ0qR8kmw8&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=94"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                    <span>Java ArrayList reference (YouTube)</span>
+                  </a>
+                </li>
+              </ul>
             </div>
             <table class="notes-table">
               <thead><tr><th scope="col">Operation</th><th scope="col">Typical cost</th><th scope="col">Reason</th></tr></thead>
@@ -4772,6 +4878,22 @@ public class OrderBatch {
         System.out.println("First: " + orders.get(0));
         System.out.println("Last: " + orders.get(orders.size() - 1));
     }
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Useful <code>ArrayList</code> methods</h4>
+            <ul class="notes-list">
+              <li><code>ensureCapacity</code> reserves backing-array space when a large size is known; <code>trimToSize</code> reduces unused capacity.</li>
+              <li><code>add</code>, <code>get</code>, <code>set</code>, <code>remove</code>, <code>sort</code>, <code>removeIf</code> and <code>subList</code> are inherited list operations.</li>
+              <li><code>clone</code> creates a shallow copy; a copy constructor is often clearer when the intended mutability matters.</li>
+            </ul>
+            <h4 class="notes-subtitle">Iterate and print every <code>ArrayList</code> value</h4>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: ArrayList iteration</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>ArrayList&lt;String&gt; values = new ArrayList&lt;&gt;(
+        List.of("Java", "Spring", "SQL"));
+
+for (String value : values) {
+    System.out.println(value);
 }</code></pre></div>
             </div>
             <h4 class="notes-subtitle">ArrayList interview questions</h4>
@@ -4823,6 +4945,26 @@ public class SupportQueue {
     }
 }</code></pre></div>
             </div>
+            <h4 class="notes-subtitle">Useful <code>LinkedList</code>, <code>Queue</code> and <code>Deque</code> methods</h4>
+            <ul class="notes-list">
+              <li><code>offer</code>, <code>poll</code>, <code>peek</code>, <code>addFirst</code>, <code>addLast</code>, <code>pollFirst</code> and <code>pollLast</code> support queue and deque behavior.</li>
+              <li><code>push</code> and <code>pop</code> provide stack-style operations; <code>descendingIterator</code> traverses from the end.</li>
+              <li>For most ordinary queue or stack work, prefer <code>ArrayDeque</code> because it avoids linked-node overhead.</li>
+            </ul>
+            <h4 class="notes-subtitle">Iterate and print every <code>LinkedList</code> value</h4>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: LinkedList and ArrayDeque iteration</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>LinkedList&lt;String&gt; values = new LinkedList&lt;&gt;(
+        List.of("first", "second", "third"));
+for (String value : values) {
+    System.out.println(value);
+}
+
+ArrayDeque&lt;String&gt; queue = new ArrayDeque&lt;&gt;(values);
+for (String value : queue) {
+    System.out.println(value);
+} // iteration prints values without removing them</code></pre></div>
+            </div>
             <h4 class="notes-subtitle">LinkedList interview questions</h4>
             <dl class="notes-defs">
               <dt>Q. Is <code>LinkedList</code> always faster for insertion?</dt>
@@ -4853,6 +4995,82 @@ public class SupportQueue {
               <dt>Stable sorting</dt>
               <dd>Java's object sorting is stable: elements that compare equal keep their earlier relative order. This makes multi-step sorting predictable, although one comparator with <code>thenComparing</code> is clearer.</dd>
             </dl>
+            <div class="notes-videos">
+              <h4 class="notes-subtitle">Supporting video</h4>
+              <ul class="notes-videos__list">
+                <li>
+                  <a
+                    class="notes-videos__link"
+                    href="https://www.youtube.com/watch?v=ZA2oNhtNk3w&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=97"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                    <span>Custom sorting collections in Java (YouTube)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <h4 class="notes-subtitle">Custom sorting on collections</h4>
+            <p>
+              Use custom sorting when the natural order of a type is not the
+              order required by a screen, report or business rule. Call
+              <code>list.sort(comparator)</code> or
+              <code>Collections.sort(list, comparator)</code> for a mutable list.
+              Build a comparator with <code>Comparator.comparing</code>, add
+              tie-breakers with <code>thenComparing</code>, reverse an order with
+              <code>reversed</code>, and handle nullable fields with
+              <code>nullsFirst</code> or <code>nullsLast</code>.
+            </p>
+            <ul class="notes-list">
+              <li><code>Comparable&lt;T&gt;</code> defines one natural order inside the class.</li>
+              <li><code>Comparator&lt;T&gt;</code> defines an external order and allows the same type to be sorted in multiple ways.</li>
+              <li><code>comparingInt</code>, <code>comparingLong</code> and <code>comparingDouble</code> avoid unnecessary boxing for primitive fields.</li>
+              <li>When a comparator is used with <code>TreeSet</code> or <code>TreeMap</code>, comparison result <code>0</code> means the values or keys are duplicates for that sorted structure.</li>
+            </ul>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java: custom multi-field sorting</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+record Product(String name, int rating, double price) {}
+
+public class CustomCollectionSort {
+    public static void main(String[] args) {
+        List&lt;Product&gt; products = new ArrayList&lt;&gt;(List.of(
+                new Product("Keyboard", 4, 45.0),
+                new Product("Mouse", 5, 25.0),
+                new Product("Monitor", 5, 180.0)));
+
+        Comparator&lt;Product&gt; byRatingThenPrice =
+                Comparator.comparingInt(Product::rating).reversed()
+                        .thenComparingDouble(Product::price)
+                        .thenComparing(Product::name,
+                                Comparator.nullsLast(String::compareTo));
+
+        products.sort(byRatingThenPrice);
+        products.forEach(System.out::println);
+    }
+}</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              The same comparator can sort a list, construct a
+              <code>TreeSet</code>, or construct a <code>TreeMap</code>. Include a
+              final tie-breaker when distinct values must remain distinct in a
+              sorted set or map.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: a comparator with TreeSet</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>Comparator&lt;Product&gt; byName = Comparator.comparing(Product::name);
+Set&lt;Product&gt; sortedProducts = new TreeSet&lt;&gt;(
+        byName.thenComparingInt(Product::rating)
+              .thenComparingDouble(Product::price));
+
+sortedProducts.add(new Product("Mouse", 5, 25.0));
+sortedProducts.add(new Product("Keyboard", 4, 45.0));
+sortedProducts.forEach(System.out::println);</code></pre></div>
+            </div>
             <div class="code-card">
               <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
               <div class="code-card__body"><pre class="code-block"><code>import java.util.Comparator;
@@ -4896,6 +5114,22 @@ public class SortOrders {
                 second copy, and the interface does not promise a general order.
               </p>
             </div>
+            <div class="notes-videos">
+              <h4 class="notes-subtitle">Supporting video</h4>
+              <ul class="notes-videos__list">
+                <li>
+                  <a
+                    class="notes-videos__link"
+                    href="https://www.youtube.com/watch?v=gMEVx7e5x6A&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=95"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                    <span>Java Set reference (YouTube)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
             <dl class="notes-defs">
               <dt>Uniqueness</dt>
               <dd>Set implementations use <code>equals</code> and usually <code>hashCode</code> or ordering to decide whether an element is already present. Mutable fields used in equality must not change while the object is stored.</dd>
@@ -4922,6 +5156,22 @@ public class PermissionSet {
         System.out.println(employeePermissions + " missing " + missing);
     }
 }</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Useful <code>Set</code> methods</h4>
+            <ul class="notes-list">
+              <li><code>add</code>, <code>remove</code>, <code>contains</code>, <code>size</code> and <code>isEmpty</code> manage membership.</li>
+              <li><code>addAll</code>, <code>retainAll</code>, <code>removeAll</code>, <code>containsAll</code> and <code>removeIf</code> support set-style bulk operations.</li>
+              <li><code>iterator</code>, <code>forEach</code>, <code>toArray</code>, <code>Set.of</code> and <code>Set.copyOf</code> support traversal, conversion and unmodifiable values.</li>
+            </ul>
+            <h4 class="notes-subtitle">Iterate and print every <code>Set</code> value</h4>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: Set iteration</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>Set&lt;String&gt; permissions = Set.of("READ", "WRITE", "AUDIT");
+
+for (String permission : permissions) {
+    System.out.println(permission);
+}
+// A plain Set does not promise a particular output order.</code></pre></div>
             </div>
             <h4 class="notes-subtitle">Set interview questions</h4>
             <dl class="notes-defs">
@@ -4974,6 +5224,23 @@ public class ProcessedEvents {
     }
 }</code></pre></div>
             </div>
+            <h4 class="notes-subtitle">Useful <code>HashSet</code> methods</h4>
+            <ul class="notes-list">
+              <li><code>add</code>, <code>contains</code> and <code>remove</code> are normally O(1) on average when hashing is well distributed.</li>
+              <li><code>size</code>, <code>isEmpty</code>, <code>clear</code>, <code>removeIf</code>, <code>clone</code> and all common <code>Set</code> methods are also available.</li>
+              <li>Use the constructors with initial capacity when a large size is known; iteration order remains unspecified.</li>
+            </ul>
+            <h4 class="notes-subtitle">Iterate and print every <code>HashSet</code> value</h4>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: HashSet iteration</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>HashSet&lt;String&gt; values = new HashSet&lt;&gt;(
+        Set.of("C", "A", "B"));
+
+for (String value : values) {
+    System.out.println(value);
+}
+// Output order is not guaranteed.</code></pre></div>
+            </div>
             <h4 class="notes-subtitle">HashSet interview questions</h4>
             <dl class="notes-defs">
               <dt>Q. How does <code>HashSet</code> work internally?</dt>
@@ -5024,6 +5291,23 @@ public class PriceAlerts {
     }
 }</code></pre></div>
             </div>
+            <h4 class="notes-subtitle">Useful <code>TreeSet</code> methods</h4>
+            <ul class="notes-list">
+              <li><code>first</code>, <code>last</code>, <code>pollFirst</code> and <code>pollLast</code> inspect or remove boundary values.</li>
+              <li><code>lower</code>, <code>floor</code>, <code>ceiling</code> and <code>higher</code> find neighboring values.</li>
+              <li><code>headSet</code>, <code>tailSet</code>, <code>subSet</code>, <code>descendingSet</code> and <code>comparator</code> provide range, reverse and ordering views.</li>
+            </ul>
+            <h4 class="notes-subtitle">Iterate and print every <code>TreeSet</code> value</h4>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: TreeSet iteration</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>TreeSet&lt;String&gt; values = new TreeSet&lt;&gt;(
+        Set.of("C", "A", "B"));
+
+for (String value : values) {
+    System.out.println(value);
+}
+// Values print in sorted order.</code></pre></div>
+            </div>
             <h4 class="notes-subtitle">TreeSet interview questions</h4>
             <dl class="notes-defs">
               <dt>Q. What is the difference between <code>HashSet</code> and <code>TreeSet</code>?</dt>
@@ -5069,6 +5353,23 @@ public class RecentSearches {
     }
 }</code></pre></div>
             </div>
+            <h4 class="notes-subtitle">Useful <code>LinkedHashSet</code> methods</h4>
+            <ul class="notes-list">
+              <li><code>add</code>, <code>remove</code>, <code>contains</code>, <code>removeIf</code> and the other <code>Set</code> methods provide membership operations.</li>
+              <li>The distinguishing behavior is insertion-order iteration. Re-adding an existing value does not move it to the end.</li>
+              <li>Use <code>clear</code>, <code>size</code>, <code>isEmpty</code>, <code>iterator</code> and <code>toArray</code> for lifecycle and traversal.</li>
+            </ul>
+            <h4 class="notes-subtitle">Iterate and print every <code>LinkedHashSet</code> value</h4>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: LinkedHashSet iteration</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>LinkedHashSet&lt;String&gt; values = new LinkedHashSet&lt;&gt;(
+        List.of("B", "A", "C"));
+
+for (String value : values) {
+    System.out.println(value);
+}
+// Output follows insertion order: B, A, C.</code></pre></div>
+            </div>
             <h4 class="notes-subtitle">LinkedHashSet interview questions</h4>
             <dl class="notes-defs">
               <dt>Q. How is <code>LinkedHashSet</code> different from <code>HashSet</code>?</dt>
@@ -5090,6 +5391,22 @@ public class RecentSearches {
                 <code>Map&lt;K,V&gt;</code> models this association and guarantees
                 that each key has at most one current value.
               </p>
+            </div>
+            <div class="notes-videos">
+              <h4 class="notes-subtitle">Supporting video</h4>
+              <ul class="notes-videos__list">
+                <li>
+                  <a
+                    class="notes-videos__link"
+                    href="https://www.youtube.com/watch?v=VcXYlkICcQU&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=96"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                    <span>Java Map reference (YouTube)</span>
+                  </a>
+                </li>
+              </ul>
             </div>
             <dl class="notes-defs">
               <dt>Keys and values</dt>
@@ -5117,6 +5434,75 @@ public class CustomerDirectory {
         System.out.println(customers.getOrDefault("C-99", "unknown"));
     }
 }</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Useful <code>Map</code> methods</h4>
+            <ul class="notes-list">
+              <li><code>put</code>, <code>get</code>, <code>remove</code>, <code>containsKey</code>, <code>containsValue</code> and <code>getOrDefault</code> support lookup and updates.</li>
+              <li><code>putIfAbsent</code>, <code>computeIfAbsent</code>, <code>computeIfPresent</code>, <code>merge</code> and <code>replaceAll</code> express common update rules.</li>
+              <li><code>keySet</code>, <code>values</code> and <code>entrySet</code> provide views; use <code>entrySet</code> when printing keys and values together.</li>
+            </ul>
+            <h4 class="notes-subtitle">Map iteration rule</h4>
+            <p class="notes-hint">
+              A map stores entries, not standalone values. Iterate over
+              <code>entrySet()</code> to print every key and value without doing a
+              second lookup for each key. Use <code>values()</code> only when the
+              keys are not needed.
+            </p>
+            <h4 class="notes-subtitle"><code>HashMap</code> versus <code>Hashtable</code></h4>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Feature</th><th scope="col"><code>HashMap</code></th><th scope="col"><code>Hashtable</code></th></tr></thead>
+              <tbody>
+                <tr><td>Thread safety</td><td>Not synchronized by default</td><td>Legacy synchronized methods</td></tr>
+                <tr><td><code>null</code></td><td>Allows one null key and multiple null values</td><td>Does not allow null keys or null values</td></tr>
+                <tr><td>Modern use</td><td>Default choice for single-threaded use; use with a concurrency strategy when shared</td><td>Legacy API; prefer <code>ConcurrentHashMap</code> for new concurrent code</td></tr>
+                <tr><td>Iteration</td><td>Iterators are fail-fast on a best-effort basis</td><td>Legacy enumeration and iterators; synchronization does not make compound workflows atomic</td></tr>
+              </tbody>
+            </table>
+            <p>
+              <code>Hashtable</code> is not a modern replacement for every
+              multithreaded map. Its method-level synchronization can serialize
+              unrelated operations, and a sequence such as “check then put” still
+              needs one atomic operation or an external lock.
+            </p>
+            <h4 class="notes-subtitle">How to use map data safely with multiple threads</h4>
+            <p>
+              You cannot make an ordinary <code>HashMap</code> safe merely by
+              declaring the reference <code>volatile</code>. Choose a strategy
+              based on whether threads only read, whether they mutate entries, and
+              whether a group of operations must happen atomically.
+            </p>
+            <dl class="notes-defs">
+              <dt><code>ConcurrentHashMap</code>: preferred concurrent map</dt>
+              <dd>Use <code>ConcurrentHashMap</code> when many threads need to read and update a shared map. It supports concurrent access and atomic methods such as <code>putIfAbsent</code>, <code>computeIfAbsent</code> and <code>merge</code>. It does not allow null keys or null values.</dd>
+              <dt><code>Collections.synchronizedMap</code>: synchronized wrapper</dt>
+              <dd>Wrap a <code>HashMap</code> with <code>Collections.synchronizedMap</code> when a simple synchronized map is enough. Synchronize on the returned map while iterating, because iteration is a multi-step operation.</dd>
+              <dt>Explicit locking</dt>
+              <dd>Use a private lock or <code>synchronized</code> block when several map operations and other state changes must form one transaction. Lock the complete invariant, not only one method call.</dd>
+              <dt>Immutable map</dt>
+              <dd>Use <code>Map.copyOf</code> or an immutable snapshot when the map is built once and then shared for reads. No thread can corrupt the map through mutation because there is no mutation operation.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java: thread-safe map choices</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+Map&lt;String, Integer&gt; concurrent = new ConcurrentHashMap&lt;&gt;();
+concurrent.merge("A", 1, Integer::sum); // atomic update
+
+Map&lt;String, Integer&gt; synchronizedMap =
+        Collections.synchronizedMap(new HashMap&lt;&gt;());
+synchronizedMap.put("A", 1);
+
+synchronized (synchronizedMap) {
+    for (Map.Entry&lt;String, Integer&gt; entry
+            : synchronizedMap.entrySet()) {
+        System.out.println(entry.getKey() + " -> " + entry.getValue());
+    }
+}
+
+Map&lt;String, Integer&gt; readOnly = Map.copyOf(Map.of("A", 1));</code></pre></div>
             </div>
             <h4 class="notes-subtitle">Map interview questions</h4>
             <dl class="notes-defs">
@@ -5166,6 +5552,24 @@ public class InventoryCounter {
     }
 }</code></pre></div>
             </div>
+            <h4 class="notes-subtitle">Useful <code>HashMap</code> methods</h4>
+            <ul class="notes-list">
+              <li><code>put</code>, <code>get</code>, <code>remove</code>, <code>containsKey</code>, <code>getOrDefault</code> and <code>merge</code> cover common hash-map work.</li>
+              <li><code>computeIfAbsent</code>, <code>computeIfPresent</code>, <code>replaceAll</code>, <code>putIfAbsent</code> and <code>clear</code> support controlled updates.</li>
+              <li><code>entrySet</code>, <code>keySet</code> and <code>values</code> expose views for traversal; order is not guaranteed.</li>
+            </ul>
+            <h4 class="notes-subtitle">Iterate and print every <code>HashMap</code> entry</h4>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: HashMap iteration</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>HashMap&lt;String, Integer&gt; values = new HashMap&lt;&gt;();
+values.put("A", 1);
+values.put("B", 2);
+
+for (Map.Entry&lt;String, Integer&gt; entry : values.entrySet()) {
+    System.out.println(entry.getKey() + " -&gt; " + entry.getValue());
+}
+// HashMap does not guarantee entry order.</code></pre></div>
+            </div>
             <h4 class="notes-subtitle">HashMap interview questions</h4>
             <dl class="notes-defs">
               <dt>Q. How does <code>HashMap</code> find a value?</dt>
@@ -5214,6 +5618,24 @@ public class AppointmentSchedule {
                 LocalTime.of(14, 0), false));
     }
 }</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Useful <code>TreeMap</code> methods</h4>
+            <ul class="notes-list">
+              <li><code>firstKey</code>, <code>lastKey</code>, <code>firstEntry</code>, <code>lastEntry</code>, <code>pollFirstEntry</code> and <code>pollLastEntry</code> handle boundary entries.</li>
+              <li><code>lowerEntry</code>, <code>floorEntry</code>, <code>ceilingEntry</code> and <code>higherEntry</code> find neighboring entries.</li>
+              <li><code>headMap</code>, <code>tailMap</code>, <code>subMap</code>, <code>descendingMap</code>, <code>navigableKeySet</code> and <code>comparator</code> support ranges and ordering.</li>
+            </ul>
+            <h4 class="notes-subtitle">Iterate and print every <code>TreeMap</code> entry</h4>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: TreeMap iteration</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>TreeMap&lt;String, Integer&gt; values = new TreeMap&lt;&gt;();
+values.put("B", 2);
+values.put("A", 1);
+
+for (Map.Entry&lt;String, Integer&gt; entry : values.entrySet()) {
+    System.out.println(entry.getKey() + " -&gt; " + entry.getValue());
+}
+// Entries print in sorted key order.</code></pre></div>
             </div>
             <h4 class="notes-subtitle">TreeMap interview questions</h4>
             <dl class="notes-defs">
@@ -5272,6 +5694,24 @@ public class LruCache&lt;K, V&gt; extends LinkedHashMap&lt;K, V&gt; {
         System.out.println(cache.keySet());
     }
 }</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Useful <code>LinkedHashMap</code> methods</h4>
+            <ul class="notes-list">
+              <li><code>put</code>, <code>get</code>, <code>remove</code>, <code>containsKey</code>, <code>computeIfAbsent</code> and <code>merge</code> are inherited map operations.</li>
+              <li>The constructor flag <code>accessOrder</code> controls whether successful access moves an entry toward the end.</li>
+              <li>Override <code>removeEldestEntry</code> to apply a simple size-based eviction rule; this is not a complete thread-safe cache.</li>
+            </ul>
+            <h4 class="notes-subtitle">Iterate and print every <code>LinkedHashMap</code> entry</h4>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__lang">Java: LinkedHashMap iteration</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>LinkedHashMap&lt;String, Integer&gt; values = new LinkedHashMap&lt;&gt;();
+values.put("B", 2);
+values.put("A", 1);
+
+for (Map.Entry&lt;String, Integer&gt; entry : values.entrySet()) {
+    System.out.println(entry.getKey() + " -&gt; " + entry.getValue());
+}
+// Default iteration follows insertion order.</code></pre></div>
             </div>
             <h4 class="notes-subtitle">LinkedHashMap interview questions</h4>
             <dl class="notes-defs">
