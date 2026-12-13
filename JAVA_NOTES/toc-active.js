@@ -2,13 +2,21 @@ function initTocActive() {
   if (document.documentElement.dataset.tocActiveReady === "true") return;
   document.documentElement.dataset.tocActiveReady = "true";
 
-  const links = [...document.querySelectorAll("nav.toc .toc__list a[href^='#']")];
-  if (!links.length) return;
+  const links = [...document.querySelectorAll("nav.toc .toc__list a[href]")];
+  const currentPath = window.location.pathname;
+
+  function getLocalId(link) {
+    const url = new URL(link.getAttribute("href"), document.baseURI);
+    if (url.origin !== window.location.origin || url.pathname !== currentPath || !url.hash) {
+      return null;
+    }
+    return decodeURIComponent(url.hash.slice(1));
+  }
 
   const sections = [];
   links.forEach((link) => {
-    const id = link.getAttribute("href").slice(1);
-    const section = document.getElementById(id);
+    const id = getLocalId(link);
+    const section = id ? document.getElementById(id) : null;
     if (section) sections.push({ id, link, section });
   });
   if (!sections.length) return;
@@ -63,7 +71,7 @@ function initTocActive() {
   }
 
   function activateFromHash() {
-    const id = window.location.hash.slice(1);
+    const id = decodeURIComponent(window.location.hash.slice(1));
     if (id && sections.some((s) => s.id === id)) {
       setActive(id);
       return id;
@@ -80,7 +88,8 @@ function initTocActive() {
 
   links.forEach((link) => {
     link.addEventListener("click", () => {
-      const id = link.getAttribute("href").slice(1);
+      const id = getLocalId(link);
+      if (!id) return;
       scrollLockUntil = Date.now() + 900;
       setActive(id);
     });
@@ -107,7 +116,7 @@ function initTocActive() {
         window.setTimeout(() => {
           scrollLockUntil = 0;
           const synced = getActiveFromScroll();
-          if (synced === id || window.location.hash.slice(1) === id) {
+          if (synced === id || decodeURIComponent(window.location.hash.slice(1)) === id) {
             setActive(id);
           } else {
             syncFromScroll();

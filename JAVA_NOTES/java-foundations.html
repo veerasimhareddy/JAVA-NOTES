@@ -1,0 +1,3114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Java Learning Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>
+        <a
+          class="page-header__title"
+          href="https://veerasimhareddy.github.io/JAVA-NOTES/JAVA_NOTES/JavaNotes.html#running-java-programs"
+          target="_blank"
+          aria-label="Java Learning Notes Link Of Live Site"
+          >Java Learning Notes</a
+        >
+        <!-- Live Site Link DO NOT CHANGE THIS LINK-->
+      </h1>
+      <div class="page-header__actions">
+        <a
+          class="page-header__dsa-link"
+          href="./DSA/notes.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open Data Structures and Algorithms notes"
+        >
+          DSA
+        </a>
+        <span class="badge">Basics</span>
+        <button
+          class="scroll-top"
+          id="scroll-top"
+          type="button"
+          aria-label="Scroll to top"
+          title="Scroll to top"
+          disabled
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m6 11 6-6 6 6" />
+          </svg>
+          <span>Top</span>
+        </button>
+      </div>
+    </header>
+
+    <a class="notes-file-link" href="https://roadmap.sh/java" target="_blank" rel="noopener noreferrer" aria-label="Open Java Road Map on roadmap.sh">
+      Java Road Map
+      <svg class="notes-file-link__external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><path d="M15 3h6v6M10 14 21 3" /></svg>
+    </a>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Table of contents">
+        <h2>Contents</h2>
+        <div class="toc-search">
+          <label class="sr-only" for="toc-search-input">Search topics</label>
+          <svg
+            class="toc-search__icon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input
+            type="search"
+            id="toc-search-input"
+            class="toc-search__input"
+            placeholder="Search topics…"
+            autocomplete="off"
+            spellcheck="false"
+            enterkeyhint="search"
+          />
+        </div>
+        <p class="toc__empty" id="toc-empty" hidden>No matching topics.</p>
+        <ol class="toc__list">
+          <li>
+            <a href="#terminology">
+              <span class="num">0</span>
+              Terminology
+            </a>
+          </li>
+          <li>
+            <a href="#java-hello-world">
+              <span class="num">1</span>
+              Java Hello World
+            </a>
+          </li>
+          <li>
+            <a href="#running-java-programs">
+              <span class="num">2</span>
+              Running Java Programs
+            </a>
+          </li>
+          <li>
+            <a href="#javac-and-java-commands">
+              <span class="num">3</span>
+              Javac And Java Commands
+            </a>
+          </li>
+          <li>
+            <a href="#class-loaders">
+              <span class="num">4</span>
+              Class Loaders
+            </a>
+          </li>
+          <li>
+            <a href="#jdk-jvm-jre">
+              <span class="num">5</span>
+              SDK, JDK, JRE &amp; JVM
+            </a>
+          </li>
+          <li>
+            <a href="#java-versions">
+              <span class="num">6</span>
+              Java Versions &amp; Features
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#design-patterns">
+              <span class="num">7</span>
+              Design Patterns
+            </a>
+          </li>
+
+          <li>
+            <a href="java-core.html#java-variables">
+              <span class="num">8</span>
+              Java Variables
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#java-data-types">
+              <span class="num">9</span>
+              Java Data Types
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#java-type-casting">
+              <span class="num">10</span>
+              Java Type Casting
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#java-memory">
+              <span class="num">11</span>
+              Java Memory (Stack and Heap)
+            </a>
+          </li>
+
+          <li>
+            <a href="java-core.html#java-operators">
+              <span class="num">12</span>
+              Java Operators
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#java-strings">
+              <span class="num">13</span>
+              Java Strings
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#java-math">
+              <span class="num">14</span>
+              Java Math
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#java-boolean">
+              <span class="num">15</span>
+              Java Boolean
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#java-if-else">
+              <span class="num">16</span>
+              Java If, Else If, Else
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#java-switch">
+              <span class="num">17</span>
+              Java Switch
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#java-while">
+              <span class="num">18</span>
+              Java While and Do While
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#java-for">
+              <span class="num">19</span>
+              Java For Loop
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#java-break-continue">
+              <span class="num">20</span>
+              Java Break and Continue
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#java-arrays">
+              <span class="num">21</span>
+              Java Arrays
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#java-labeled-statements">
+              <span class="num">22</span>
+              Java Labeled Statements
+            </a>
+          </li>
+
+          <li>
+            <a href="java-core.html#java-packages">
+              <span class="num">23</span>
+              Java Packages
+            </a>
+          </li>
+          <li>
+            <a href="java-core.html#java-methods">
+              <span class="num">24</span>
+              Java Methods
+            </a>
+          </li>
+          <li>
+            <a href="java-oop-runtime.html#java-classes">
+              <span class="num">25</span>
+              Java Classes
+            </a>
+          </li>
+          <li>
+            <a href="java-oop-runtime.html#java-oop-concepts">
+              <span class="num">26</span>
+              Java OOP Concepts
+            </a>
+          </li>
+          <li>
+            <a href="java-oop-runtime.html#java-errors">
+              <span class="num">27</span>
+              Java Errors and Exceptions
+            </a>
+          </li>
+          <li>
+            <a href="java-oop-runtime.html#java-file-handling">
+              <span class="num">28</span>
+              Java File Handling
+            </a>
+          </li>
+
+          <li>
+            <a href="java-oop-runtime.html#java-io-streams">
+              <span class="num">29</span>
+              Java I/O Streams
+            </a>
+          </li>
+          <li>
+            <a href="java-oop-runtime.html#java-data-structures">
+              <span class="num">30</span>
+              Java Data Structures
+            </a>
+          </li>
+          <li>
+            <a href="java-oop-runtime.html#java-advanced">
+              <span class="num">31</span>
+              Java Advanced
+            </a>
+          </li>
+          <li>
+            <a href="java-frameworks.html#java-session-cookies">
+              <span class="num">32</span>
+              Java Session Cookies
+            </a>
+          </li>
+
+          <li>
+            <a href="java-frameworks.html#java-class-types">
+              <span class="num">33</span>
+              Java Class Types
+            </a>
+          </li>
+          <li>
+            <a href="java-frameworks.html#java-caching">
+              <span class="num">34</span>
+              Java Caching
+            </a>
+          </li>
+          <li>
+            <a href="java-frameworks.html#spring-framework">
+              <span class="num">35</span>
+              Spring Framework
+            </a>
+          </li>
+          <li>
+            <a href="java-frameworks.html#spring-boot">
+              <span class="num">36</span>
+              Spring Boot
+            </a>
+          </li>
+          <li>
+            <a href="java-frameworks.html#messaging-event-streaming">
+              <span class="num">37</span>
+              Messaging and Event Streaming
+            </a>
+          </li>
+          <li>
+            <a href="java-frameworks.html#microservices-architecture">
+              <span class="num">38</span>
+              Microservices Architecture
+            </a>
+          </li>
+          <li>
+            <a href="java-frameworks.html#environment-variables">
+              <span class="num">39</span>
+              Environment Variables
+            </a>
+          </li>
+          <li>
+            <a href="java-frameworks.html#java-threads">
+              <span class="num">40</span>
+              Java Threads
+            </a>
+          </li>
+          <li>
+            <a href="java-language-reference.html#solid-principles">
+              <span class="num">41</span>
+              SOLID Principles
+            </a>
+          </li>
+          <li>
+            <a href="java-language-reference.html#java-this-keyword">
+              <span class="num">42</span>
+              Java this Keyword
+            </a>
+          </li>
+          <li>
+            <a href="java-language-reference.html#java-constructors">
+              <span class="num">43</span>
+              Java Constructors
+            </a>
+          </li>
+          <li>
+            <a href="java-language-reference.html#java-anonymous-objects">
+              <span class="num">44</span>
+              Java Anonymous Objects
+            </a>
+          </li>
+          <li>
+            <a href="java-language-reference.html#java-access-modifiers">
+              <span class="num">45</span>
+              Java Access Modifiers
+            </a>
+          </li>
+          <li>
+            <a href="java-language-reference.html#java-final-keyword">
+              <span class="num">46</span>
+              Java final Keyword
+            </a>
+          </li>
+          <li>
+            <a href="java-language-reference.html#java-abstract-keyword">
+              <span class="num">47</span>
+              Java Abstract Keyword
+            </a>
+          </li>
+          <li>
+            <a href="java-language-reference.html#java-inner-class">
+              <span class="num">48</span>
+              Java Inner Class (Class Inside Class)
+            </a>
+          </li>
+          <li>
+            <a href="java-language-reference.html#java-interfaces">
+              <span class="num">49</span>
+              Java Interfaces
+            </a>
+          </li>
+          <li>
+            <a href="java-language-reference.html#java-object-methods">
+              <span class="num">50</span>
+              Java Object Methods
+            </a>
+          </li>
+          <li>
+            <a href="java-language-reference.html#java-upcasting-downcasting">
+              <span class="num">51</span>
+              Java Upcasting and Downcasting
+            </a>
+          </li>
+          <li>
+            <a href="java-language-reference.html#java-enums">
+              <span class="num">52</span>
+              Java Enums
+            </a>
+          </li>
+          <li>
+            <a href="java-language-reference.html#java-annotations">
+              <span class="num">53</span>
+              Java Annotations
+            </a>
+          </li>
+          <li>
+            <a href="java-language-reference.html#java-user-input">
+              <span class="num">54</span>
+              Java User Input
+            </a>
+          </li>
+        </ol>
+    </nav>
+
+      <main>
+<section id="terminology">
+          <h2>0. Terminology</h2>
+          <p class="lead">
+            Short definitions you will hear from day one. Bookmark this section
+            when a word sounds unfamiliar.
+          </p>
+
+          <nav class="pattern-index" aria-label="Terms in this section">
+            <h3 class="pattern-index__heading">Jump to a term</h3>
+            <ol class="pattern-index__list">
+              <li>
+                <a class="pattern-index__link" href="#term-static">
+                  <span class="pattern-letter">1.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">static</span>
+                    <span class="pattern-index__desc"
+                      >Belongs to the class, not each object</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-bean">
+                  <span class="pattern-letter">2.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">bean</span>
+                    <span class="pattern-index__desc"
+                      >Spring-managed object (usually a service)</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-interface">
+                  <span class="pattern-letter">3.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">interface</span>
+                    <span class="pattern-index__desc"
+                      >Contract: what methods a class must provide</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-class">
+                  <span class="pattern-letter">4.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">class</span>
+                    <span class="pattern-index__desc"
+                      >Blueprint that defines an object's state and behavior</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-abstract-class">
+                  <span class="pattern-letter">5.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">abstract class</span>
+                    <span class="pattern-index__desc"
+                      >Partially implemented base class that cannot be instantiated</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-inheritance-composition">
+                  <span class="pattern-letter">6.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">inheritance vs composition</span>
+                    <span class="pattern-index__desc"
+                      >Reuse through an is-a relationship vs a has-a collaborator</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-polymorphism">
+                  <span class="pattern-letter">7.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">polymorphism</span>
+                    <span class="pattern-index__desc"
+                      >One contract with different implementations</span
+                    >
+                  </span>
+                </a>
+              </li>
+
+              <li>
+                <a class="pattern-index__link" href="#term-compiler">
+                  <span class="pattern-letter">8.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">compiler</span>
+                    <span class="pattern-index__desc"
+                      >Translates the whole source file before it runs</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-interpreter">
+                  <span class="pattern-letter">9.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">interpreter</span>
+                    <span class="pattern-index__desc"
+                      >Reads and runs code line by line while it executes</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-ddl">
+                  <span class="pattern-letter">10.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">DDL</span>
+                    <span class="pattern-index__desc"
+                      >SQL that defines or changes table structure</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-dml">
+                  <span class="pattern-letter">11.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">DML</span>
+                    <span class="pattern-index__desc"
+                      >SQL that reads or changes the data in tables</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-dao">
+                  <span class="pattern-letter">12.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">DAO</span>
+                    <span class="pattern-index__desc"
+                      >Class that handles all database access for one entity</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-maven">
+                  <span class="pattern-letter">13.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">Maven</span>
+                    <span class="pattern-index__desc"
+                      >Build tool that manages dependencies and the project build</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-garbage-collector">
+                  <span class="pattern-letter">14.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">garbage collector</span>
+                    <span class="pattern-index__desc"
+                      >JVM part that frees memory of unused objects</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-compile-run-time">
+                  <span class="pattern-letter">15.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">compile time vs run time</span>
+                    <span class="pattern-index__desc"
+                      >Errors caught before running vs errors that happen while running</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-overloading-overriding">
+                  <span class="pattern-letter">16.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">method overloading vs overriding</span>
+                    <span class="pattern-index__desc"
+                      >Same name with different parameters vs a subclass replacement</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-jdbc-driver">
+                  <span class="pattern-letter">17.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">JDBC driver</span>
+                    <span class="pattern-index__desc"
+                      >Vendor library that lets Java connect to a database</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-extends-implements">
+                  <span class="pattern-letter">18.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">extends vs implements</span>
+                    <span class="pattern-index__desc"
+                      >Class inheritance versus fulfilling an interface contract</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-interface-types">
+                  <span class="pattern-letter">19.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">types of interfaces</span>
+                    <span class="pattern-index__desc"
+                      >Regular, functional, marker and sealed interfaces</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-functional-interface">
+                  <span class="pattern-letter">20.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">functional interface</span>
+                    <span class="pattern-index__desc"
+                      >One abstract method that can be implemented with a lambda</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-jshell">
+                  <span class="pattern-letter">21.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">jshell</span>
+                    <span class="pattern-index__desc"
+                      >Java's interactive shell for trying code snippets</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-platform-independent">
+                  <span class="pattern-letter">22.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">platform independent</span>
+                    <span class="pattern-index__desc"
+                      >Compile once to bytecode and run with a suitable JVM</span
+                    >
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="pattern-index__link" href="#term-string-constant-pool">
+                  <span class="pattern-letter">23.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">String constant pool</span>
+                    <span class="pattern-index__desc"
+                      >Shared storage for string literals and interned strings</span
+                    >
+                  </span>
+                </a>
+              </li>
+            </ol>
+          </nav>
+
+          <dl class="notes-defs">
+            <dt id="term-static">static</dt>
+            <dd>
+              <strong>Meaning:</strong> Belongs to the
+              <strong>class</strong>, not to a single object. There is one shared
+              copy for all instances (or even when no object exists).<br />
+              <strong>Static variable:</strong> A class-level field with one
+              shared value for the class. Every object sees the same variable, so
+              changing it through one reference changes what other objects see.
+              Access it through the class name, such as
+              <code>Counter.total</code>. Use mutable static state carefully
+              because it behaves like shared global state.<br />
+              <strong>Static method:</strong> A class-level method that can be
+              called through the class name without creating an object, such as
+              <code>Math.max(...)</code> or <code>MyApp.start()</code>. It has no
+              <code>this</code> reference and cannot directly access instance
+              fields or instance methods. It can directly use static members.<br />
+              <strong>Static block:</strong>A block written as
+              <code>static { ... }</code> that runs once when the JVM initializes
+              the class, before the class is used to create objects or access
+              static members. Static fields and static blocks run from top to
+              bottom in the order they appear. Use a static block for one-time
+              class setup, but avoid slow or failure-prone work when a normal
+              method or explicit initialization is clearer.<br />
+              <strong>Examples:</strong>
+              <code>public static void main(...)</code> and
+              <code>static final</code> constants.<br />
+              <strong>Rule of thumb:</strong> Non-static methods need an object
+              (<code>this</code>); static methods do not. Use static members for
+              behavior or data that belongs to the class as a whole, not to one
+              object's state.
+              <div class="notes-videos">
+                <h3 class="notes-subtitle">Supporting videos</h3>
+                <ul class="notes-videos__list">
+                  <li>
+                    <a
+                      class="notes-videos__link"
+                      href="https://www.youtube.com/watch?v=7HYaQOyvw7Q&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=39"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                      <span>Static variable reference (YouTube)</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      class="notes-videos__link"
+                      href="https://www.youtube.com/watch?v=zySudOTN05I&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=40"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                      <span>Static methods reference (YouTube)</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      class="notes-videos__link"
+                      href="https://www.youtube.com/watch?v=_7q4kMfJPDw&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=41"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                      <span>Static block reference (YouTube)</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </dd>
+
+            <dt id="term-bean">bean</dt>
+            <dd>
+              <strong>In Spring (most common at work):</strong> An object that the
+              <strong>Spring container</strong> creates, wires, and usually keeps as a
+              <strong>singleton</strong> — e.g.
+              <code>@Component</code>, <code>@Service</code>,
+              <code>@Repository</code>, or a method annotated with
+              <code>@Bean</code>.<br />
+              <strong>Plain English:</strong> “A Java object the framework manages
+              for you,” not one you always construct with <code>new</code> in
+              <code>main</code>.<br />
+              <strong>Example idea:</strong> <code>UserService</code> injected
+              into <code>UserController</code> instead of
+              <code>new UserService()</code> everywhere.<br />
+              <strong>Not the same as:</strong> JavaBeans spec (getter/setter
+              conventions) — related history, but when people say “bean” in Spring
+              they mean a managed component.
+            </dd>
+
+            <dt id="term-interface">interface</dt>
+            <dd>
+              <strong>Meaning:</strong> A <strong>contract</strong> — lists
+              methods (and can have <code>default</code> / <code>static</code>
+              methods in modern Java) that implementing classes must honor.<br />
+              <strong>Why:</strong> Code depends on <em>what</em> something can do,
+              not <em>which concrete class</em> it is — easier testing and
+              swapping implementations (e.g. fake DB in tests).<br />
+              <strong>Syntax:</strong>
+              <code>class EmailService implements NotificationService { ... }</code
+              ><br />
+              <strong>Rules:</strong> You cannot <code>new</code> an interface; a
+              class can <strong>implement many</strong> interfaces; fields are
+              <code>public static final</code> by default (constants).<br />
+              <strong>JDK examples:</strong> <code>List</code>,
+              <code>Runnable</code>, <code>Comparable</code>.
+            </dd>
+
+            <dt id="term-class">class</dt>
+            <dd>
+              <strong>Meaning:</strong> A <strong>class</strong> is a blueprint
+              that defines an object's state and behavior. It can declare fields,
+              constructors, concrete methods, abstract methods, nested types and
+              access rules. A concrete class can be instantiated with
+              <code>new</code>.<br />
+              <strong>Class versus interface:</strong>
+              <table class="notes-table">
+                <thead>
+                  <tr><th scope="col">Point</th><th scope="col">Class</th><th scope="col">Interface</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Purpose</td><td>Defines an object with state and implementation</td><td>Defines a capability or contract</td></tr>
+                  <tr><td>Instantiation</td><td>A concrete class can be created with <code>new</code></td><td>Cannot be instantiated directly</td></tr>
+                  <tr><td>Fields</td><td>Can have mutable or immutable instance fields</td><td>Fields are implicitly <code>public static final</code> constants</td></tr>
+                  <tr><td>Constructors</td><td>Can declare constructors</td><td>Has no constructors</td></tr>
+                  <tr><td>Methods</td><td>Can provide concrete and abstract methods</td><td>Can declare abstract, default, static and private methods</td></tr>
+                  <tr><td>Reuse</td><td>Extends one class</td><td>A class can implement many interfaces</td></tr>
+                  <tr><td>Relationship</td><td>Usually represents “is a kind of” object</td><td>Represents “can do” behavior</td></tr>
+                </tbody>
+              </table>
+              <strong>Example:</strong>
+              <code>class EmailService implements NotificationService { ... }</code>
+              uses a class for implementation and an interface for the contract.
+              Program to the interface when callers need replaceable behavior;
+              use a class when you need shared state, constructors or a concrete
+              implementation.
+            </dd>
+
+            <dt id="term-abstract-class">abstract class</dt>
+            <dd>
+              A class marked <code>abstract</code> that cannot be instantiated
+              directly. It may contain fields, constructors, concrete methods and
+              abstract methods. A subclass must implement its abstract methods
+              before it can be concrete.<br />
+              <strong>Use it when:</strong> closely related subclasses share
+              state or workflow. Choose an interface when you mainly need a
+              capability that unrelated classes can implement. A class can extend
+              only one abstract or concrete class but can implement many
+              interfaces.<br />
+              <strong>Rules:</strong>
+              A concrete class that extends an abstract class must implement
+              every inherited abstract method. An abstract subclass may leave
+              those methods for a later concrete subclass. You cannot create an
+              object directly from an abstract class with <code>new</code>; create
+              an object from a concrete subclass instead.<br />
+              <strong>Example:</strong>
+              <code>abstract class Payment { abstract void charge(); }</code>
+              declares <code>charge()</code> without defining its body. A concrete
+              card or UPI subclass must provide the method implementation. In
+              everyday Java teaching, a <strong>declaration</strong> states a
+              method's name, return type and parameters, while a
+              <strong>definition</strong> (or implementation) supplies the body.
+              <div class="notes-videos">
+                <h3 class="notes-subtitle">Supporting video</h3>
+                <ul class="notes-videos__list">
+                  <li>
+                    <a
+                      class="notes-videos__link"
+                      href="https://www.youtube.com/watch?v=VJh2u7NLLDg&amp;t=377s"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                      <span>Abstract Class explained (YouTube)</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </dd>
+
+            <dt id="term-inheritance-composition">inheritance vs composition</dt>
+            <dd>
+              <strong>Inheritance</strong> models an “is-a” relationship:
+              <code>class Dog extends Animal</code>. The subclass receives an
+              inherited contract and can override behavior, but it becomes coupled
+              to the parent class.<br />
+              <strong>Composition</strong> models a “has-a” relationship: a class
+              stores another object and delegates work to it, such as an
+              <code>OrderService</code> having a <code>PaymentGateway</code>.
+              Composition lets you replace behavior at runtime and usually keeps
+              dependencies more flexible.<br />
+              <strong>Rule of thumb:</strong> Use inheritance for a genuine,
+              stable subtype relationship. Prefer composition for reusable services,
+              policies and behavior that may change independently.
+            </dd>
+
+            <dt id="term-polymorphism">polymorphism</dt>
+            <dd>
+              <strong>Meaning:</strong> One reference type can point to objects of
+              different concrete types, and the correct overridden method runs at
+              runtime. For example,
+              <code>Notification n = new EmailNotification();</code> and
+              <code>Notification n = new SmsNotification();</code> can both call
+              <code>n.send()</code> through the same interface.<br />
+              <strong>Two common forms:</strong> Method overloading is selected at
+              compile time from the parameter list. Method overriding is selected
+              at runtime from the actual object. See
+              <a class="term-link" href="#term-overloading-overriding">method overloading vs overriding</a>.<br />
+              <strong>Why:</strong> Callers depend on a stable interface while
+              implementations can vary, which supports testing, extension and
+              dependency injection.
+            </dd>
+
+            <dt id="term-compiler">compiler</dt>
+            <dd>
+              <strong>Meaning:</strong> A program that translates your whole
+              source code into another form <strong>before</strong> the program
+              runs. It also checks syntax and types, so many mistakes show up
+              at this stage.<br />
+              <strong>In Java:</strong> <code>javac</code> compiles
+              <code>HelloWorld.java</code> into <code>HelloWorld.class</code>
+              (bytecode), not into machine code for your CPU.<br />
+              <strong>Example:</strong> <code>javac HelloWorld.java</code>. A
+              missing semicolon is reported here, and the program never starts.<br />
+              <strong>Why:</strong> Errors are caught early, and the bytecode
+              output runs on any OS that has a JVM.
+            </dd>
+
+            <dt id="term-interpreter">interpreter</dt>
+            <dd>
+              <strong>Meaning:</strong> A program that reads instructions and
+              <strong>executes them while the program runs</strong>, step by step,
+              without first producing a separate full translation.<br />
+              <strong>In Java:</strong> The <strong>JVM</strong> interprets
+              bytecode. For frequently used code it also uses the
+              <strong>JIT compiler</strong> (Just-In-Time), which converts hot
+              bytecode into native machine code to run faster.<br />
+              <strong>Example:</strong> <code>java HelloWorld</code> starts the
+              JVM, which reads <code>HelloWorld.class</code> and runs
+              <code>main</code>.<br />
+              <strong>Compiler vs interpreter:</strong> A compiler translates
+              <em>first</em>, then you run the result. An interpreter translates
+              <em>while</em> running. Java uses <strong>both</strong>:
+              <code>javac</code> compiles to bytecode, then the JVM interprets
+              (and JIT-compiles) it.
+            </dd>
+
+            <dt id="term-ddl">DDL (Data Definition Language)</dt>
+            <dd>
+              <strong>Meaning:</strong> The SQL commands that define or change
+              the <strong>structure</strong> of a database: tables, columns,
+              indexes, and constraints. They do not work on individual rows.<br />
+              <strong>Main commands:</strong> <code>CREATE</code>,
+              <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>.<br />
+              <strong>Example:</strong>
+              <code>CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(50));</code><br />
+              <strong>Spring Boot link:</strong> With JPA/Hibernate, the setting
+              <code>spring.jpa.hibernate.ddl-auto</code> controls whether
+              Hibernate creates or updates tables for you at startup.<br />
+              <strong>Note:</strong> In many databases (MySQL, Oracle), DDL
+              commits automatically and cannot be rolled back.
+            </dd>
+
+            <dt id="term-dml">DML (Data Manipulation Language)</dt>
+            <dd>
+              <strong>Meaning:</strong> The SQL commands that add, read, change,
+              or delete the <strong>data (rows)</strong> inside tables. The
+              table structure stays the same.<br />
+              <strong>Main commands:</strong> <code>INSERT</code>,
+              <code>UPDATE</code>, <code>DELETE</code>. <code>SELECT</code> is
+              also listed under DML in most tutorials, though some sources
+              group it separately as DQL (Data Query Language).<br />
+              <strong>Example:</strong>
+              <code>INSERT INTO users (id, name) VALUES (1, 'Asha');</code><br />
+              <strong>Spring Boot link:</strong> Repository methods such as
+              <code>save()</code>, <code>delete()</code> and
+              <code>findAll()</code> run DML for you.<br />
+              <strong>DDL vs DML:</strong> DDL changes the <em>container</em>
+              (the table); DML changes the <em>contents</em> (the rows). DML
+              can be rolled back inside a transaction.
+            </dd>
+
+            <dt id="term-dao">DAO (Data Access Object)</dt>
+            <dd>
+              <strong>Meaning:</strong> A class (or interface plus
+              implementation) that holds <strong>all the database code</strong>
+              for one entity, such as <code>User</code>. The rest of the
+              application calls the DAO and never writes SQL itself.<br />
+              <strong>Why:</strong> Keeps persistence logic in one place, so you
+              can change the database or test with a fake DAO without touching
+              business code.<br />
+              <strong>Typical methods:</strong> <code>findById()</code>,
+              <code>findAll()</code>, <code>save()</code>,
+              <code>update()</code>, <code>delete()</code>.<br />
+              <strong>Example:</strong>
+              <code>interface UserDao { User findById(int id); }</code> with
+              <code>class UserDaoJdbc implements UserDao { ... }</code> running
+              the SQL through JDBC.<br />
+              <strong>Spring Boot link:</strong> The same role is played by a
+              <code>@Repository</code> bean, for example a Spring Data
+              <code>JpaRepository</code>.<br />
+              <strong>Layers:</strong> Controller → Service → DAO → Database.
+            </dd>
+
+            <dt id="term-maven">Maven</dt>
+            <dd>
+              <strong>Meaning:</strong> A <strong>build and dependency
+              management tool</strong> for Java. You describe the project in one
+              file, <code>pom.xml</code>, and Maven downloads the libraries
+              (<strong>dependencies</strong>) it needs, compiles the code, runs
+              tests and packages a <code>.jar</code>.<br />
+              <strong>Why:</strong> You do not copy jar files by hand. Every
+              developer and the build server get the same versions from the same
+              <code>pom.xml</code>.<br />
+              <strong>Key words:</strong> <code>groupId</code> (organisation),
+              <code>artifactId</code> (library or project name),
+              <code>version</code>. Together they identify one library, for
+              example <code>org.postgresql:postgresql</code>.<br />
+              <strong>Example dependency:</strong>
+              <code>&lt;dependency&gt;&lt;groupId&gt;org.postgresql&lt;/groupId&gt;&lt;artifactId&gt;postgresql&lt;/artifactId&gt;&lt;version&gt;...&lt;/version&gt;&lt;/dependency&gt;</code><br />
+              <strong>Common commands:</strong> <code>mvn compile</code>,
+              <code>mvn test</code>, <code>mvn package</code>,
+              <code>mvn clean install</code>.<br />
+              <strong>Where libraries come from:</strong> Maven Central, saved
+              locally in <code>~/.m2/repository</code>.<br />
+              <strong>Spring Boot link:</strong> Spring Boot projects are
+              usually Maven projects. <code>mvn spring-boot:run</code> starts the
+              app. The main alternative is <strong>Gradle</strong>.
+            </dd>
+
+            <dt id="term-garbage-collector">garbage collector (GC)</dt>
+            <dd>
+              <strong>Meaning:</strong> A part of the <strong>JVM</strong> that
+              automatically finds objects your program can no longer reach and
+              frees their <strong>heap</strong> memory. This process is called
+              <strong>garbage collection</strong>.<br />
+              <strong>Why:</strong> In Java you create objects with
+              <code>new</code> but never free them yourself (there is no
+              <code>delete</code>). The GC prevents the forgotten-free bugs
+              common in C and C++.<br />
+              <strong>Garbage:</strong> An object with no path to it from a
+              running thread's variables or from static fields. For example,
+              after <code>p = null;</code> the old object that
+              <code>p</code> pointed to is garbage if nothing else refers to it.<br />
+              <strong>Runs:</strong> In the background, on a schedule the JVM
+              chooses. <code>System.gc()</code> is only a request and may be
+              ignored. Some phases briefly pause your application
+              (<strong>stop-the-world</strong>).<br />
+              <strong>Common collectors:</strong> G1 (default since Java 9),
+              Parallel, Serial, ZGC, Shenandoah.<br />
+              <strong>Not the same as:</strong> a memory-leak fix. If you keep
+              a reference to an object, the GC will not free it.<br />
+              <strong>Learn more:</strong>
+              <a href="java-core.html#gc-details">Garbage collection in Java Memory</a>,
+              <a href="java-core.html#heap-generations">heap generations</a>,
+              <a href="java-core.html#gc-collectors">collector types</a>, and
+              <a href="java-core.html#gc-interview">interview questions</a>.
+            </dd>
+
+            <dt id="term-compile-run-time">compile time vs run time</dt>
+            <dd>
+              <strong>Compile time:</strong> The phase when <code>javac</code>
+              turns your <code>.java</code> source into <code>.class</code>
+              bytecode. The compiler checks syntax and types. A mistake here is a
+              <strong>compile-time error</strong> and no <code>.class</code> file
+              is produced.<br />
+              <strong>Run time:</strong> The phase when the <strong>JVM</strong>
+              executes the bytecode (<code>java Hello</code>). A mistake here is
+              a <strong>run-time error</strong> (an exception). The program
+              starts, then fails when it reaches the bad line.<br />
+              <strong>Compile-time example:</strong>
+              <code>int x = "hello";</code> (type mismatch) or a missing
+              semicolon. <code>javac</code> reports it and stops.<br />
+              <strong>Run-time example:</strong>
+              <code>int result = 10 / 0;</code> compiles fine but throws
+              <code>ArithmeticException</code> when it runs. Likewise
+              <code>String s = null; s.length();</code> throws
+              <code>NullPointerException</code>, and
+              <code>arr[5]</code> on a 3-element array throws
+              <code>ArrayIndexOutOfBoundsException</code>.<br />
+              <strong>Rule of thumb:</strong> If the compiler can tell it is wrong
+              by reading the code, it is compile time. If it depends on values
+              that exist only while the program runs, it is run time.<br />
+              <strong>Also used for:</strong> Method overloading is resolved at
+              compile time (<strong>compile-time polymorphism</strong>). Method
+              overriding is resolved at run time
+              (<strong>run-time polymorphism</strong>).
+            </dd>
+
+            <dt id="term-overloading-overriding">method overloading vs method overriding</dt>
+            <dd>
+              <strong>Method overloading:</strong> Defining multiple methods with
+              the <strong>same name</strong> but different parameter lists, usually
+              in the same class. The compiler chooses the matching method from the
+              arguments, so overloading is <strong>compile-time polymorphism</strong>.
+              The return type alone cannot distinguish overloaded methods.<br />
+              <strong>Example:</strong>
+              <code>void print(int n)</code> and
+              <code>void print(String text)</code> are overloaded methods.<br />
+              <strong>Method overriding:</strong> A subclass provides a new
+              implementation with the <strong>same method signature</strong> as an
+              inherited method. The JVM chooses the implementation at run time from
+              the actual object, so overriding is <strong>run-time polymorphism</strong>.
+              Use <code>@Override</code> to let the compiler verify the relationship.<br />
+              <strong>Example:</strong> If <code>Dog</code> extends
+              <code>Animal</code>, <code>Dog.sound()</code> can override
+              <code>Animal.sound()</code>.<br />
+              <strong>Note:</strong> “Method overwriting” is not the usual Java
+              term. Say <strong>method overriding</strong>. A
+              <code>private</code> or <code>final</code> method cannot be overridden,
+              and a <code>static</code> method is hidden rather than overridden.
+            </dd>
+
+            <dt id="term-jdbc-driver">JDBC driver</dt>
+            <dd>
+              <strong>Meaning:</strong> JDBC stands for
+              <strong>Java Database Connectivity</strong>. The JDK provides the
+              standard JDBC API in packages such as <code>java.sql</code> and
+              <code>javax.sql</code>: interfaces including
+              <code>Connection</code>,
+              <code>PreparedStatement</code>, <code>ResultSet</code>,
+              <code>DataSource</code> and <code>Driver</code>. A JDBC driver is
+              the database vendor's implementation of those interfaces. Java
+              knows the common API; the driver knows how to speak PostgreSQL,
+              MySQL, Oracle or another database's wire protocol.<br />
+              <strong>What the driver does:</strong> When your code asks for a
+              URL such as
+              <code>jdbc:postgresql://localhost:5432/orders</code>,
+              <code>DriverManager.getConnection(url, user, password)</code>
+              looks for a registered driver that understands the URL. The driver
+              opens the network connection, sends SQL to the database, converts
+              database responses into JDBC objects and translates vendor errors
+              into <code>SQLException</code>.<br />
+              <strong>How it gets into the application:</strong> Add the vendor
+              driver as a <a class="term-link" href="#term-maven">Maven</a>
+              dependency instead of copying a jar by hand. For PostgreSQL, the
+              coordinates are <code>org.postgresql:postgresql</code>. Maven puts
+              the jar on the compile or runtime classpath. Modern JDBC drivers
+              register themselves automatically when the jar is present, so
+              <code>Class.forName("org.postgresql.Driver")</code> is normally not
+              required in current applications.<br />
+              <strong>Minimal direct-JDBC flow:</strong>
+              <code>Connection connection = DriverManager.getConnection(url, user, password);</code>
+              then create a <code>PreparedStatement</code>, bind values with
+              <code>setString</code> or <code>setInt</code>, execute it, read the
+              <code>ResultSet</code> and close every resource with
+              try-with-resources. Use parameters instead of concatenating user
+              input into SQL; that prevents SQL injection and lets the database
+              reuse query plans.<br />
+              <strong>DriverManager versus DataSource:</strong>
+              <code>DriverManager</code> is useful for small examples and direct
+              connections. Production services normally inject a
+              <code>DataSource</code>, often backed by a connection pool such as
+              HikariCP. The pool reuses a bounded number of physical connections;
+              application code borrows one, performs a short transaction and
+              returns it by closing the logical connection. Do not keep one raw
+              <code>Connection</code> in a global singleton for concurrent work;
+              see the <a class="term-link" href="java-core.html#pattern-singleton">PostgreSQL
+              connection example</a> for the learning example and its production
+              caveat.<br />
+              <strong>Common errors:</strong> “No suitable driver” usually means
+              the driver jar is missing from the runtime classpath or the JDBC URL
+              is wrong. “Connection refused” usually means the database is down,
+              the host or port is wrong, or a firewall blocks the connection.
+              Authentication errors point to the username, password, database or
+              server authentication configuration. Keep credentials in environment
+              variables or a secret manager, not in source code or logs.
+            </dd>
+
+            <dt id="term-extends-implements">extends vs implements</dt>
+            <dd>
+              <strong><code>extends</code>:</strong> Defines an inheritance
+              relationship. A class uses <code>extends</code> to inherit from one
+              other class, such as
+              <code>class Dog extends Animal</code>. An interface can also extend
+              one or more interfaces and inherit their contracts.<br />
+              <strong><code>implements</code>:</strong> Defines a contract a class
+              agrees to fulfill. A class uses <code>implements</code> to provide
+              the methods required by one or more interfaces, such as
+              <code>class EmailService implements NotificationService</code>.<br />
+              <strong>Key rule:</strong> A class can extend only one class but can
+              implement multiple interfaces. In one declaration, it can do both:
+              <code>class EmailService extends BaseService implements NotificationService, Auditable</code>.
+              Use <code>extends</code> for an “is-a” parent-child relationship and
+              <code>implements</code> when the class promises a capability or
+              contract.
+            </dd>
+
+            <dt id="term-interface-types">types of interfaces</dt>
+            <dd>
+              Java interfaces can be grouped by the kind of contract they provide:
+              <ul class="notes-list">
+                <li>
+                  <strong>Regular interface:</strong> Defines one or more related
+                  capabilities. It may contain abstract methods and, in modern
+                  Java, <code>default</code>, <code>static</code> and private
+                  methods. Examples include <code>List</code> and
+                  <code>Collection</code>.
+                </li>
+                <li>
+                  <strong>Functional interface:</strong> Has exactly one abstract
+                  method, so it can be implemented with a lambda expression or a
+                  method reference. Use <code>@FunctionalInterface</code> to let
+                  the compiler check the rule. For example,
+                  <code>Predicate&lt;String&gt;</code> has the abstract method
+                  <code>test</code>.
+                </li>
+                <li>
+                  <strong>Marker interface:</strong> Has no abstract methods and
+                  marks a class with a capability or special meaning understood by
+                  Java or a library. Examples include <code>Serializable</code>
+                  and <code>Cloneable</code>.
+                </li>
+                <li>
+                  <strong>Sealed interface:</strong> Restricts which classes or
+                  interfaces may directly implement or extend it. Declare the
+                  permitted types with <code>permits</code>, for example
+                  <code>sealed interface Payment permits CardPayment, CashPayment</code>.
+                  Sealed hierarchies make the allowed type set explicit and work
+                  well with exhaustive pattern matching.
+                </li>
+              </ul>
+              <strong>Important:</strong> These categories can overlap. A sealed
+              interface can also be functional, and a regular interface can extend
+              another interface. Choose the category from the contract you need,
+              not from the interface name alone.
+            </dd>
+
+            <dt id="term-functional-interface">functional interface</dt>
+            <dd>
+              <strong>Meaning:</strong> An interface with exactly one abstract
+              method. That single method represents one unit of behavior, so the
+              interface can be implemented with a lambda expression or a method
+              reference.<br />
+              <strong>Compiler check:</strong> Add
+              <code>@FunctionalInterface</code> to ask the compiler to verify that
+              the interface has one abstract method. Its <code>default</code>,
+              <code>static</code> and private methods do not count as abstract
+              methods. Methods that match public methods from <code>Object</code>
+              also do not add another abstract-method requirement.<br />
+              <strong>Example:</strong>
+              <code>@FunctionalInterface interface Formatter { String format(String value); }</code>
+              can be used as
+              <code>Formatter upper = value -&gt; value.toUpperCase();</code>.<br />
+              <strong>Common JDK examples:</strong>
+              <code>Predicate&lt;T&gt;</code> returns a boolean,
+              <code>Function&lt;T, R&gt;</code> transforms a value,
+              <code>Consumer&lt;T&gt;</code> performs an action, and
+              <code>Supplier&lt;T&gt;</code> provides a value.
+            </dd>
+
+            <dt id="term-jshell">jshell</dt>
+            <dd>
+              <strong>Meaning:</strong> <code>jshell</code> is the Java Read-Eval-Print
+              Loop (REPL), included with the JDK since Java 9. It lets you enter
+              expressions, statements, methods and class declarations interactively
+              without creating a complete source file or writing a
+              <code>main</code> method first.<br />
+              <strong>Start it:</strong> Run <code>jshell</code> in a terminal. For
+              example, enter <code>int total = 10 + 20;</code> and then
+              <code>total</code> to evaluate the stored variable. Snippets remain
+              available in the current session and are compiled as you enter them.<br />
+              <strong>Useful commands:</strong> Use <code>/help</code> for help,
+              <code>/vars</code> to list variables, <code>/methods</code> to list
+              methods, <code>/list</code> to show entered snippets,
+              <code>/reset</code> to clear the session and <code>/exit</code> to
+              leave JShell. Commands start with <code>/</code>; Java code does not.<br />
+              <strong>Use it for:</strong> learning Java syntax, checking an API,
+              testing a small expression and exploring an idea quickly. Use a
+              normal source file and build tool for production code, tests and
+              repeatable application builds.
+            </dd>
+
+            <dt id="term-platform-independent">platform independent</dt>
+            <dd>
+              <strong>Meaning:</strong> Java source code is compiled into
+              platform-neutral <strong>bytecode</strong> in a <code>.class</code>
+              file. A suitable Java Virtual Machine (JVM) on Windows, macOS,
+              Linux or another supported platform reads that bytecode and executes
+              it using the platform's runtime services. This is the idea behind
+              “write once, run anywhere.”<br />
+              <strong>How it works:</strong>
+              <code>javac Hello.java</code> produces <code>Hello.class</code>.
+              The same class file can run with <code>java Hello</code> on another
+              operating system when a compatible JRE or JDK is installed.<br />
+              <strong>Important limit:</strong> Java is not completely independent
+              of its environment. The installed Java version, operating-system
+              behavior, native libraries, file paths, environment variables and
+              external dependencies can still affect an application. Write
+              portable code and test it on every platform you support.
+            </dd>
+
+            <dt id="term-string-constant-pool">String constant pool</dt>
+            <dd>
+              <strong>Meaning:</strong> The String constant pool is a shared area
+              managed by the JVM for string literals and strings that are
+              explicitly interned. Equal literals can refer to one pooled
+              <code>String</code> object, which avoids creating duplicate objects
+              for the same text.<br />
+              <strong>Example:</strong>
+              <code>String a = "hello";</code> and
+              <code>String b = "hello";</code> normally refer to the same pooled
+              object, so <code>a == b</code> is <code>true</code>. By contrast,
+              <code>new String("hello")</code> creates a separate object, so use
+              <code>a.equals(b)</code> to compare string content rather than
+              <code>==</code>.<br />
+              <strong><code>intern()</code>:</strong> Returns the canonical pooled
+              representation of a string. Use it deliberately; ordinary string
+              literals are already handled by the pool, and unnecessary
+              interning can increase memory pressure.<br />
+              <div class="notes-videos">
+                <h3 class="notes-subtitle">Supporting video</h3>
+                <ul class="notes-videos__list">
+                  <li>
+                    <a
+                      class="notes-videos__link"
+                      href="https://www.youtube.com/watch?v=JjIewPuyexA&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=37"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                      <span>String Constant Pool reference (YouTube)</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </dd>
+          </dl>
+        </section>
+
+<section id="java-hello-world">
+          <h2>1. Java Hello World</h2>
+          <a
+            class="notes-file-link"
+            href="../Hello.java"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              class="notes-file-link__icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              />
+              <path d="M14 2v6h6M10 13h4M10 17h4M10 9h1" />
+            </svg>
+            Hello.java
+            <svg
+              class="notes-file-link__external"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+              />
+              <path d="M15 3h6v6M10 14 21 3" />
+            </svg>
+          </a>
+          <p class="lead">
+            Every Java program starts with a class and a
+            <code>main</code> method — the entry point the JVM runs.
+          </p>
+
+          <div class="notes-callout notes-callout--analogy">
+            <h3>Why Hello World has a class and a <code>main</code> method</h3>
+            <p>
+              The JVM looks for the <code>main</code> method as the starting point
+              of a traditional console application. Java is an object-oriented
+              language: objects are created from classes, and classes group the
+              state and behavior of those objects. That is why the first program
+              places its <code>main</code> method inside a class such as
+              <code>HelloWorld</code>.
+            </p>
+            <p>
+              The JVM can call <code>main</code> without creating a
+              <code>HelloWorld</code> object because <code>main</code> is
+              <code>static</code>. The class provides the structure, and the
+              static method provides the entry point.
+            </p>
+          </div>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=NHrsLjhjmi4&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>JVM and JDK reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button
+                type="button"
+                class="code-card__copy"
+                aria-label="Copy code"
+              >
+                <svg
+                  class="code-card__copy-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span class="code-card__copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="code-card__body">
+              <pre
+                class="code-block"
+              ><code><span class="token-keyword">public class</span> <span class="token-class">HelloWorld</span> {
+  <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-class">String</span>[] args) {
+    <span class="token-class">System</span>.out.<span class="token-method">println</span>(<span class="token-string">"Hello, World!"</span>);
+  }
+}</code></pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Rules for your first <code>.java</code> file</h3>
+          <p class="notes-hint">
+            Use this list when you create or fix a beginner program like
+            <code>HelloWorld</code>.
+          </p>
+
+          <dl class="notes-defs">
+            <dt>File name ends with <code>.java</code></dt>
+            <dd>
+              <strong>Rule:</strong> Save source as something like
+              <code>HelloWorld.java</code>.<br />
+              <strong>Why:</strong> <code>.java</code> tells you and
+              <code>javac</code> that this is <em>source code</em>. The compiler
+              expects that extension when you run
+              <code>javac HelloWorld.java</code>.
+            </dd>
+
+            <dt>One <code>public</code> class per file (for now)</dt>
+            <dd>
+              <strong>Rule:</strong> Put one top-level
+              <code>public class</code> in each file.<br />
+              <strong>Why:</strong> Keeps programs simple. Advanced projects can
+              have multiple non-public classes in one file, but your first
+              programs should use one public class only.
+            </dd>
+
+            <dt>Class name must match the file name</dt>
+            <dd>
+              <strong>Rule:</strong> <code>public class HelloWorld</code> → file
+              must be <code>HelloWorld.java</code> (same spelling and
+              capitals).<br />
+              <strong>Why:</strong> Java requires this for
+              <code>public</code> top-level classes so the compiler and JVM can
+              find the right class from the file name. Wrong name → compile error.
+            </dd>
+
+            <dt>Program lives inside a <code>class</code></dt>
+            <dd>
+              <strong>Rule:</strong> All methods and fields sit inside a class
+              such as <code>class HelloWorld { ... }</code>.<br />
+              <strong>Why:</strong> Java is object-oriented: code is organized in
+              types (classes). Even a tiny “Hello World” is a class the JVM
+              loads.
+            </dd>
+
+            <dt>Need a <code>main</code> method to run from the terminal</dt>
+            <dd>
+              <strong>Rule:</strong> Include
+              <code>public static void main(String[] args)</code> for console
+              programs you start with <code>java HelloWorld</code>.<br />
+              <strong>Why:</strong> <code>main</code> is the
+              <strong>entry point</strong>. When you run the program, the JVM
+              looks for this method and starts executing there. No
+              <code>main</code> → “Could not find or load main class” (for this
+              style of program).
+            </dd>
+
+            <dt><code>public</code> (on <code>main</code>)</dt>
+            <dd>
+              <strong>Rule:</strong> The <code>main</code> method is usually
+              declared <code>public</code>.<br />
+              <strong>Why:</strong> The JVM (outside your class) must be allowed
+              to call <code>main</code>. <code>public</code> means “accessible
+              from anywhere,” including the JVM launcher.
+            </dd>
+
+            <dt><code>static</code> (on <code>main</code>)</dt>
+            <dd>
+              <strong>Rule:</strong> <code>main</code> must be
+              <code>static</code>.<br />
+              <strong>Why:</strong> The JVM starts your program
+              <em>before</em> it creates any object of your class. A
+              <code>static</code> method belongs to the class itself, so the JVM
+              can run <code>main</code> without doing <code>new HelloWorld()</code>
+              first.
+            </dd>
+
+            <dt><code>void</code> (return type of <code>main</code>)</dt>
+            <dd>
+              <strong>Rule:</strong> <code>main</code> returns <code>void</code>
+              (nothing).<br />
+              <strong>Why:</strong> The JVM does not use a return value from
+              <code>main</code> the way a normal method call might. Your program
+              communicates results via output, files, the UI, etc.—not by
+              returning a number from <code>main</code>. (Other languages use
+              <code>int main</code>; Java uses <code>void</code>.)
+            </dd>
+
+            <dt><code>String[] args</code> — command-line arguments</dt>
+            <dd>
+              <strong>Rule:</strong> The parameter must be
+              <code>String[] args</code> (or <code>String args[]</code> — same
+              thing).<br />
+              <strong>Why:</strong> When you run
+              <code>java HelloWorld Alice Bob</code>, the words after the class
+              name are passed in as strings in the <code>args</code> array.
+              <code>args[0]</code> would be <code>"Alice"</code>,
+              <code>args.length</code> is <code>2</code>. For Hello World you
+              may not use <code>args</code>, but the signature is required so
+              every Java program can accept command-line input the same way.
+            </dd>
+
+            <dt>Statements end with <code>;</code></dt>
+            <dd>
+              <strong>Rule:</strong> End each statement with a semicolon, e.g.
+              <code>System.out.println("Hello, World!");</code><br />
+              <strong>Why:</strong> Java uses <code>;</code> to mark the end of a
+              statement. Missing <code>;</code> → compile error.
+            </dd>
+
+            <dt>Matching braces <code>{ }</code></dt>
+            <dd>
+              <strong>Rule:</strong> Every <code>{</code> must have a matching
+              <code>}</code> for classes, methods, and blocks.<br />
+              <strong>Why:</strong> Braces define where a class, method, or
+              block starts and ends. A mismatch → compile error and hard-to-read
+              code.
+            </dd>
+          </dl>
+        </section>
+
+<section id="running-java-programs">
+          <h2>2. Running Java Programs</h2>
+          <p class="lead">
+            Compile source to bytecode, then run it with the Java launcher.
+          </p>
+
+          <dl class="notes-defs">
+            <dt>Compile</dt>
+            <dd>
+              To translate Java <strong>source code</strong> (your
+              <code>.java</code> file — text you write) into
+              <strong>bytecode</strong> (a <code>.class</code> file) using the
+              compiler <code>javac</code>. The compiler also checks syntax and
+              types; if anything is wrong, it reports errors and does not
+              produce a valid program to run.
+            </dd>
+
+            <dt>Bytecode</dt>
+            <dd>
+              A compact, <strong>platform-independent</strong> instruction set
+              for the <strong>JVM</strong> (Java Virtual Machine), stored in
+              <code>.class</code> files. It is not native machine code for your
+              CPU. The JVM reads bytecode and executes your program on Windows,
+              Linux, macOS, and other systems that have a Java runtime —
+              “write once, run anywhere.”
+            </dd>
+          </dl>
+
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Terminal</span>
+              </div>
+              <button
+                type="button"
+                class="code-card__copy"
+                aria-label="Copy code"
+              >
+                <svg
+                  class="code-card__copy-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span class="code-card__copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">javac HelloWorld.java
+java HelloWorld</pre>
+            </div>
+          </div>
+        </section>
+
+<section id="javac-and-java-commands">
+          <h2>3. Javac And Java Commands</h2>
+          <p class="lead">
+            Java uses two steps: <strong>compile</strong> source into bytecode,
+            then <strong>run</strong> that bytecode in the JVM. You need both
+            commands — one builds the program, the other executes it.
+          </p>
+
+          <div class="notes-ref">
+            <p class="notes-flow">
+              <span class="notes-flow__step">HelloWorld.java</span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step"><code>javac</code></span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step">HelloWorld.class</span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step"><code>java</code></span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step">Program output</span>
+            </p>
+
+            <div class="notes-grid">
+              <article class="notes-callout">
+                <h3><code>javac</code> — compile</h3>
+                <ul class="notes-list">
+                  <li>
+                    <strong>Command:</strong>
+                    <code>javac HelloWorld.java</code>
+                  </li>
+                  <li>
+                    <strong>Input:</strong> your <code>.java</code> source file
+                  </li>
+                  <li>
+                    <strong>Output:</strong> one or more <code>.class</code>
+                    files (bytecode)
+                  </li>
+                  <li>
+                    <strong>Role:</strong> checks syntax and types; stops if
+                    there are errors
+                  </li>
+                  <li>
+                    <strong>Tool:</strong> Java compiler (part of the JDK)
+                  </li>
+                </ul>
+              </article>
+
+              <article class="notes-callout">
+                <h3><code>java</code> — run</h3>
+                <ul class="notes-list">
+                  <li>
+                    <strong>Command:</strong>
+                    <code>java HelloWorld</code> (class name only — no
+                    <code>.class</code>)
+                  </li>
+                  <li>
+                    <strong>Input:</strong> finds <code>HelloWorld.class</code>
+                    on the classpath
+                  </li>
+                  <li>
+                    <strong>Output:</strong> runs <code>main</code> and prints /
+                    does what your program does
+                  </li>
+                  <li>
+                    <strong>Role:</strong> starts the JVM and loads bytecode
+                  </li>
+                  <li>
+                    <strong>Tool:</strong> Java launcher + JVM (JRE or JDK)
+                  </li>
+                </ul>
+              </article>
+            </div>
+
+            <h3 class="notes-subtitle">When to run each</h3>
+            <ul class="notes-list notes-list--compact">
+              <li>
+                After you <strong>change</strong> <code>HelloWorld.java</code> →
+                run <code>javac</code> again, then <code>java</code>.
+              </li>
+              <li>
+                If you only run <code>java</code> without compiling → you may
+                see an old version or “class not found”.
+              </li>
+              <li>
+                If you only run <code>javac</code> → nothing appears on screen;
+                you only created <code>.class</code> files.
+              </li>
+            </ul>
+
+            <h3 class="notes-subtitle">Common errors</h3>
+            <table class="notes-table">
+              <thead>
+                <tr>
+                  <th scope="col">Message (example)</th>
+                  <th scope="col">Likely cause</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>javac: command not found</code></td>
+                  <td>JDK not installed or not on your <code>PATH</code></td>
+                </tr>
+                <tr>
+                  <td><code>error: cannot find symbol</code></td>
+                  <td>
+                    Compile failed — fix code, then run <code>javac</code> again
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code
+                      >Error: Could not find or load main class HelloWorld</code
+                    >
+                  </td>
+                  <td>
+                    No <code>HelloWorld.class</code> — compile first, or wrong
+                    folder / class name
+                  </td>
+                </tr>
+                <tr>
+                  <td>Wrong output after editing code</td>
+                  <td>
+                    Did not re-run <code>javac</code> before <code>java</code>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 class="notes-subtitle">Example terminal session</h3>
+            <p class="notes-hint">
+              Run these in the folder that contains
+              <code>HelloWorld.java</code>.
+            </p>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Terminal</span>
+              </div>
+              <button
+                type="button"
+                class="code-card__copy"
+                aria-label="Copy code"
+              >
+                <svg
+                  class="code-card__copy-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span class="code-card__copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"># 1) Compile — creates HelloWorld.class
+javac HelloWorld.java
+
+# 2) Run — JVM executes bytecode, calls main()
+java HelloWorld
+
+# Expected output:
+Hello, World!</pre>
+            </div>
+          </div>
+        </section>
+
+<section id="class-loaders">
+          <h2>4. Class Loaders</h2>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting videos</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=pmrM_deIPOM&amp;t=197s"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Video 1: Class loaders explained (YouTube)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=LlJvGmpgtj8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Video 2: Class loaders (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <p class="lead">
+            A <strong>class loader</strong> is the part of the JVM that finds a
+            <code>.class</code> file, reads its bytes and turns them into a
+            <code>Class</code> object in memory. Java loads classes
+            <strong>lazily</strong>: a class is loaded the first time your
+            program needs it, not all at once at start-up.
+          </p>
+
+          <div class="notes-ref">
+            <p class="notes-flow">
+              <span class="notes-flow__step">Hello.class</span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step">Loading</span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step">Linking</span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step">Initialization</span>
+              <span class="notes-flow__arrow" aria-hidden="true">→</span>
+              <span class="notes-flow__step">Ready to run</span>
+            </p>
+          </div>
+
+          <h3 class="notes-subtitle">Class loading phases</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">What happens</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Loading</strong></td>
+                <td>
+                  A class loader finds the <code>.class</code> file, reads the
+                  bytes and creates a <code>Class</code> object (metadata is
+                  stored in Metaspace).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. Linking: verify</strong></td>
+                <td>
+                  Checks the bytecode is valid and safe (correct format, no
+                  illegal operations). Failure throws
+                  <code>VerifyError</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. Linking: prepare</strong></td>
+                <td>
+                  Allocates memory for <code>static</code> fields and sets them
+                  to <strong>default values</strong> (<code>0</code>,
+                  <code>false</code>, <code>null</code>).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. Linking: resolve</strong></td>
+                <td>
+                  Replaces symbolic references (names) in the constant pool
+                  with direct references. This may be done lazily.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3. Initialization</strong></td>
+                <td>
+                  Runs <code>static</code> initializers and
+                  <code>static { }</code> blocks, and assigns the real values
+                  to static fields. The parent class is initialized first.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="notes-subtitle" id="class-life-cycle">Class life cycle</h3>
+          <p class="notes-hint">
+            The phases above are the first half. A class goes through five
+            stages from first use until it is removed from memory.
+          </p>
+          <p class="notes-flow">
+            <span class="notes-flow__step">Loading</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Linking</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Initialization</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Using</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Unloading</span>
+          </p>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Stage</th>
+                <th scope="col">Details</th>
+                <th scope="col">Failure / error</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Loading</strong></td>
+                <td>
+                  Loader finds the bytes and creates the <code>Class</code>
+                  object. Superclasses and interfaces are loaded first.
+                </td>
+                <td>
+                  <code>ClassNotFoundException</code>,
+                  <code>NoClassDefFoundError</code>,
+                  <code>ClassFormatError</code>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Linking</strong></td>
+                <td>Verify, prepare (default static values), resolve.</td>
+                <td>
+                  <code>VerifyError</code>,
+                  <code>UnsupportedClassVersionError</code>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Initialization</strong></td>
+                <td>
+                  Runs static initializers and <code>static { }</code> blocks
+                  once, in the order they appear in the source. Triggered on
+                  first active use.
+                </td>
+                <td>
+                  <code>ExceptionInInitializerError</code>; later uses throw
+                  <code>NoClassDefFoundError</code>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Using</strong></td>
+                <td>
+                  Objects are created and methods run. The class stays in
+                  Metaspace while its loader is alive.
+                </td>
+                <td>Normal program exceptions</td>
+              </tr>
+              <tr>
+                <td><strong>Unloading</strong></td>
+                <td>
+                  The class is removed when no instances, no
+                  <code>Class</code> references and no live loader refer to
+                  it. The garbage collector then frees its Metaspace.
+                </td>
+                <td>
+                  Leaked loaders cause
+                  <code>OutOfMemoryError: Metaspace</code>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4 class="notes-subtitle">What triggers initialization</h4>
+          <ul class="notes-list notes-list--compact">
+            <li>Creating an instance with <code>new</code>.</li>
+            <li>
+              Calling a <code>static</code> method or reading/writing a
+              non-constant <code>static</code> field.
+            </li>
+            <li>
+              <code>Class.forName("Name")</code> (the default form initializes).
+            </li>
+            <li>
+              Initializing a subclass (the parent is initialized first).
+            </li>
+            <li>
+              Running the class that has <code>main</code>.
+            </li>
+          </ul>
+          <p class="notes-hint">
+            These do <strong>not</strong> initialize a class: reading a
+            <code>static final</code> compile-time constant, using
+            <code>Name.class</code>, <code>loadClass()</code>, or declaring an
+            array of the type.
+          </p>
+
+          <h3 class="notes-subtitle">Types of class loaders</h3>
+          <div class="notes-grid">
+            <article class="notes-callout">
+              <h3>Bootstrap class loader</h3>
+              <ul class="notes-list">
+                <li>
+                  <strong>Loads:</strong> core Java classes
+                  (<code>java.lang.*</code>, <code>java.util.*</code>, and so
+                  on) from the JDK runtime image
+                </li>
+                <li>
+                  <strong>Written in:</strong> native code (C/C++), part of the
+                  JVM
+                </li>
+                <li>
+                  <strong>In code:</strong> shown as <code>null</code>, for
+                  example <code>String.class.getClassLoader()</code>
+                </li>
+                <li><strong>Parent:</strong> none (top of the hierarchy)</li>
+              </ul>
+            </article>
+
+            <article class="notes-callout">
+              <h3>Platform (Extension) class loader</h3>
+              <ul class="notes-list">
+                <li>
+                  <strong>Loads:</strong> platform modules such as
+                  <code>java.sql</code>
+                </li>
+                <li>
+                  <strong>Java 8:</strong> called the <em>Extension</em> class
+                  loader; loads JARs from <code>jre/lib/ext</code>
+                </li>
+                <li>
+                  <strong>Java 9+:</strong> renamed <em>Platform</em> class
+                  loader; the <code>ext</code> folder was removed
+                </li>
+                <li><strong>Parent:</strong> Bootstrap</li>
+              </ul>
+            </article>
+
+            <article class="notes-callout">
+              <h3>Application (System) class loader</h3>
+              <ul class="notes-list">
+                <li>
+                  <strong>Loads:</strong> your classes from the
+                  <strong>classpath</strong> (<code>-cp</code>) or module path
+                </li>
+                <li>
+                  <strong>Used for:</strong> <code>HelloWorld</code> and every
+                  library JAR you add
+                </li>
+                <li>
+                  <strong>Get it:</strong>
+                  <code>ClassLoader.getSystemClassLoader()</code>
+                </li>
+                <li><strong>Parent:</strong> Platform</li>
+              </ul>
+            </article>
+
+            <article class="notes-callout">
+              <h3>Custom class loader</h3>
+              <ul class="notes-list">
+                <li>
+                  <strong>Loads:</strong> classes from anywhere you choose
+                  (network, database, encrypted files)
+                </li>
+                <li>
+                  <strong>How:</strong> extend <code>ClassLoader</code> and
+                  override <code>findClass()</code>
+                </li>
+                <li>
+                  <strong>Used by:</strong> Tomcat, OSGi, plugin systems, hot
+                  reload tools
+                </li>
+                <li>
+                  <strong>Parent:</strong> usually the Application loader
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <h3 class="notes-subtitle">Delegation hierarchy</h3>
+          <p class="notes-flow">
+            <span class="notes-flow__step">Custom</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Application</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Platform</span>
+            <span class="notes-flow__arrow" aria-hidden="true">→</span>
+            <span class="notes-flow__step">Bootstrap</span>
+          </p>
+
+          <article class="notes-callout notes-callout--analogy">
+            <h3 class="notes-subtitle">Parent delegation model</h3>
+            <ul class="notes-list notes-list--compact">
+              <li>
+                When asked to load a class, a loader first
+                <strong>asks its parent</strong>. The request goes up to
+                Bootstrap.
+              </li>
+              <li>
+                If the parent cannot find the class, the child tries to load it
+                itself. If nobody finds it, you get
+                <code>ClassNotFoundException</code>.
+              </li>
+              <li>
+                <strong>Why:</strong> you cannot replace core classes. A fake
+                <code>java.lang.String</code> on your classpath is ignored,
+                because Bootstrap loads the real one first. Each class is also
+                loaded only once.
+              </li>
+              <li>
+                <strong>Visibility rule:</strong> a child can see classes loaded
+                by its parent, but a parent cannot see classes loaded by its
+                child.
+              </li>
+            </ul>
+          </article>
+
+          <h3 class="notes-subtitle">Example 1: find which loader loaded a class</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button
+                type="button"
+                class="code-card__copy"
+                aria-label="Copy code"
+              >
+                <svg
+                  class="code-card__copy-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span class="code-card__copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">public class LoaderDemo {
+    public static void main(String[] args) {
+        // Core class: loaded by Bootstrap, which prints as null
+        System.out.println(String.class.getClassLoader());
+
+        // Platform module class
+        System.out.println(java.sql.Driver.class.getClassLoader());
+
+        // Your own class: loaded by the Application loader
+        System.out.println(LoaderDemo.class.getClassLoader());
+
+        // Walk up the parent chain
+        ClassLoader cl = LoaderDemo.class.getClassLoader();
+        while (cl != null) {
+            System.out.println("-> " + cl.getClass().getSimpleName());
+            cl = cl.getParent();
+        }
+    }
+}
+
+// Output (Java 17; the hash after @ will differ):
+// null
+// jdk.internal.loader.ClassLoaders$PlatformClassLoader@1b2c3d4
+// jdk.internal.loader.ClassLoaders$AppClassLoader@5e6f7a8
+// -> AppClassLoader
+// -> PlatformClassLoader</pre>
+            </div>
+          </div>
+          <p class="notes-hint">
+            The chain stops before Bootstrap because
+            <code>getParent()</code> returns <code>null</code> for the
+            Platform loader.
+          </p>
+
+          <h3 class="notes-subtitle">Example 2: load a class by name at run time</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button
+                type="button"
+                class="code-card__copy"
+                aria-label="Copy code"
+              >
+                <svg
+                  class="code-card__copy-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span class="code-card__copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">public class DynamicLoad {
+    static class Config {
+        static { System.out.println("Config initialized"); }
+    }
+
+    public static void main(String[] args) throws Exception {
+        ClassLoader loader = DynamicLoad.class.getClassLoader();
+
+        // loadClass: loads the class but does NOT initialize it
+        Class&lt;?&gt; c1 = loader.loadClass("DynamicLoad$Config");
+        System.out.println("loadClass done");
+
+        // Class.forName: loads AND initializes (runs static block)
+        Class&lt;?&gt; c2 = Class.forName("DynamicLoad$Config");
+        System.out.println("forName done");
+
+        System.out.println(c1 == c2);   // true: same loader, loaded once
+
+        try {
+            Class.forName("com.example.Missing");
+        } catch (ClassNotFoundException e) {
+            System.out.println("Not found: " + e.getMessage());
+        }
+    }
+}
+
+// Output:
+// loadClass done
+// Config initialized
+// forName done
+// true
+// Not found: com.example.Missing</pre>
+            </div>
+          </div>
+
+          <h3 class="notes-subtitle">Example 3: a custom class loader</h3>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Java</span>
+              </div>
+              <button
+                type="button"
+                class="code-card__copy"
+                aria-label="Copy code"
+              >
+                <svg
+                  class="code-card__copy-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span class="code-card__copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block">import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class FolderClassLoader extends ClassLoader {
+    private final Path folder;
+
+    public FolderClassLoader(Path folder, ClassLoader parent) {
+        super(parent);               // keep parent delegation
+        this.folder = folder;
+    }
+
+    // Called only after the parent failed to find the class
+    @Override
+    protected Class&lt;?&gt; findClass(String name) throws ClassNotFoundException {
+        try {
+            Path file = folder.resolve(name.replace('.', '/') + ".class");
+            byte[] bytes = Files.readAllBytes(file);
+            return defineClass(name, bytes, 0, bytes.length);
+        } catch (IOException e) {
+            throw new ClassNotFoundException(name, e);
+        }
+    }
+}
+
+// Usage:
+// ClassLoader loader = new FolderClassLoader(
+//         Path.of("plugins"), ClassLoader.getSystemClassLoader());
+// Class&lt;?&gt; plugin = loader.loadClass("PluginA");
+// Object obj = plugin.getDeclaredConstructor().newInstance();</pre>
+            </div>
+          </div>
+          <p class="notes-hint">
+            Override <code>findClass()</code>, not <code>loadClass()</code>, so
+            the parent-first rule keeps working.
+          </p>
+
+          <h3 class="notes-subtitle">Key points to remember</h3>
+          <ul class="notes-list notes-list--compact">
+            <li>
+              A class is identified by its <strong>full name plus the loader</strong>
+              that loaded it. The same <code>.class</code> file loaded by two
+              different loaders gives two different, incompatible classes.
+            </li>
+            <li>
+              Classes are loaded <strong>on demand</strong>: when first used by
+              <code>new</code>, a static member access, or
+              <code>Class.forName()</code>.
+            </li>
+            <li>
+              Class metadata lives in <strong>Metaspace</strong> (Java 8+). A
+              class can be unloaded only when its loader is garbage collected.
+            </li>
+            <li>
+              Class loaders form a <strong>hierarchy</strong>, not an
+              inheritance chain: the parent is a field, not a superclass.
+            </li>
+          </ul>
+
+          <h3 class="notes-subtitle" id="cl-interview">Interview questions</h3>
+          <dl class="notes-defs">
+            <dt>Q. What is a class loader?</dt>
+            <dd>
+              A JVM component that loads <code>.class</code> files into memory
+              and creates a <code>Class</code> object for each. It is part of the
+              JRE and runs the first step of executing a program.
+            </dd>
+
+            <dt>Q. Name the built-in class loaders.</dt>
+            <dd>
+              Bootstrap, Extension (called Platform from Java 9) and
+              Application (System). You can add custom loaders on top.
+            </dd>
+
+            <dt>Q. Explain the parent delegation model.</dt>
+            <dd>
+              A loader passes a load request to its parent first and only loads
+              the class itself if the parent cannot. This protects core classes
+              from being replaced and prevents loading a class twice.
+            </dd>
+
+            <dt>Q. Why does <code>String.class.getClassLoader()</code> return <code>null</code>?</dt>
+            <dd>
+              <code>String</code> is loaded by the Bootstrap loader, which is
+              native code and has no <code>ClassLoader</code> object. Java
+              represents it as <code>null</code>.
+            </dd>
+
+            <dt>Q. <code>ClassNotFoundException</code> vs <code>NoClassDefFoundError</code>?</dt>
+            <dd>
+              <code>ClassNotFoundException</code> is a checked exception thrown
+              when you load a class by name (<code>Class.forName</code>,
+              <code>loadClass</code>) and it is not found.
+              <code>NoClassDefFoundError</code> is an <code>Error</code>: the
+              class was present at compile time but is missing at run time, or
+              its static initialization failed earlier.
+            </dd>
+
+            <dt>Q. <code>Class.forName()</code> vs <code>ClassLoader.loadClass()</code>?</dt>
+            <dd>
+              <code>forName</code> loads and <strong>initializes</strong> the
+              class (static blocks run). <code>loadClass</code> only loads it;
+              initialization waits until first use.
+            </dd>
+
+            <dt>Q. What are the class loading phases?</dt>
+            <dd>
+              Loading, linking (verify, prepare, resolve) and initialization.
+            </dd>
+
+            <dt>Q. How do you write a custom class loader?</dt>
+            <dd>
+              Extend <code>ClassLoader</code>, override <code>findClass()</code>
+              to read the class bytes, and call <code>defineClass()</code> to
+              turn them into a <code>Class</code>.
+            </dd>
+
+            <dt>Q. Why would you write a custom class loader?</dt>
+            <dd>
+              To load classes from non-standard sources, isolate plugins or web
+              applications (Tomcat), support hot reload, or decrypt class files
+              before loading.
+            </dd>
+
+            <dt>Q. Can two classes with the same name exist in one JVM?</dt>
+            <dd>
+              Yes, if different class loaders load them. They are different
+              types, so casting one to the other throws
+              <code>ClassCastException</code>.
+            </dd>
+
+            <dt>Q. What changed in Java 9 for class loaders?</dt>
+            <dd>
+              The Extension loader became the Platform loader and the
+              <code>ext</code> folder was removed. The Application loader is no
+              longer a <code>URLClassLoader</code>, so old code that casts it
+              to <code>URLClassLoader</code> fails with
+              <code>ClassCastException</code>.
+            </dd>
+
+            <dt>Q. Can a class be unloaded?</dt>
+            <dd>
+              Only when its class loader is garbage collected. Classes from the
+              Bootstrap, Platform and Application loaders are effectively never
+              unloaded. Leaking custom loaders can cause
+              <code>OutOfMemoryError: Metaspace</code>.
+            </dd>
+          </dl>
+        </section>
+
+<section id="jdk-jvm-jre">
+          <h2>5. SDK, JDK, JRE &amp; JVM</h2>
+
+          <p class="notes-mnemonic" role="note">
+            <span class="notes-mnemonic__label">Remember like this</span>
+            <span class="notes-mnemonic__chain" aria-label="JDK then JRE then JVM, outside to inside">
+              <span class="notes-mnemonic__chip notes-mnemonic__chip--jdk">
+                <span class="notes-mnemonic__abbr">JD</span>
+                <span class="notes-mnemonic__full">K</span>
+              </span>
+              <span class="notes-mnemonic__arrow" aria-hidden="true">→</span>
+              <span class="notes-mnemonic__chip notes-mnemonic__chip--jre">
+                <span class="notes-mnemonic__abbr">JR</span>
+                <span class="notes-mnemonic__full">E</span>
+              </span>
+              <span class="notes-mnemonic__arrow" aria-hidden="true">→</span>
+              <span class="notes-mnemonic__chip notes-mnemonic__chip--jvm">
+                <span class="notes-mnemonic__abbr">JV</span>
+                <span class="notes-mnemonic__full">M</span>
+              </span>
+            </span>
+            <span class="notes-mnemonic__hint">
+              <strong>Bigger → medium → smaller:</strong>
+              <strong>JDK</strong> (largest) wraps
+              <strong>JRE</strong> (middle) wraps <strong>JVM</strong> (smallest
+              core). Shorthand: <strong>JD</strong> → <strong>JR</strong> →
+              <strong>JV</strong> —
+              <code>JDK ⊃ JRE ⊃ JVM</code>.
+            </span>
+          </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Supporting videos</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://youtube.com/shorts/HUIOrIu1Wdg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Video 1: JDK, JRE &amp; JVM explained (YouTube Short)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://youtube.com/shorts/ZsqIrrLA7Qc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Video 2: Supporting example (YouTube Short)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=NHrsLjhjmi4&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>JVM and JDK reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <p class="lead">
+            These names appear in almost every Java tutorial. Think of them as
+            <strong>layers</strong>: JVM runs your program, JRE is the
+            “runtime package” to run apps, JDK is everything you need to
+            <strong>write and run</strong> Java as a developer.
+          </p>
+
+          <article class="notes-callout notes-callout--analogy">
+            <h3 class="notes-subtitle">Simple analogy (for freshers)</h3>
+            <ul class="notes-list notes-list--compact">
+              <li>
+                <strong><code>.java</code> file</strong> — your recipe (source
+                code you write).
+              </li>
+              <li>
+                <strong><code>javac</code> (in JDK)</strong> — head chef checks
+                the recipe and prepares an exact dish blueprint (bytecode in
+                <code>.class</code>).
+              </li>
+              <li>
+                <strong>JVM (inside JRE/JDK)</strong> — the kitchen that
+                actually cooks and serves the dish (runs the program).
+              </li>
+              <li>
+                <strong>JRE</strong> — kitchen + standard ingredients (Java
+                libraries) for <em>running</em> dishes someone else wrote.
+              </li>
+              <li>
+                <strong>JDK</strong> — full chef’s station: kitchen (JRE/JVM)
+                <em>plus</em> tools to write and compile new recipes (
+                <code>javac</code>, <code>jar</code>, debugger, etc.).
+              </li>
+            </ul>
+          </article>
+
+          <h3 class="notes-subtitle">Quick comparison</h3>
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Term</th>
+                <th scope="col">Stands for</th>
+                <th scope="col">You use it to…</th>
+                <th scope="col">Hello World example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>JVM</strong></td>
+                <td>Java Virtual Machine</td>
+                <td>Execute <code>.class</code> bytecode</td>
+                <td>
+                  When you run <code>java HelloWorld</code>, the JVM loads
+                  <code>HelloWorld.class</code> and starts <code>main</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>JRE</strong></td>
+                <td>Java Runtime Environment</td>
+                <td>Run Java apps (JVM + core libraries)</td>
+                <td>
+                  Enough for a <em>user</em> who only has a
+                  <code>HelloWorld.jar</code> to run — no compiling.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>JDK</strong></td>
+                <td>Java Development Kit</td>
+                <td>Develop <em>and</em> run Java (JDK ⊃ JRE ⊃ JVM)</td>
+                <td>
+                  You write <code>HelloWorld.java</code>, run
+                  <code>javac</code>, then <code>java</code> — all need JDK.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>SDK</strong></td>
+                <td>Software Development Kit</td>
+                <td>
+                  Build software for any platform or language (general term;
+                  the <strong>JDK is Java’s SDK</strong>)
+                </td>
+                <td>
+                  Android SDK, .NET SDK and JDK are all SDKs. For Java you
+                  install the <strong>JDK</strong>, so “Java SDK” and “JDK” mean
+                  the same thing.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="notes-hint">
+            Nested idea: <strong>JDK contains JRE contains JVM</strong> (plus
+            extra developer tools in the JDK).
+          </p>
+
+          <p class="notes-flow">
+            <span class="notes-flow__step">JDK</span>
+            <span class="notes-flow__arrow" aria-hidden="true">⊃</span>
+            <span class="notes-flow__step">JRE</span>
+            <span class="notes-flow__arrow" aria-hidden="true">⊃</span>
+            <span class="notes-flow__step">JVM</span>
+          </p>
+
+          <h3 class="notes-subtitle">Each term in detail</h3>
+
+          <dl class="notes-defs">
+            <dt>SDK (Software Development Kit)</dt>
+            <dd>
+              <strong>What it is:</strong> A <em>general</em> term for a
+              package of tools a developer needs to build software for a
+              specific language or platform: compiler, libraries, debugger,
+              documentation, sample code.<br />
+              <strong>Difference from JDK:</strong> SDK is the generic idea;
+              <strong>JDK is the SDK for Java</strong>. Other examples: Android
+              SDK, .NET SDK. Older docs sometimes say “Java SDK” (J2SDK) for
+              what is now called the JDK.<br />
+              <strong>Example:</strong> “Install the Java SDK” in a tutorial
+              means “install the JDK”.
+            </dd>
+
+            <dt>JVM (Java Virtual Machine)</dt>
+            <dd>
+              <strong>What it is:</strong> A virtual “computer inside your
+              computer” that understands Java <strong>bytecode</strong>.<br />
+              <strong>What it does:</strong> Loads <code>.class</code> files,
+              finds <code>main</code>, runs your code, manages memory, and runs
+              <a href="#term-garbage-collector"><strong>garbage collection</strong></a>
+              (cleans up unused objects).<br />
+              <strong>Example:</strong> After <code>javac HelloWorld.java</code>,
+              you type <code>java HelloWorld</code>. You are starting a JVM
+              process. It reads bytecode, not your <code>.java</code> text.<br />
+              <strong>Why it matters:</strong> Same bytecode can run on
+              different OSes (Windows, Linux, Mac) as long as a JVM exists
+              there — platform independence.
+            </dd>
+
+            <dt>JRE (Java Runtime Environment)</dt>
+            <dd>
+              <strong>What it is:</strong> What you need to
+              <strong>run</strong> Java programs: <strong>JVM</strong> + standard
+              Java class libraries (e.g. <code>java.lang</code>,
+              <code>java.util</code>) + supporting files.<br />
+              <strong>What it does <em>not</em> include:</strong> Compiler
+              <code>javac</code> and many development tools — those are in the
+              JDK.<br />
+              <strong>Example:</strong> Your friend only wants to play your
+              finished program. They might only need a JRE (or a modern JDK,
+              which still includes a runtime) — they never run
+              <code>javac</code>.<br />
+              <strong>Note for today:</strong> Many installers ship one
+              <strong>JDK</strong> download; separate “JRE only” installs are
+              less common than years ago, but the <em>idea</em> of “runtime vs
+              development kit” still applies.
+            </dd>
+
+            <dt>JDK (Java Development Kit)</dt>
+            <dd>
+              <strong>What it is:</strong> Full toolkit for
+              <strong>Java developers</strong>: JRE (JVM + libraries)
+              <strong>plus</strong> compiler and tools.<br />
+              <strong>Includes (examples):</strong>
+              <code>javac</code> (compile), <code>java</code> (run),
+              <code>jar</code> (package), <code>javadoc</code> (generate docs),
+              debugger support, and more depending on distribution (Oracle,
+              OpenJDK, Temurin, etc.).<br />
+              <strong>Example:</strong> On your laptop for this course you
+              should install a <strong>JDK</strong> (not “JRE only”), because
+              you compile <code>HelloWorld.java</code> and run it.<br />
+              <strong>Check what you have:</strong>
+              <code>java -version</code> and <code>javac -version</code> should
+              both work if JDK is on your <code>PATH</code>.
+            </dd>
+          </dl>
+
+          <h3 class="notes-subtitle">Freshers: who needs what?</h3>
+          <div class="notes-grid">
+            <article class="notes-callout">
+              <h3>You (learning / coding)</h3>
+              <ul class="notes-list">
+                <li>Install <strong>JDK</strong>.</li>
+                <li>Use <code>javac</code> to compile <code>.java</code>.</li>
+                <li>Use <code>java</code>; JVM runs inside that JDK install.</li>
+              </ul>
+            </article>
+            <article class="notes-callout">
+              <h3>End user (only runs an app)</h3>
+              <ul class="notes-list">
+                <li>
+                  Needs <strong>runtime</strong> (JRE conceptually, or Java
+                  bundled with the app installer).
+                </li>
+                <li>Does not need <code>javac</code> unless they develop.</li>
+              </ul>
+            </article>
+          </div>
+
+          <article class="notes-callout notes-callout--remember">
+            <h3 class="notes-subtitle">New company laptop — what IT usually installs</h3>
+            <ul class="notes-list">
+              <li>
+                <strong>Java developers:</strong> IT installs a
+                <strong>JDK</strong> (OpenJDK / Temurin / Corretto / Oracle JDK —
+                your team picks the version, e.g. 17 or 21).
+              </li>
+              <li>
+                <strong>Not JVM alone:</strong> nobody installs “just JVM” as a
+                separate product. JVM is <em>inside</em> the JDK (and inside any
+                runtime).
+              </li>
+              <li>
+                <strong>Not JRE-only</strong> on a dev machine: if you cannot run
+                <code>javac</code>, you only have a runtime — not enough to
+                compile <code>HelloWorld.java</code>.
+              </li>
+              <li>
+                <strong>Non-developers:</strong> IT may install
+                <strong>nothing</strong> Java-related, unless a specific app
+                needs Java.
+              </li>
+            </ul>
+            <p class="notes-remember-punch">
+              <strong>Future check:</strong> If IT set up your laptop correctly
+              for Java development, <strong>both</strong> commands below must
+              work in the terminal. If <code>java -version</code> works but
+              <code>javac -version</code> fails, ask IT for a full
+              <strong>JDK</strong> or fix your <code>PATH</code>.
+            </p>
+          </article>
+
+          <h3 class="notes-subtitle">Walk-through with Hello World</h3>
+          <ol class="notes-steps">
+            <li>
+              You create <code>HelloWorld.java</code> (source) — any text
+              editor. <strong>No JDK/JRE/JVM running yet</strong> (just a file
+              on disk).
+            </li>
+            <li>
+              You run <code>javac HelloWorld.java</code> —
+              <strong>JDK-only tool</strong>: compiler builds
+              <code>HelloWorld.class</code> (bytecode). Still not “running” your
+              app — only building it.
+            </li>
+            <li>
+              You run <code>java HelloWorld</code> —
+              <strong>runtime starts here</strong> (<strong>JRE idea</strong>):
+              the <code>java</code> launcher + standard libraries +
+              <strong>JVM</strong> load <code>HelloWorld.class</code> and call
+              <code>main</code>. On a dev machine this runtime lives
+              <em>inside</em> your JDK install.
+            </li>
+            <li>
+              <strong>JVM</strong> (part of that runtime) executes bytecode;
+              <code>System.out.println</code> uses runtime libraries to print
+              <code>Hello, World!</code> to the terminal.
+            </li>
+          </ol>
+          <p class="notes-hint">
+            <strong>Where is JRE in this list?</strong> Not a separate step. JRE
+            means “everything needed to <em>run</em> Java” — steps 3 and 4. JVM is
+            the engine inside that runtime; <code>java</code> is the on-switch.
+            When you installed <strong>JDK</strong>, you already got that runtime
+            bundled (JDK ⊃ JRE ⊃ JVM).
+          </p>
+
+          <h3 class="notes-subtitle">Related terms (short)</h3>
+          <dl class="notes-defs">
+            <dt>Bytecode</dt>
+            <dd>
+              What the JVM runs (in <code>.class</code> files). Produced by
+              <code>javac</code> from your <code>.java</code> source.
+            </dd>
+            <dt><code>JAVA_HOME</code></dt>
+            <dd>
+              Environment variable pointing to your JDK install folder. Tools
+              (IDEs, Maven) use it to find Java.
+            </dd>
+            <dt><code>PATH</code></dt>
+            <dd>
+              Lets the terminal find <code>java</code> and <code>javac</code>
+              when you type them. If commands are “not found,” fix JDK install
+              or <code>PATH</code>.
+            </dd>
+            <dt>OpenJDK vs vendor JDK</dt>
+            <dd>
+              <strong>OpenJDK</strong> is the open-source reference. Vendors
+              (Eclipse Temurin, Oracle, Amazon Corretto, etc.) ship JDK builds you
+              can download. For learning, any modern <strong>JDK 17+</strong> or
+              <strong>21+</strong> is fine.
+            </dd>
+          </dl>
+
+          <h3 class="notes-subtitle">Check your setup (JDK vs runtime)</h3>
+          <dl class="notes-defs notes-defs--compact">
+            <dt>What you are testing</dt>
+            <dd>
+              <code>java -version</code> → confirms the
+              <strong>runtime</strong> works (JRE <em>idea</em>: launcher +
+              libraries + <strong>JVM</strong> bundled together). You are not
+              installing JVM alone — you are checking “can I run Java programs?”<br />
+              <code>javac -version</code> → confirms the
+              <strong>compiler</strong> is available (only in a
+              <strong>JDK</strong>, not a runtime-only install).
+            </dd>
+            <dt>Pass = ready to learn Java</dt>
+            <dd>
+              <strong>Both commands print a version</strong> and no “command not
+              found” error → your laptop is set up like a developer machine with
+              a JDK.
+            </dd>
+            <dt>Fail = what it usually means</dt>
+            <dd>
+              Only <code>java</code> works → runtime only, or <code>javac</code>
+              not on <code>PATH</code>. Neither works → Java not installed or
+              not on <code>PATH</code>.
+            </dd>
+          </dl>
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__title">
+                <span class="code-card__dots" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span class="code-card__lang">Terminal</span>
+              </div>
+              <button
+                type="button"
+                class="code-card__copy"
+                aria-label="Copy code"
+              >
+                <svg
+                  class="code-card__copy-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span class="code-card__copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="code-card__body">
+              <pre class="code-block"># 1) Runtime check (JRE concept) — can you RUN Java?
+#    Uses the java launcher; JVM runs behind the scenes.
+java -version
+
+# 2) JDK developer check — can you COMPILE .java files?
+#    javac is only in JDK, not in a runtime-only (JRE-only) install.
+javac -version
+
+# Dev laptop: BOTH should work.
+# java only     → runtime present, compiler missing (not full JDK).
+# javac works   → you have JDK (good for HelloWorld.java).</pre>
+            </div>
+          </div>
+        </section>
+
+<section id="java-versions">
+          <h2>6. Java Versions &amp; Features</h2>
+          <p class="lead">
+            Java ships a <strong>new feature release every 6 months</strong>.
+            Every few years, Oracle marks a release as
+            <strong>LTS (Long-Term Support)</strong> — that is what companies and
+            IT usually standardize on (today: <strong>17</strong> and
+            <strong>21</strong> are common; <strong>25</strong> is the newest LTS
+            from 2025).
+          </p>
+
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th scope="col">Version</th>
+                <th scope="col">Year</th>
+                <th scope="col">LTS?</th>
+                <th scope="col">Remember for interviews / work</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Java 8</strong></td>
+                <td>2014</td>
+                <td><span class="notes-tag notes-tag--lts">LTS</span></td>
+                <td>Lambdas, Streams API — still seen in legacy code</td>
+              </tr>
+              <tr>
+                <td><strong>Java 11</strong></td>
+                <td>2018</td>
+                <td><span class="notes-tag notes-tag--lts">LTS</span></td>
+                <td>First LTS after 8; HTTP Client; <code>var</code> from 10</td>
+              </tr>
+              <tr>
+                <td><strong>Java 17</strong></td>
+                <td>2021</td>
+                <td><span class="notes-tag notes-tag--lts">LTS</span></td>
+                <td>Records, sealed classes — very common in new projects</td>
+              </tr>
+              <tr>
+                <td><strong>Java 21</strong></td>
+                <td>2023</td>
+                <td><span class="notes-tag notes-tag--lts">LTS</span></td>
+                <td>Virtual threads, pattern matching — modern default</td>
+              </tr>
+              <tr>
+                <td><strong>Java 25</strong></td>
+                <td>2025</td>
+                <td><span class="notes-tag notes-tag--lts">LTS</span></td>
+                <td>Latest LTS line; companies adopt gradually</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="notes-hint">
+            Non-LTS releases (9, 10, 12–16, 18–20, 22–24, …) add features too,
+            but support is short. Learn features as they appear; run projects on
+            an <strong>LTS JDK</strong> unless your team says otherwise.
+          </p>
+
+          <h3 class="notes-subtitle">Features by version (list + short detail)</h3>
+
+          <dl class="notes-defs">
+            <dt>Java 5 <span class="notes-version-meta">2004</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li><strong>Generics</strong> — type-safe collections, e.g. <code>List&lt;String&gt;</code></li>
+                <li><strong>Enhanced for-loop</strong> — <code>for (String s : list)</code></li>
+                <li><strong>Enums</strong> — fixed set of named constants</li>
+                <li><strong>Annotations</strong> — metadata on code (<code>@Override</code>)</li>
+                <li><strong>Autoboxing</strong> — automatic <code>int</code> ↔ <code>Integer</code></li>
+              </ul>
+            </dd>
+
+            <dt>Java 7 <span class="notes-version-meta">2011</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>
+                  <strong>Try-with-resources</strong> — auto-close streams:
+                  <code>try (var in = new FileInputStream(f)) { ... }</code>
+                </li>
+                <li>
+                  <strong>Diamond operator</strong> — <code>List&lt;String&gt; list = new ArrayList&lt;&gt;();</code>
+                </li>
+                <li><strong>NIO.2</strong> — modern file API (<code>Files</code>, <code>Path</code>)</li>
+              </ul>
+            </dd>
+
+            <dt>Java 8 <span class="notes-version-meta">2014 · LTS</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>
+                  <strong>Lambda expressions</strong> — <code>(x) -&gt; x * 2</code>
+                  for functional style
+                </li>
+                <li>
+                  <strong>Stream API</strong> — filter/map/reduce on collections
+                </li>
+                <li><strong>Optional</strong> — explicit “maybe null” values</li>
+                <li>
+                  <strong>java.time</strong> — <code>LocalDate</code>,
+                  <code>Instant</code> (replace old <code>Date</code> in new code)
+                </li>
+                <li><strong>Default methods</strong> — interfaces can have method bodies</li>
+              </ul>
+            </dd>
+
+            <dt>Java 9 <span class="notes-version-meta">2017</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>
+                  <strong>Java Platform Module System (JPMS)</strong> — modular JDK
+                  (<code>module-info.java</code>)
+                </li>
+                <li><strong>JShell</strong> — REPL to try small snippets</li>
+                <li><strong>Private methods in interfaces</strong></li>
+              </ul>
+            </dd>
+
+            <dt>Java 10 <span class="notes-version-meta">2018</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>
+                  <strong>Local variable type inference</strong> —
+                  <code>var name = "Java";</code> (compiler infers type)
+                </li>
+              </ul>
+            </dd>
+
+            <dt>Java 11 <span class="notes-version-meta">2018 · LTS</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li><strong>HTTP Client API</strong> — built-in HTTP/2 client</li>
+                <li>
+                  <strong>String helpers</strong> — <code>isBlank()</code>,
+                  <code>lines()</code>, <code>strip()</code>
+                </li>
+                <li>
+                  <strong>Removed Java EE / CORBA</strong> from JDK — separate
+                  downloads if needed
+                </li>
+                <li><code>var</code> usable in lambda parameters</li>
+              </ul>
+            </dd>
+
+            <dt>Java 14–16 <span class="notes-version-meta">2020–2021</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>
+                  <strong>Records (preview → final in 16)</strong> —
+                  compact data classes: <code>record Point(int x, int y) {}</code>
+                </li>
+                <li>
+                  <strong>Pattern matching for instanceof (16)</strong> —
+                  <code>if (obj instanceof String s)</code>
+                </li>
+                <li><strong>Text blocks (15)</strong> — multi-line strings with <code>"""</code></li>
+              </ul>
+            </dd>
+
+            <dt>Java 17 <span class="notes-version-meta">2021 · LTS</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li><strong>Records</strong> — standard feature (see above)</li>
+                <li>
+                  <strong>Sealed classes</strong> — control who subclasses you:
+                  <code>sealed class Shape permits Circle, Square</code>
+                </li>
+                <li><strong>Pattern matching for instanceof</strong> — standard</li>
+              </ul>
+            </dd>
+
+            <dt>Java 21 <span class="notes-version-meta">2023 · LTS</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>
+                  <strong>Virtual threads</strong> — lightweight threads for high
+                  concurrency (<code>Thread.ofVirtual()</code>)
+                </li>
+                <li>
+                  <strong>Pattern matching for switch</strong> —
+                  <code>switch (x) { case String s -&gt; ... }</code>
+                </li>
+                <li><strong>Record patterns</strong> — destructure records in switch</li>
+                <li><strong>Sequenced collections</strong> — first/last on lists/deques</li>
+              </ul>
+            </dd>
+
+            <dt>Java 22–24 <span class="notes-version-meta">2024–2025</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>More previews and refinements (string templates removed from roadmap)</li>
+                <li>Incremental improvements to pattern matching, foreign API, etc.</li>
+                <li>Use only if your project explicitly targets these versions</li>
+              </ul>
+            </dd>
+
+            <dt>Java 25 <span class="notes-version-meta">2025 · LTS</span></dt>
+            <dd>
+              <ul class="notes-list">
+                <li>Next long-term support baseline (companies migrate slowly from 17/21)</li>
+                <li>Check Oracle/OpenJDK release notes when your team upgrades</li>
+              </ul>
+            </dd>
+          </dl>
+
+          <article class="notes-callout notes-callout--remember">
+            <h3 class="notes-subtitle">What to install as a fresher</h3>
+            <p class="notes-remember-punch notes-remember-punch--flush">
+              Prefer an <strong>LTS JDK</strong> (e.g. <strong>21</strong> or
+              <strong>17</strong>) to match most workplaces. Your notes and
+              <code>HelloWorld</code> work on any recent JDK; run
+              <code>java -version</code> to see your version number.
+            </p>
+          </article>
+        </section>
+</main>
+    </div>
+    <script src="copy.js" defer></script>
+    <script src="toc-search.js" defer></script>
+    <script src="toc-active.js" defer></script>
+    <script src="scroll-top.js" defer></script>
+  </body>
+</html>
