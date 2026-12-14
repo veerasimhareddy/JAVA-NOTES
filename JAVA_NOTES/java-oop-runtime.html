@@ -4190,6 +4190,7 @@ public class CopyBinaryFile {
               <li><a class="pattern-index__link" href="#ds-linkedhashmap"><span class="pattern-letter">13.</span><span class="pattern-index__body"><span class="pattern-index__name">Java LinkedHashMap</span><span class="pattern-index__desc">Predictable order and a simple LRU cache</span></span></a></li>
               <li><a class="pattern-index__link" href="#ds-iterator"><span class="pattern-letter">14.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Iterator</span><span class="pattern-index__desc">Safe sequential traversal and removal</span></span></a></li>
               <li><a class="pattern-index__link" href="#ds-algorithms"><span class="pattern-letter">15.</span><span class="pattern-index__body"><span class="pattern-index__name">Java Algorithms</span><span class="pattern-index__desc">Searching, sorting, frequency counting and complexity</span></span></a></li>
+              <li><a class="pattern-index__link" href="#ds-comparable-comparator"><span class="pattern-letter">↕</span><span class="pattern-index__body"><span class="pattern-index__name">Comparable vs Comparator</span><span class="pattern-index__desc">Natural and custom ordering with Student examples</span></span></a></li>
             </ol>
           </nav>
 
@@ -5006,11 +5007,65 @@ for (String value : queue) {
                     rel="noopener noreferrer"
                   >
                     <span class="notes-videos__icon" aria-hidden="true">▶</span>
-                    <span>Custom sorting collections in Java (YouTube)</span>
+                    <span>Comparable vs Comparator in Java (YouTube)</span>
                   </a>
                 </li>
               </ul>
             </div>
+            <h4 class="notes-subtitle" id="ds-comparable-comparator">Comparable vs Comparator with students</h4>
+            <p>
+              Use <code>Comparable&lt;T&gt;</code> when a class has one obvious
+              natural order. The class implements <code>compareTo</code>, so
+              callers can sort it with that default ordering. Use
+              <code>Comparator&lt;T&gt;</code> when the caller needs an external or
+              alternative order, such as sorting the same students by age
+              descending instead of age ascending.
+            </p>
+            <dl class="notes-defs">
+              <dt><code>Comparable&lt;T&gt;</code>: one natural order</dt>
+              <dd>The <code>Student</code> record implements <code>Comparable&lt;Student&gt;</code> and compares students by age, then name. <code>Collections.sort</code> uses that <code>compareTo</code> implementation.</dd>
+              <dt><code>Comparator&lt;T&gt;</code>: many custom orders</dt>
+              <dd>A comparator stays outside the <code>Student</code> type. It can sort the same list by age descending, name, grade or any other rule without changing the class's natural order.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java: Comparable vs Comparator with Student</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+record Student(String name, int age) implements Comparable&lt;Student&gt; {
+    @Override
+    public int compareTo(Student other) {
+        int byAge = Integer.compare(age, other.age);
+        return byAge != 0 ? byAge : name.compareTo(other.name);
+    }
+}
+
+public class ComparableVsComparator {
+    public static void main(String[] args) {
+        List&lt;Student&gt; students = List.of(
+                new Student("Asha", 24),
+                new Student("Ravi", 20),
+                new Student("Meera", 22));
+
+        List&lt;Student&gt; naturalOrder = new ArrayList&lt;&gt;(students);
+        Collections.sort(naturalOrder); // uses Student.compareTo
+
+        List&lt;Student&gt; customOrder = new ArrayList&lt;&gt;(students);
+        customOrder.sort(Comparator.comparingInt(Student::age).reversed());
+
+        System.out.println("Comparable: " + naturalOrder);
+        System.out.println("Comparator: " + customOrder);
+    }
+}</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              In this example, <code>Comparable</code> keeps students in their
+              natural age-ascending order, while <code>Comparator</code> creates
+              a separate age-descending order without modifying the
+              <code>Student</code> type.
+            </p>
             <h4 class="notes-subtitle">Custom sorting on collections</h4>
             <p>
               Use custom sorting when the natural order of a type is not the
@@ -5051,6 +5106,27 @@ public class CustomCollectionSort {
 
         products.sort(byRatingThenPrice);
         products.forEach(System.out::println);
+    }
+}</code></pre></div>
+            </div>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java: sorting students by age</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+record Student(String name, int age) {}
+
+public class SortStudentsByAge {
+    public static void main(String[] args) {
+        List&lt;Student&gt; students = new ArrayList&lt;&gt;(List.of(
+                new Student("Asha", 24),
+                new Student("Ravi", 20),
+                new Student("Meera", 22)));
+
+        students.sort(Comparator.comparingInt(Student::age));
+        students.forEach(student -&gt;
+                System.out.println(student.name() + " - " + student.age()));
     }
 }</code></pre></div>
             </div>

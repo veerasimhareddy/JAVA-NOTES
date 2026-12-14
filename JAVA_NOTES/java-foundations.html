@@ -690,6 +690,17 @@
                   </span>
                 </a>
               </li>
+              <li>
+                <a class="pattern-index__link" href="#term-canonical-constructor">
+                  <span class="pattern-letter">24.</span>
+                  <span class="pattern-index__body">
+                    <span class="pattern-index__name">canonical constructor</span>
+                    <span class="pattern-index__desc"
+                      >Record constructor that initializes every component</span
+                    >
+                  </span>
+                </a>
+              </li>
             </ol>
           </nav>
 
@@ -1319,6 +1330,53 @@
                   </li>
                 </ul>
               </div>
+            </dd>
+
+            <dt id="term-canonical-constructor">canonical constructor</dt>
+            <dd>
+              <strong>Meaning:</strong> A canonical constructor belongs to a
+              <strong>record</strong> and has one parameter for every record
+              component, in the same order and with the same types. Its job is to
+              validate or assign the complete record state. It is different from a
+              normal class constructor, which can have any parameter list and can
+              be overloaded.
+              <br />
+              <strong>Compact form:</strong> Write the record name followed by
+              <code>{ ... }</code> without a parameter list. Java provides the
+              component parameters and assigns them to the final record fields
+              after the body finishes. You can validate or normalize a parameter
+              by reassigning it inside the body.
+              <br />
+              <strong>Explicit form:</strong> Write every component parameter and
+              assign each one explicitly with <code>this.field = parameter</code>.
+              The canonical constructor cannot omit a component, add unrelated
+              parameters or be more restrictive than the record's access level.
+              <br />
+              <strong>Example:</strong> The compact constructor validates the
+              components and normalizes the name. The compiler supplies the
+              component-field assignments, accessors such as <code>name()</code>,
+              and value-based <code>equals</code>, <code>hashCode</code> and
+              <code>toString</code> methods.
+              <div class="code-card">
+                <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java: canonical record constructor</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+                <div class="code-card__body"><pre class="code-block"><code>record Customer(String name, int age) {
+    public Customer {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("name is required");
+        }
+        if (age &lt; 0) {
+            throw new IllegalArgumentException("age cannot be negative");
+        }
+        name = name.trim(); // normalize before assignment
+    }
+}
+
+Customer customer = new Customer(" Asha ", 25);
+System.out.println(customer.name()); // Asha</code></pre></div>
+              </div>
+              <strong>Related topic:</strong> See
+              <a href="java-language-reference.html#java-constructors">Java Constructors</a>
+              for constructors in ordinary classes.
             </dd>
           </dl>
         </section>
@@ -2948,149 +3006,501 @@ javac -version
             an <strong>LTS JDK</strong> unless your team says otherwise.
           </p>
 
-          <h3 class="notes-subtitle">Features by version (list + short detail)</h3>
+          <h3 class="notes-subtitle">Features by version (why, rules, before and examples)</h3>
 
           <dl class="notes-defs">
             <dt>Java 5 <span class="notes-version-meta">2004</span></dt>
             <dd>
-              <ul class="notes-list">
-                <li><strong>Generics</strong> — type-safe collections, e.g. <code>List&lt;String&gt;</code></li>
-                <li><strong>Enhanced for-loop</strong> — <code>for (String s : list)</code></li>
-                <li><strong>Enums</strong> — fixed set of named constants</li>
-                <li><strong>Annotations</strong> — metadata on code (<code>@Override</code>)</li>
-                <li><strong>Autoboxing</strong> — automatic <code>int</code> ↔ <code>Integer</code></li>
-              </ul>
+              <ol class="version-features">
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">1.</span>Generics</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> Java needed reusable collections with compile-time type safety instead of discovering wrong types through casts at runtime.</li>
+                    <li><strong>Before Java 5:</strong> developers used raw collections such as <code>List names = new ArrayList();</code>, added any object and cast each value when reading it.</li>
+                    <li><strong>Rules:</strong> type arguments are checked by the compiler; use reference types rather than primitives; generic type information is mostly erased at runtime; use wildcards such as <code>? extends Number</code> for flexible APIs.</li>
+                    <li><strong>Example:</strong> <code>List&lt;String&gt; names = new ArrayList&lt;&gt;(); names.add("Asha"); String first = names.get(0);</code></li>
+                  </ul>
+                </li>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">2.</span>Enhanced for-loop</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> Java needed a readable way to visit every array or <code>Iterable</code> value without exposing index or iterator bookkeeping.</li>
+                    <li><strong>Before Java 5:</strong> code used an index loop such as <code>for (int i = 0; i &lt; names.size(); i++) { use(names.get(i)); }</code> or manually called <code>Iterator.next()</code>.</li>
+                    <li><strong>Rules:</strong> it reads each value in encounter order; it does not provide the current index; do not structurally modify the collection inside the loop unless using a supported iterator operation; the loop variable is a reference to the element, not a replacement for the collection slot.</li>
+                    <li><strong>Example:</strong> <code>for (String name : names) { System.out.println(name); }</code></li>
+                  </ul>
+                </li>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">3.</span>Enums</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> applications needed a type-safe representation for a closed set of values such as status or day names.</li>
+                    <li><strong>Before Java 5:</strong> developers used integer constants or strings, which allowed invalid values and made comparisons less clear.</li>
+                    <li><strong>Rules:</strong> enum constants are instances of the enum type; an enum can have fields, constructors and methods; it cannot extend another class; use <code>EnumSet</code> or <code>EnumMap</code> for efficient enum collections.</li>
+                    <li><strong>Example:</strong> <code>enum Status { NEW, PAID, CANCELLED } Status status = Status.PAID;</code></li>
+                  </ul>
+                </li>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">4.</span>Annotations</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> Java needed structured metadata for compiler checks, tools and frameworks instead of relying on comments and naming conventions.</li>
+                    <li><strong>Before Java 5:</strong> tools parsed comments or developers followed conventions such as naming a method correctly and hoping a framework found it.</li>
+                    <li><strong>Rules:</strong> an annotation has no behavior by itself; its effect depends on the compiler, reflection or a tool; declaration, target and retention rules control where it is legal and how long it remains; <code>@Override</code> lets the compiler verify an override.</li>
+                    <li><strong>Example:</strong> <code>@Override public String toString() { return "Student"; }</code></li>
+                  </ul>
+                </li>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">5.</span>Autoboxing</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> generic collections and APIs use reference types, so Java needed convenient conversion between primitives and wrapper objects.</li>
+                    <li><strong>Before Java 5:</strong> code manually called <code>Integer.valueOf(42)</code> and <code>integer.intValue()</code> around collection and arithmetic operations.</li>
+                    <li><strong>Rules:</strong> boxing can allocate or use cached wrapper values; unboxing <code>null</code> throws <code>NullPointerException</code>; compare wrapper values with <code>equals</code> rather than <code>==</code>; use primitive streams or primitives in hot loops when boxing overhead matters.</li>
+                    <li><strong>Example:</strong> <code>List&lt;Integer&gt; scores = Arrays.asList(90, 85); int total = scores.get(0) + scores.get(1);</code></li>
+                  </ul>
+                </li>
+              </ol>
             </dd>
 
             <dt>Java 7 <span class="notes-version-meta">2011</span></dt>
             <dd>
-              <ul class="notes-list">
-                <li>
-                  <strong>Try-with-resources</strong> — auto-close streams:
-                  <code>try (var in = new FileInputStream(f)) { ... }</code>
+              <ol class="version-features">
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">1.</span>Try-with-resources</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> file, socket and database resources must close on both success and failure, and manual cleanup was easy to miss.</li>
+                    <li><strong>Before Java 7:</strong> code used a <code>finally</code> block with nested null checks and could accidentally hide the original exception while closing.</li>
+                    <li><strong>Rules:</strong> the resource must implement <code>AutoCloseable</code>; resources close in reverse declaration order; cleanup still runs when the body throws; close failures become suppressed exceptions; only close resources the method owns.</li>
+                    <li><strong>Example:</strong> <code>try (BufferedReader reader = Files.newBufferedReader(path)) { return reader.readLine(); }</code></li>
+                  </ul>
                 </li>
-                <li>
-                  <strong>Diamond operator</strong> — <code>List&lt;String&gt; list = new ArrayList&lt;&gt;();</code>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">2.</span>Diamond operator</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> the compiler could infer a constructor's generic type from its target, so repeating the same type was unnecessary noise.</li>
+                    <li><strong>Before Java 7:</strong> developers wrote <code>Map&lt;String, Integer&gt; counts = new HashMap&lt;String, Integer&gt;();</code>.</li>
+                    <li><strong>Rules:</strong> the constructor must have a target type such as an assignment or method argument; the compiler still checks the inferred type; it does not mean the collection accepts arbitrary values.</li>
+                    <li><strong>Example:</strong> <code>Map&lt;String, Integer&gt; counts = new HashMap&lt;&gt;();</code></li>
+                  </ul>
                 </li>
-                <li><strong>NIO.2</strong> — modern file API (<code>Files</code>, <code>Path</code>)</li>
-              </ul>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">3.</span>NIO.2</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> Java needed a clearer, more capable file-system API with paths, attributes, directory traversal and better exception details.</li>
+                    <li><strong>Before Java 7:</strong> code used <code>java.io.File</code>, string path manipulation and separate APIs for many file operations.</li>
+                    <li><strong>Rules:</strong> use <code>Path</code> for path values and <code>Files</code> for operations; most methods throw <code>IOException</code>; normalize and validate user-controlled paths before reading or writing; choose a charset explicitly for text.</li>
+                    <li><strong>Example:</strong> <code>Path config = Paths.get("config", "app.properties"); String text = new String(Files.readAllBytes(config), StandardCharsets.UTF_8);</code></li>
+                  </ul>
+                </li>
+              </ol>
             </dd>
 
             <dt>Java 8 <span class="notes-version-meta">2014 · LTS</span></dt>
             <dd>
-              <ul class="notes-list">
-                <li>
-                  <strong>Lambda expressions</strong> — <code>(x) -&gt; x * 2</code>
-                  for functional style
+              <ol class="version-features">
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">1.</span>Lambda expressions</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> Java needed a concise way to pass behavior to APIs such as sorting, callbacks and streams.</li>
+                    <li><strong>Before Java 8:</strong> developers created anonymous classes for one-method behavior, which required more syntax and often obscured the actual rule.</li>
+                    <li><strong>Rules:</strong> a lambda needs a target functional-interface type; captured local variables must be final or effectively final; a lambda does not create a new scope for <code>this</code>; avoid uncontrolled shared mutable state.</li>
+                    <li><strong>Example:</strong> <code>names.removeIf(name -&gt; name.isBlank());</code></li>
+                  </ul>
                 </li>
-                <li>
-                  <strong>Stream API</strong> — filter/map/reduce on collections
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">2.</span>Stream API</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> Java needed composable operations for filtering, transforming, aggregating and optionally parallelizing collection processing.</li>
+                    <li><strong>Before Java 8:</strong> code used loops, mutable result lists, counters and nested conditionals for every data-processing task.</li>
+                    <li><strong>Rules:</strong> intermediate operations are lazy; a stream is normally single-use; a terminal operation consumes it; streams do not automatically change the source collection; avoid side effects inside pipelines.</li>
+                    <li><strong>Example:</strong> <code>List&lt;String&gt; paid = orders.stream().filter(Order::paid).map(Order::customer).collect(Collectors.toList());</code></li>
+                  </ul>
                 </li>
-                <li><strong>Optional</strong> — explicit “maybe null” values</li>
-                <li>
-                  <strong>java.time</strong> — <code>LocalDate</code>,
-                  <code>Instant</code> (replace old <code>Date</code> in new code)
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">3.</span>Optional</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> APIs needed a visible return type for “a value may be absent” instead of making every caller guess whether <code>null</code> was possible.</li>
+                    <li><strong>Before Java 8:</strong> callers received <code>null</code> and repeated manual checks, or accidentally caused <code>NullPointerException</code>.</li>
+                    <li><strong>Rules:</strong> use <code>of</code> only for a known non-null value, <code>ofNullable</code> for nullable input and <code>empty</code> for no value; do not call <code>get</code> without establishing presence; prefer it mainly at return boundaries rather than fields or every parameter.</li>
+                    <li><strong>Example:</strong> <code>String display = findUser(id).map(User::name).orElse("Guest");</code></li>
+                  </ul>
                 </li>
-                <li><strong>Default methods</strong> — interfaces can have method bodies</li>
-              </ul>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">4.</span>java.time</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> date and time work needed immutable types with clear separation between a date, an instant, a local time and a time zone.</li>
+                    <li><strong>Before Java 8:</strong> developers used mutable <code>Date</code>, difficult-to-use <code>Calendar</code> and thread-unsafe <code>SimpleDateFormat</code>.</li>
+                    <li><strong>Rules:</strong> use <code>Instant</code> for a timeline point, <code>LocalDate</code> for a date without a zone and <code>ZonedDateTime</code> when a zone matters; use <code>DateTimeFormatter</code>; do not assume a day is always 24 hours across time-zone transitions.</li>
+                    <li><strong>Example:</strong> <code>LocalDate due = LocalDate.now().plusDays(7); String text = due.format(DateTimeFormatter.ISO_DATE);</code></li>
+                  </ul>
+                </li>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">5.</span>Default methods</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> interfaces needed to gain new behavior without immediately breaking every existing implementation.</li>
+                    <li><strong>Before Java 8:</strong> adding an abstract method to a public interface forced all implementing classes to add an implementation before they could compile.</li>
+                    <li><strong>Rules:</strong> a default method has an implementation; a class method wins over an interface default; conflicting defaults must be resolved explicitly; default methods cannot replace careful API design.</li>
+                    <li><strong>Example:</strong> <code>interface Auditable { default String source() { return "system"; } }</code></li>
+                  </ul>
+                </li>
+              </ol>
             </dd>
 
             <dt>Java 9 <span class="notes-version-meta">2017</span></dt>
             <dd>
-              <ul class="notes-list">
-                <li>
-                  <strong>Java Platform Module System (JPMS)</strong> — modular JDK
-                  (<code>module-info.java</code>)
+              <ol class="version-features">
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">1.</span>Java Platform Module System (JPMS)</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> large applications and the JDK needed explicit dependencies, stronger encapsulation and smaller runtime images than a flat classpath provided.</li>
+                    <li><strong>Before Java 9:</strong> applications used the classpath, where missing or conflicting JARs caused runtime problems and packages were broadly visible.</li>
+                    <li><strong>Rules:</strong> declare dependencies in <code>module-info.java</code>; <code>requires</code> reads another module; <code>exports</code> exposes a package for compilation and runtime access; <code>opens</code> allows reflective access; test the module path separately from the classpath.</li>
+                    <li><strong>Example:</strong> <code>module com.example.app { requires java.net.http; exports com.example.app.api; }</code></li>
+                  </ul>
                 </li>
-                <li><strong>JShell</strong> — REPL to try small snippets</li>
-                <li><strong>Private methods in interfaces</strong></li>
-              </ul>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">2.</span>JShell</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> developers needed a fast way to experiment with expressions and APIs without creating a source file, class and <code>main</code> method.</li>
+                    <li><strong>Before Java 9:</strong> small experiments required an IDE scratch file or a complete <code>public static void main</code> program followed by compilation.</li>
+                    <li><strong>Rules:</strong> declarations persist during a JShell session; use <code>/reset</code> to clear state; JShell is for exploration, not a replacement for a build, tests or source control; imports and variables can be inspected with slash commands.</li>
+                    <li><strong>Example:</strong> <code>jshell&gt; 2 + 3<br />$1 ==&gt; 5</code></li>
+                  </ul>
+                </li>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">3.</span>Private interface methods</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> default methods needed a private place to share repeated implementation logic without exposing another public API method.</li>
+                    <li><strong>Before Java 9:</strong> interfaces duplicated helper code in several defaults or exposed a public/static helper that callers could invoke even though it was implementation detail.</li>
+                    <li><strong>Rules:</strong> private interface methods are used only by methods in that interface; implementing classes do not inherit or override them; they may be instance or static helpers.</li>
+                    <li><strong>Example:</strong> <code>interface Labels { default String label(String value) { return clean(value); } private String clean(String value) { return value.trim(); } }</code></li>
+                  </ul>
+                </li>
+              </ol>
             </dd>
 
             <dt>Java 10 <span class="notes-version-meta">2018</span></dt>
             <dd>
-              <ul class="notes-list">
-                <li>
-                  <strong>Local variable type inference</strong> —
-                  <code>var name = "Java";</code> (compiler infers type)
+              <ol class="version-features">
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">1.</span>Local variable type inference</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> Java wanted less repetitive local-variable syntax while keeping type checking at compile time.</li>
+                    <li><strong>Before Java 10:</strong> developers repeated obvious generic or implementation types, such as <code>Map&lt;String, List&lt;Integer&gt;&gt; counts = new HashMap&lt;&gt;();</code>.</li>
+                    <li><strong>Rules:</strong> <code>var</code> is allowed for local variables, loop variables and resource variables, not fields, method parameters or return types; it must have an initializer; it cannot be initialized with <code>null</code>; the inferred type is fixed at compile time; use it only when the initializer makes the type clear.</li>
+                    <li><strong>Example:</strong> <code>var name = "Java";</code> infers <code>String</code>; <code>var names = new ArrayList&lt;String&gt;();</code> infers <code>ArrayList&lt;String&gt;</code>.</li>
+                  </ul>
                 </li>
-              </ul>
+              </ol>
+              <div class="notes-videos">
+                <h3 class="notes-subtitle">Reference video</h3>
+                <ul class="notes-videos__list">
+                  <li>
+                    <a
+                      class="notes-videos__link"
+                      href="https://www.youtube.com/watch?v=2zXbRJty4vc&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=103"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                      <span>Java 10 local variable type inference reference (YouTube)</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </dd>
 
             <dt>Java 11 <span class="notes-version-meta">2018 · LTS</span></dt>
             <dd>
-              <ul class="notes-list">
-                <li><strong>HTTP Client API</strong> — built-in HTTP/2 client</li>
-                <li>
-                  <strong>String helpers</strong> — <code>isBlank()</code>,
-                  <code>lines()</code>, <code>strip()</code>
+              <ol class="version-features">
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">1.</span>HTTP Client API</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> Java needed a modern standard client with HTTP/2 support, asynchronous requests and a cleaner API than the legacy client.</li>
+                    <li><strong>Before Java 11:</strong> applications used <code>HttpURLConnection</code> or third-party clients for straightforward HTTP/2 and async features.</li>
+                    <li><strong>Rules:</strong> build an immutable <code>HttpClient</code>; choose a request body publisher and response body handler; use <code>send</code> for blocking work and <code>sendAsync</code> for a <code>CompletableFuture</code>; handle checked and asynchronous failures.</li>
+                    <li><strong>Example:</strong> <code>HttpRequest request = HttpRequest.newBuilder(URI.create("https://example.com")).GET().build(); HttpResponse&lt;String&gt; response = client.send(request, HttpResponse.BodyHandlers.ofString());</code></li>
+                  </ul>
                 </li>
-                <li>
-                  <strong>Removed Java EE / CORBA</strong> from JDK — separate
-                  downloads if needed
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">2.</span>String helpers</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> common blank checks, Unicode-aware trimming and line streaming needed clear standard methods.</li>
+                    <li><strong>Before Java 11:</strong> code used <code>trim().isEmpty()</code>, regular expressions or manual line splitting and often mishandled Unicode whitespace.</li>
+                    <li><strong>Rules:</strong> <code>isBlank</code> includes Unicode whitespace; <code>strip</code> is Unicode-aware while <code>trim</code> follows older character rules; <code>lines</code> returns a stream and recognizes common line terminators; strings remain immutable.</li>
+                    <li><strong>Example:</strong> <code>boolean missing = input.isBlank(); long lineCount = input.strip().lines().count();</code></li>
+                  </ul>
                 </li>
-                <li><code>var</code> usable in lambda parameters</li>
-              </ul>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">3.</span>Removed Java EE / CORBA modules</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> the JDK was reduced so obsolete enterprise and remote-object modules could evolve outside the core platform.</li>
+                    <li><strong>Before Java 11:</strong> older JDK distributions included APIs that applications could use without declaring a separate dependency.</li>
+                    <li><strong>Rules:</strong> code that still needs these APIs must add a maintained external dependency and check its compatibility; do not assume every type present in an old JDK exists in a newer one.</li>
+                    <li><strong>Example:</strong> <code>javax.xml.bind.JAXBContext</code> requires an explicit JAXB dependency on modern JDKs.</li>
+                  </ul>
+                </li>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">4.</span><code>var</code> in lambda parameters</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> Java needed a consistent place for annotations and modifiers on inferred lambda parameters.</li>
+                    <li><strong>Before Java 11:</strong> lambda parameters could omit types or declare explicit types, but the inferred form could not use <code>var</code> with annotations.</li>
+                    <li><strong>Rules:</strong> use <code>var</code> for every parameter in that lambda or for none; do not mix inferred and explicit forms; the target functional interface still determines the parameter type.</li>
+                    <li><strong>Example:</strong> <code>names.forEach((var name) -&gt; System.out.println(name));</code></li>
+                  </ul>
+                </li>
+              </ol>
             </dd>
 
             <dt>Java 14–16 <span class="notes-version-meta">2020–2021</span></dt>
             <dd>
-              <ul class="notes-list">
-                <li>
-                  <strong>Records (preview → final in 16)</strong> —
-                  compact data classes: <code>record Point(int x, int y) {}</code>
+              <ol class="version-features">
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">1.</span>Records</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> Java needed a concise way to model transparent data carriers without manually writing fields, constructors, accessors, <code>equals</code>, <code>hashCode</code> and <code>toString</code>.</li>
+                    <li><strong>Before Java 16:</strong> developers wrote verbose final-field classes or used Lombok/code generation to create the same data-carrier methods.</li>
+                    <li><strong>Rules:</strong> record components are final; accessors are named <code>name()</code>, not <code>getName()</code>; records are shallowly immutable; a record cannot extend another class but can implement interfaces; validate components in a compact constructor when needed.</li>
+                    <li><strong>Example:</strong> <code>record Point(int x, int y) {} Point origin = new Point(0, 0);</code></li>
+                  </ul>
                 </li>
-                <li>
-                  <strong>Pattern matching for instanceof (16)</strong> —
-                  <code>if (obj instanceof String s)</code>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">2.</span>Pattern matching for <code>instanceof</code></h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> Java wanted to combine the type test and cast while reducing duplicated names and unsafe-looking code.</li>
+                    <li><strong>Before Java 16:</strong> code repeated the cast after the test: <code>if (obj instanceof String) { String text = (String) obj; use(text); }</code>.</li>
+                    <li><strong>Rules:</strong> the pattern variable is in scope only where the match is definitely true; boolean expressions using <code>&amp;&amp;</code> can extend the true scope, while unsafe <code>||</code> patterns are rejected; the runtime type must match the pattern.</li>
+                    <li><strong>Example:</strong> <code>if (obj instanceof String text &amp;&amp; !text.isBlank()) { System.out.println(text); }</code></li>
+                  </ul>
                 </li>
-                <li><strong>Text blocks (15)</strong> — multi-line strings with <code>"""</code></li>
-              </ul>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">3.</span>Text blocks</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> Java needed readable multi-line strings for SQL, JSON, HTML and other documents without a large number of escape sequences.</li>
+                    <li><strong>Before Java 15:</strong> code concatenated quoted lines and escaped every embedded quote and newline.</li>
+                    <li><strong>Rules:</strong> a text block still produces an ordinary <code>String</code>; incidental indentation is normalized; use the trailing-backslash escape to suppress a line break and the whitespace escape to preserve trailing space; it does not interpolate variables.</li>
+                    <li><strong>Example:</strong> <code>String json = """<br />{ "name": "Java" }<br />""";</code></li>
+                  </ul>
+                </li>
+              </ol>
             </dd>
 
             <dt>Java 17 <span class="notes-version-meta">2021 · LTS</span></dt>
             <dd>
-              <ul class="notes-list">
-                <li><strong>Records</strong> — standard feature (see above)</li>
-                <li>
-                  <strong>Sealed classes</strong> — control who subclasses you:
-                  <code>sealed class Shape permits Circle, Square</code>
+              <ol class="version-features">
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">1.</span>Records became standard</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> the record feature completed its preview cycle and was ready for production use as a supported language feature.</li>
+                    <li><strong>Before Java 17:</strong> teams on older JDKs used regular classes, code generation or preview flags for record syntax.</li>
+                    <li><strong>Rules:</strong> use records for transparent data, not for entities whose identity and mutable lifecycle need regular classes; remember that final references do not make nested objects deeply immutable.</li>
+                    <li><strong>Example:</strong> <code>record UserId(String value) {}</code> creates a value object with a generated accessor and value-based equality.</li>
+                  </ul>
+                  <div class="notes-videos">
+                    <h3 class="notes-subtitle">Reference video</h3>
+                    <ul class="notes-videos__list">
+                      <li>
+                        <a
+                          class="notes-videos__link"
+                          href="https://www.youtube.com/watch?v=pmVgs8wOk5o&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=105"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                          <span>Java record classes reference (YouTube)</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="code-card">
+                    <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java: record class with validation</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+                    <div class="code-card__body"><pre class="code-block"><code>import java.util.List;
+import java.util.Objects;
+
+record User(String id, String name, List&lt;String&gt; roles) {
+    public User {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("id must not be blank");
+        }
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("name must not be blank");
+        }
+        Objects.requireNonNull(roles, "roles");
+        roles = List.copyOf(roles);
+    }
+
+    public String displayName() {
+        return name + " (" + id + ")";
+    }
+}
+
+public class RecordDemo {
+    public static void main(String[] args) {
+        User user = new User("u-101", "Ada", List.of("admin", "author"));
+
+        System.out.println(user.id());
+        System.out.println(user.displayName());
+        System.out.println(user.roles());
+        System.out.println(user);
+    }
+}</code></pre></div>
+                  </div>
                 </li>
-                <li><strong>Pattern matching for instanceof</strong> — standard</li>
-              </ul>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">2.</span>Sealed classes</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> libraries needed a closed, compiler-visible hierarchy so exhaustive handling and domain constraints did not depend on convention alone.</li>
+                    <li><strong>Before Java 17:</strong> developers used package-private constructors, <code>final</code> classes, documentation or code review to limit subclasses.</li>
+                    <li><strong>Rules:</strong> list permitted direct subclasses with <code>permits</code> unless they are in the same compilation context; every direct subclass must be <code>final</code>, <code>sealed</code> or <code>non-sealed</code>; permitted types must satisfy package or module restrictions.</li>
+                    <li><strong>Sealed vs non-sealed:</strong> a <code>sealed</code> class restricts its direct subclasses to the types in <code>permits</code>. A <code>non-sealed</code> direct subclass reopens inheritance, so any accessible class can extend it. A <code>final</code> subclass closes inheritance completely.</li>
+                    <li><strong>Example:</strong> <code>sealed interface Result permits Success, Failure {} record Success(String value) implements Result {} final class Failure implements Result {}</code></li>
+                  </ul>
+                  <div class="notes-videos">
+                    <h3 class="notes-subtitle">Reference video</h3>
+                    <ul class="notes-videos__list">
+                      <li>
+                        <a
+                          class="notes-videos__link"
+                          href="https://www.youtube.com/watch?v=glvYULuaf-k&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=104"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                          <span>Java sealed classes reference (YouTube)</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="code-card">
+                    <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java: sealed and non-sealed classes</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+                    <div class="code-card__body"><pre class="code-block"><code>sealed class A extends Thread implements Cloneable permits B, C {
+}
+
+non-sealed class B extends A {
+}
+
+final class C extends A {
+}
+
+class D extends B {
+}
+
+public class Demo {
+    public static void main(String[] args) {
+    }
+}</code></pre></div>
+                  </div>
+                  <h5 class="notes-subtitle">Sealed versus non-sealed</h5>
+                  <table class="notes-table">
+                    <thead>
+                      <tr><th scope="col">Keyword</th><th scope="col">Inheritance rule</th><th scope="col">Use it when</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><code>sealed</code></td><td>Only the direct classes or interfaces listed in <code>permits</code> may extend or implement it.</td><td>You want the hierarchy controlled and visible to the compiler.</td></tr>
+                      <tr><td><code>non-sealed</code></td><td>It is an allowed direct child of a sealed type, but it reopens inheritance below that point.</td><td>One branch should allow extension by classes outside the permitted list.</td></tr>
+                      <tr><td><code>final</code></td><td>No class can extend it.</td><td>You want a leaf type with no further subclasses.</td></tr>
+                    </tbody>
+                  </table>
+                </li>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">3.</span>Pattern matching for <code>instanceof</code> became standard</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> production code could use the finalized form without preview compiler flags.</li>
+                    <li><strong>Before Java 17:</strong> the same type test required an explicit cast or a preview-enabled JDK during the preview period.</li>
+                    <li><strong>Rules:</strong> use the pattern variable only in its definite-match scope and keep complex boolean conditions readable; this feature does not make an unrelated object cast safe.</li>
+                    <li><strong>Example:</strong> <code>if (value instanceof Integer number) { System.out.println(number + 1); }</code></li>
+                  </ul>
+                </li>
+              </ol>
             </dd>
 
             <dt>Java 21 <span class="notes-version-meta">2023 · LTS</span></dt>
             <dd>
-              <ul class="notes-list">
-                <li>
-                  <strong>Virtual threads</strong> — lightweight threads for high
-                  concurrency (<code>Thread.ofVirtual()</code>)
+              <ol class="version-features">
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">1.</span>Virtual threads</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> server applications needed to handle many concurrent, mostly waiting tasks without allocating one heavyweight platform thread per request.</li>
+                    <li><strong>Before Java 21:</strong> applications used bounded platform-thread pools, asynchronous callbacks or reactive frameworks to avoid exhausting threads during blocking I/O.</li>
+                    <li><strong>Rules:</strong> use virtual threads for many independent tasks that block on I/O; do not expect them to make CPU work faster; do not pool virtual threads as if they were scarce platform threads; close the executor and avoid long-lived thread-local state.</li>
+                    <li><strong>Example:</strong> <code>try (var executor = Executors.newVirtualThreadPerTaskExecutor()) { executor.submit(() -&gt; fetchProfile()); }</code></li>
+                  </ul>
                 </li>
-                <li>
-                  <strong>Pattern matching for switch</strong> —
-                  <code>switch (x) { case String s -&gt; ... }</code>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">2.</span>Pattern matching for <code>switch</code></h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> type-based branching needed to be concise, exhaustive and safer than a chain of <code>instanceof</code> tests and casts.</li>
+                    <li><strong>Before Java 21:</strong> code used an <code>if/else</code> chain, explicit casts and a final fallback that the compiler could not verify as exhaustive.</li>
+                    <li><strong>Rules:</strong> switch expressions return values; sealed hierarchies can make a switch exhaustive; handle <code>null</code> deliberately; guard patterns with <code>when</code> only after the type pattern matches.</li>
+                    <li><strong>Example:</strong> <code>String label = switch (value) { case Integer number -&gt; "number " + number; case String text -&gt; text; case null -&gt; "missing"; };</code></li>
+                  </ul>
                 </li>
-                <li><strong>Record patterns</strong> — destructure records in switch</li>
-                <li><strong>Sequenced collections</strong> — first/last on lists/deques</li>
-              </ul>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">3.</span>Record patterns</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> nested record data needed to be matched and unpacked without repeated accessor calls and temporary variables.</li>
+                    <li><strong>Before Java 21:</strong> code tested the outer record, called its accessor and then separately unpacked each nested record.</li>
+                    <li><strong>Rules:</strong> the pattern must match the record shape; nested patterns can deconstruct nested records; a record pattern does not match <code>null</code> unless a separate <code>case null</code> exists.</li>
+                    <li><strong>Example:</strong> <code>if (point instanceof Point(int x, int y)) { System.out.println(x + y); }</code></li>
+                  </ul>
+                </li>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">4.</span>Sequenced collections</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> collection APIs needed consistent first, last and reversed operations across ordered lists, deques, sets and maps.</li>
+                    <li><strong>Before Java 21:</strong> code used <code>list.get(0)</code>, <code>list.get(list.size() - 1)</code>, deque-specific methods or copied and reversed collections.</li>
+                    <li><strong>Rules:</strong> the interface applies only to collections with a defined sequence; <code>reversed()</code> is a view, so understand its relationship to the original collection; do not assume every <code>Set</code> has a meaningful encounter order.</li>
+                    <li><strong>Example:</strong> <code>SequencedCollection&lt;String&gt; values = new ArrayList&lt;&gt;(List.of("A", "B")); String first = values.getFirst(); values.addLast("C");</code></li>
+                  </ul>
+                </li>
+              </ol>
             </dd>
 
             <dt>Java 22–24 <span class="notes-version-meta">2024–2025</span></dt>
             <dd>
-              <ul class="notes-list">
-                <li>More previews and refinements (string templates removed from roadmap)</li>
-                <li>Incremental improvements to pattern matching, foreign API, etc.</li>
-                <li>Use only if your project explicitly targets these versions</li>
-              </ul>
+              <ol class="version-features">
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">1.</span>Preview and refinement releases</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> Java uses short-lived preview releases to test language and library designs before committing to a permanent API.</li>
+                    <li><strong>Before these releases:</strong> developers used existing APIs, third-party libraries or earlier preview versions, and production builds generally avoided features that could still change.</li>
+                    <li><strong>Rules:</strong> preview features require the matching JDK and <code>--enable-preview</code>; preview syntax is not a long-term compatibility promise; verify the final release status before teaching or deploying it; do not use a preview feature merely because a tutorial mentions it.</li>
+                    <li><strong>Example:</strong> <code>javac --release 24 --enable-preview Demo.java</code> and <code>java --enable-preview Demo</code> are required for a preview feature targeting Java 24.</li>
+                  </ul>
+                </li>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">2.</span>Foreign Function and Memory API</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> the Foreign Function and Memory API gives Java a supported route to native memory and native calls instead of relying directly on JNI for every integration.</li>
+                    <li><strong>Before:</strong> teams wrote JNI declarations, native C/C++ glue and manual memory-lifetime code.</li>
+                    <li><strong>Rules:</strong> keep an arena or segment lifetime explicit and use only APIs supported by the target JDK; native memory must not outlive its arena.</li>
+                    <li><strong>Example:</strong> <code>try (Arena arena = Arena.ofConfined()) { MemorySegment memory = arena.allocate(64); }</code></li>
+                  </ul>
+                </li>
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">3.</span>String templates</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> the preview explored safer, readable interpolation of values into strings without scattering concatenation and formatting calls.</li>
+                    <li><strong>Before:</strong> developers used concatenation, <code>String.format</code> or text blocks with explicit formatting.</li>
+                    <li><strong>Rules:</strong> string templates were preview-only and later withdrawn from the roadmap; do not treat their syntax as a stable Java contract; choose concatenation, formatters or a supported library for production code.</li>
+                    <li><strong>Example:</strong> <code>String message = "Hello, " + name;</code> is the portable approach while no standardized template syntax is available.</li>
+                  </ul>
+                </li>
+              </ol>
             </dd>
 
             <dt>Java 25 <span class="notes-version-meta">2025 · LTS</span></dt>
             <dd>
-              <ul class="notes-list">
-                <li>Next long-term support baseline (companies migrate slowly from 17/21)</li>
-                <li>Check Oracle/OpenJDK release notes when your team upgrades</li>
-              </ul>
+              <ol class="version-features">
+                <li class="version-feature">
+                  <h4 class="version-feature__title"><span class="version-feature__number">1.</span>LTS baseline</h4>
+                  <ul class="version-feature__details">
+                    <li><strong>Why:</strong> a long-term-support release gives teams a supported platform target for production services, libraries, CI images and security updates.</li>
+                    <li><strong>Before Java 25:</strong> many teams standardized on Java 17 or 21 and upgraded only when support policy, framework compatibility and operational testing allowed it.</li>
+                    <li><strong>Rules:</strong> an LTS label does not make every application compatible automatically; compile with the intended <code>--release</code>, test dependencies and runtime images, and check deployment JDKs before using newer APIs.</li>
+                    <li><strong>Example:</strong> <code>javac --release 25 App.java</code> verifies the source against Java 25 APIs, while <code>java App</code> still requires a compatible runtime to execute it.</li>
+                    <li><strong>Migration practice:</strong> upgrade one LTS baseline at a time when risk matters, record removed or changed APIs, run tests and inspect framework support before changing the production runtime.</li>
+                  </ul>
+                </li>
+              </ol>
             </dd>
           </dl>
 

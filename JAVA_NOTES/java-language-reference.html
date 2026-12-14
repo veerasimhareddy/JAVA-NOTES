@@ -422,6 +422,24 @@
               Java User Input
             </a>
           </li>
+          <li>
+            <a href="#java-streams-api">
+              <span class="num">55</span>
+              Java Streams API
+            </a>
+          </li>
+          <li>
+            <a href="#java-build-tools">
+              <span class="num">56</span>
+              Java Build Tools and Project Structure
+            </a>
+          </li>
+          <li>
+            <a href="#hibernate-orm">
+              <span class="num">57</span>
+              Hibernate ORM
+            </a>
+          </li>
         </ol>
     </nav>
 
@@ -5093,6 +5111,1072 @@ public class ClosedInputDemo {
             <li>Do not trust console, browser or API input. Validate again at server-side and domain boundaries.</li>
             <li>Close resources you own, but do not close shared <code>System.in</code> from a helper method.</li>
           </ul>
+        </section>
+
+<section id="java-streams-api">
+          <h2>55. Java Streams API</h2>
+          <p class="lead">
+            The Stream API processes a sequence of values through a pipeline of
+            operations. A stream is not a collection and does not store data. It
+            reads values from a source such as a <code>List</code>, applies
+            transformations and produces a result or side effect. Streams make
+            data-processing steps explicit without requiring a mutable temporary
+            list for every step.
+          </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Reference video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=ak3BxYzSqsQ&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=100"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Java Streams API introduction (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="notes-callout notes-callout--analogy">
+            <h3>Real-life example: processing an order report</h3>
+            <p>
+              A report may select paid orders, extract customer names, sort the
+              names and calculate a total. A stream expresses those stages as a
+              readable pipeline. The original collection remains unchanged unless
+              the code deliberately performs a side effect on it.
+            </p>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java Streams API topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#streams-overview"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Why use Streams?</span><span class="pattern-index__desc">Benefits and a first pipeline</span></span></a></li>
+              <li><a class="pattern-index__link" href="#streams-rules"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Stream rules and reuse</span><span class="pattern-index__desc">Laziness, single-use streams and chaining</span></span></a></li>
+              <li><a class="pattern-index__link" href="#streams-operations"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Map, filter, reduce and sorted</span><span class="pattern-index__desc">The core stream operations</span></span></a></li>
+              <li><a class="pattern-index__link" href="#streams-parallel"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Parallel streams</span><span class="pattern-index__desc">Parallel processing and sorting</span></span></a></li>
+              <li><a class="pattern-index__link" href="#streams-interview"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Interview questions</span><span class="pattern-index__desc">Common Stream API questions and answers</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="streams-overview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Why use the Stream API?</h3>
+            <p>
+              Streams are useful when the task is a sequence of data operations:
+              select values, transform them, order them and produce a result.
+              They complement collections rather than replace them. Keep a
+              collection when you need storage, indexing or repeated access; use a
+              stream when you need one processing pipeline over a source.
+            </p>
+            <h4 class="notes-subtitle">Benefits of Streams</h4>
+            <ul class="notes-list">
+              <li><strong>Readable pipelines:</strong> express what should happen with operations such as <code>filter</code>, <code>map</code> and <code>sorted</code>.</li>
+              <li><strong>Less temporary state:</strong> combine transformations without manually creating and filling several intermediate lists.</li>
+              <li><strong>Lazy intermediate work:</strong> operations such as <code>filter</code> and <code>map</code> run when a terminal operation consumes the pipeline.</li>
+              <li><strong>Reusable operations:</strong> the same collection can be processed with different pipelines for different reports or use cases.</li>
+              <li><strong>Parallel option:</strong> independent, sufficiently large CPU-bound work can use <code>parallelStream()</code>, provided the operations are safe for parallel execution.</li>
+            </ul>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java: a first stream pipeline</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.List;
+
+record Order(String customer, int amount, boolean paid) {}
+
+public class StreamPipelineDemo {
+    public static void main(String[] args) {
+        List&lt;Order&gt; orders = List.of(
+                new Order("Ravi", 80, false),
+                new Order("Asha", 120, true),
+                new Order("Meera", 95, true));
+
+        List&lt;String&gt; paidCustomers = orders.stream()
+                .filter(Order::paid)
+                .map(Order::customer)
+                .sorted()
+                .toList();
+
+        int paidTotal = orders.stream()
+                .filter(Order::paid)
+                .mapToInt(Order::amount)
+                .sum();
+
+        System.out.println(paidCustomers); // [Asha, Meera]
+        System.out.println(paidTotal);     // 215
+    }
+}</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              The source is <code>orders</code>. The intermediate operations are
+              <code>filter</code>, <code>map</code> and <code>sorted</code>. The
+              terminal operation is <code>toList</code>; <code>sum</code> is the
+              terminal operation in the second pipeline.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="streams-rules">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Stream rules, reuse and chaining</h3>
+            <dl class="notes-defs">
+              <dt>A stream has a source, intermediate operations and a terminal operation</dt>
+              <dd>A source can be a collection, array, I/O method or stream builder. Intermediate operations return another stream and are usually lazy. A terminal operation such as <code>toList</code>, <code>count</code>, <code>forEach</code> or <code>reduce</code> starts consumption and produces a result or side effect.</dd>
+              <dt>Intermediate operations are lazy</dt>
+              <dd>Creating <code>source.stream().filter(...).map(...)</code> does not process every value immediately. The pipeline runs when a terminal operation is called. This lets the implementation combine stages and stop early for short-circuiting operations such as <code>findFirst</code>, <code>anyMatch</code> and <code>limit</code>.</dd>
+              <dt>A stream is single-use</dt>
+              <dd>After a terminal operation consumes a stream, do not run another operation on the same stream object. Reusing it usually throws <code>IllegalStateException</code>. Create a new stream from the source for another traversal.</dd>
+              <dt>Avoid unsafe side effects</dt>
+              <dd>Prefer transformations that return values instead of changing shared variables or the source collection. Side effects make sequential pipelines harder to reason about and can become race conditions in parallel pipelines.</dd>
+              <dt>Stream chaining</dt>
+              <dd>Chaining means connecting operations so each intermediate result becomes the input to the next operation: <code>source.stream().filter(...).map(...).sorted().toList()</code>. The chain is one pipeline, not a set of eagerly created collections.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java: streams cannot be reused</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.List;
+import java.util.stream.Stream;
+
+public class StreamReuseDemo {
+    public static void main(String[] args) {
+        List&lt;String&gt; names = List.of("Asha", "Ravi", "Meera");
+        Stream&lt;String&gt; upperNames = names.stream()
+                .map(String::toUpperCase);
+
+        long count = upperNames.count(); // terminal operation
+        System.out.println(count);       // 3
+
+        // upperNames.toList();
+        // IllegalStateException: stream has already been operated upon
+
+        List&lt;String&gt; namesAgain = names.stream()
+                .map(String::toUpperCase)
+                .toList();
+        System.out.println(namesAgain);  // create a new stream instead
+    }
+}</code></pre></div>
+            </div>
+            <p>
+              A stream may also be closed by an owning resource such as
+              <code>Files.lines</code>. Use try-with-resources for file-backed
+              streams so the file handle is released after the terminal operation.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="streams-operations">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Map, filter, reduce and sorted</h3>
+            <div class="notes-videos">
+              <h4 class="notes-subtitle">Reference video</h4>
+              <ul class="notes-videos__list">
+                <li>
+                  <a
+                    class="notes-videos__link"
+                    href="https://www.youtube.com/watch?v=FH-FmcjEKnc&amp;list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5&amp;index=101"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                    <span>Map, filter, reduce and sorted in Java (YouTube)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <table class="notes-table">
+              <thead>
+                <tr><th scope="col">Operation</th><th scope="col">Purpose</th><th scope="col">Typical result</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>filter</code></td><td>Keep values that match a predicate.</td><td>A smaller stream of the same type.</td></tr>
+                <tr><td><code>map</code></td><td>Transform each value into another value.</td><td>A stream whose element type may change.</td></tr>
+                <tr><td><code>reduce</code></td><td>Combine values into one result using an accumulator.</td><td>A number, object or other single value.</td></tr>
+                <tr><td><code>sorted</code></td><td>Order stream values with natural or custom ordering.</td><td>A stream in sorted encounter order.</td></tr>
+              </tbody>
+            </table>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java: map, filter, reduce and sorted</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.List;
+
+public class StreamOperationsDemo {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; amounts = List.of(40, -5, 20, 10);
+
+        List&lt;Integer&gt; doubledPositiveAmounts = amounts.stream()
+                .filter(amount -&gt; amount &gt; 0)       // keep
+                .map(amount -&gt; amount * 2)          // transform
+                .sorted()                           // order
+                .toList();                          // finish
+
+        int total = amounts.stream()
+                .filter(amount -&gt; amount &gt; 0)
+                .reduce(0, Integer::sum);            // combine
+
+        System.out.println(doubledPositiveAmounts); // [20, 40, 80]
+        System.out.println(total);                  // 70
+    }
+}</code></pre></div>
+            </div>
+            <dl class="notes-defs">
+              <dt><code>filter</code> does not change the element type</dt>
+              <dd>A predicate returns <code>true</code> for values that should continue. It can remove values from the pipeline, but it does not transform the values that remain.</dd>
+              <dt><code>map</code> can change the element type</dt>
+              <dd><code>map(Order::customer)</code> converts a <code>Stream&lt;Order&gt;</code> into a <code>Stream&lt;String&gt;</code>. Use <code>mapToInt</code>, <code>mapToLong</code> or <code>mapToDouble</code> when the next operation is numeric.</dd>
+              <dt><code>reduce</code> needs a safe accumulator</dt>
+              <dd>The accumulator combines two values. For parallel reduction it should be associative and free from order-dependent shared state. Prefer specialized operations such as <code>sum</code> for primitive numeric totals when they express the intent clearly.</dd>
+              <dt><code>sorted</code> is stateful</dt>
+              <dd>Sorting must see the relevant values before it can emit the final order, so it may need buffering. Use <code>sorted()</code> for natural order or <code>sorted(comparator)</code> for a custom order.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="streams-parallel">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Parallel streams and sorting</h3>
+            <p>
+              A parallel stream divides eligible work across threads, usually
+              through the common <code>ForkJoinPool</code>. It can help with large,
+              independent and CPU-bound operations. It is not automatically faster:
+              splitting, coordination and combining results add overhead.
+            </p>
+            <table class="notes-table">
+              <thead>
+                <tr><th scope="col">Prefer sequential streams when</th><th scope="col">Consider parallel streams when</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>The collection is small or the operation is cheap.</td><td>The data set is large enough to amortize scheduling overhead.</td></tr>
+                <tr><td>The operation performs blocking I/O or depends on shared mutable state.</td><td>The operation is independent, CPU-bound and safe to run concurrently.</td></tr>
+                <tr><td>Readable, predictable encounter order matters more than throughput.</td><td>The workload has enough independent work and has been measured in the target environment.</td></tr>
+              </tbody>
+            </table>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java: parallel stream with sorted</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>import java.util.List;
+
+public class ParallelStreamDemo {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; values = List.of(9, 2, 7, 1, 5);
+
+        List&lt;Integer&gt; sorted = values.parallelStream()
+                .sorted()
+                .toList();
+
+        int total = values.parallelStream()
+                .mapToInt(Integer::intValue)
+                .sum();
+
+        System.out.println(sorted); // [1, 2, 5, 7, 9]
+        System.out.println(total);  // 24
+    }
+}</code></pre></div>
+            </div>
+            <p>
+              Yes, <code>parallelStream().sorted()</code> is valid. The stream
+              sorts the values before <code>toList()</code> collects them. Sorting
+              is a stateful operation, so parallel execution still needs to gather
+              and coordinate values; for small lists, a sequential
+              <code>stream().sorted()</code> is usually simpler and may be faster.
+              <code>List.sort(comparator)</code> is different: it sorts a mutable
+              list directly and is not called on a stream. For an ordered parallel
+              stream, use <code>forEachOrdered</code> when output order matters;
+              ordinary <code>forEach</code> may print values in any order.
+            </p>
+            <div class="notes-callout notes-callout--warning">
+              <h3>Do not use shared mutable accumulators</h3>
+              <p>
+                Avoid code such as <code>parallelStream().forEach(value -&gt;
+                total.add(value))</code> when <code>total</code> is a normal
+                mutable collection or variable. Use a reduction such as
+                <code>sum</code>, <code>reduce</code> or a collector designed for
+                parallel use, and benchmark before choosing parallel execution.
+              </p>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="streams-interview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Stream API interview questions</h3>
+            <dl class="notes-defs">
+              <dt>What is the difference between a collection and a stream?</dt>
+              <dd>A collection stores values and can usually be traversed repeatedly. A stream is a one-use view for processing values from a source through a pipeline; it does not store the source data.</dd>
+              <dt>Why are stream intermediate operations lazy?</dt>
+              <dd>Laziness delays work until a terminal operation is called. It lets the implementation fuse stages, avoid work for values filtered out early and stop when a short-circuiting operation has enough information.</dd>
+              <dt>Can a stream be used multiple times?</dt>
+              <dd>No. After a terminal operation, the stream is consumed. Calling another operation on the same stream usually throws <code>IllegalStateException</code>. Create a new stream from the original collection or source.</dd>
+              <dt>What is stream chaining?</dt>
+              <dd>Stream chaining connects a source, intermediate operations and a terminal operation into one pipeline, for example <code>values.stream().filter(...).map(...).sorted().toList()</code>.</dd>
+              <dt>What is the difference between <code>map</code> and <code>filter</code>?</dt>
+              <dd><code>filter</code> keeps or removes values based on a predicate. <code>map</code> transforms every value and can change the stream's element type.</dd>
+              <dt>What does <code>reduce</code> do?</dt>
+              <dd><code>reduce</code> combines stream values into one result using an identity and accumulator, or returns an Optional when no identity is supplied. The accumulator should be associative for reliable parallel reduction.</dd>
+              <dt>Can you sort a parallel stream?</dt>
+              <dd>Yes. Use <code>parallelStream().sorted()</code> or <code>sorted(comparator)</code>. Sorting requires coordination, so it may reduce the benefit of parallelism. Use a sequential stream unless measurement shows that parallel sorting helps.</dd>
+              <dt>Does <code>parallelStream().forEach</code> preserve order?</dt>
+              <dd>Not necessarily. Use <code>forEachOrdered</code> when encounter order must be observed, but remember that enforcing order can reduce parallel performance.</dd>
+            </dl>
+          </article>
+        </section>
+
+<section id="java-build-tools">
+          <h2>56. Java Build Tools and Project Structure</h2>
+          <p class="lead">
+            A Java project needs more than source files. A build tool resolves
+            dependencies, compiles the correct source level, runs tests, packages
+            artifacts and makes the same build repeatable on a developer laptop
+            and in CI. A predictable project structure also tells the team where
+            production code, tests, resources and environment-specific values
+            belong.
+          </p>
+
+          <div class="notes-callout notes-callout--analogy">
+            <h3>Real-life example: a shipping box</h3>
+            <p>
+              The project folder is the warehouse, <code>pom.xml</code> is the
+              packing list, <code>src/main/java</code> contains the application,
+              <code>src/main/resources</code> contains non-code files and
+              <code>src/test</code> contains inspection checks. Maven packs the
+              result into a repeatable artifact. Local secrets stay outside the
+              committed source, just as a shipping label should not contain a
+              private key.
+            </p>
+          </div>
+
+          <nav class="pattern-index" aria-label="Java build tools and project structure topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#build-overview"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Build tools overview</span><span class="pattern-index__desc">What Maven and Gradle automate</span></span></a></li>
+              <li><a class="pattern-index__link" href="#build-maven"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Maven and pom.xml</span><span class="pattern-index__desc">Coordinates, dependencies, lifecycle and plugins</span></span></a></li>
+              <li><a class="pattern-index__link" href="#build-layout"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">Standard Java project structure</span><span class="pattern-index__desc">Source, test, package and target directories</span></span></a></li>
+              <li><a class="pattern-index__link" href="#build-configuration"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Configuration and environment values</span><span class="pattern-index__desc">Local, test, CI and production settings</span></span></a></li>
+              <li><a class="pattern-index__link" href="#build-resources"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Resources and classpath files</span><span class="pattern-index__desc">Properties, YAML, test resources and safe loading</span></span></a></li>
+              <li><a class="pattern-index__link" href="#build-testing-ci"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Testing, packaging and CI</span><span class="pattern-index__desc">Repeatable commands and build artifacts</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="build-overview">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Build tools overview</h3>
+            <p>
+              A build tool turns project instructions into a build graph. It
+              resolves libraries and their transitive dependencies, compiles Java,
+              runs unit and integration tests, copies resources, creates a JAR or
+              WAR and can publish reports. Maven uses an XML project model and a
+              convention-based lifecycle. Gradle uses a programmable build model,
+              commonly written with Groovy or Kotlin DSL.
+            </p>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Need</th><th scope="col">Maven</th><th scope="col">Gradle</th></tr></thead>
+              <tbody>
+                <tr><td>Project file</td><td><code>pom.xml</code></td><td><code>build.gradle</code> or <code>build.gradle.kts</code></td></tr>
+                <tr><td>Dependency resolution</td><td>Coordinates from repositories such as Maven Central</td><td>Coordinates from repositories such as Maven Central</td></tr>
+                <tr><td>Compile and test</td><td><code>mvn test</code></td><td><code>./gradlew test</code></td></tr>
+                <tr><td>Package</td><td><code>mvn package</code></td><td><code>./gradlew build</code></td></tr>
+                <tr><td>Best practice</td><td>Use the Maven Wrapper when the project commits it.</td><td>Use the Gradle Wrapper instead of relying on a globally installed Gradle.</td></tr>
+              </tbody>
+            </table>
+            <p class="notes-hint">
+              Use one build tool as the source of truth for a project. Do not
+              compile production code with a collection of manual IDE settings
+              that CI cannot reproduce.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="build-maven">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Maven and <code>pom.xml</code></h3>
+            <dl class="notes-defs">
+              <dt>Project coordinates</dt>
+              <dd><code>groupId</code> identifies an organization or namespace, <code>artifactId</code> identifies the application or library, and <code>version</code> identifies the published revision. Together they identify a Maven artifact.</dd>
+              <dt>Dependencies</dt>
+              <dd>A dependency declares a library needed by the project. Maven downloads it from configured repositories and resolves its transitive dependencies. Use dependency management or a BOM to keep related library versions compatible.</dd>
+              <dt>Lifecycle phases</dt>
+              <dd>Common phases include <code>validate</code>, <code>compile</code>, <code>test</code>, <code>package</code>, <code>verify</code>, <code>install</code> and <code>deploy</code>. A later phase runs the earlier phases first.</dd>
+              <dt>Scopes and plugins</dt>
+              <dd>Use scopes such as <code>test</code> for test-only libraries and <code>runtime</code> when compilation does not need the dependency. Plugins implement compilation, testing, packaging, code generation and reporting.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">pom.xml</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>&lt;project&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+  &lt;groupId&gt;com.example&lt;/groupId&gt;
+  &lt;artifactId&gt;student-service&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0&lt;/version&gt;
+
+  &lt;properties&gt;
+    &lt;maven.compiler.release&gt;21&lt;/maven.compiler.release&gt;
+  &lt;/properties&gt;
+
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+      &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+      &lt;version&gt;VERSION_FROM_PROJECT_BOM&lt;/version&gt;
+      &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+&lt;/project&gt;</code></pre></div>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Maven commands</span><span class="code-card__compare-label">Typical workflow</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>./mvnw clean test       # remove old output and run tests
+./mvnw package          # create a JAR or WAR in target/
+./mvnw verify           # run verification plugins
+./mvnw dependency:tree  # inspect resolved dependencies</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              Commit <code>mvnw</code>, <code>mvnw.cmd</code> and the Maven Wrapper
+              directory when using Maven Wrapper. Developers and CI then use the
+              project-selected Maven version instead of an untracked global version.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="build-layout">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> Standard Java project structure</h3>
+            <p>
+              Maven's standard layout separates production code, tests and
+              non-code resources. The package declaration maps to folders below
+              the source root. For example, a class in package
+              <code>com.example.student</code> belongs under
+              <code>com/example/student/</code>.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Maven project tree</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>student-service/
+├── pom.xml
+├── mvnw
+├── mvnw.cmd
+├── .mvn/
+├── src/
+│   ├── main/
+│   │   ├── java/com/example/student/
+│   │   │   ├── StudentApplication.java
+│   │   │   └── StudentService.java
+│   │   └── resources/
+│   │       ├── application.properties
+│   │       └── messages.properties
+│   └── test/
+│       ├── java/com/example/student/
+│       │   └── StudentServiceTest.java
+│       └── resources/
+│           └── application-test.properties
+└── target/                 # generated; do not commit</code></pre></div>
+            </div>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Path</th><th scope="col">Purpose</th><th scope="col">Commit it?</th></tr></thead>
+              <tbody>
+                <tr><td><code>src/main/java</code></td><td>Production Java source and package folders.</td><td>Yes.</td></tr>
+                <tr><td><code>src/main/resources</code></td><td>Classpath resources such as properties, YAML, templates and SQL files.</td><td>Safe defaults yes; secrets no.</td></tr>
+                <tr><td><code>src/test/java</code></td><td>Unit and integration test source.</td><td>Yes.</td></tr>
+                <tr><td><code>src/test/resources</code></td><td>Fixtures and test-only configuration.</td><td>Yes if it contains no real secrets.</td></tr>
+                <tr><td><code>target</code></td><td>Compiled classes, reports and packaged artifacts.</td><td>No; add it to <code>.gitignore</code>.</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="pattern-section" id="build-configuration">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Configuration and environment values</h3>
+            <p>
+              Keep configuration at the process boundary. Code should receive
+              typed settings rather than calling <code>System.getenv</code> in
+              every service. Local, test, CI and production values can differ,
+              but the names and validation rules should stay consistent.
+            </p>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Value source</th><th scope="col">Typical use</th><th scope="col">Where to define it locally</th></tr></thead>
+              <tbody>
+                <tr><td>Environment variable</td><td>Database URLs, credentials, ports and deployment mode.</td><td>Shell, IDE run configuration, Docker or a secret manager.</td></tr>
+                <tr><td>JVM system property</td><td>One-launch switches and test or JVM options.</td><td><code>-Dname=value</code> in VM options.</td></tr>
+                <tr><td>Application properties/YAML</td><td>Safe defaults and grouped application configuration.</td><td><code>src/main/resources</code> or an external config location.</td></tr>
+                <tr><td>Test configuration</td><td>Fake endpoints, in-memory databases and test feature flags.</td><td><code>src/test/resources</code> or test-specific environment values.</td></tr>
+              </tbody>
+            </table>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Local development</span><span class="code-card__compare-label">Safe template</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code># .env.example — commit names and fake values only
+APP_ENV=dev
+DB_URL=jdbc:postgresql://localhost:5432/student
+DB_USER=student_app
+DB_PASSWORD=replace-me-locally
+
+# Linux/macOS: export actual values before running
+export APP_ENV=dev
+export DB_URL="jdbc:postgresql://localhost:5432/student"
+./mvnw test</code></pre></div>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Java</span><span class="code-card__compare-label">Read required values once</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>record DatabaseConfig(String url, String user, String password) {
+    static DatabaseConfig fromEnvironment() {
+        return new DatabaseConfig(
+                required("DB_URL"),
+                required("DB_USER"),
+                required("DB_PASSWORD"));
+    }
+
+    private static String required(String name) {
+        String value = System.getenv(name);
+        if (value == null || value.isBlank()) {
+            throw new IllegalStateException("Missing " + name);
+        }
+        return value;
+    }
+}</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              Do not commit real <code>.env</code> files, passwords or private
+              keys. Keep <code>.env.example</code> safe, add local secret files to
+              <code>.gitignore</code>, and validate required settings during startup.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="build-resources">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Resources and classpath files</h3>
+            <dl class="notes-defs">
+              <dt><code>src/main/resources</code></dt>
+              <dd>Files placed here are copied to the application's runtime classpath. Use it for safe defaults, logging configuration, SQL scripts, templates, translations and framework configuration.</dd>
+              <dt><code>src/test/resources</code></dt>
+              <dd>Test resources are available to test code but are not part of the production artifact. Use it for fixtures and test-specific properties, never for production credentials.</dd>
+              <dt>Classpath loading</dt>
+              <dd>Use the class loader or framework resource APIs for packaged resources. Do not assume a resource is a writable file or that the working directory is the project root after packaging.</dd>
+              <dt>Environment versus resources</dt>
+              <dd>Resources are good for committed defaults. Environment variables, external files or secret managers are better for values that change per machine or contain sensitive data.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Load a classpath resource</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>try (InputStream input = StudentApplication.class
+        .getResourceAsStream("/messages.properties")) {
+    if (input == null) {
+        throw new IllegalStateException("messages.properties is missing");
+    }
+    Properties messages = new Properties();
+    messages.load(input);
+}</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="build-testing-ci">
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Testing, packaging and CI</h3>
+            <p>
+              Tests belong in the same build that packages the application. A
+              clean CI build should check out the repository, use the project
+              wrapper, resolve dependencies, run tests and publish an artifact
+              without relying on a developer's IDE state.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">CI workflow</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>./mvnw -B clean verify
+# publish target/student-service-1.0.0.jar
+# deploy only after tests, scans and approval pass</code></pre></div>
+            </div>
+            <ul class="notes-list">
+              <li>Keep generated output such as <code>target/</code> out of version control.</li>
+              <li>Use the Maven or Gradle wrapper so local and CI tool versions match.</li>
+              <li>Separate unit tests, integration tests and end-to-end tests so failures are diagnosable.</li>
+              <li>Use profiles or explicit test configuration for local and CI differences, not hard-coded paths.</li>
+              <li>Keep dependency versions managed and review dependency updates for security and compatibility.</li>
+            </ul>
+            <h4 class="notes-subtitle">Build and project-structure interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Why use <code>src/main/resources</code> instead of a relative file path?</dt>
+              <dd>Classpath resources work when the application runs from an IDE, a JAR or a container. A relative filesystem path depends on the process working directory and may break after packaging.</dd>
+              <dt>Q. What is <code>pom.xml</code>?</dt>
+              <dd>It is Maven's project object model. It declares coordinates, dependencies, properties, plugins, repositories and build behavior.</dd>
+              <dt>Q. Where should local environment values be added?</dt>
+              <dd>Use the shell, IDE run configuration, Docker Compose or a local secret mechanism. Commit only safe examples and defaults; inject real values at process startup.</dd>
+              <dt>Q. Why should CI use a clean build?</dt>
+              <dd>A clean build removes stale generated output and verifies that the repository contains everything needed to compile, test and package the application.</dd>
+            </dl>
+          </article>
+        </section>
+
+<section id="hibernate-orm">
+          <h2>57. Hibernate ORM</h2>
+          <p class="lead">
+            Hibernate ORM maps Java objects to relational database rows and turns
+            object operations into SQL. It manages persistence contexts, entity
+            state, relationships, fetching and dirty checking. Hibernate can be
+            used directly, or through JPA and Spring Data JPA in a Spring Boot
+            application.
+          </p>
+
+          <div class="notes-videos">
+            <h3 class="notes-subtitle">Reference video</h3>
+            <ul class="notes-videos__list">
+              <li>
+                <a
+                  class="notes-videos__link"
+                  href="https://www.youtube.com/watch?v=qF20cAHKrXA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="notes-videos__icon" aria-hidden="true">▶</span>
+                  <span>Hibernate ORM reference (YouTube)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="notes-callout notes-callout--analogy">
+            <h3>Real-life example: a student register</h3>
+            <p>
+              Java code works with a <code>Student</code> object, while the
+              database stores a row in a <code>students</code> table. Hibernate
+              keeps the object and row synchronized, translates queries and
+              tracks changes inside a transaction. The database remains the
+              source of durable state; the entity is not a second database.
+            </p>
+          </div>
+
+          <nav class="pattern-index" aria-label="Hibernate ORM topics">
+            <h3 class="pattern-index__heading">Jump to a topic</h3>
+            <ol class="pattern-index__list">
+              <li><a class="pattern-index__link" href="#hibernate-basics"><span class="pattern-letter">1.</span><span class="pattern-index__body"><span class="pattern-index__name">Hibernate and JPA basics</span><span class="pattern-index__desc">ORM, setup, SessionFactory, Session and transactions</span></span></a></li>
+              <li><a class="pattern-index__link" href="#hibernate-entity-mapping"><span class="pattern-letter">2.</span><span class="pattern-index__body"><span class="pattern-index__name">Entity mapping</span><span class="pattern-index__desc">Map classes, identifiers, columns and embedded values</span></span></a></li>
+              <li><a class="pattern-index__link" href="#hibernate-crud"><span class="pattern-letter">3.</span><span class="pattern-index__body"><span class="pattern-index__name">CRUD operations</span><span class="pattern-index__desc">Persist, find, merge, remove, get and load</span></span></a></li>
+              <li><a class="pattern-index__link" href="#hibernate-lifecycle"><span class="pattern-letter">4.</span><span class="pattern-index__body"><span class="pattern-index__name">Entity lifecycle</span><span class="pattern-index__desc">Transient, persistent, detached, removed and dirty checking</span></span></a></li>
+              <li><a class="pattern-index__link" href="#hibernate-relationships"><span class="pattern-letter">5.</span><span class="pattern-index__body"><span class="pattern-index__name">Relationships</span><span class="pattern-index__desc">One-to-one, one-to-many, many-to-one and many-to-many</span></span></a></li>
+              <li><a class="pattern-index__link" href="#hibernate-fetching"><span class="pattern-letter">6.</span><span class="pattern-index__body"><span class="pattern-index__name">Fetching strategies</span><span class="pattern-index__desc">Lazy, eager, LazyInitializationException and N+1</span></span></a></li>
+              <li><a class="pattern-index__link" href="#hibernate-querying"><span class="pattern-letter">7.</span><span class="pattern-index__body"><span class="pattern-index__name">Querying</span><span class="pattern-index__desc">JPQL, HQL, Criteria, SQL, pagination and projections</span></span></a></li>
+              <li><a class="pattern-index__link" href="#hibernate-caching"><span class="pattern-letter">8.</span><span class="pattern-index__body"><span class="pattern-index__name">Caching</span><span class="pattern-index__desc">First-level, second-level and query caches</span></span></a></li>
+              <li><a class="pattern-index__link" href="#hibernate-transactions"><span class="pattern-letter">9.</span><span class="pattern-index__body"><span class="pattern-index__name">Transactions and concurrency</span><span class="pattern-index__desc">ACID, isolation and optimistic or pessimistic locking</span></span></a></li>
+              <li><a class="pattern-index__link" href="#hibernate-performance"><span class="pattern-letter">10.</span><span class="pattern-index__body"><span class="pattern-index__name">Performance tuning</span><span class="pattern-index__desc">Batching, SQL logging, indexes and object graphs</span></span></a></li>
+              <li><a class="pattern-index__link" href="#hibernate-inheritance"><span class="pattern-letter">11.</span><span class="pattern-index__body"><span class="pattern-index__name">Inheritance mapping</span><span class="pattern-index__desc">SINGLE_TABLE, JOINED and TABLE_PER_CLASS</span></span></a></li>
+              <li><a class="pattern-index__link" href="#hibernate-spring-boot"><span class="pattern-letter">12.</span><span class="pattern-index__body"><span class="pattern-index__name">Hibernate with Spring Boot</span><span class="pattern-index__desc">Spring Data JPA, repositories, properties and migrations</span></span></a></li>
+            </ol>
+          </nav>
+
+          <article class="pattern-section" id="hibernate-basics">
+            <h3 class="pattern-section__title"><span class="pattern-letter">1.</span> Hibernate and JPA basics</h3>
+            <dl class="notes-defs">
+              <dt>What ORM means</dt>
+              <dd>Object-relational mapping connects object types, fields and relationships to tables, columns and foreign keys. ORM removes repetitive row-to-object mapping but does not remove SQL, indexes, transactions or database design.</dd>
+              <dt>JPA versus Hibernate</dt>
+              <dd>JPA, now Jakarta Persistence, is a specification that defines annotations and APIs such as <code>@Entity</code>, <code>EntityManager</code> and <code>@OneToMany</code>. Hibernate is the most widely used implementation of that specification and also exposes native features beyond standard JPA.</dd>
+              <dt>Setup choices</dt>
+              <dd>A standalone application can configure Hibernate with <code>hibernate.cfg.xml</code> or JPA with <code>persistence.xml</code>. Spring Boot usually uses <code>application.properties</code> or YAML and auto-configures the <code>EntityManagerFactory</code> and transaction manager from the JPA starter.</dd>
+              <dt>Core objects</dt>
+              <dd><code>SessionFactory</code> is an expensive, thread-safe factory normally created once. A <code>Session</code> is a short-lived unit of work and is not thread-safe. A transaction groups reads and writes so the database can commit or roll them back atomically.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Spring Boot setup</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code># Dependencies: spring-boot-starter-data-jpa + the JDBC driver
+spring.datasource.url=jdbc:postgresql://localhost:5432/school
+spring.datasource.username=school_app
+spring.datasource.password=${DB_PASSWORD}
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=false
+
+# A standalone Hibernate setup creates one SessionFactory, then:
+try (Session session = sessionFactory.openSession()) {
+    Transaction transaction = session.beginTransaction();
+    // persist or query entities here
+    transaction.commit();
+}</code></pre></div>
+            </div>
+            <h4 class="notes-subtitle">Hibernate basics interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Is Hibernate a database?</dt>
+              <dd>No. Hibernate is an ORM library. It uses a relational database through JDBC and generates or executes SQL.</dd>
+              <dt>Q. Should you create a SessionFactory for every request?</dt>
+              <dd>No. Build the factory once and create short-lived sessions or let Spring manage the persistence context and transaction boundaries.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="hibernate-entity-mapping">
+            <h3 class="pattern-section__title"><span class="pattern-letter">2.</span> Entity mapping</h3>
+            <p>
+              An entity is a Java class whose instances Hibernate can manage. The
+              class needs an identifier and a persistence-friendly constructor.
+              Keep persistence annotations close to the model or use XML mapping
+              when the domain classes must remain framework-independent.
+            </p>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Annotation</th><th scope="col">Purpose</th><th scope="col">Important rule</th></tr></thead>
+              <tbody>
+                <tr><td><code>@Entity</code> / <code>@Table</code></td><td>Marks a persistent class and optionally chooses its table name.</td><td>Use a stable table name rather than relying on naming defaults.</td></tr>
+                <tr><td><code>@Id</code> / <code>@GeneratedValue</code></td><td>Defines the primary key and its generation strategy.</td><td>IDENTITY uses database identity, SEQUENCE uses a sequence, and AUTO delegates the choice to the provider.</td></tr>
+                <tr><td><code>@Column</code></td><td>Maps a field and constraints such as nullable, length or unique.</td><td>Database constraints are still needed; annotations do not replace migrations.</td></tr>
+                <tr><td><code>@Transient</code></td><td>Excludes a field from persistence.</td><td>The value is not stored and must be recomputed or supplied elsewhere.</td></tr>
+                <tr><td><code>@Enumerated</code> / <code>@Temporal</code></td><td>Maps enums and legacy <code>Date</code>/<code>Calendar</code> values.</td><td>Prefer <code>EnumType.STRING</code> and <code>java.time</code> types for new code.</td></tr>
+                <tr><td><code>@Embedded</code> / <code>@Embeddable</code></td><td>Stores value-object fields in the owning table.</td><td>An embedded value has no independent identity or table.</td></tr>
+              </tbody>
+            </table>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Jakarta Persistence</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>@Entity
+@Table(name = "students")
+public class Student {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 120)
+    private String name;
+
+    @Enumerated(EnumType.STRING)
+    private StudentStatus status;
+
+    protected Student() { } // required by JPA
+
+    public Student(String name, StudentStatus status) {
+        this.name = name;
+        this.status = status;
+    }
+}
+
+enum StudentStatus { ACTIVE, GRADUATED }</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              Use <code>IDENTITY</code> when the database generates an identity
+              value, <code>SEQUENCE</code> when the database supports sequences,
+              and <code>AUTO</code> when the provider should choose. For an
+              existing schema, match the mapping to the actual database rather
+              than asking Hibernate to guess.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="hibernate-crud">
+            <h3 class="pattern-section__title"><span class="pattern-letter">3.</span> CRUD operations</h3>
+            <dl class="notes-defs">
+              <dt><code>persist</code> and save</dt>
+              <dd><code>EntityManager.persist(entity)</code> makes a new entity managed. Hibernate inserts it when the persistence context flushes, normally at transaction commit. Spring Data's <code>save</code> chooses persist or merge based on entity state and identifier handling.</dd>
+              <dt><code>find</code>, <code>get</code> and <code>load</code></dt>
+              <dd>JPA <code>find</code> returns null when no row exists and usually hits the database immediately. Hibernate's <code>Session.get</code> has similar immediate lookup behavior. Hibernate's legacy <code>load</code> may return a proxy and defer the missing-row failure until the proxy is accessed; prefer <code>find</code> or <code>getReference</code> when you need a deliberate JPA API.</dd>
+              <dt><code>merge</code></dt>
+              <dd><code>merge</code> copies detached state into a managed instance and returns that managed instance. The object passed to <code>merge</code> does not become managed, so use the returned value if later changes must be tracked.</dd>
+              <dt><code>remove</code></dt>
+              <dd><code>remove</code> marks a managed entity for deletion. Delete within a transaction and understand cascade and orphan-removal rules before removing an object graph.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">EntityManager CRUD</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>EntityTransaction tx = entityManager.getTransaction();
+try {
+    tx.begin();
+
+    Student student = new Student("Asha", StudentStatus.ACTIVE);
+    entityManager.persist(student);       // create
+
+    Student managed = entityManager.find(Student.class, id); // read
+    managed.setName("Asha Rao");          // update at flush
+
+    Student detached = entityManager.merge(managed);          // reattach copy
+    entityManager.remove(detached);       // delete
+
+    tx.commit();
+} catch (RuntimeException error) {
+    if (tx.isActive()) tx.rollback();
+    throw error;
+}</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="hibernate-lifecycle">
+            <h3 class="pattern-section__title"><span class="pattern-letter">4.</span> Entity lifecycle and dirty checking</h3>
+            <table class="notes-table">
+              <thead><tr><th scope="col">State</th><th scope="col">Meaning</th><th scope="col">Typical transition</th></tr></thead>
+              <tbody>
+                <tr><td>Transient</td><td>A new Java object that is not known to the persistence context.</td><td><code>persist</code> makes it managed.</td></tr>
+                <tr><td>Persistent / managed</td><td>The current persistence context tracks the object and its changes.</td><td>Load it in a session or call <code>persist</code>.</td></tr>
+                <tr><td>Detached</td><td>The object has an identity but is no longer tracked by the current context.</td><td>Close the session or call <code>detach</code>; use <code>merge</code> to copy it back.</td></tr>
+                <tr><td>Removed</td><td>The managed object is scheduled for deletion.</td><td>Call <code>remove</code>; commit flushes the delete.</td></tr>
+              </tbody>
+            </table>
+            <p>
+              Dirty checking means Hibernate compares managed state with its
+              persistence snapshot during flush. If a managed student's name
+              changes inside a transaction, you usually do not call an explicit
+              update method. Hibernate generates an <code>UPDATE</code> when the
+              transaction flushes. Dirty checking applies to managed entities,
+              not arbitrary detached objects.
+            </p>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Dirty checking</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>@Transactional
+public void renameStudent(Long id, String newName) {
+    Student student = entityManager.find(Student.class, id); // managed
+    student.setName(newName);
+    // No update(student) call is required.
+    // Flush detects the change and sends SQL UPDATE before commit.
+}</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="hibernate-relationships">
+            <h3 class="pattern-section__title"><span class="pattern-letter">5.</span> Relationships</h3>
+            <p>
+              Relationship mappings describe foreign keys and object navigation.
+              Decide which side owns the foreign-key update, keep both sides of a
+              bidirectional relationship synchronized in helper methods, and use
+              cascade and orphan removal only when the child lifecycle truly
+              belongs to the parent.
+            </p>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Mapping</th><th scope="col">Database shape</th><th scope="col">Common owner</th></tr></thead>
+              <tbody>
+                <tr><td><code>@OneToOne</code></td><td>One foreign key, often with a unique constraint.</td><td>The entity with <code>@JoinColumn</code>.</td></tr>
+                <tr><td><code>@OneToMany</code> / <code>@ManyToOne</code></td><td>A foreign key on the many-side table.</td><td>The many-side <code>@ManyToOne</code> normally owns it.</td></tr>
+                <tr><td><code>@ManyToMany</code></td><td>A join table with two foreign keys.</td><td>One side owns <code>@JoinTable</code>; the other uses <code>mappedBy</code>.</td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt>Owning side and <code>mappedBy</code></dt>
+              <dd>The owning side writes the foreign key or join table. <code>mappedBy</code> points to the field on the owning side and prevents Hibernate from creating a second relationship mapping.</dd>
+              <dt><code>@JoinColumn</code> and <code>@JoinTable</code></dt>
+              <dd>Use <code>@JoinColumn</code> for a foreign-key column and <code>@JoinTable</code> for a separate join table. Name the database structures explicitly when the schema is shared or important.</dd>
+              <dt>Cascade and orphan removal</dt>
+              <dd><code>CascadeType.PERSIST</code> and <code>ALL</code> propagate selected operations. <code>REMOVE</code> can delete children unexpectedly. <code>orphanRemoval = true</code> deletes a child removed from the parent's collection, so use it only for privately owned child records.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">One-to-many mapping</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>@Entity
+public class Course {
+    @Id @GeneratedValue
+    private Long id;
+
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL,
+               orphanRemoval = true)
+    private final List&lt;Enrollment&gt; enrollments = new ArrayList&lt;&gt;();
+
+    public void addEnrollment(Enrollment enrollment) {
+        enrollments.add(enrollment);
+        enrollment.setCourse(this); // keep both sides consistent
+    }
+}
+
+@Entity
+public class Enrollment {
+    @Id @GeneratedValue
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "course_id", nullable = false)
+    private Course course;
+}</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="hibernate-fetching">
+            <h3 class="pattern-section__title"><span class="pattern-letter">6.</span> Fetching strategies</h3>
+            <dl class="notes-defs">
+              <dt>Lazy loading</dt>
+              <dd>Lazy loading defers a relationship or collection query until the association is accessed. It avoids loading unused graphs, but the access must happen while the persistence context is available or the data must be fetched explicitly.</dd>
+              <dt>Eager loading</dt>
+              <dd>Eager loading fetches an association immediately or as part of the load plan. It can be useful for a small, always-needed value, but eager relationships can create large joins and unexpected queries. Do not use eager loading as a general N+1 fix.</dd>
+              <dt><code>LazyInitializationException</code></dt>
+              <dd>This usually means lazy state was accessed after the session or transaction closed. Fix the query or service boundary with a fetch join, projection, entity graph or explicit initialization inside a read-only transaction. Do not hide the problem by keeping a session open through the whole web response.</dd>
+              <dt>N+1 selects</dt>
+              <dd>One query loads N parent rows and then one child query runs for each parent. Detect it with SQL logs or metrics. Use a suitable <code>JOIN FETCH</code>, <code>@EntityGraph</code>, batch fetching or DTO projection, and verify the result does not duplicate rows unexpectedly.</dd>
+            </dl>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">JPQL</span><span class="code-card__compare-label">Fetch plan</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>select distinct c
+from Course c
+left join fetch c.enrollments
+where c.id in :ids</code></pre></div>
+            </div>
+            <div class="code-card code-card--compare">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Spring Data JPA</span><span class="code-card__compare-label">Entity graph</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>@EntityGraph(attributePaths = "enrollments")
+List&lt;Course&gt; findByIdIn(Collection&lt;Long&gt; ids);</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="hibernate-querying">
+            <h3 class="pattern-section__title"><span class="pattern-letter">7.</span> Querying</h3>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Query style</th><th scope="col">Use</th><th scope="col">Trade-off</th></tr></thead>
+              <tbody>
+                <tr><td>HQL / JPQL</td><td>Query entities and their properties using a portable object-oriented language.</td><td>Portable, but it is not SQL and must use entity field names.</td></tr>
+                <tr><td>Criteria API</td><td>Build typed or dynamic queries programmatically.</td><td>Useful for optional filters; verbose compared with JPQL.</td></tr>
+                <tr><td>Native SQL</td><td>Use database-specific syntax, functions, CTEs or tuned SQL.</td><td>Less portable and maps results explicitly.</td></tr>
+                <tr><td>Named queries</td><td>Define reusable queries with stable names.</td><td>Centralized and validated, but can be less discoverable.</td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt>Pagination and sorting</dt>
+              <dd>Always bound result size and make ordering explicit. Sort by an allow-listed property, add a stable tie-breaker and use keyset pagination for very large changing datasets when offset pagination becomes expensive.</dd>
+              <dt>Projections and DTOs</dt>
+              <dd>Select only the columns needed for a read model instead of loading a large entity graph. A DTO projection also prevents persistence entities and lazy relationships from leaking into an API response.</dd>
+              <dt>Parameter binding</dt>
+              <dd>Bind values as query parameters. Never concatenate user input into HQL, JPQL or SQL.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">JPQL and DTO projection</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>record StudentSummary(Long id, String name) {}
+
+List&lt;StudentSummary&gt; results = entityManager.createQuery("""
+        select new com.example.StudentSummary(s.id, s.name)
+        from Student s
+        where s.status = :status
+        order by s.name asc, s.id asc
+        """, StudentSummary.class)
+    .setParameter("status", StudentStatus.ACTIVE)
+    .setMaxResults(50)
+    .getResultList();</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="hibernate-caching">
+            <h3 class="pattern-section__title"><span class="pattern-letter">8.</span> Caching</h3>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Cache</th><th scope="col">Scope</th><th scope="col">Behavior</th></tr></thead>
+              <tbody>
+                <tr><td>First-level cache</td><td>One Session or persistence context</td><td>Always on. Repeated lookup of the same entity identity can return the same managed instance.</td></tr>
+                <tr><td>Second-level cache</td><td>SessionFactory or EntityManagerFactory</td><td>Optional shared cache across sessions, often backed by a provider such as JCache or Ehcache.</td></tr>
+                <tr><td>Query cache</td><td>Query result keys</td><td>Optional and separate from entity caching. It can become stale or costly for frequently changing query results.</td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt>First-level cache</dt>
+              <dd>The persistence context provides identity tracking and avoids loading two managed objects for the same entity key in one session. Clearing or closing the session removes that cache.</dd>
+              <dt>Second-level cache</dt>
+              <dd>Enable it deliberately for stable, frequently read data. Define expiration and invalidation rules, and do not cache data whose freshness or access-control rules cannot be guaranteed.</dd>
+              <dt>Query cache</dt>
+              <dd>The query cache stores result identifiers or result metadata, not a complete replacement for entity state. It works best for repeated, stable queries with a suitable invalidation strategy.</dd>
+            </dl>
+          </article>
+
+          <article class="pattern-section" id="hibernate-transactions">
+            <h3 class="pattern-section__title"><span class="pattern-letter">9.</span> Transactions and concurrency</h3>
+            <p>
+              A transaction should represent one business unit of work. ACID
+              describes atomicity, consistency, isolation and durability. Spring's
+              <code>@Transactional</code> commonly opens and closes the transaction
+              around a service method, while Hibernate flushes changes before
+              commit.
+            </p>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Isolation</th><th scope="col">Protects against</th><th scope="col">Cost</th></tr></thead>
+              <tbody>
+                <tr><td>READ_COMMITTED</td><td>Dirty reads</td><td>Common default; later reads may see committed changes.</td></tr>
+                <tr><td>REPEATABLE_READ</td><td>Dirty and many non-repeatable reads</td><td>More locking or versioning, depending on the database.</td></tr>
+                <tr><td>SERIALIZABLE</td><td>Strongest ordering of concurrent transactions</td><td>Can reduce throughput and increase blocking.</td></tr>
+              </tbody>
+            </table>
+            <dl class="notes-defs">
+              <dt>Optimistic locking with <code>@Version</code></dt>
+              <dd>Hibernate adds a version predicate to updates. If another transaction changed the row first, the update affects zero rows and Hibernate raises an optimistic-lock exception. This fits low-conflict workflows.</dd>
+              <dt>Pessimistic locking</dt>
+              <dd>A query requests a database lock such as <code>PESSIMISTIC_WRITE</code>. Use it for short, high-conflict critical sections and understand database timeout and deadlock behavior.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Optimistic locking</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>@Entity
+public class InventoryItem {
+    @Id
+    private Long id;
+
+    private int available;
+
+    @Version
+    private long version;
+}
+
+@Transactional
+public void reserve(Long id, int quantity) {
+    InventoryItem item = repository.findById(id).orElseThrow();
+    if (item.getAvailable() &lt; quantity) {
+        throw new IllegalStateException("not enough inventory");
+    }
+    item.setAvailable(item.getAvailable() - quantity);
+    // A concurrent update causes an optimistic-lock failure at flush.
+}</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="hibernate-performance">
+            <h3 class="pattern-section__title"><span class="pattern-letter">10.</span> Performance tuning</h3>
+            <ul class="notes-list">
+              <li><strong>Batch inserts and updates:</strong> configure a JDBC batch size, flush and clear periodically, and avoid holding millions of managed objects in one persistence context.</li>
+              <li><strong>SQL logging:</strong> use <code>hibernate.show_sql</code> for simple development output and <code>hibernate.format_sql</code> for readable SQL, or use a structured SQL logger for bind values. Never enable sensitive SQL or parameter logging by default in production.</li>
+              <li><strong>Fetch deliberately:</strong> select the graph required by the use case instead of changing every relationship to eager.</li>
+              <li><strong>Index the workload:</strong> index foreign keys and columns used in filters, joins and stable ordering, then verify with the database query plan.</li>
+              <li><strong>Avoid huge graphs:</strong> use projections, pagination and read-specific queries instead of returning an entity graph that contains every relationship.</li>
+            </ul>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Batch processing</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>for (int index = 0; index &lt; students.size(); index++) {
+    entityManager.persist(students.get(index));
+
+    if (index &gt; 0 &amp;&amp; index % 50 == 0) {
+        entityManager.flush();
+        entityManager.clear();
+    }
+}</code></pre></div>
+            </div>
+            <p class="notes-hint">
+              Measure before and after. A faster query plan, fewer round trips and
+              bounded memory matter more than a framework setting copied from a
+              different database workload.
+            </p>
+          </article>
+
+          <article class="pattern-section" id="hibernate-inheritance">
+            <h3 class="pattern-section__title"><span class="pattern-letter">11.</span> Inheritance mapping</h3>
+            <table class="notes-table">
+              <thead><tr><th scope="col">Strategy</th><th scope="col">Schema</th><th scope="col">Trade-off</th></tr></thead>
+              <tbody>
+                <tr><td><code>SINGLE_TABLE</code></td><td>One table with a discriminator column and nullable subclass columns.</td><td>Fast polymorphic reads and simple joins, but sparse columns and weaker database nullability.</td></tr>
+                <tr><td><code>JOINED</code></td><td>Base table plus one table per subclass joined by the primary key.</td><td>Normalized schema, but polymorphic reads need joins.</td></tr>
+                <tr><td><code>TABLE_PER_CLASS</code></td><td>Each concrete class has all inherited columns.</td><td>No subclass joins, but polymorphic queries may use unions and duplicate schema.</td></tr>
+              </tbody>
+            </table>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Inheritance mapping</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>@Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "payment_type")
+public abstract class Payment {
+    @Id @GeneratedValue
+    protected Long id;
+}
+
+@Entity
+@DiscriminatorValue("CARD")
+public class CardPayment extends Payment {
+    private String lastFourDigits;
+}</code></pre></div>
+            </div>
+          </article>
+
+          <article class="pattern-section" id="hibernate-spring-boot">
+            <h3 class="pattern-section__title"><span class="pattern-letter">12.</span> Hibernate with Spring Boot</h3>
+            <dl class="notes-defs">
+              <dt>Spring Data JPA</dt>
+              <dd><code>spring-boot-starter-data-jpa</code> brings Spring Data JPA, a JPA provider such as Hibernate and transaction integration. <code>JpaRepository</code> supplies common CRUD methods while still allowing explicit JPQL, native SQL and specifications.</dd>
+              <dt>Derived query methods</dt>
+              <dd>Methods such as <code>findByName</code>, <code>findByStatusOrderByCreatedAtDesc</code> and <code>existsByEmail</code> derive query structure from the method name. Keep names readable and use <code>@Query</code> when the query becomes complex.</dd>
+              <dt><code>@Query</code></dt>
+              <dd>Use <code>@Query</code> for JPQL or set <code>nativeQuery = true</code> for SQL. Bind parameters by name and return a DTO or projection when the endpoint needs only selected fields.</dd>
+              <dt>Schema generation and migrations</dt>
+              <dd><code>spring.jpa.hibernate.ddl-auto</code> can validate or create schema during development. Production schemas should normally be managed by Flyway or Liquibase, with reviewed, versioned migrations.</dd>
+            </dl>
+            <div class="code-card">
+              <div class="code-card__header"><div class="code-card__title"><span class="code-card__dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="code-card__lang">Spring Boot repository and configuration</span></div><button type="button" class="code-card__copy" aria-label="Copy code"><span class="code-card__copy-label">Copy</span></button></div>
+              <div class="code-card__body"><pre class="code-block"><code>public interface StudentRepository
+        extends JpaRepository&lt;Student, Long&gt; {
+
+    List&lt;Student&gt; findByNameContainingIgnoreCase(String text);
+
+    @Query("select s from Student s where s.status = :status")
+    List&lt;Student&gt; findActive(@Param("status") StudentStatus status);
+}
+
+# application.properties
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.open-in-view=false
+spring.flyway.enabled=true</code></pre></div>
+            </div>
+            <div class="notes-callout notes-callout--warning">
+              <h3>Do not use <code>ddl-auto=update</code> as a migration strategy</h3>
+              <p>
+                Automatic schema updates can hide destructive or incomplete
+                changes. Use <code>validate</code> with a versioned Flyway or
+                Liquibase migration in production, and review the generated SQL
+                before applying structural changes.
+              </p>
+            </div>
+            <h4 class="notes-subtitle">Hibernate and Spring Data interview questions</h4>
+            <dl class="notes-defs">
+              <dt>Q. Is Spring Data JPA the same as Hibernate?</dt>
+              <dd>No. Spring Data JPA is a repository abstraction. JPA is the persistence specification, and Hibernate is commonly the provider underneath it.</dd>
+              <dt>Q. Why set <code>spring.jpa.open-in-view=false</code>?</dt>
+              <dd>It keeps lazy loading inside an explicit service transaction instead of allowing web-view rendering to run database queries after the service boundary. Fetch or project the data the response needs.</dd>
+              <dt>Q. Why use Flyway or Liquibase?</dt>
+              <dd>They make schema changes ordered, reviewable, repeatable and deployable across environments. Hibernate mappings describe persistence; migrations own the database history.</dd>
+            </dl>
+          </article>
         </section>
 </main>
     </div>

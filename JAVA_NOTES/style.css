@@ -1750,3 +1750,66 @@ a.term-link:focus-visible {
 .notes-solution[open] > summary {
   margin-bottom: 0.75rem;
 }
+
+/* Version feature details: keep each feature name distinct from its notes. */
+.version-features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.version-feature {
+  margin: 0 0 0.9rem;
+  padding: 0.85rem 1rem 0.95rem;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.version-feature:last-child {
+  margin-bottom: 0;
+}
+
+.version-feature__title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0 0 0.65rem;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.version-feature__number {
+  flex: 0 0 auto;
+  min-width: 1.6rem;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.version-feature__details {
+  margin: 0;
+  padding: 0 0 0 2.15rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.version-feature__details li + li {
+  margin-top: 0.45rem;
+}
+
+.version-feature__details strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.version-feature__details code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 4px;
+}
